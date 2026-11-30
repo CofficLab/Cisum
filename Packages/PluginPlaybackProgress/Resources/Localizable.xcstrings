@@ -1,822 +1,966 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "%lld%%" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld%%"
+  "sourceLanguage": "en",
+  "strings": {
+    "%lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld%%"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld%%"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld%%"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld%%"
-          }
-        }
-      }
-    },
-    "A progress bar for the player control area." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A progress bar for the player control area."
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放器控制区进度条。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放器控制區的進度列。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放器控制區的進度列。"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放器控制區的進度列。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
           }
         }
       }
     },
-    "Basic Operations" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Basic Operations"
+    "A progress bar for the player control area.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A progress bar for the player control area."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基本操作"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放器控制区进度条。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基本操作"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放器控制區的進度列。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基本操作"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放器控制區的進度列。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基本操作"
-          }
-        }
-      }
-    },
-    "Click or drag the progress bar to jump to a target position." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Click or drag the progress bar to jump to a target position."
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放器控制區的進度列。"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "点击或拖动进度条跳转到目标播放位置。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "按一下或拖曳進度列跳至目標播放位置。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "按一下或拖曳進度列跳至目標播放位置。"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "按一下或拖曳進度列跳至目標播放位置。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プレーヤーコントロールエリアのプログレスバー。"
           }
         }
       }
     },
-    "Core Capabilities" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Core Capabilities"
+    "Basic Operations": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basic Operations"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "核心能力"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "核心能力"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "核心能力"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "核心能力"
-          }
-        }
-      }
-    },
-    "Drag Control" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drag Control"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拖动控制"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拖曳控制"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拖曳控制"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拖曳控制"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         }
       }
     },
-    "Drag Control: drag the progress bar to adjust the position." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drag Control: drag the progress bar to adjust the position."
+    "Click or drag the progress bar to jump to a target position.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click or drag the progress bar to jump to a target position."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拖动控制：拖动进度条调整播放位置。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击或拖动进度条跳转到目标播放位置。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拖曳控制：拖曳進度列調整播放位置。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按一下或拖曳進度列跳至目標播放位置。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拖曳控制：拖曳進度列調整播放位置。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按一下或拖曳進度列跳至目標播放位置。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拖曳控制：拖曳進度列調整播放位置。"
-          }
-        }
-      }
-    },
-    "Drag the progress bar to adjust the position." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drag the progress bar to adjust the position."
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按一下或拖曳進度列跳至目標播放位置。"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拖动进度条调整播放位置。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拖曳進度列調整播放位置。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拖曳進度列調整播放位置。"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拖曳進度列調整播放位置。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プログレスバーをクリックまたはドラッグして目的の位置に移動します。"
           }
         }
       }
     },
-    "Notes" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notes"
+    "Core Capabilities": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Core Capabilities"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "说明"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "說明"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "說明"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "說明"
-          }
-        }
-      }
-    },
-    "Overview" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Overview"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "概述"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "概述"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "概述"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "概述"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コア機能"
           }
         }
       }
     },
-    "Playback Control" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Playback Control"
+    "Drag Control": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag Control"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放控制"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖动控制"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放控制"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖曳控制"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放控制"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖曳控制"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放控制"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖曳控制"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドラッグコントロール"
           }
         }
       }
     },
-    "Playback Progress" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Playback Progress"
+    "Drag Control: drag the progress bar to adjust the position.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag Control: drag the progress bar to adjust the position."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放进度"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖动控制：拖动进度条调整播放位置。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放進度"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖曳控制：拖曳進度列調整播放位置。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放進度"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖曳控制：拖曳進度列調整播放位置。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放進度"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖曳控制：拖曳進度列調整播放位置。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドラッグコントロール：プログレスバーをドラッグして位置を調整します。"
           }
         }
       }
     },
-    "Plugin" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plugin"
+    "Drag the progress bar to adjust the position.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag the progress bar to adjust the position."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "插件"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖动进度条调整播放位置。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "外掛程式"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖曳進度列調整播放位置。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "外掛程式"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖曳進度列調整播放位置。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "外掛程式"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖曳進度列調整播放位置。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プログレスバーをドラッグして位置を調整します。"
           }
         }
       }
     },
-    "Progress Display" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Progress Display"
+    "Notes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "进度显示"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "说明"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "進度顯示"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "說明"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "進度顯示"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "說明"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "進度顯示"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "說明"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモ"
           }
         }
       }
     },
-    "Progress Display: shows the current position and total duration in real time." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Progress Display: shows the current position and total duration in real time."
+    "Overview": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overview"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "进度显示：实时展示当前播放位置与总时长。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概述"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "進度顯示：即時顯示目前播放位置與總時長。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概述"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "進度顯示：即時顯示目前播放位置與總時長。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概述"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "進度顯示：即時顯示目前播放位置與總時長。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概述"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概要"
           }
         }
       }
     },
-    "Provides the progress bar view for the player control area, showing the current progress in real time and supporting drag to control the position." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Provides the progress bar view for the player control area, showing the current progress in real time and supporting drag to control the position."
+    "Playback Control": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playback Control"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "提供播放器控制区的进度条视图，实时显示当前播放进度，并支持拖动控制播放位置。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放控制"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "提供播放器控制區的進度列檢視，即時顯示目前播放進度，並支援拖曳控制播放位置。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放控制"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "提供播放器控制區的進度列檢視，即時顯示目前播放進度，並支援拖曳控制播放位置。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放控制"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "提供播放器控制區的進度列檢視，即時顯示目前播放進度，並支援拖曳控制播放位置。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放控制"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生コントロール"
           }
         }
       }
     },
-    "Provides the progress bar view for the player control area." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Provides the progress bar view for the player control area."
+    "Playback Progress": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playback Progress"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "提供播放器控制区的播放进度条视图。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放进度"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "提供播放器控制區的播放進度列檢視。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放進度"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "提供播放器控制區的播放進度列檢視。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放進度"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "提供播放器控制區的播放進度列檢視。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放進度"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生進行状況"
           }
         }
       }
     },
-    "Shows the current playback position in real time." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shows the current playback position in real time."
+    "Plugin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plugin"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "实时展示当前播放位置。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "插件"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "即時顯示目前播放位置。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛程式"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "即時顯示目前播放位置。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛程式"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "即時顯示目前播放位置。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛程式"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プラグイン"
           }
         }
       }
     },
-    "The progress bar advances automatically while playing, showing the current progress." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The progress bar advances automatically while playing, showing the current progress."
+    "Progress Display": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progress Display"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放时进度条自动前进，展示当前进度。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进度显示"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放時進度列會自動前進，顯示目前進度。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進度顯示"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放時進度列會自動前進，顯示目前進度。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進度顯示"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放時進度列會自動前進，顯示目前進度。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進度顯示"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進行状況表示"
           }
         }
       }
     },
-    "The progress bar is injected into the player control area via ControlViewProviding." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The progress bar is injected into the player control area via ControlViewProviding."
+    "Progress Display: shows the current position and total duration in real time.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progress Display: shows the current position and total duration in real time."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "进度条通过 ControlViewProviding 注入播放控制区。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进度显示：实时展示当前播放位置与总时长。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "進度列透過 ControlViewProviding 注入播放控制區。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進度顯示：即時顯示目前播放位置與總時長。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "進度列透過 ControlViewProviding 注入播放控制區。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進度顯示：即時顯示目前播放位置與總時長。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "進度列透過 ControlViewProviding 注入播放控制區。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進度顯示：即時顯示目前播放位置與總時長。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進行状況表示：現在の位置と合計時間をリアルタイムで表示します。"
           }
         }
       }
     },
-    "This plugin is a system-level capability that is always enabled and cannot be disabled." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This plugin is a system-level capability that is always enabled and cannot be disabled."
+    "Provides the progress bar view for the player control area, showing the current progress in real time and supporting drag to control the position.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Provides the progress bar view for the player control area, showing the current progress in real time and supporting drag to control the position."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本插件为系统级能力，始终启用，不可停用。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提供播放器控制区的进度条视图，实时显示当前播放进度，并支持拖动控制播放位置。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此外掛程式為系統層級能力，始終啟用，不可停用。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提供播放器控制區的進度列檢視，即時顯示目前播放進度，並支援拖曳控制播放位置。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此外掛程式為系統層級能力，始終啟用，不可停用。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提供播放器控制區的進度列檢視，即時顯示目前播放進度，並支援拖曳控制播放位置。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此外掛程式為系統層級能力，始終啟用，不可停用。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提供播放器控制區的進度列檢視，即時顯示目前播放進度，並支援拖曳控制播放位置。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在の進行状況をリアルタイムで表示し、ドラッグで位置制御をサポートするプログレスバービューをプレーヤーコントロールエリアに提供します。"
           }
         }
       }
     },
-    "Type" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Type"
+    "Provides the progress bar view for the player control area.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Provides the progress bar view for the player control area."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "类型"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提供播放器控制区的播放进度条视图。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "類型"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提供播放器控制區的播放進度列檢視。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "類型"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提供播放器控制區的播放進度列檢視。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "類型"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提供播放器控制區的播放進度列檢視。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プレーヤーコントロールエリアのプログレスバービューを提供します。"
           }
         }
       }
     },
-    "User Manual" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "User Manual"
+    "Shows the current playback position in real time.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the current playback position in real time."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用户手册"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实时展示当前播放位置。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用者手冊"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "即時顯示目前播放位置。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用者手冊"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "即時顯示目前播放位置。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用者手冊"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "即時顯示目前播放位置。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在の再生位置をリアルタイムで表示します。"
           }
         }
       }
     },
-    "Version" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Version"
+    "The progress bar advances automatically while playing, showing the current progress.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The progress bar advances automatically while playing, showing the current progress."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "版本"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放时进度条自动前进，展示当前进度。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "版本"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放時進度列會自動前進，顯示目前進度。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "版本"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放時進度列會自動前進，顯示目前進度。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "版本"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放時進度列會自動前進，顯示目前進度。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生中にプログレスバーが自動的に進み、現在の進行状況を表示します。"
+          }
+        }
+      }
+    },
+    "The progress bar is injected into the player control area via ControlViewProviding.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The progress bar is injected into the player control area via ControlViewProviding."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进度条通过 ControlViewProviding 注入播放控制区。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進度列透過 ControlViewProviding 注入播放控制區。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進度列透過 ControlViewProviding 注入播放控制區。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進度列透過 ControlViewProviding 注入播放控制區。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プログレスバーは ControlViewProviding を介してプレーヤーコントロールエリアに注入されます。"
+          }
+        }
+      }
+    },
+    "This plugin is a system-level capability that is always enabled and cannot be disabled.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This plugin is a system-level capability that is always enabled and cannot be disabled."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本插件为系统级能力，始终启用，不可停用。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此外掛程式為系統層級能力，始終啟用，不可停用。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此外掛程式為系統層級能力，始終啟用，不可停用。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此外掛程式為系統層級能力，始終啟用，不可停用。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このプラグインはシステムレベルの機能で、常に有効であり無効にすることはできません。"
+          }
+        }
+      }
+    },
+    "Type": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "类型"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイプ"
+          }
+        }
+      }
+    },
+    "User Manual": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User Manual"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用户手册"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ユーザーマニュアル"
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

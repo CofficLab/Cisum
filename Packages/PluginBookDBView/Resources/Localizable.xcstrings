@@ -15,10 +15,10 @@
             "value": "添加"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新增"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新增"
           }
         },
         "zh-HK": {
@@ -31,6 +31,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "新增"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "追加"
           }
         }
       }
@@ -50,10 +56,10 @@
             "value": "有声书数据库视图"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有聲書數據庫視圖"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有聲書數據庫視圖"
           }
         },
         "zh-HK": {
@@ -66,6 +72,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "有聲書資料庫檢視"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオブックデータベースビュー"
           }
         }
       }
@@ -84,10 +96,10 @@
             "value": "有声书仓库"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有聲書倉庫"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有聲書倉庫"
           }
         },
         "zh-HK": {
@@ -100,6 +112,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "有聲書倉庫"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオブックリポジトリ"
           }
         }
       }
@@ -118,10 +136,10 @@
             "value": "有声书仓库为空"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有聲書媒體庫為空"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有聲書媒體庫為空"
           }
         },
         "zh-HK": {
@@ -134,6 +152,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "有聲書媒體庫為空"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオブックリポジトリが空です"
           }
         }
       }
@@ -152,10 +176,10 @@
             "value": "书籍仓库不可用"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "書籍倉庫不可用"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "書籍倉庫不可用"
           }
         },
         "zh-HK": {
@@ -168,6 +192,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "書籍倉庫不可用"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ブックリポジトリが利用できません"
           }
         }
       }
@@ -186,10 +216,10 @@
             "value": "以数据库视图浏览与整理有声书文件。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "以資料庫檢視瀏覽與整理有聲書檔案。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以資料庫檢視瀏覽與整理有聲書檔案。"
           }
         },
         "zh-HK": {
@@ -202,6 +232,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "以資料庫檢視瀏覽與整理有聲書檔案。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "データベースビューでオーディオブックファイルを参照・整理"
           }
         }
       }
@@ -220,10 +256,10 @@
             "value": "无法打开数据库位置：%@"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無法打開數據庫位置：%@"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法打開數據庫位置：%@"
           }
         },
         "zh-HK": {
@@ -236,6 +272,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "無法開啟資料庫位置：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "データベースの場所を開けませんでした：%@"
           }
         }
       }
@@ -254,10 +296,10 @@
             "value": "目录树"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目錄樹"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目錄樹"
           }
         },
         "zh-HK": {
@@ -270,6 +312,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "目錄樹"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ディレクトリツリー"
           }
         }
       }
@@ -288,10 +336,10 @@
             "value": "仓库中没有有声书文件"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "倉庫中沒有有聲書檔案"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "倉庫中沒有有聲書檔案"
           }
         },
         "zh-HK": {
@@ -304,6 +352,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "倉庫中沒有有聲書檔案"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ディレクトリツリーが空です"
           }
         }
       }
@@ -322,10 +376,10 @@
             "value": "将有声书文件夹拖到这里可添加"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "將有聲書文件夾拖到這裏可添加"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將有聲書文件夾拖到這裏可添加"
           }
         },
         "zh-HK": {
@@ -338,6 +392,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "將有聲書資料夾拖到這裡可新增"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオブックフォルダをここにドロップして追加"
           }
         }
       }
@@ -356,10 +416,10 @@
             "value": "导入目标不能位于原始文件夹内"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "導入目標不能位於原始文件夾內"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "導入目標不能位於原始文件夾內"
           }
         },
         "zh-HK": {
@@ -372,6 +432,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "匯入目標不能位於原始資料夾內"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インポート先は元のフォルダ内にできません"
           }
         }
       }
@@ -390,10 +456,10 @@
             "value": "导入失败：%@"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "導入失敗：%@"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "導入失敗：%@"
           }
         },
         "zh-HK": {
@@ -406,6 +472,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "匯入失敗：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インポートに失敗しました：%@"
           }
         }
       }
@@ -424,10 +496,10 @@
             "value": "正在导入，请稍候"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在導入，請稍候"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在導入，請稍候"
           }
         },
         "zh-HK": {
@@ -440,6 +512,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在匯入，請稍候"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インポートはすでに進行中です"
           }
         }
       }
@@ -458,10 +536,10 @@
             "value": "上次播放"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "上次播放"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次播放"
           }
         },
         "zh-HK": {
@@ -474,6 +552,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "上次播放"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最後に再生"
           }
         }
       }
@@ -509,6 +593,12 @@
             "state": "translated",
             "value": "正在載入《%@》"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ を読み込み中"
+          }
         }
       }
     },
@@ -543,6 +633,12 @@
             "state": "translated",
             "value": "正在載入《%@》，%@"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ を読み込み中、%@"
+          }
         }
       }
     },
@@ -560,10 +656,10 @@
             "value": "列表"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "列表"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "列表"
           }
         },
         "zh-HK": {
@@ -576,6 +672,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "列表"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リスト"
           }
         }
       }
@@ -594,10 +696,10 @@
             "value": "没有添加文件"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "沒有添加文件"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有添加文件"
           }
         },
         "zh-HK": {
@@ -610,6 +712,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "沒有新增檔案"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルが追加されませんでした"
           }
         }
       }
@@ -628,10 +736,10 @@
             "value": "没有找到可播放章节"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "沒有找到可播放章節"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有找到可播放章節"
           }
         },
         "zh-HK": {
@@ -644,6 +752,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "沒有找到可播放章節"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生可能な章が見つかりません"
           }
         }
       }
@@ -662,10 +776,10 @@
             "value": "打开仓库根目录"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開啟倉庫根目錄"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟倉庫根目錄"
           }
         },
         "zh-HK": {
@@ -678,6 +792,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "開啟倉庫根目錄"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リポジトリフォルダを開く"
           }
         }
       }
@@ -696,10 +816,10 @@
             "value": "打开仓库目录并放入文件"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "打開倉庫目錄並放入文件"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開倉庫目錄並放入文件"
           }
         },
         "zh-HK": {
@@ -712,6 +832,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "開啟倉庫目錄並放入檔案"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リポジトリフォルダを開いてファイルを追加"
           }
         }
       }
@@ -730,10 +856,10 @@
             "value": "或"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "或"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "或"
           }
         },
         "zh-HK": {
@@ -746,6 +872,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "或"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "または"
           }
         }
       }
@@ -764,10 +896,10 @@
             "value": "没有权限访问原始文件"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "沒有權限訪問原始文件"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有權限訪問原始文件"
           }
         },
         "zh-HK": {
@@ -780,6 +912,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "沒有許可權訪問原始檔案"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元のファイルへのアクセス許可が拒否されました"
           }
         }
       }
@@ -798,10 +936,10 @@
             "value": "仓库为空"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "倉庫為空"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "倉庫為空"
           }
         },
         "zh-HK": {
@@ -814,6 +952,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "倉庫為空"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リポジトリが空です"
           }
         }
       }
@@ -832,10 +976,10 @@
             "value": "仓库路径"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "倉庫路徑"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "倉庫路徑"
           }
         },
         "zh-HK": {
@@ -848,6 +992,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "倉庫路徑"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リポジトリパス"
           }
         }
       }
@@ -866,10 +1016,10 @@
             "value": "仓库路径"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "倉庫路徑"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "倉庫路徑"
           }
         },
         "zh-HK": {
@@ -882,6 +1032,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "倉庫路徑"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リポジトリパス"
           }
         }
       }
@@ -900,10 +1056,10 @@
             "value": "选择 %@"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選擇 %@"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇 %@"
           }
         },
         "zh-HK": {
@@ -916,6 +1072,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "選擇 %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ を選択"
           }
         }
       }
@@ -934,10 +1096,10 @@
             "value": "部分拖放的文件无法加载"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "部分拖放的文件無法加載"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部分拖放的文件無法加載"
           }
         },
         "zh-HK": {
@@ -950,6 +1112,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "部分拖放的檔案無法載入"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドロップされたファイルの一部を読み込めませんでした"
           }
         }
       }
@@ -968,10 +1136,10 @@
             "value": "部分文件已跳过，因为它们不是受支持的有声书来源"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "部分文件已跳過，因為它們不是受支持的有聲書來源"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部分文件已跳過，因為它們不是受支持的有聲書來源"
           }
         },
         "zh-HK": {
@@ -984,6 +1152,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "部分檔案已跳過，因為它們不是受支援的有聲書來源"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対応していないオーディオブックソースの一部がスキップされました"
           }
         }
       }
@@ -1002,10 +1176,10 @@
             "value": "存储服务不可用"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "儲存服務不可用"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存服務不可用"
           }
         },
         "zh-HK": {
@@ -1018,6 +1192,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "儲存服務不可用"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ストレージサービスが利用できません"
           }
         }
       }
@@ -1036,10 +1216,10 @@
             "value": "存储位置不可用"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "存儲位置不可用"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存儲位置不可用"
           }
         },
         "zh-HK": {
@@ -1052,6 +1232,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "儲存位置不可用"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ストレージの場所が利用できません"
           }
         }
       }
@@ -1070,10 +1256,10 @@
             "value": "支持的格式：%@"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "支援的格式：%@"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支援的格式：%@"
           }
         },
         "zh-HK": {
@@ -1086,6 +1272,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "支援的格式：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対応フォーマット：%@"
           }
         }
       }
@@ -1104,10 +1296,10 @@
             "value": "存储所有有声书文件的根目录"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "儲存所有有聲書檔案的根目錄"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存所有有聲書檔案的根目錄"
           }
         },
         "zh-HK": {
@@ -1120,6 +1312,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "儲存所有有聲書檔案的根目錄"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのオーディオブックファイルを保存するルートディレクトリ"
           }
         }
       }
@@ -1138,10 +1336,10 @@
             "value": "共 %@"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "共 %@"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共 %@"
           }
         },
         "zh-HK": {
@@ -1154,6 +1352,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "共 %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "合計 %@"
           }
         }
       }
@@ -1172,10 +1376,10 @@
             "value": "共 %lld"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "共 %lld"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共 %lld"
           }
         },
         "zh-HK": {
@@ -1188,6 +1392,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "共 %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "合計 %lld"
           }
         }
       }
@@ -1206,10 +1416,10 @@
             "value": "有声书数据库"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有聲書資料庫"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有聲書資料庫"
           }
         },
         "zh-HK": {
@@ -1222,6 +1432,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "有聲書資料庫"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオブックデータベース"
           }
         }
       }
@@ -1240,10 +1456,10 @@
             "value": "用户手册"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用者手冊"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
           }
         },
         "zh-HK": {
@@ -1256,6 +1472,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用者手冊"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ユーザーマニュアル"
           }
         }
       }
@@ -1274,10 +1496,10 @@
             "value": "版本"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "版本"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
           }
         },
         "zh-HK": {
@@ -1290,6 +1512,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "版本"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン"
           }
         }
       }
@@ -1308,10 +1536,10 @@
             "value": "不可用"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不可用"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不可用"
           }
         },
         "zh-HK": {
@@ -1324,6 +1552,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "不可用"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "利用できません"
           }
         }
       }
@@ -1342,10 +1576,10 @@
             "value": "类型"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "類型"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
           }
         },
         "zh-HK": {
@@ -1358,6 +1592,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "類型"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイプ"
           }
         }
       }
@@ -1376,10 +1616,10 @@
             "value": "插件"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "外掛程式"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛程式"
           }
         },
         "zh-HK": {
@@ -1392,6 +1632,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "外掛程式"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プラグイン"
           }
         }
       }
@@ -1410,10 +1656,10 @@
             "value": "核心能力"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "核心能力"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
           }
         },
         "zh-HK": {
@@ -1426,6 +1672,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "核心能力"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コア機能"
           }
         }
       }
@@ -1444,10 +1696,10 @@
             "value": "集中管理有声书文件的数据库记录。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "集中管理有聲書檔案的資料庫記錄。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "集中管理有聲書檔案的資料庫記錄。"
           }
         },
         "zh-HK": {
@@ -1460,6 +1712,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "集中管理有聲書檔案的資料庫記錄。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオブックファイルのデータベースレコードを一括管理します。"
           }
         }
       }
@@ -1478,10 +1736,10 @@
             "value": "数据库"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "資料庫"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "資料庫"
           }
         },
         "zh-HK": {
@@ -1494,6 +1752,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "資料庫"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "データベース"
           }
         }
       }
@@ -1512,10 +1776,10 @@
             "value": "按多种维度排序浏览。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "依多種維度排序瀏覽。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依多種維度排序瀏覽。"
           }
         },
         "zh-HK": {
@@ -1528,6 +1792,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "依多種維度排序瀏覽。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "複数の维度で並べ替えて閲覧します。"
           }
         }
       }
@@ -1546,10 +1816,10 @@
             "value": "排序"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "排序"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排序"
           }
         },
         "zh-HK": {
@@ -1562,6 +1832,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "排序"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "並べ替え"
           }
         }
       }
@@ -1580,10 +1856,10 @@
             "value": "清理无效或重复的记录。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "清除無效或重複的記錄。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除無效或重複的記錄。"
           }
         },
         "zh-HK": {
@@ -1596,6 +1872,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "清除無效或重複的記錄。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無効または重複したレコードを削除します。"
           }
         }
       }
@@ -1614,10 +1896,10 @@
             "value": "清理"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "清理"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清理"
           }
         },
         "zh-HK": {
@@ -1630,6 +1912,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "清理"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリーンアップ"
           }
         }
       }
@@ -1648,10 +1936,10 @@
             "value": "概述"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "概述"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概述"
           }
         },
         "zh-HK": {
@@ -1664,6 +1952,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "概述"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概要"
           }
         }
       }
@@ -1682,10 +1976,10 @@
             "value": "数据库：集中管理有声书文件的数据库记录。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "資料庫：集中管理有聲書檔案的資料庫記錄。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "資料庫：集中管理有聲書檔案的資料庫記錄。"
           }
         },
         "zh-HK": {
@@ -1698,6 +1992,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "資料庫：集中管理有聲書檔案的資料庫記錄。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "データベース：オーディオブックファイルのデータベースレコードを一括管理します。"
           }
         }
       }
@@ -1716,10 +2016,10 @@
             "value": "排序：按多种维度排序浏览。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "排序：依多種維度排序瀏覽。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排序：依多種維度排序瀏覽。"
           }
         },
         "zh-HK": {
@@ -1732,6 +2032,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "排序：依多種維度排序瀏覽。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "並べ替え：複数の维度で並べ替えて閲覧します。"
           }
         }
       }
@@ -1750,10 +2056,10 @@
             "value": "清理：清理无效或重复的记录。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "清理：清除無效或重複的記錄。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清理：清除無效或重複的記錄。"
           }
         },
         "zh-HK": {
@@ -1766,6 +2072,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "清理：清除無效或重複的記錄。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリーンアップ：無効または重複したレコードを削除します。"
           }
         }
       }
@@ -1784,10 +2096,10 @@
             "value": "基本操作"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基本操作"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         },
         "zh-HK": {
@@ -1797,6 +2109,12 @@
           }
         },
         "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
+          }
+        },
+        "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "基本操作"
@@ -1818,10 +2136,10 @@
             "value": "打开有声书数据库视图。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開啟有聲書資料庫檢視。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟有聲書資料庫檢視。"
           }
         },
         "zh-HK": {
@@ -1834,6 +2152,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "開啟有聲書資料庫檢視。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオブックデータベースビューを開きます。"
           }
         }
       }
@@ -1852,10 +2176,10 @@
             "value": "按需筛选或排序有声书记录。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "依需求篩選或排序有聲書記錄。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依需求篩選或排序有聲書記錄。"
           }
         },
         "zh-HK": {
@@ -1868,6 +2192,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "依需求篩選或排序有聲書記錄。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "必要に応じてオーディオブックのレコードをフィルターまたは並べ替えします。"
           }
         }
       }
@@ -1886,10 +2216,10 @@
             "value": "清理不再需要的记录。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "清除不再需要的記錄。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除不再需要的記錄。"
           }
         },
         "zh-HK": {
@@ -1902,6 +2232,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "清除不再需要的記錄。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不要になったレコードを削除します。"
           }
         }
       }
@@ -1920,10 +2256,10 @@
             "value": "说明"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "說明"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "說明"
           }
         },
         "zh-HK": {
@@ -1936,6 +2272,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "說明"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモ"
           }
         }
       }
@@ -1954,10 +2296,10 @@
             "value": "数据库与书库共享存储位置。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "資料庫與書庫共用儲存位置。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "資料庫與書庫共用儲存位置。"
           }
         },
         "zh-HK": {
@@ -1970,6 +2312,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "資料庫與書庫共用儲存位置。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "データベースはオーディオブックライブラリとストレージの場所を共有します。"
           }
         }
       }
@@ -1988,10 +2336,10 @@
             "value": "正在读取有声书仓库"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在讀取有聲書倉庫"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在讀取有聲書倉庫"
           }
         },
         "zh-HK": {
@@ -2004,6 +2352,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在讀取有聲書倉庫"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ブックリポジトリを読み込み中"
           }
         }
       }

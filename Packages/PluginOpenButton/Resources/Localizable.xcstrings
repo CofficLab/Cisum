@@ -15,10 +15,10 @@
             "value": "打开当前"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開啟目前"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟目前"
           }
         },
         "zh-HK": {
@@ -31,6 +31,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "開啟目前"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在を開く"
           }
         }
       }
@@ -49,10 +55,10 @@
             "value": "当前资源打开按钮"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "當前資源打開按鈕"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當前資源打開按鈕"
           }
         },
         "zh-HK": {
@@ -65,6 +71,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "當前資源開啟按鈕"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在を開くボタン"
           }
         }
       }
@@ -83,10 +95,10 @@
             "value": "在访达中显示"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在訪達中顯示"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在訪達中顯示"
           }
         },
         "zh-HK": {
@@ -99,6 +111,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "在訪達中顯示"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder で表示"
           }
         }
       }
@@ -117,10 +135,10 @@
             "value": "在工具栏提供「打开当前」入口，快速定位当前播放文件。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在工具列提供「開啟目前」入口，快速定位目前播放的檔案。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在工具列提供「開啟目前」入口，快速定位目前播放的檔案。"
           }
         },
         "zh-HK": {
@@ -133,6 +151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "在工具列提供「開啟目前」入口，快速定位目前播放的檔案。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在のファイルを素早く特定するための「現在を開く」エントリをツールバーに提供"
           }
         }
       }
@@ -151,10 +175,10 @@
             "value": "概述"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "概述"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概述"
           }
         },
         "zh-HK": {
@@ -167,6 +191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "概述"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概要"
           }
         }
       }
@@ -185,10 +215,10 @@
             "value": "核心能力"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "核心能力"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
           }
         },
         "zh-HK": {
@@ -201,6 +231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "核心能力"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コア機能"
           }
         }
       }
@@ -219,10 +255,10 @@
             "value": "打开文件：在文件管理器中显示当前文件。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開啟檔案：在檔案管理器中顯示目前檔案。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟檔案：在檔案管理器中顯示目前檔案。"
           }
         },
         "zh-HK": {
@@ -235,6 +271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "開啟檔案：在檔案管理器中顯示目前檔案。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルを開く：ファイルマネージャーで現在のファイルを表示します。"
           }
         }
       }
@@ -253,10 +295,10 @@
             "value": "快速跳转：一键定位当前播放内容。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "快速跳轉：一鍵定位目前播放內容。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速跳轉：一鍵定位目前播放內容。"
           }
         },
         "zh-HK": {
@@ -269,6 +311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "快速跳轉：一鍵定位目前播放內容。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クイックジャンプ：ワンクリックで現在のメディアを特定します。"
           }
         }
       }
@@ -287,10 +335,10 @@
             "value": "基本操作"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基本操作"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         },
         "zh-HK": {
@@ -300,6 +348,12 @@
           }
         },
         "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
+          }
+        },
+        "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "基本操作"
@@ -321,10 +375,10 @@
             "value": "在工具栏点击「打开当前」按钮。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在工具列按一下「開啟目前」按鈕。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在工具列按一下「開啟目前」按鈕。"
           }
         },
         "zh-HK": {
@@ -337,6 +391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "在工具列按一下「開啟目前」按鈕。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ツールバーの「現在を開く」ボタンをクリックします。"
           }
         }
       }
@@ -355,10 +415,10 @@
             "value": "在文件管理器中查看当前播放文件。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在檔案管理器中查看目前播放的檔案。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在檔案管理器中查看目前播放的檔案。"
           }
         },
         "zh-HK": {
@@ -371,6 +431,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "在檔案管理器中查看目前播放的檔案。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルマネージャーで現在再生中のファイルを表示します。"
           }
         }
       }
@@ -389,10 +455,10 @@
             "value": "说明"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "說明"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "說明"
           }
         },
         "zh-HK": {
@@ -405,6 +471,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "說明"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモ"
           }
         }
       }
@@ -423,10 +495,10 @@
             "value": "需当前有正在播放的内容。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "需要有正在播放的內容。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要有正在播放的內容。"
           }
         },
         "zh-HK": {
@@ -440,21 +512,27 @@
             "state": "translated",
             "value": "需要有正在播放的內容。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在再生中のコンテンツが必要です。"
+          }
         }
       }
     },
-    "User Manual":{
-      "localizations":{
-        "en":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"User Manual"
+    "User Manual": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User Manual"
           }
         },
-        "zh-Hans":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"用户手册"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用户手册"
           }
         },
         "zh-Hant": {
@@ -463,16 +541,22 @@
             "value": "使用者手冊"
           }
         },
-        "zh-HK":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"使用者手冊"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
           }
         },
-        "zh-TW":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"使用者手冊"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ユーザーマニュアル"
           }
         }
       }
@@ -491,10 +575,10 @@
             "value": "版本"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "版本"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
           }
         },
         "zh-HK": {
@@ -507,6 +591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "版本"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン"
           }
         }
       }
@@ -525,10 +615,10 @@
             "value": "类型"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "類型"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
           }
         },
         "zh-HK": {
@@ -541,6 +631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "類型"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイプ"
           }
         }
       }
@@ -559,10 +655,10 @@
             "value": "插件"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "外掛程式"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛程式"
           }
         },
         "zh-HK": {
@@ -575,6 +671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "外掛程式"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プラグイン"
           }
         }
       }
@@ -593,10 +695,10 @@
             "value": "在文件管理器中显示当前文件。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在檔案管理器中顯示目前檔案。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在檔案管理器中顯示目前檔案。"
           }
         },
         "zh-HK": {
@@ -609,6 +711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "在檔案管理器中顯示目前檔案。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルマネージャーで現在のファイルを表示します。"
           }
         }
       }
@@ -627,10 +735,10 @@
             "value": "打开文件"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開啟檔案"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟檔案"
           }
         },
         "zh-HK": {
@@ -643,6 +751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "開啟檔案"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルを開く"
           }
         }
       }
@@ -661,10 +775,10 @@
             "value": "一键定位当前播放内容。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "一鍵定位目前播放內容。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一鍵定位目前播放內容。"
           }
         },
         "zh-HK": {
@@ -677,6 +791,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "一鍵定位目前播放內容。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ワンクリックで現在のメディアを特定します。"
           }
         }
       }
@@ -695,10 +815,10 @@
             "value": "快速跳转"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "快速跳轉"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速跳轉"
           }
         },
         "zh-HK": {
@@ -711,6 +831,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "快速跳轉"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クイックジャンプ"
           }
         }
       }

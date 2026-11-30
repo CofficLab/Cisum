@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=645">
+<title>Cisum — 아름다운 테마</title>
+<link rel="stylesheet" href="../../shared/poster.css">
+</head>
+<body class="iphone ko themes">
+<div class="bg"></div>
+
+<div class="header">
+  <div class="brand-row">
+    <img class="app-icon" src="../../assets/cisum-icon.png" alt="">
+    <span class="app-name">Cisum</span>
+    <span class="pill">로컬 플레이어</span>
+  </div>
+  <div class="rule"></div>
+  <h1>기분에 맞는<br>테마를 선택하세요</h1>
+  <div class="sub">미드나잇, 오션, 선셋, 포레스트 — 테마를 고르면 플레이어 전체가 함께 바뀝니다.</div>
+  <div class="theme-chips">
+    <span class="chip chip-midnight"><i></i>미드나잇</span>
+    <span class="chip chip-ocean"><i></i>오션</span>
+    <span class="chip chip-sunset"><i></i>선셋</span>
+    <span class="chip chip-forest"><i></i>포레스트</span>
+  </div>
+</div>
+
+<div class="phone-area">
+  <div class="phone-scale">
+    <div class="phone-frame" id="phone"></div>
+  </div>
+</div>
+
+<script src="../../shared/phone.js"></script>
+<script>renderCisum({ lang: 'ko', view: 'theme' });</script>
+</body>
+</html>

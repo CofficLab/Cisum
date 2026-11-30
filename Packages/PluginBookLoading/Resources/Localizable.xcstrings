@@ -1,1371 +1,1618 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "《%@》" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@”"
+  "sourceLanguage": "en",
+  "strings": {
+    "《%@》": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "《%@》"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "《%@》"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "《%@》"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "《%@》"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "《%@》"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "《%@》"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "《%@》"
-          }
-        }
-      }
-    },
-    "%lld%%" : {
-
-    },
-    "Audiobook Loading" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Audiobook Loading"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "《%@》"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有声书载入"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有聲書載入"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有聲書載入"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有聲書載入"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」"
           }
         }
       }
     },
-    "Basic Operations" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Basic Operations"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基本操作"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基本操作"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基本操作"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基本操作"
+    "%lld%%": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
           }
         }
       }
     },
-    "Book Loading" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Book Loading"
+    "Audiobook Loading": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audiobook Loading"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "书籍载入"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有声书载入"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "書籍載入"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有聲書載入"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "書籍載入"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有聲書載入"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "書籍載入"
-          }
-        }
-      }
-    },
-    "Cached chapters still play. You can retry this one later." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cached chapters still play. You can retry this one later."
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有聲書載入"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已缓存的章节可照常播放，这一章稍后可重试。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已快取的章節可照常播放，這一章稍後可重試。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已快取的章節可照常播放，這一章稍後可重試。"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已快取的章節可照常播放，這一章稍後可重試。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオブック読み込み中"
           }
         }
       }
     },
-    "Cancel" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel"
+    "Basic Operations": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basic Operations"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消"
-          }
-        }
-      }
-    },
-    "Cancel loading %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel loading %@"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消载入 %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消載入 %@"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消載入 %@"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消載入 %@"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         }
       }
     },
-    "Cancel: stops waiting without treating it as a failure." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel: stops waiting without treating it as a failure."
+    "Book Loading": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Book Loading"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消：停止等待，且不视为失败。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "书籍载入"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消：停止等待，且不視為失敗。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "書籍載入"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消：停止等待，且不視為失敗。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "書籍載入"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消：停止等待，且不視為失敗。"
-          }
-        }
-      }
-    },
-    "Cancelling keeps the iCloud transfer running in the background." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancelling keeps the iCloud transfer running in the background."
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "書籍載入"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消只结束等待，iCloud 传输可在后台继续。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消只結束等待，iCloud 傳輸可在背景繼續。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消只結束等待，iCloud 傳輸可在背景繼續。"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消只結束等待，iCloud 傳輸可在背景繼續。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ブック読み込み中"
           }
         }
       }
     },
-    "Chapter %lld of %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chapter %1$lld of %2$lld"
+    "Cached chapters still play. You can retry this one later.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cached chapters still play. You can retry this one later."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %1$lld 章 / 共 %2$lld 章"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已缓存的章节可照常播放，这一章稍后可重试。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %1$lld 章 / 共 %2$lld 章"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已快取的章節可照常播放，這一章稍後可重試。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %1$lld 章 / 共 %2$lld 章"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已快取的章節可照常播放，這一章稍後可重試。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %1$lld 章 / 共 %2$lld 章"
-          }
-        }
-      }
-    },
-    "Check your connection and try again." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Check your connection and try again."
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已快取的章節可照常播放，這一章稍後可重試。"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请检查网络连接后重试。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請檢查網路連線後重試。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請檢查網路連線後重試。"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請檢查網路連線後重試。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャッシュされた章は引き続き再生されます。この章は後で再試行できます。"
           }
         }
       }
     },
-    "Core Capabilities" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Core Capabilities"
+    "Cancel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "核心能力"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "核心能力"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "核心能力"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "核心能力"
-          }
-        }
-      }
-    },
-    "Couldn't load · iCloud unavailable" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn't load · iCloud unavailable"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "载入失败 · iCloud 不可用"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "載入失敗 · iCloud 無法使用"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "載入失敗 · iCloud 無法使用"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "載入失敗 · iCloud 無法使用"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャンセル"
           }
         }
       }
     },
-    "Couldn't load from iCloud" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn't load from iCloud"
+    "Cancel loading %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel loading %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无法从 iCloud 载入"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消载入 %@"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無法從 iCloud 載入"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消載入 %@"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無法從 iCloud 載入"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消載入 %@"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無法從 iCloud 載入"
-          }
-        }
-      }
-    },
-    "Ends the wait quietly without presenting a failure." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ends the wait quietly without presenting a failure."
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消載入 %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "安静结束等待，不呈现为失败。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "安靜結束等待，不呈現為失敗。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "安靜結束等待，不呈現為失敗。"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "安靜結束等待，不呈現為失敗。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ の読み込みをキャンセル"
           }
         }
       }
     },
-    "If loading fails, tap Retry to run it again." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "If loading fails, tap Retry to run it again."
+    "Cancel: stops waiting without treating it as a failure.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel: stops waiting without treating it as a failure."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "载入失败后点击「重试」可再次发起。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消：停止等待，且不视为失败。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "載入失敗後點擊「重試」可再次發起。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消：停止等待，且不視為失敗。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "載入失敗後點擊「重試」可再次發起。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消：停止等待，且不視為失敗。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "載入失敗後點擊「重試」可再次發起。"
-          }
-        }
-      }
-    },
-    "Loading" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Loading"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消：停止等待，且不視為失敗。"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "载入中"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "載入中"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "載入中"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "載入中"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャンセル：失敗として扱わずに待機を停止します。"
           }
         }
       }
     },
-    "Loading from iCloud" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Loading from iCloud"
+    "Cancelling keeps the iCloud transfer running in the background.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelling keeps the iCloud transfer running in the background."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在从 iCloud 载入"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消只结束等待，iCloud 传输可在后台继续。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在從 iCloud 載入"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消只結束等待，iCloud 傳輸可在背景繼續。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在從 iCloud 載入"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消只結束等待，iCloud 傳輸可在背景繼續。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在從 iCloud 載入"
-          }
-        }
-      }
-    },
-    "Named Loading" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Named Loading"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消只結束等待，iCloud 傳輸可在背景繼續。"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "具名载入"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "具名載入"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "具名載入"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "具名載入"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャンセルしても iCloud 転送はバックグラウンドで続行されます。"
           }
         }
       }
     },
-    "Named loading: shows which chapter is being fetched and how far it has gone." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Named loading: shows which chapter is being fetched and how far it has gone."
+    "Chapter %lld of %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chapter %1$lld of %2$lld"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "具名载入：显示正在获取的章节与进度。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %1$lld 章 / 共 %2$lld 章"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "具名載入：顯示正在取得的章節與進度。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %1$lld 章 / 共 %2$lld 章"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "具名載入：顯示正在取得的章節與進度。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %1$lld 章 / 共 %2$lld 章"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "具名載入：顯示正在取得的章節與進度。"
-          }
-        }
-      }
-    },
-    "Names the chapter that is being fetched from iCloud." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Names the chapter that is being fetched from iCloud."
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %1$lld 章 / 共 %2$lld 章"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "指明正在从 iCloud 获取的章节。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "指明正在從 iCloud 取得的章節。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "指明正在從 iCloud 取得的章節。"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "指明正在從 iCloud 取得的章節。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %1$lld 章 / 全 %2$lld 章"
           }
         }
       }
     },
-    "Not cached on this device yet; you can listen offline once it finishes." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not cached on this device yet; you can listen offline once it finishes."
+    "Check your connection and try again.": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check your connection and try again."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "设备上尚未缓存，载完后可离线播放"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请检查网络连接后重试。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "裝置上尚未快取，載入完成後可離線播放"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請檢查網路連線後重試。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "裝置上尚未快取，載入完成後可離線播放"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請檢查網路連線後重試。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "裝置上尚未快取，載入完成後可離線播放"
-          }
-        }
-      }
-    },
-    "Notes" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notes"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請檢查網路連線後重試。"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "说明"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "說明"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "說明"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "說明"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続を確認して再度お試しください。"
           }
         }
       }
     },
-    "Overview" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Overview"
+    "Core Capabilities": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Core Capabilities"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "概述"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "概覽"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "概覽"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "概覽"
-          }
-        }
-      }
-    },
-    "Plain-language failures: the engine detail stays in the tooltip and accessibility hint." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plain-language failures: the engine detail stays in the tooltip and accessibility hint."
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "人话失败文案：引擎原始原因只保留在提示气泡与无障碍提示中。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "人話失敗文案：引擎原始原因只保留在提示氣泡與無障礙提示中。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "人話失敗文案：引擎原始原因只保留在提示氣泡與無障礙提示中。"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "人話失敗文案：引擎原始原因只保留在提示氣泡與無障礙提示中。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コア機能"
           }
         }
       }
     },
-    "Plugin" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plugin"
+    "Couldn't load · iCloud unavailable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load · iCloud unavailable"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "插件"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "载入失败 · iCloud 不可用"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "外掛"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "載入失敗 · iCloud 無法使用"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "外掛"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "載入失敗 · iCloud 無法使用"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "外掛"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "載入失敗 · iCloud 無法使用"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込めませんでした · iCloud が利用できません"
           }
         }
       }
     },
-    "Re-runs the last failed load with the same start time." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Re-runs the last failed load with the same start time."
+    "Couldn't load from iCloud": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load from iCloud"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "以相同起始位置重新发起上一次失败的载入。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法从 iCloud 载入"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "以相同起始位置重新發起上一次失敗的載入。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法從 iCloud 載入"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "以相同起始位置重新發起上一次失敗的載入。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法從 iCloud 載入"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "以相同起始位置重新發起上一次失敗的載入。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法從 iCloud 載入"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud から読み込めませんでした"
           }
         }
       }
     },
-    "Retry" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Retry"
+    "Ends the wait quietly without presenting a failure.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ends the wait quietly without presenting a failure."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重试"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安静结束等待，不呈现为失败。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重試"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安靜結束等待，不呈現為失敗。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重試"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安靜結束等待，不呈現為失敗。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重試"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安靜結束等待，不呈現為失敗。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "失敗を表示せずに静かに待機を終了します。"
           }
         }
       }
     },
-    "Retry: re-runs the last failed load from the same start time." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Retry: re-runs the last failed load from the same start time."
+    "If loading fails, tap Retry to run it again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If loading fails, tap Retry to run it again."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重试：从相同起始位置重新执行上次失败的载入。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "载入失败后点击「重试」可再次发起。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重試：從相同起始位置重新執行上次失敗的載入。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "載入失敗後點擊「重試」可再次發起。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重試：從相同起始位置重新執行上次失敗的載入。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "載入失敗後點擊「重試」可再次發起。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重試：從相同起始位置重新執行上次失敗的載入。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "載入失敗後點擊「重試」可再次發起。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込みに失敗した場合は、「再試行」をタップしてもう一度実行してください。"
           }
         }
       }
     },
-    "Show iCloud loading progress and recovery for audiobooks" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show iCloud loading progress and recovery for audiobooks"
+    "Loading": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "显示有声书的 iCloud 载入进度与失败恢复入口"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "载入中"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "顯示有聲書的 iCloud 載入進度與失敗恢復入口"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "載入中"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "顯示有聲書的 iCloud 載入進度與失敗恢復入口"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "載入中"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "顯示有聲書的 iCloud 載入進度與失敗恢復入口"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "載入中"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込み中"
           }
         }
       }
     },
-    "Show which audiobook chapter is loading from iCloud and let people cancel or retry." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show which audiobook chapter is loading from iCloud and let people cancel or retry."
+    "Loading from iCloud": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading from iCloud"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "显示正在从 iCloud 载入的有声书章节，并提供取消与重试。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在从 iCloud 载入"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "顯示正在從 iCloud 載入的有聲書章節，並提供取消與重試。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在從 iCloud 載入"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "顯示正在從 iCloud 載入的有聲書章節，並提供取消與重試。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在從 iCloud 載入"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "顯示正在從 iCloud 載入的有聲書章節，並提供取消與重試。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在從 iCloud 載入"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud から読み込み中"
           }
         }
       }
     },
-    "Shows the iCloud loading banner for audiobooks in the player control area." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shows the iCloud loading banner for audiobooks in the player control area."
+    "Named Loading": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Named Loading"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在播放控制区显示有声书的 iCloud 载入横幅。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "具名载入"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在播放控制區顯示有聲書的 iCloud 載入橫幅。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "具名載入"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在播放控制區顯示有聲書的 iCloud 載入橫幅。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "具名載入"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在播放控制區顯示有聲書的 iCloud 載入橫幅。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "具名載入"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前付き読み込み"
           }
         }
       }
     },
-    "Tap an audiobook tile to start loading its chapter." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap an audiobook tile to start loading its chapter."
+    "Named loading: shows which chapter is being fetched and how far it has gone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Named loading: shows which chapter is being fetched and how far it has gone."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "点击有声书卡片即可开始载入其章节。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "具名载入：显示正在获取的章节与进度。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "點擊有聲書卡片即可開始載入其章節。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "具名載入：顯示正在取得的章節與進度。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "點擊有聲書卡片即可開始載入其章節。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "具名載入：顯示正在取得的章節與進度。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "點擊有聲書卡片即可開始載入其章節。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "具名載入：顯示正在取得的章節與進度。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前付き読み込み：どの章が取得されているかと進行状況を表示します。"
           }
         }
       }
     },
-    "The banner only appears in the audiobooks scene." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The banner only appears in the audiobooks scene."
+    "Names the chapter that is being fetched from iCloud.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Names the chapter that is being fetched from iCloud."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "横幅只在有声书场景出现。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "指明正在从 iCloud 获取的章节。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "橫幅只在有聲書場景出現。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "指明正在從 iCloud 取得的章節。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "橫幅只在有聲書場景出現。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "指明正在從 iCloud 取得的章節。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "橫幅只在有聲書場景出現。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "指明正在從 iCloud 取得的章節。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud から取得中の章に名前を付けます。"
           }
         }
       }
     },
-    "The banner replaces the state and progress rows so the control area never changes height." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The banner replaces the state and progress rows so the control area never changes height."
+    "Not cached on this device yet; you can listen offline once it finishes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not cached on this device yet; you can listen offline once it finishes."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "横幅替代状态行与进度行，控制区高度保持不变。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备上尚未缓存，载完后可离线播放"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "橫幅替代狀態行與進度列，控制區高度保持不變。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "裝置上尚未快取，載入完成後可離線播放"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "橫幅替代狀態行與進度列，控制區高度保持不變。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "裝置上尚未快取，載入完成後可離線播放"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "橫幅替代狀態行與進度列，控制區高度保持不變。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "裝置上尚未快取，載入完成後可離線播放"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このデバイスにはまだキャッシュされていません。完了後はオフラインで聴取できます。"
           }
         }
       }
     },
-    "The iCloud transfer may continue in the background." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The iCloud transfer may continue in the background."
+    "Notes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud 传输可能仍在后台继续。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "说明"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud 傳輸可能仍在背景繼續。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "說明"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud 傳輸可能仍在背景繼續。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "說明"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud 傳輸可能仍在背景繼續。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "說明"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモ"
           }
         }
       }
     },
-    "Type" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Type"
+    "Overview": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overview"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "类型"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概述"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "類型"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概覽"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "類型"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概覽"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "類型"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概覽"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概要"
           }
         }
       }
     },
-    "User Manual" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "User Manual"
+    "Plain-language failures: the engine detail stays in the tooltip and accessibility hint.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plain-language failures: the engine detail stays in the tooltip and accessibility hint."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用说明"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人话失败文案：引擎原始原因只保留在提示气泡与无障碍提示中。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用說明"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人話失敗文案：引擎原始原因只保留在提示氣泡與無障礙提示中。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用說明"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人話失敗文案：引擎原始原因只保留在提示氣泡與無障礙提示中。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用說明"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人話失敗文案：引擎原始原因只保留在提示氣泡與無障礙提示中。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "わかりやすい失敗説明：エンジンの詳細はツールチップとアクセシビリティヒントに表示されます。"
           }
         }
       }
     },
-    "Version" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Version"
+    "Plugin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plugin"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "版本"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "插件"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "版本"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "版本"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "版本"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プラグイン"
           }
         }
       }
     },
-    "While it loads, tap Cancel to stop waiting." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "While it loads, tap Cancel to stop waiting."
+    "Re-runs the last failed load with the same start time.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Re-runs the last failed load with the same start time."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "载入过程中点击「取消」可停止等待。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以相同起始位置重新发起上一次失败的载入。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "載入過程中點擊「取消」可停止等待。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以相同起始位置重新發起上一次失敗的載入。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "載入過程中點擊「取消」可停止等待。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以相同起始位置重新發起上一次失敗的載入。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "載入過程中點擊「取消」可停止等待。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以相同起始位置重新發起上一次失敗的載入。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最後に失敗した読み込みを同じ開始時間で再実行します。"
+          }
+        }
+      }
+    },
+    "Retry": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重试"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重試"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重試"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重試"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再試行"
+          }
+        }
+      }
+    },
+    "Retry: re-runs the last failed load from the same start time.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry: re-runs the last failed load from the same start time."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重试：从相同起始位置重新执行上次失败的载入。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重試：從相同起始位置重新執行上次失敗的載入。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重試：從相同起始位置重新執行上次失敗的載入。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重試：從相同起始位置重新執行上次失敗的載入。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再試行：最後に失敗した読み込みを同じ開始時間で再実行します。"
+          }
+        }
+      }
+    },
+    "Show iCloud loading progress and recovery for audiobooks": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show iCloud loading progress and recovery for audiobooks"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示有声书的 iCloud 载入进度与失败恢复入口"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示有聲書的 iCloud 載入進度與失敗恢復入口"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示有聲書的 iCloud 載入進度與失敗恢復入口"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示有聲書的 iCloud 載入進度與失敗恢復入口"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオブックの iCloud 読み込み進捗と復旧を表示"
+          }
+        }
+      }
+    },
+    "Show which audiobook chapter is loading from iCloud and let people cancel or retry.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show which audiobook chapter is loading from iCloud and let people cancel or retry."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示正在从 iCloud 载入的有声书章节，并提供取消与重试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示正在從 iCloud 載入的有聲書章節，並提供取消與重試。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示正在從 iCloud 載入的有聲書章節，並提供取消與重試。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示正在從 iCloud 載入的有聲書章節，並提供取消與重試。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "どのオーディオブックの章が iCloud から読み込まれているかを表示し、キャンセルや再試行ができるようにします。"
+          }
+        }
+      }
+    },
+    "Shows the iCloud loading banner for audiobooks in the player control area.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the iCloud loading banner for audiobooks in the player control area."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在播放控制区显示有声书的 iCloud 载入横幅。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在播放控制區顯示有聲書的 iCloud 載入橫幅。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在播放控制區顯示有聲書的 iCloud 載入橫幅。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在播放控制區顯示有聲書的 iCloud 載入橫幅。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プレーヤーコントロールエリアにオーディオブックの iCloud 読み込みバナーを表示します。"
+          }
+        }
+      }
+    },
+    "Tap an audiobook tile to start loading its chapter.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap an audiobook tile to start loading its chapter."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击有声书卡片即可开始载入其章节。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點擊有聲書卡片即可開始載入其章節。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點擊有聲書卡片即可開始載入其章節。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點擊有聲書卡片即可開始載入其章節。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオブックのタイルをタップして章の読み込みを開始します。"
+          }
+        }
+      }
+    },
+    "The banner only appears in the audiobooks scene.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The banner only appears in the audiobooks scene."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "横幅只在有声书场景出现。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "橫幅只在有聲書場景出現。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "橫幅只在有聲書場景出現。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "橫幅只在有聲書場景出現。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バナーはオーディオブックシーンにのみ表示されます。"
+          }
+        }
+      }
+    },
+    "The banner replaces the state and progress rows so the control area never changes height.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The banner replaces the state and progress rows so the control area never changes height."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "横幅替代状态行与进度行，控制区高度保持不变。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "橫幅替代狀態行與進度列，控制區高度保持不變。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "橫幅替代狀態行與進度列，控制區高度保持不變。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "橫幅替代狀態行與進度列，控制區高度保持不變。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バナーが状態と進行状況の行を置き換えるため、コントロールエリアの高さは変化しません。"
+          }
+        }
+      }
+    },
+    "The iCloud transfer may continue in the background.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iCloud transfer may continue in the background."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 传输可能仍在后台继续。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 傳輸可能仍在背景繼續。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 傳輸可能仍在背景繼續。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 傳輸可能仍在背景繼續。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 転送はバックグラウンドで続行される場合があります。"
+          }
+        }
+      }
+    },
+    "Type": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "类型"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイプ"
+          }
+        }
+      }
+    },
+    "User Manual": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User Manual"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用说明"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用說明"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用說明"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用說明"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ユーザーマニュアル"
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン"
+          }
+        }
+      }
+    },
+    "While it loads, tap Cancel to stop waiting.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While it loads, tap Cancel to stop waiting."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "载入过程中点击「取消」可停止等待。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "載入過程中點擊「取消」可停止等待。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "載入過程中點擊「取消」可停止等待。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "載入過程中點擊「取消」可停止等待。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込み中に「キャンセル」をタップして待機を停止できます。"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

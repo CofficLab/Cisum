@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=645">
+<title>Cisum — Widget y control</title>
+<link rel="stylesheet" href="../../shared/poster.css">
+</head>
+<body class="iphone es">
+<div class="bg"></div>
+
+<div class="header">
+  <div class="brand-row">
+    <img class="app-icon" src="../../assets/cisum-icon.png" alt="">
+    <span class="app-name">Cisum</span>
+    <span class="pill">Reproductor local</span>
+  </div>
+  <div class="rule"></div>
+  <h1>Tu música,<br>a un vistazo</h1>
+  <div class="sub">El widget de la pantalla de inicio mantiene la reproducción a un toque. Ajusta velocidad, aspecto y almacenamiento en Ajustes.</div>
+  
+</div>
+
+<div class="phone-area">
+  <div class="phone-scale">
+    <div class="phone-frame" id="phone"></div>
+  </div>
+</div>
+
+<script src="../../shared/phone.js"></script>
+<script>renderCisum({ lang: 'es', view: 'widget' });</script>
+</body>
+</html>

@@ -15,10 +15,10 @@
             "value": "书籍喜欢管理"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "書籍喜歡管理"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "書籍喜歡管理"
           }
         },
         "zh-HK": {
@@ -31,6 +31,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "書籍喜歡管理"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ブックのお気に入り"
           }
         }
       }
@@ -49,10 +55,10 @@
             "value": "喜欢的书籍"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "喜歡的書籍"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喜歡的書籍"
           }
         },
         "zh-HK": {
@@ -65,6 +71,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "喜歡的書籍"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いいねしたブック"
           }
         }
       }
@@ -83,10 +95,10 @@
             "value": "加载中..."
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "加載中..."
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加載中..."
           }
         },
         "zh-HK": {
@@ -99,6 +111,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "載入中..."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込み中…"
           }
         }
       }
@@ -117,10 +135,10 @@
             "value": "负责书籍喜欢状态的独立管理和存储"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "負責書籍喜歡狀態的獨立管理和存儲"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "負責書籍喜歡狀態的獨立管理和存儲"
           }
         },
         "zh-HK": {
@@ -133,6 +151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "負責書籍喜歡狀態的獨立管理和儲存"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ブックのお気に入りステータスを管理"
           }
         }
       }
@@ -151,10 +175,10 @@
             "value": "还没有喜欢的书籍"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "還沒有喜歡的書籍"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "還沒有喜歡的書籍"
           }
         },
         "zh-HK": {
@@ -167,6 +191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "還沒有喜歡的書籍"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いいねしたブックはまだありません"
           }
         }
       }
@@ -185,10 +215,10 @@
             "value": "收藏与标记喜欢的有声书。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "收藏與標記喜歡的有聲書。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收藏與標記喜歡的有聲書。"
           }
         },
         "zh-HK": {
@@ -201,6 +231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "收藏與標記喜歡的有聲書。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お気に入りのオーディオブックにマーク"
           }
         }
       }
@@ -219,10 +255,10 @@
             "value": "有声书喜欢"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有聲書喜歡"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有聲書喜歡"
           }
         },
         "zh-HK": {
@@ -235,6 +271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "有聲書喜歡"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオブックいいね"
           }
         }
       }
@@ -253,10 +295,10 @@
             "value": "概述"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "概述"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概述"
           }
         },
         "zh-HK": {
@@ -269,6 +311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "概述"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概要"
           }
         }
       }
@@ -287,10 +335,10 @@
             "value": "核心能力"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "核心能力"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
           }
         },
         "zh-HK": {
@@ -303,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "核心能力"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コア機能"
           }
         }
       }
@@ -321,10 +375,10 @@
             "value": "标记喜欢：一键收藏当前有声书。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "標記喜歡：一鍵收藏目前的有聲書。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "標記喜歡：一鍵收藏目前的有聲書。"
           }
         },
         "zh-HK": {
@@ -337,6 +391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "標記喜歡：一鍵收藏目前的有聲書。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いいね：ワンクリックで現在のオーディオブックをお気に入りに追加します。"
           }
         }
       }
@@ -355,10 +415,10 @@
             "value": "喜欢列表：集中浏览所有喜欢的有声书。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "喜歡清單：集中瀏覽所有喜歡的有聲書。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喜歡清單：集中瀏覽所有喜歡的有聲書。"
           }
         },
         "zh-HK": {
@@ -371,6 +431,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "喜歡清單：集中瀏覽所有喜歡的有聲書。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いいねリスト：いいねしたすべてのオーディオブックを一括閲覧します。"
           }
         }
       }
@@ -389,10 +455,10 @@
             "value": "基本操作"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基本操作"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         },
         "zh-HK": {
@@ -402,6 +468,12 @@
           }
         },
         "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
+          }
+        },
+        "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "基本操作"
@@ -423,10 +495,10 @@
             "value": "在播放页点击心形按钮标记喜欢。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在播放頁按一下愛心按鈕標記喜歡。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在播放頁按一下愛心按鈕標記喜歡。"
           }
         },
         "zh-HK": {
@@ -440,21 +512,27 @@
             "state": "translated",
             "value": "在播放頁按一下愛心按鈕標記喜歡。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プレーヤーページのハートボタンをクリックしていいねします。"
+          }
         }
       }
     },
-    "User Manual":{
-      "localizations":{
-        "en":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"User Manual"
+    "User Manual": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User Manual"
           }
         },
-        "zh-Hans":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"用户手册"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用户手册"
           }
         },
         "zh-Hant": {
@@ -463,16 +541,22 @@
             "value": "使用者手冊"
           }
         },
-        "zh-HK":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"使用者手冊"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
           }
         },
-        "zh-TW":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"使用者手冊"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ユーザーマニュアル"
           }
         }
       }
@@ -491,10 +575,10 @@
             "value": "在喜欢列表查看全部收藏。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在喜歡清單檢視全部收藏。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在喜歡清單檢視全部收藏。"
           }
         },
         "zh-HK": {
@@ -507,6 +591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "在喜歡清單檢視全部收藏。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いいねリストですべてのお気に入りを表示します。"
           }
         }
       }
@@ -525,10 +615,10 @@
             "value": "说明"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "說明"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "說明"
           }
         },
         "zh-HK": {
@@ -541,6 +631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "說明"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモ"
           }
         }
       }
@@ -559,10 +655,10 @@
             "value": "默认不启用，可在插件管理中开启。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "預設不啟用，可在外掛程式管理中開啟。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "預設不啟用，可在外掛程式管理中開啟。"
           }
         },
         "zh-HK": {
@@ -575,6 +671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "預設不啟用，可在外掛程式管理中開啟。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デフォルトで無効です。プラグインマネージャーで有効にできます。"
           }
         }
       }
@@ -593,10 +695,10 @@
             "value": "版本"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "版本"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
           }
         },
         "zh-HK": {
@@ -609,6 +711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "版本"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン"
           }
         }
       }
@@ -627,10 +735,10 @@
             "value": "类型"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "類型"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
           }
         },
         "zh-HK": {
@@ -643,6 +751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "類型"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイプ"
           }
         }
       }
@@ -661,10 +775,10 @@
             "value": "插件"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "外掛程式"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛程式"
           }
         },
         "zh-HK": {
@@ -677,6 +791,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "外掛程式"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プラグイン"
           }
         }
       }
@@ -695,10 +815,10 @@
             "value": "一键收藏当前有声书。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "一鍵收藏目前的有聲書。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一鍵收藏目前的有聲書。"
           }
         },
         "zh-HK": {
@@ -711,6 +831,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "一鍵收藏目前的有聲書。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ワンクリックで現在のオーディオブックをお気に入りに追加します。"
           }
         }
       }
@@ -729,10 +855,10 @@
             "value": "标记喜欢"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "標記喜歡"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "標記喜歡"
           }
         },
         "zh-HK": {
@@ -745,6 +871,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "標記喜歡"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いいねをマーク"
           }
         }
       }
@@ -763,10 +895,10 @@
             "value": "集中浏览所有喜欢的有声书。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "集中瀏覽所有喜歡的有聲書。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "集中瀏覽所有喜歡的有聲書。"
           }
         },
         "zh-HK": {
@@ -779,6 +911,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "集中瀏覽所有喜歡的有聲書。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いいねしたすべてのオーディオブックを一括閲覧します。"
           }
         }
       }
@@ -797,10 +935,10 @@
             "value": "喜欢列表"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "喜歡清單"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喜歡清單"
           }
         },
         "zh-HK": {
@@ -813,6 +951,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "喜歡清單"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いいねリスト"
           }
         }
       }

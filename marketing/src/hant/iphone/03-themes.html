@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=645">
+<title>Cisum — 優美主題</title>
+<link rel="stylesheet" href="../../shared/poster.css">
+</head>
+<body class="iphone hant themes">
+<div class="bg"></div>
+
+<div class="header">
+  <div class="brand-row">
+    <img class="app-icon" src="../../assets/cisum-icon.png" alt="">
+    <span class="app-name">Cisum</span>
+    <span class="pill">本機播放器</span>
+  </div>
+  <div class="rule"></div>
+  <h1>一種主題，一種心情</h1>
+  <div class="sub">午夜、海洋、落日、森林——選好主題，整個播放器隨之一變。</div>
+  <div class="theme-chips">
+    <span class="chip chip-midnight"><i></i>午夜</span>
+    <span class="chip chip-ocean"><i></i>海洋</span>
+    <span class="chip chip-sunset"><i></i>落日</span>
+    <span class="chip chip-forest"><i></i>森林</span>
+  </div>
+</div>
+
+<div class="phone-area">
+  <div class="phone-scale">
+    <div class="phone-frame" id="phone"></div>
+  </div>
+</div>
+
+<script src="../../shared/phone.js"></script>
+<script>renderCisum({ lang: 'hant', view: 'theme' });</script>
+</body>
+</html>

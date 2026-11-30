@@ -32,6 +32,12 @@
             "state": "translated",
             "value": "影片庫與音樂庫、有聲書庫共用你在設定裡選擇的儲存位置"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cisum は選択したストレージ場所内に動画リポジトリを保持します"
+          }
         }
       }
     },
@@ -65,6 +71,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "核心能力"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コア機能"
           }
         }
       }
@@ -100,6 +112,12 @@
             "state": "translated",
             "value": "在共用儲存根目錄下建立影片倉庫，與音樂庫、有聲書庫並列。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有ストレージルート内に、音楽およびオーディオブックライブラリの隣に動画リポジトリを作成します。"
+          }
         }
       }
     },
@@ -134,6 +152,12 @@
             "state": "translated",
             "value": "檔案夾"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォルダ"
+          }
         }
       }
     },
@@ -164,6 +188,12 @@
           }
         },
         "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "整理"
+          }
+        },
+        "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "整理"
@@ -202,6 +232,12 @@
             "state": "translated",
             "value": "外掛"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プラグイン"
+          }
         }
       }
     },
@@ -235,6 +271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "進度"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進行状況"
           }
         }
       }
@@ -270,6 +312,12 @@
             "state": "translated",
             "value": "記住每個影片的觀看進度。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各動画の視聴を停止した場所を記憶します。"
+          }
         }
       }
     },
@@ -303,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "為影片加標籤、評分、收藏，並就地重新命名或刪除檔案。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "動画にタグ、評価、お気に入りを設定し、その場でファイルの名前変更や削除ができます。"
           }
         }
       }
@@ -338,6 +392,12 @@
             "state": "translated",
             "value": "類型"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイプ"
+          }
         }
       }
     },
@@ -372,6 +432,12 @@
             "state": "translated",
             "value": "版本"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン"
+          }
         }
       }
     },
@@ -405,6 +471,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "影片倉庫"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "動画リポジトリ"
           }
         }
       }

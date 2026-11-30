@@ -15,10 +15,10 @@
             "value": "响应小组件的播放控制命令"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "響應小組件的播放控制命令"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "響應小組件的播放控制命令"
           }
         },
         "zh-HK": {
@@ -32,21 +32,27 @@
             "state": "translated",
             "value": "響應小元件的播放控制命令"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウィジェットからの再生コントロールコマンドに応答"
+          }
         }
       }
     },
-    "User Manual":{
-      "localizations":{
-        "en":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"User Manual"
+    "User Manual": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User Manual"
           }
         },
-        "zh-Hans":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"用户手册"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用户手册"
           }
         },
         "zh-Hant": {
@@ -55,16 +61,22 @@
             "value": "使用者手冊"
           }
         },
-        "zh-HK":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"使用者手冊"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
           }
         },
-        "zh-TW":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"使用者手冊"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ユーザーマニュアル"
           }
         }
       }
@@ -83,10 +95,10 @@
             "value": "Widget 控制"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Widget 控制"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widget 控制"
           }
         },
         "zh-HK": {
@@ -99,6 +111,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Widget 控制"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウィジェットコントロール"
           }
         }
       }
@@ -117,10 +135,10 @@
             "value": "通过桌面小组件控制音乐播放。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "透過桌面小工具控制音樂播放。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透過桌面小工具控制音樂播放。"
           }
         },
         "zh-HK": {
@@ -133,6 +151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "透過桌面小工具控制音樂播放。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デスクトップウィジェットで音楽再生をコントロール"
           }
         }
       }
@@ -151,10 +175,10 @@
             "value": "版本"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "版本"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
           }
         },
         "zh-HK": {
@@ -167,6 +191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "版本"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン"
           }
         }
       }
@@ -185,10 +215,10 @@
             "value": "类型"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "類型"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
           }
         },
         "zh-HK": {
@@ -201,6 +231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "類型"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイプ"
           }
         }
       }
@@ -219,10 +255,10 @@
             "value": "插件"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "外掛程式"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛程式"
           }
         },
         "zh-HK": {
@@ -235,6 +271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "外掛程式"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プラグイン"
           }
         }
       }
@@ -253,10 +295,10 @@
             "value": "核心能力"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "核心能力"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
           }
         },
         "zh-HK": {
@@ -269,6 +311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "核心能力"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コア機能"
           }
         }
       }
@@ -287,10 +335,10 @@
             "value": "在桌面小组件中展示播放状态。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在桌面小工具中顯示播放狀態。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在桌面小工具中顯示播放狀態。"
           }
         },
         "zh-HK": {
@@ -303,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "在桌面小工具中顯示播放狀態。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デスクトップウィジェットで再生状態を表示します。"
           }
         }
       }
@@ -321,10 +375,10 @@
             "value": "小组件"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "小工具"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小工具"
           }
         },
         "zh-HK": {
@@ -337,6 +391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "小工具"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウィジェット"
           }
         }
       }
@@ -355,10 +415,10 @@
             "value": "从小组件直接播放 / 暂停。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "直接從小工具播放 / 暫停。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接從小工具播放 / 暫停。"
           }
         },
         "zh-HK": {
@@ -371,6 +431,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "直接從小工具播放 / 暫停。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウィジェットから直接再生/一時停止します。"
           }
         }
       }
@@ -389,10 +455,10 @@
             "value": "快捷控制"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "快速控制"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速控制"
           }
         },
         "zh-HK": {
@@ -405,6 +471,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "快速控制"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クイックコントロール"
           }
         }
       }
@@ -423,10 +495,10 @@
             "value": "概述"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "概述"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概述"
           }
         },
         "zh-HK": {
@@ -439,6 +511,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "概述"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概要"
           }
         }
       }
@@ -457,10 +535,10 @@
             "value": "小组件：在桌面小组件中展示播放状态。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "小工具：在桌面小工具中顯示播放狀態。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小工具：在桌面小工具中顯示播放狀態。"
           }
         },
         "zh-HK": {
@@ -473,6 +551,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "小工具：在桌面小工具中顯示播放狀態。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウィジェット：デスクトップウィジェットで再生状態を表示します。"
           }
         }
       }
@@ -491,10 +575,10 @@
             "value": "快捷控制：从小组件直接播放 / 暂停。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "快速控制：直接從小工具播放 / 暫停。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速控制：直接從小工具播放 / 暫停。"
           }
         },
         "zh-HK": {
@@ -507,6 +591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "快速控制：直接從小工具播放 / 暫停。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クイックコントロール：ウィジェットから直接再生/一時停止します。"
           }
         }
       }
@@ -525,10 +615,10 @@
             "value": "基本操作"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基本操作"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         },
         "zh-HK": {
@@ -538,6 +628,12 @@
           }
         },
         "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
+          }
+        },
+        "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "基本操作"
@@ -559,10 +655,10 @@
             "value": "在系统小组件库中添加 Cisum 播放小组件。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在系統小工具庫中新增 Cisum 播放小工具。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在系統小工具庫中新增 Cisum 播放小工具。"
           }
         },
         "zh-HK": {
@@ -575,6 +671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "在系統小工具庫中新增 Cisum 播放小工具。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システムウィジェットギャラリーに Cisum 再生ウィジェットを追加します。"
           }
         }
       }
@@ -593,10 +695,10 @@
             "value": "通过小组件控制播放。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "透過小工具控制播放。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透過小工具控制播放。"
           }
         },
         "zh-HK": {
@@ -609,6 +711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "透過小工具控制播放。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウィジェットで再生をコントロールします。"
           }
         }
       }
@@ -627,10 +735,10 @@
             "value": "说明"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "說明"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "說明"
           }
         },
         "zh-HK": {
@@ -643,6 +751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "說明"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモ"
           }
         }
       }
@@ -661,10 +775,10 @@
             "value": "需要系统支持桌面小组件。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "需要系統支援桌面小工具。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要系統支援桌面小工具。"
           }
         },
         "zh-HK": {
@@ -677,6 +791,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "需要系統支援桌面小工具。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システムがデスクトップウィジェットに対応している必要があります。"
           }
         }
       }

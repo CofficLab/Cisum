@@ -15,10 +15,10 @@
             "value": "收集系统日志到磁盘文件，支持自动轮转和清理"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "收集系統日誌到磁盤文件，支持自動輪轉和清理"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收集系統日誌到磁盤文件，支持自動輪轉和清理"
           }
         },
         "zh-HK": {
@@ -31,6 +31,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "收集系統日誌到磁碟檔案，支援自動輪轉和清理"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動ローテーションとクリーンアップで OSLog エントリをディスクファイルに収集"
           }
         }
       }
@@ -49,10 +55,10 @@
             "value": "文件日志"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "文件日誌"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件日誌"
           }
         },
         "zh-HK": {
@@ -65,6 +71,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "檔案日誌"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルログ"
           }
         }
       }
@@ -83,10 +95,10 @@
             "value": "记录应用运行与文件操作日志，便于排查问题。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "記錄應用程式執行與檔案操作日誌，便於排查問題。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記錄應用程式執行與檔案操作日誌，便於排查問題。"
           }
         },
         "zh-HK": {
@@ -100,21 +112,27 @@
             "state": "translated",
             "value": "記錄應用程式執行與檔案操作日誌，便於排查問題。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "問題のトラブルシューティングに役立つアプリの実行時とファイル操作のログ"
+          }
         }
       }
     },
-    "User Manual":{
-      "localizations":{
-        "en":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"User Manual"
+    "User Manual": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User Manual"
           }
         },
-        "zh-Hans":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"用户手册"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用户手册"
           }
         },
         "zh-Hant": {
@@ -123,16 +141,22 @@
             "value": "使用者手冊"
           }
         },
-        "zh-HK":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"使用者手冊"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
           }
         },
-        "zh-TW":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"使用者手冊"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ユーザーマニュアル"
           }
         }
       }
@@ -151,10 +175,10 @@
             "value": "版本"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "版本"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
           }
         },
         "zh-HK": {
@@ -167,6 +191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "版本"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン"
           }
         }
       }
@@ -185,10 +215,10 @@
             "value": "类型"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "類型"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
           }
         },
         "zh-HK": {
@@ -201,6 +231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "類型"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイプ"
           }
         }
       }
@@ -219,10 +255,10 @@
             "value": "插件"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "外掛程式"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛程式"
           }
         },
         "zh-HK": {
@@ -235,6 +271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "外掛程式"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プラグイン"
           }
         }
       }
@@ -253,10 +295,10 @@
             "value": "核心能力"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "核心能力"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
           }
         },
         "zh-HK": {
@@ -269,6 +311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "核心能力"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コア機能"
           }
         }
       }
@@ -287,10 +335,10 @@
             "value": "记录关键运行事件。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "記錄關鍵執行事件。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記錄關鍵執行事件。"
           }
         },
         "zh-HK": {
@@ -303,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "記錄關鍵執行事件。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重要な実行時イベントを記録します。"
           }
         }
       }
@@ -321,10 +375,10 @@
             "value": "日志记录"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "日誌記錄"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日誌記錄"
           }
         },
         "zh-HK": {
@@ -337,6 +391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "日誌記錄"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログ記録"
           }
         }
       }
@@ -355,10 +415,10 @@
             "value": "按关键字检索日志。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "依關鍵字檢索日誌。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依關鍵字檢索日誌。"
           }
         },
         "zh-HK": {
@@ -371,6 +431,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "依關鍵字檢索日誌。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーワードでログを検索します。"
           }
         }
       }
@@ -389,10 +455,10 @@
             "value": "检索"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "檢索"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢索"
           }
         },
         "zh-HK": {
@@ -405,6 +471,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "檢索"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログを検索"
           }
         }
       }
@@ -423,10 +495,10 @@
             "value": "清理历史日志。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "清除歷史日誌。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除歷史日誌。"
           }
         },
         "zh-HK": {
@@ -439,6 +511,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "清除歷史日誌。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "履歴ログを消去します。"
           }
         }
       }
@@ -457,10 +535,10 @@
             "value": "清理"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "清理"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清理"
           }
         },
         "zh-HK": {
@@ -473,6 +551,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "清理"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリーンアップ"
           }
         }
       }
@@ -491,10 +575,10 @@
             "value": "概述"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "概述"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概述"
           }
         },
         "zh-HK": {
@@ -507,6 +591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "概述"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概要"
           }
         }
       }
@@ -525,10 +615,10 @@
             "value": "日志记录：记录关键运行事件。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "日誌記錄：記錄關鍵執行事件。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日誌記錄：記錄關鍵執行事件。"
           }
         },
         "zh-HK": {
@@ -541,6 +631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "日誌記錄：記錄關鍵執行事件。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログ記録：重要な実行時イベントを記録します。"
           }
         }
       }
@@ -559,10 +655,10 @@
             "value": "检索：按关键字检索日志。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "檢索：依關鍵字檢索日誌。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢索：依關鍵字檢索日誌。"
           }
         },
         "zh-HK": {
@@ -575,6 +671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "檢索：依關鍵字檢索日誌。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログを検索：キーワードでログを検索します。"
           }
         }
       }
@@ -593,10 +695,10 @@
             "value": "清理：清理历史日志。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "清理：清除歷史日誌。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清理：清除歷史日誌。"
           }
         },
         "zh-HK": {
@@ -609,6 +711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "清理：清除歷史日誌。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリーンアップ：履歴ログを消去します。"
           }
         }
       }
@@ -627,10 +735,10 @@
             "value": "基本操作"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基本操作"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         },
         "zh-HK": {
@@ -640,6 +748,12 @@
           }
         },
         "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
+          }
+        },
+        "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "基本操作"
@@ -661,10 +775,10 @@
             "value": "打开日志视图查看记录。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開啟日誌檢視查看記錄。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟日誌檢視查看記錄。"
           }
         },
         "zh-HK": {
@@ -677,6 +791,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "開啟日誌檢視查看記錄。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログビューを開いてレコードを確認します。"
           }
         }
       }
@@ -695,10 +815,10 @@
             "value": "按关键字检索定位问题。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "依關鍵字檢索定位問題。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依關鍵字檢索定位問題。"
           }
         },
         "zh-HK": {
@@ -711,6 +831,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "依關鍵字檢索定位問題。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーワードで検索して問題を特定します。"
           }
         }
       }
@@ -729,10 +855,10 @@
             "value": "定期清理过期日志。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "定期清除過期日誌。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "定期清除過期日誌。"
           }
         },
         "zh-HK": {
@@ -745,6 +871,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "定期清除過期日誌。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "定期的に期限切れのログを消去します。"
           }
         }
       }
@@ -763,10 +895,10 @@
             "value": "说明"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "說明"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "說明"
           }
         },
         "zh-HK": {
@@ -779,6 +911,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "說明"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモ"
           }
         }
       }
@@ -797,10 +935,10 @@
             "value": "仅在 macOS 上可用。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "僅在 macOS 上可用。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅在 macOS 上可用。"
           }
         },
         "zh-HK": {
@@ -813,6 +951,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "僅在 macOS 上可用。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS でのみ利用可能です。"
           }
         }
       }

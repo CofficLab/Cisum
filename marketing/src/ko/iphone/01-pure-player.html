@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=645">
+<title>Cisum — 순수 오디오 플레이어</title>
+<link rel="stylesheet" href="../../shared/poster.css">
+</head>
+<body class="iphone ko">
+<div class="bg"></div>
+
+<div class="header">
+  <div class="brand-row">
+    <img class="app-icon" src="../../assets/cisum-icon.png" alt="">
+    <span class="app-name">Cisum</span>
+    <span class="pill">로컬 플레이어</span>
+  </div>
+  <div class="rule"></div>
+  <h1>파일을 넣기만 하세요<br>재생은 Cisum이 합니다</h1>
+  <div class="sub">광고도, 팝업도, 불필요한 기능도 없는 깔끔하고 빠른 로컬 플레이어입니다.</div>
+  
+</div>
+
+<div class="phone-area">
+  <div class="phone-scale">
+    <div class="phone-frame" id="phone"></div>
+  </div>
+</div>
+
+<script src="../../shared/phone.js"></script>
+<script>renderCisum({ lang: 'ko', view: 'player' });</script>
+</body>
+</html>

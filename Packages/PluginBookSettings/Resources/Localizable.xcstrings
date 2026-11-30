@@ -15,10 +15,10 @@
             "value": "%lld 个文件"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 個文件"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 個文件"
           }
         },
         "zh-HK": {
@@ -31,6 +31,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 個檔案"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ファイル"
           }
         }
       }
@@ -49,10 +55,10 @@
             "value": "%lld 个文件"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 個文件"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 個文件"
           }
         },
         "zh-HK": {
@@ -65,6 +71,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 個檔案"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ファイル"
           }
         }
       }
@@ -83,10 +95,10 @@
             "value": "有声书库"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有聲書庫"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有聲書庫"
           }
         },
         "zh-HK": {
@@ -99,6 +111,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "有聲書庫"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオブックライブラリ"
           }
         }
       }
@@ -117,10 +135,10 @@
             "value": "有声书插件的设置入口"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有聲書插件的設置入口"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有聲書插件的設置入口"
           }
         },
         "zh-HK": {
@@ -133,6 +151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "有聲書外掛的設定入口"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオブックプラグイン設定"
           }
         }
       }
@@ -151,10 +175,10 @@
             "value": "有声书设置"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有聲書設置"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有聲書設置"
           }
         },
         "zh-HK": {
@@ -167,6 +191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "有聲書設定"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオブック設定"
           }
         }
       }
@@ -185,10 +215,10 @@
             "value": "无法获取有声书库信息"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無法獲取有聲書庫信息"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法獲取有聲書庫信息"
           }
         },
         "zh-HK": {
@@ -201,6 +231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "無法獲取有聲書庫資訊"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオブックライブラリ情報を取得できません"
           }
         }
       }
@@ -219,10 +255,10 @@
             "value": "错误"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "錯誤"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "錯誤"
           }
         },
         "zh-HK": {
@@ -235,6 +271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "錯誤"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エラー"
           }
         }
       }
@@ -253,10 +295,10 @@
             "value": "文件数量"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "文件數量"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件數量"
           }
         },
         "zh-HK": {
@@ -270,21 +312,27 @@
             "state": "translated",
             "value": "檔案數量"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイル数"
+          }
         }
       }
     },
-    "User Manual":{
-      "localizations":{
-        "en":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"User Manual"
+    "User Manual": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User Manual"
           }
         },
-        "zh-Hans":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"用户手册"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用户手册"
           }
         },
         "zh-Hant": {
@@ -293,16 +341,22 @@
             "value": "使用者手冊"
           }
         },
-        "zh-HK":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"使用者手冊"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
           }
         },
-        "zh-TW":{
-          "stringUnit":{
-            "state":"translated",
-            "value":"使用者手冊"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ユーザーマニュアル"
           }
         }
       }
@@ -321,10 +375,10 @@
             "value": "iCloud 云盘，将同步"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud 雲盤，將同步"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 雲盤，將同步"
           }
         },
         "zh-HK": {
@@ -337,6 +391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "iCloud 雲盤，將同步"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive、同期されます"
           }
         }
       }
@@ -355,10 +415,10 @@
             "value": "库大小"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "庫大小"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "庫大小"
           }
         },
         "zh-HK": {
@@ -371,6 +431,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "庫大小"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブラリサイズ"
           }
         }
       }
@@ -389,10 +455,10 @@
             "value": "本地目录，不会同步"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本地目錄，不會同步"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地目錄，不會同步"
           }
         },
         "zh-HK": {
@@ -405,6 +471,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "本地目錄，不會同步"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカルディレクトリ、同期されません"
           }
         }
       }
@@ -424,10 +496,10 @@
             "value": "音乐库"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "音樂庫"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音樂庫"
           }
         },
         "zh-HK": {
@@ -440,6 +512,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "音樂庫"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音楽ライブラリ"
           }
         }
       }
@@ -458,10 +536,10 @@
             "value": "打开库"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "打開庫"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開庫"
           }
         },
         "zh-HK": {
@@ -474,6 +552,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "開啟庫"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブラリを開く"
           }
         }
       }
@@ -492,10 +576,10 @@
             "value": "库中的文件总数"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "庫中的文件總數"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "庫中的文件總數"
           }
         },
         "zh-HK": {
@@ -508,6 +592,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "庫中的檔案總數"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブラリ内の合計ファイル数"
           }
         }
       }
@@ -526,10 +616,10 @@
             "value": "在 Finder 中查看"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 Finder 中查看"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Finder 中查看"
           }
         },
         "zh-HK": {
@@ -542,6 +632,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "在 Finder 中檢視"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder で表示"
           }
         }
       }
@@ -560,10 +656,10 @@
             "value": "提供有声书相关的设置项。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "提供有聲書相關的設定項目。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提供有聲書相關的設定項目。"
           }
         },
         "zh-HK": {
@@ -576,6 +672,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "提供有聲書相關的設定項目。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオブック関連の設定を提供"
           }
         }
       }
@@ -594,10 +696,10 @@
             "value": "版本"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "版本"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
           }
         },
         "zh-HK": {
@@ -610,6 +712,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "版本"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン"
           }
         }
       }
@@ -628,10 +736,10 @@
             "value": "类型"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "類型"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
           }
         },
         "zh-HK": {
@@ -644,6 +752,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "類型"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイプ"
           }
         }
       }
@@ -662,10 +776,10 @@
             "value": "插件"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "外掛程式"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛程式"
           }
         },
         "zh-HK": {
@@ -678,6 +792,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "外掛程式"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プラグイン"
           }
         }
       }
@@ -696,10 +816,10 @@
             "value": "核心能力"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "核心能力"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
           }
         },
         "zh-HK": {
@@ -712,6 +832,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "核心能力"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コア機能"
           }
         }
       }
@@ -730,10 +856,10 @@
             "value": "配置有声书播放相关的偏好。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "設定有聲書播放相關偏好。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定有聲書播放相關偏好。"
           }
         },
         "zh-HK": {
@@ -746,6 +872,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "設定有聲書播放相關偏好。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオブックの再生設定を構成します。"
           }
         }
       }
@@ -764,10 +896,10 @@
             "value": "播放设置"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放設定"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放設定"
           }
         },
         "zh-HK": {
@@ -780,6 +912,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "播放設定"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生設定"
           }
         }
       }
@@ -798,10 +936,10 @@
             "value": "集中管理有声书设置。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "集中管理有聲書設定。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "集中管理有聲書設定。"
           }
         },
         "zh-HK": {
@@ -814,6 +952,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "集中管理有聲書設定。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオブック設定を一括管理します。"
           }
         }
       }
@@ -832,10 +976,10 @@
             "value": "偏好项"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "偏好項目"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "偏好項目"
           }
         },
         "zh-HK": {
@@ -848,6 +992,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "偏好項目"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "環境設定"
           }
         }
       }
@@ -866,10 +1016,10 @@
             "value": "概述"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "概述"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概述"
           }
         },
         "zh-HK": {
@@ -882,6 +1032,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "概述"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概要"
           }
         }
       }
@@ -900,10 +1056,10 @@
             "value": "播放设置：配置有声书播放相关的偏好。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放設定：設定有聲書播放相關偏好。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放設定：設定有聲書播放相關偏好。"
           }
         },
         "zh-HK": {
@@ -916,6 +1072,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "播放設定：設定有聲書播放相關偏好。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生設定：オーディオブックの再生設定を構成します。"
           }
         }
       }
@@ -934,10 +1096,10 @@
             "value": "偏好项：集中管理有声书设置。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "偏好項目：集中管理有聲書設定。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "偏好項目：集中管理有聲書設定。"
           }
         },
         "zh-HK": {
@@ -950,6 +1112,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "偏好項目：集中管理有聲書設定。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "環境設定：オーディオブック設定を一括管理します。"
           }
         }
       }
@@ -968,10 +1136,10 @@
             "value": "基本操作"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基本操作"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         },
         "zh-HK": {
@@ -981,6 +1149,12 @@
           }
         },
         "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
+          }
+        },
+        "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "基本操作"
@@ -1002,10 +1176,10 @@
             "value": "在设置窗口中打开有声书设置。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在設定視窗中開啟有聲書設定。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在設定視窗中開啟有聲書設定。"
           }
         },
         "zh-HK": {
@@ -1018,6 +1192,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "在設定視窗中開啟有聲書設定。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定ウィンドウでオーディオブック設定を開きます。"
           }
         }
       }
@@ -1036,10 +1216,10 @@
             "value": "按需调整播放偏好。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "依需求調整播放偏好。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依需求調整播放偏好。"
           }
         },
         "zh-HK": {
@@ -1052,6 +1232,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "依需求調整播放偏好。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "必要に応じて再生設定を調整します。"
           }
         }
       }
@@ -1070,10 +1256,10 @@
             "value": "说明"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "說明"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "說明"
           }
         },
         "zh-HK": {
@@ -1086,6 +1272,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "說明"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモ"
           }
         }
       }
@@ -1104,10 +1296,10 @@
             "value": "设置即时生效并持久化。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "設定即時生效並持久化。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定即時生效並持久化。"
           }
         },
         "zh-HK": {
@@ -1120,6 +1312,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "設定即時生效並持久化。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定はすぐに反映され、持続されます。"
           }
         }
       }

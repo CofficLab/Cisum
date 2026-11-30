@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=645">
+<title>Cisum — 小工具與控制</title>
+<link rel="stylesheet" href="../../shared/poster.css">
+</head>
+<body class="iphone hant">
+<div class="bg"></div>
+
+<div class="header">
+  <div class="brand-row">
+    <img class="app-icon" src="../../assets/cisum-icon.png" alt="">
+    <span class="app-name">Cisum</span>
+    <span class="pill">本機播放器</span>
+  </div>
+  <div class="rule"></div>
+  <h1>音樂，一眼即達</h1>
+  <div class="sub">主畫面小工具讓播放一觸即達；速度、外觀與儲存空間，都能在設定中細調。</div>
+  
+</div>
+
+<div class="phone-area">
+  <div class="phone-scale">
+    <div class="phone-frame" id="phone"></div>
+  </div>
+</div>
+
+<script src="../../shared/phone.js"></script>
+<script>renderCisum({ lang: 'hant', view: 'widget' });</script>
+</body>
+</html>
