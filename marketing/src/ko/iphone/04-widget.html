@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=645">
+<title>Cisum — 위젯과 컨트롤</title>
+<link rel="stylesheet" href="../../shared/poster.css">
+</head>
+<body class="iphone ko">
+<div class="bg"></div>
+
+<div class="header">
+  <div class="brand-row">
+    <img class="app-icon" src="../../assets/cisum-icon.png" alt="">
+    <span class="app-name">Cisum</span>
+    <span class="pill">로컬 플레이어</span>
+  </div>
+  <div class="rule"></div>
+  <h1>음악을<br>한눈에</h1>
+  <div class="sub">홈 화면 위젯으로 한 번에 재생하세요. 속도, 외관, 저장 공간은 설정에서 조정할 수 있습니다.</div>
+  
+</div>
+
+<div class="phone-area">
+  <div class="phone-scale">
+    <div class="phone-frame" id="phone"></div>
+  </div>
+</div>
+
+<script src="../../shared/phone.js"></script>
+<script>renderCisum({ lang: 'ko', view: 'widget' });</script>
+</body>
+</html>

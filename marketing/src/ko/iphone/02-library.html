@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=645">
+<title>Cisum — 보관함 관리</title>
+<link rel="stylesheet" href="../../shared/poster.css">
+</head>
+<body class="iphone ko">
+<div class="bg"></div>
+
+<div class="header">
+  <div class="brand-row">
+    <img class="app-icon" src="../../assets/cisum-icon.png" alt="">
+    <span class="app-name">Cisum</span>
+    <span class="pill">로컬 플레이어</span>
+  </div>
+  <div class="rule"></div>
+  <h1>모든 파일을<br>제자리에</h1>
+  <div class="sub">폴더를 탐색하고 중복을 찾아내어 컬렉션을 깔끔하게 정리하세요 — 모든 데이터는 기기 안에 있습니다.</div>
+  
+</div>
+
+<div class="phone-area">
+  <div class="phone-scale">
+    <div class="phone-frame" id="phone"></div>
+  </div>
+</div>
+
+<script src="../../shared/phone.js"></script>
+<script>renderCisum({ lang: 'ko', view: 'library' });</script>
+</body>
+</html>

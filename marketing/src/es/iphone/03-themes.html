@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=645">
+<title>Cisum — Temas preciosos</title>
+<link rel="stylesheet" href="../../shared/poster.css">
+</head>
+<body class="iphone es themes">
+<div class="bg"></div>
+
+<div class="header">
+  <div class="brand-row">
+    <img class="app-icon" src="../../assets/cisum-icon.png" alt="">
+    <span class="app-name">Cisum</span>
+    <span class="pill">Reproductor local</span>
+  </div>
+  <div class="rule"></div>
+  <h1>Un tema para<br>cada ánimo</h1>
+  <div class="sub">Medianoche, Océano, Atardecer o Bosque: elige un tema y todo el reproductor se transforma.</div>
+  <div class="theme-chips">
+    <span class="chip chip-midnight"><i></i>Medianoche</span>
+    <span class="chip chip-ocean"><i></i>Océano</span>
+    <span class="chip chip-sunset"><i></i>Atardecer</span>
+    <span class="chip chip-forest"><i></i>Bosque</span>
+  </div>
+</div>
+
+<div class="phone-area">
+  <div class="phone-scale">
+    <div class="phone-frame" id="phone"></div>
+  </div>
+</div>
+
+<script src="../../shared/phone.js"></script>
+<script>renderCisum({ lang: 'es', view: 'theme' });</script>
+</body>
+</html>

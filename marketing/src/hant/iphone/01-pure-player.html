@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=645">
+<title>Cisum — 純粹音訊播放器</title>
+<link rel="stylesheet" href="../../shared/poster.css">
+</head>
+<body class="iphone hant">
+<div class="bg"></div>
+
+<div class="header">
+  <div class="brand-row">
+    <img class="app-icon" src="../../assets/cisum-icon.png" alt="">
+    <span class="app-name">Cisum</span>
+    <span class="pill">本機播放器</span>
+  </div>
+  <div class="rule"></div>
+  <h1>把音訊檔案放進來<br>剩下的交給 Cisum</h1>
+  <div class="sub">沒有開屏廣告、沒有彈窗、沒有臃腫功能——一款乾淨專注、秒開即用的本機播放器。</div>
+  
+</div>
+
+<div class="phone-area">
+  <div class="phone-scale">
+    <div class="phone-frame" id="phone"></div>
+  </div>
+</div>
+
+<script src="../../shared/phone.js"></script>
+<script>renderCisum({ lang: 'hant', view: 'player' });</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=645">
+<title>Cisum — Pure Audio Player</title>
+<link rel="stylesheet" href="../../shared/poster.css">
+</head>
+<body class="iphone en">
+<div class="bg"></div>
+
+<div class="header">
+  <div class="brand-row">
+    <img class="app-icon" src="../../assets/cisum-icon.png" alt="">
+    <span class="app-name">Cisum</span>
+    <span class="pill">Local Player</span>
+  </div>
+  <div class="rule"></div>
+  <h1>Drop your files in.<br>Cisum plays the rest.</h1>
+  <div class="sub">No ads, no pop-ups, no bloat — a clean, focused audio player that starts instantly and keeps your library on your device.</div>
+  
+</div>
+
+<div class="phone-area">
+  <div class="phone-scale">
+    <div class="phone-frame" id="phone"></div>
+  </div>
+</div>
+
+<script src="../../shared/phone.js"></script>
+<script>renderCisum({ lang: 'en', view: 'player' });</script>
+</body>
+</html>

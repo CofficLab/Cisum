@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=645">
+<title>Cisum — 純粋なオーディオプレーヤー</title>
+<link rel="stylesheet" href="../../shared/poster.css">
+</head>
+<body class="iphone ja">
+<div class="bg"></div>
+
+<div class="header">
+  <div class="brand-row">
+    <img class="app-icon" src="../../assets/cisum-icon.png" alt="">
+    <span class="app-name">Cisum</span>
+    <span class="pill">ローカル再生</span>
+  </div>
+  <div class="rule"></div>
+  <h1>ファイルを入れるだけ<br>あとは Cisum におまかせ</h1>
+  <div class="sub">起動広告もポップアップも余計な機能もない。軽快で、ローカル再生に徹したプレーヤーです。</div>
+  
+</div>
+
+<div class="phone-area">
+  <div class="phone-scale">
+    <div class="phone-frame" id="phone"></div>
+  </div>
+</div>
+
+<script src="../../shared/phone.js"></script>
+<script>renderCisum({ lang: 'ja', view: 'player' });</script>
+</body>
+</html>
