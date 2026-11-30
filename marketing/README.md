@@ -1,5 +1,27 @@
 # 营销素材
 
+## README 插图
+
+README 顶部的横幅同样用 HTML/CSS 复刻界面，再由无头 Chrome 截图：
+
+- `src/readme/en.html`、`src/readme/zh.html` — 两种语言的页面（左侧文案、Mac 窗口、iPhone）
+- `src/shared/readme.css` — 横幅版式与 Mac 窗口样式；iPhone 界面复用 `src/shared/phone.js`
+- `ReadmeImages/render.sh` — 渲染脚本，输出到仓库的 `docs/`：
+
+| 文件 | 用于 |
+| --- | --- |
+| `docs/readme-preview-en.png` | [README.md](../README.md) |
+| `docs/readme-preview-zh.png` | [README-zh.md](../README-zh.md) |
+
+页面按 1400 × 700 的 CSS 画布排版，渲染时以 2 倍缩放输出 2800 × 1400。
+
+```sh
+cd marketing/ReadmeImages
+./render.sh
+```
+
+依赖 Google Chrome。
+
 ## App Store 截图
 
 海报源文件位于 `src/`（静态 HTML/CSS 复刻手机界面），`AppStoreScreenshots/render.sh` 用无头 Chrome 将其截图为 App Store 宣传图。iPhone 单平台，支持简体中文、繁体中文、日文、英文、西班牙文、德文、法文、葡萄牙文（巴西）、韩文九种语言，每种 4 张：
