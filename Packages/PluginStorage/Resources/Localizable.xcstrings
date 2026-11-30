@@ -1,3034 +1,3568 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "%lld downloaded" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld downloaded"
+  "sourceLanguage": "en",
+  "strings": {
+    "%lld downloaded": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld downloaded"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 已下载"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 已下载"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 已下載"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 已下載"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 已下載"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 已下載"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 已下載"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 已下載"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ダウンロード済み"
+          }
         }
       }
     },
-    "%lld downloaded, %lld not downloaded" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld downloaded, %lld not downloaded"
+    "%lld downloaded, %lld not downloaded": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld downloaded, %lld not downloaded"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld个已下载, %lld个未下载"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld个已下载, %lld个未下载"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld個已下載, %lld個未下載"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld個已下載, %lld個未下載"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld個已下載, %lld個未下載"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld個已下載, %lld個未下載"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld個已下載, %lld個未下載"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld個已下載, %lld個未下載"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ダウンロード済み、%lld 未ダウンロード"
+          }
         }
       }
     },
-    "%lld downloading" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld downloading"
+    "%lld downloading": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld downloading"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 下载中"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 下载中"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 下載中"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 下載中"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 下載中"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 下載中"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 下載中"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 下載中"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ダウンロード中"
           }
         }
       }
     },
-    "%lld not downloaded" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld not downloaded"
+    "%lld not downloaded": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld not downloaded"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 未下载"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 未下载"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 未下載"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 未下載"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 未下載"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 未下載"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 未下載"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 未下載"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 未ダウンロード"
           }
         }
       }
     },
-    "User Manual" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "User Manual"
+    "User Manual": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User Manual"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用户手册"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用户手册"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用者手冊"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用者手冊"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用者手冊"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ユーザーマニュアル"
+          }
         }
       }
     },
-    "• Cancel: Keep the original location unchanged" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• Cancel: Keep the original location unchanged"
+    "• Cancel: Keep the original location unchanged": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Cancel: Keep the original location unchanged"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 取消操作：保持原位置不变"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 取消操作：保持原位置不变"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 取消操作：保持原位置不變"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 取消操作：保持原位置不變"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 取消操作：保持原位置不變"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 取消操作：保持原位置不變"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 取消操作：保持原位置不變"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 取消操作：保持原位置不變"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• キャンセル：元の場所を変更せずに保持"
           }
         }
       }
     },
-    "• Do not close the app during migration. Cancelling may leave data incomplete" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• Do not close the app during migration. Cancelling may leave data incomplete"
+    "• Do not close the app during migration. Cancelling may leave data incomplete": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Do not close the app during migration. Cancelling may leave data incomplete"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 迁移过程中请勿关闭应用，取消迁移可能导致数据不完整"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 迁移过程中请勿关闭应用，取消迁移可能导致数据不完整"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 遷移過程中請勿關閉應用，取消遷移可能導致數據不完整"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 遷移過程中請勿關閉應用，取消遷移可能導致數據不完整"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 遷移過程中請勿關閉應用，取消遷移可能導致數據不完整"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 遷移過程中請勿關閉應用，取消遷移可能導致數據不完整"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 遷移過程中請勿關閉應用，取消遷移可能導致資料不完整"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 遷移過程中請勿關閉應用，取消遷移可能導致資料不完整"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 移行中にアプリを閉じないでください。キャンセルするとデータが不完全になる可能性があります"
           }
         }
       }
     },
-    "• If source data is in iCloud and has files that are not downloaded, migration may take longer while downloads finish" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• If source data is in iCloud and has files that are not downloaded, migration may take longer while downloads finish"
+    "• If source data is in iCloud and has files that are not downloaded, migration may take longer while downloads finish": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• If source data is in iCloud and has files that are not downloaded, migration may take longer while downloads finish"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 如果源数据在 iCloud 中且有未下载的文件，需要等待下载完成，可能需要较长时间"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 如果源数据在 iCloud 中且有未下载的文件，需要等待下载完成，可能需要较长时间"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 如果源數據在 iCloud 中且有未下載的文件，需要等待下載完成，可能需要較長時間"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 如果源數據在 iCloud 中且有未下載的文件，需要等待下載完成，可能需要較長時間"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 如果源數據在 iCloud 中且有未下載的文件，需要等待下載完成，可能需要較長時間"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 如果源數據在 iCloud 中且有未下載的文件，需要等待下載完成，可能需要較長時間"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 如果源資料在 iCloud 中且有未下載的檔案，需要等待下載完成，可能需要較長時間"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 如果源資料在 iCloud 中且有未下載的檔案，需要等待下載完成，可能需要較長時間"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• ソースデータが iCloud にあり、ダウンロードされていないファイルがある場合、ダウンロードが完了するまで移行に時間がかかることがあります"
           }
         }
       }
     },
-    "• Migrate Data: Move existing data to the new location" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• Migrate Data: Move existing data to the new location"
+    "• Migrate Data: Move existing data to the new location": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Migrate Data: Move existing data to the new location"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 迁移数据：将现有数据迁移到新位置"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 迁移数据：将现有数据迁移到新位置"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 遷移數據：將現有數據遷移到新位置"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 遷移數據：將現有數據遷移到新位置"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 遷移數據：將現有數據遷移到新位置"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 遷移數據：將現有數據遷移到新位置"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 遷移資料：將現有資料遷移到新位置"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 遷移資料：將現有資料遷移到新位置"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• データを移行：既存のデータを新しい場所に移動"
+          }
         }
       }
     },
-    "• Use Directly: Use the new location and keep existing data unchanged" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• Use Directly: Use the new location and keep existing data unchanged"
+    "• Use Directly: Use the new location and keep existing data unchanged": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Use Directly: Use the new location and keep existing data unchanged"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 直接使用：直接使用新位置，原有数据保持不变"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 直接使用：直接使用新位置，原有数据保持不变"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 直接使用：直接使用新位置，原有數據保持不變"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 直接使用：直接使用新位置，原有數據保持不變"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 直接使用：直接使用新位置，原有數據保持不變"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 直接使用：直接使用新位置，原有數據保持不變"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 直接使用：直接使用新位置，原有資料保持不變"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "• 直接使用：直接使用新位置，原有資料保持不變"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 直接使用：新しい場所を使用し、既存のデータを変更せずに保持"
           }
         }
       }
     },
-    "Basic Operations" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Basic Operations"
+    "Basic Operations": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basic Operations"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基本操作"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基本操作"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基本操作"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基本操作"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         }
       }
     },
-    "Before migrating, make sure the target location has enough space." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Before migrating, make sure the target location has enough space."
+    "Before migrating, make sure the target location has enough space.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before migrating, make sure the target location has enough space."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "迁移前请确保目标位置有足够空间。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "迁移前请确保目标位置有足够空间。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移前請確保目標位置有足夠空間。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移前請確保目標位置有足夠空間。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移前請確保目標位置有足夠空間。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移前請確保目標位置有足夠空間。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移前請確保目標位置有足夠空間。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移前請確保目標位置有足夠空間。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移行前に、移行先に十分な空き容量があることを確認してください。"
+          }
         }
       }
     },
-    "Browses the app's data files." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Browses the app's data files."
+    "Browses the app's data files.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browses the app's data files."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "浏览应用数据文件。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浏览应用数据文件。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "瀏覽應用程式的資料檔案。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "瀏覽應用程式的資料檔案。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "瀏覽應用程式的資料檔案。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "瀏覽應用程式的資料檔案。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "瀏覽應用程式的資料檔案。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "瀏覽應用程式的資料檔案。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリのデータファイルを閲覧します。"
+          }
         }
       }
     },
-    "Calculating..." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Calculating..."
+    "Calculating...": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculating..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "计算中..."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "计算中..."
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "計算中..."
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "計算中..."
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "計算中..."
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "計算中..."
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "計算中..."
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "計算中..."
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "計算中…"
           }
         }
       }
     },
-    "Cancel" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel"
+    "Cancel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消操作"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消操作"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消操作"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消操作"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消操作"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消操作"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消操作"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消操作"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャンセル"
           }
         }
       }
     },
-    "Cancel Migration" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel Migration"
+    "Cancel Migration": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel Migration"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消迁移"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消迁移"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消遷移"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消遷移"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消遷移"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消遷移"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消遷移"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消遷移"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移行をキャンセル"
+          }
         }
       }
     },
-    "Cancel migration?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel migration?"
+    "Cancel migration?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel migration?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确定要取消迁移吗？"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "确定要取消迁移吗？"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確定要取消遷移嗎？"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "確定要取消遷移嗎？"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確定要取消遷移嗎？"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "確定要取消遷移嗎？"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確定要取消遷移嗎？"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "確定要取消遷移嗎？"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移行をキャンセルしますか？"
           }
         }
       }
     },
-    "Cancelling migration may leave data incomplete. Waiting for migration to finish is recommended." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancelling migration may leave data incomplete. Waiting for migration to finish is recommended."
+    "Cancelling migration may leave data incomplete. Waiting for migration to finish is recommended.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelling migration may leave data incomplete. Waiting for migration to finish is recommended."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消迁移可能会导致数据不完整，建议等待迁移完成。"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消迁移可能会导致数据不完整，建议等待迁移完成。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消遷移可能會導致數據不完整，建議等待遷移完成。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消遷移可能會導致數據不完整，建議等待遷移完成。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消遷移可能會導致數據不完整，建議等待遷移完成。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消遷移可能會導致數據不完整，建議等待遷移完成。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消遷移可能會導致資料不完整，建議等待遷移完成。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消遷移可能會導致資料不完整，建議等待遷移完成。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移行をキャンセルするとデータが不完全になる可能性があります。移行が完了するまでお待ちいただくことをお勧めします。"
           }
         }
       }
     },
-    "Cancelling..." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancelling..."
+    "Cancelling...": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelling..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在取消..."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在取消..."
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在取消..."
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在取消..."
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在取消..."
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在取消..."
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在取消..."
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在取消..."
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャンセル中…"
           }
         }
       }
     },
-    "Checking (%lld/%lld)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Checking (%lld/%lld)"
+    "Checking (%lld/%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking (%lld/%lld)"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "检查中 (%lld/%lld)"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查中 (%lld/%lld)"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "檢查中 (%lld/%lld)"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢查中 (%lld/%lld)"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "檢查中 (%lld/%lld)"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢查中 (%lld/%lld)"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "檢查中 (%lld/%lld)"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢查中 (%lld/%lld)"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認中（%lld/%lld）"
+          }
         }
       }
     },
-    "Checking folder %@ (%lld/%lld)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Checking folder %@ (%lld/%lld)"
+    "Checking folder %@ (%lld/%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking folder %@ (%lld/%lld)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在检查目录 %@ (%lld/%lld)"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在检查目录 %@ (%lld/%lld)"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在檢查目錄 %@ (%lld/%lld)"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在檢查目錄 %@ (%lld/%lld)"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在檢查目錄 %@ (%lld/%lld)"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在檢查目錄 %@ (%lld/%lld)"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在檢查目錄 %@ (%lld/%lld)"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在檢查目錄 %@ (%lld/%lld)"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォルダを確認中 %@（%lld/%lld）"
           }
         }
       }
     },
-    "Checking..." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Checking..."
+    "Checking...": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查中..."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "检查中..."
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢查中..."
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "檢查中..."
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢查中..."
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "檢查中..."
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢查中..."
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "檢查中..."
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認中…"
           }
         }
       }
     },
-    "Configure the storage location in Settings." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Configure the storage location in Settings."
+    "Configure the storage location in Settings.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configure the storage location in Settings."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在设置中配置存储位置。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在设置中配置存储位置。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在設定中設定儲存位置。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在設定中設定儲存位置。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在設定中設定儲存位置。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在設定中設定儲存位置。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在設定中設定儲存位置。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在設定中設定儲存位置。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定でストレージの場所を設定してください。"
+          }
         }
       }
     },
-    "Configures the data storage directory." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Configures the data storage directory."
+    "Configures the data storage directory.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configures the data storage directory."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "配置数据存储目录。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置数据存储目录。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "設定資料儲存目錄。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定資料儲存目錄。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "設定資料儲存目錄。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定資料儲存目錄。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "設定資料儲存目錄。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定資料儲存目錄。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "データ保存ディレクトリを構成します。"
+          }
         }
       }
     },
-    "Confirm Cancel" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Confirm Cancel"
+    "Confirm Cancel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm Cancel"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确定取消"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "确定取消"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確定取消"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "確定取消"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確定取消"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "確定取消"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確定取消"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "確定取消"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャンセルの確認"
           }
         }
       }
     },
-    "Continue Migration" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continue Migration"
+    "Continue Migration": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue Migration"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续迁移"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "继续迁移"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繼續遷移"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "繼續遷移"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繼續遷移"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "繼續遷移"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繼續遷移"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "繼續遷移"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移行を続行"
           }
         }
       }
     },
-    "Core Capabilities" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Core Capabilities"
+    "Core Capabilities": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Core Capabilities"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "核心能力"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "核心能力"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "核心能力"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "核心能力"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コア機能"
+          }
         }
       }
     },
-    "Done" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Done"
+    "Done": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "完成"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "完成"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "完成"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "完成"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完了"
           }
         }
       }
     },
-    "Downloaded" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Downloaded"
+    "Downloaded": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloaded"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已下载"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已下载"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已下載"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已下載"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已下載"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已下載"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已下載"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已下載"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダウンロード済み"
           }
         }
       }
     },
-    "Downloading %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Downloading %@"
+    "Downloading %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloading %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在下载 %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在下载 %@"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在下載 %@"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在下載 %@"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在下載 %@"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在下載 %@"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在下載 %@"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在下載 %@"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ をダウンロード中"
           }
         }
       }
     },
-    "Empty Folder" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empty Folder"
+    "Empty Folder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty Folder"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "空文件夹"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空文件夹"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "空文件夾"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空文件夾"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "空文件夾"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空文件夾"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "空資料夾"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空資料夾"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空のフォルダ"
+          }
         }
       }
     },
-    "File Browser" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "File Browser"
+    "File Browser": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File Browser"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件浏览"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "文件浏览"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檔案瀏覽"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "檔案瀏覽"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檔案瀏覽"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "檔案瀏覽"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檔案瀏覽"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "檔案瀏覽"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルブラウザ"
           }
         }
       }
     },
-    "File Browser: browses the app's data files." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "File Browser: browses the app's data files."
+    "File Browser: browses the app's data files.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File Browser: browses the app's data files."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件浏览：浏览应用数据文件。"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "文件浏览：浏览应用数据文件。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檔案瀏覽：瀏覽應用程式的資料檔案。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "檔案瀏覽：瀏覽應用程式的資料檔案。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檔案瀏覽：瀏覽應用程式的資料檔案。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "檔案瀏覽：瀏覽應用程式的資料檔案。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檔案瀏覽：瀏覽應用程式的資料檔案。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "檔案瀏覽：瀏覽應用程式的資料檔案。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルブラウザ：アプリのデータファイルを閲覧します。"
           }
         }
       }
     },
-    "File List" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "File List"
+    "File List": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File List"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "文件列表"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件列表"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "檔案清單"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檔案清單"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "檔案清單"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檔案清單"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "檔案清單"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檔案清單"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルリスト"
+          }
         }
       }
     },
-    "File operation failed: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "File operation failed: %@"
+    "File operation failed: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File operation failed: %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "文件操作失败: %@"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件操作失败: %@"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "文件操作失敗: %@"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件操作失敗: %@"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "文件操作失敗: %@"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件操作失敗: %@"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "檔案操作失敗: %@"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檔案操作失敗: %@"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイル操作が失敗しました：%@"
+          }
         }
       }
     },
-    "Give Up" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Give Up"
+    "Give Up": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give Up"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放弃"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "放弃"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放棄"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "放棄"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放棄"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "放棄"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放棄"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "放棄"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中断"
           }
         }
       }
     },
-    "iCloud Drive" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud Drive"
+    "iCloud Drive": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud Drive"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud Drive"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud Drive"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud Drive"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive"
           }
         }
       }
     },
-    "iCloud Drive is unavailable" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud Drive is unavailable"
+    "iCloud Drive is unavailable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive is unavailable"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud Drive 不可用"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive 不可用"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud Drive 不可用"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive 不可用"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud Drive 不可用"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive 不可用"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud Drive 不可用"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive 不可用"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive が利用できません"
+          }
         }
       }
     },
-    "Important:" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Important:"
+    "Important:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Important:"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重要提示："
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重要提示："
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重要提示："
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重要提示："
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重要提示："
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重要提示："
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重要提示："
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重要提示："
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重要："
           }
         }
       }
     },
-    "Keep the original location unchanged" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep the original location unchanged"
+    "Keep the original location unchanged": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the original location unchanged"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持原位置不变"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保持原位置不变"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持原位置不變"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保持原位置不變"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持原位置不變"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保持原位置不變"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持原位置不變"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保持原位置不變"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元の場所を変更せずに保持"
           }
         }
       }
     },
-    "Local" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Local"
+    "Local": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本地"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本地"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本地"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本地"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカル"
+          }
         }
       }
     },
-    "Local File" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Local File"
+    "Local File": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local File"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地文件"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本地文件"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地文件"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本地文件"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地文件"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本地文件"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地檔案"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本地檔案"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカルファイル"
           }
         }
       }
     },
-    "Local Folder" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Local Folder"
+    "Local Folder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local Folder"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地目录"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本地目录"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地目錄"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本地目錄"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地目錄"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本地目錄"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地目錄"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本地目錄"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカルフォルダ"
           }
         }
       }
     },
-    "Local storage is unavailable" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Local storage is unavailable"
+    "Local storage is unavailable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local storage is unavailable"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本地存储不可用"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地存储不可用"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本地存儲不可用"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地存儲不可用"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本地存儲不可用"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地存儲不可用"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本地儲存不可用"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地儲存不可用"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカルストレージが利用できません"
+          }
         }
       }
     },
-    "Manage app data storage location, migration, and file browsing" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Manage app data storage location, migration, and file browsing"
+    "Manage app data storage location, migration, and file browsing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage app data storage location, migration, and file browsing"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "管理应用数据存储位置、迁移与文件浏览。"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "管理应用数据存储位置、迁移与文件浏览。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "管理應用程式資料儲存位置、遷移與檔案瀏覽。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "管理應用程式資料儲存位置、遷移與檔案瀏覽。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "管理應用程式資料儲存位置、遷移與檔案瀏覽。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "管理應用程式資料儲存位置、遷移與檔案瀏覽。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "管理應用程式資料儲存位置、遷移與檔案瀏覽。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "管理應用程式資料儲存位置、遷移與檔案瀏覽。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリのデータ保存場所、移行、ファイル閲覧を管理"
           }
         }
       }
     },
-    "Media Storage Location" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Media Storage Location"
+    "Media Storage Location": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Media Storage Location"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "媒体存储位置"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "媒体存储位置"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "媒體存儲位置"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "媒體存儲位置"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "媒體存儲位置"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "媒體存儲位置"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "媒體儲存位置"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "媒體儲存位置"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メディアストレージの場所"
           }
         }
       }
     },
-    "Migrate" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Migrate"
+    "Migrate": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Migrate"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "迁移"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "迁移"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移行"
           }
         }
       }
     },
-    "Migrate Data" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Migrate Data"
+    "Migrate Data": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Migrate Data"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "迁移数据"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "迁移数据"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移資料"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移資料"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移資料"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移資料"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移資料"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移資料"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "データを移行"
+          }
         }
       }
     },
-    "Migrate: moves data between storage locations." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Migrate: moves data between storage locations."
+    "Migrate: moves data between storage locations.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Migrate: moves data between storage locations."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "迁移：在存储位置之间迁移数据。"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "迁移：在存储位置之间迁移数据。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移：在儲存位置之間搬移資料。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移：在儲存位置之間搬移資料。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移：在儲存位置之間搬移資料。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移：在儲存位置之間搬移資料。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移：在儲存位置之間搬移資料。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移：在儲存位置之間搬移資料。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移行：ストレージ間をデータを移動します。"
           }
         }
       }
     },
-    "Migrating..." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Migrating..."
+    "Migrating...": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Migrating..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "迁移中..."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "迁移中..."
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移中..."
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移中..."
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移中..."
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移中..."
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移中..."
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移中..."
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移行中…"
           }
         }
       }
     },
-    "Migration Cancelled" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Migration Cancelled"
+    "Migration Cancelled": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Migration Cancelled"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "迁移已取消"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "迁移已取消"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移已取消"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移已取消"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移已取消"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移已取消"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移已取消"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移已取消"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移行がキャンセルされました"
+          }
         }
       }
     },
-    "Migration completed" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Migration completed"
+    "Migration completed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Migration completed"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "迁移已完成"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "迁移已完成"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移已完成"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移已完成"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移已完成"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移已完成"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移已完成"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移已完成"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移行が完了しました"
+          }
         }
       }
     },
-    "Migration failed: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Migration failed: %@"
+    "Migration failed: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Migration failed: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "迁移出现问题: %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "迁移出现问题: %@"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移出現問題: %@"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移出現問題: %@"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移出現問題: %@"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移出現問題: %@"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移出現問題: %@"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移出現問題: %@"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移行に失敗しました：%@"
           }
         }
       }
     },
-    "Migration Status" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Migration Status"
+    "Migration Status": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Migration Status"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "迁移状态"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "迁移状态"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移狀態"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移狀態"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移狀態"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移狀態"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移狀態"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移狀態"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移行ステータス"
           }
         }
       }
     },
-    "Migration was cancelled. Some files may have already been migrated." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Migration was cancelled. Some files may have already been migrated."
+    "Migration was cancelled. Some files may have already been migrated.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Migration was cancelled. Some files may have already been migrated."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "迁移已取消，部分文件可能已经迁移"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "迁移已取消，部分文件可能已经迁移"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移已取消，部分文件可能已經遷移"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移已取消，部分文件可能已經遷移"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移已取消，部分文件可能已經遷移"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移已取消，部分文件可能已經遷移"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "遷移已取消，部分檔案可能已經遷移"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移已取消，部分檔案可能已經遷移"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移行がキャンセルされました。一部のファイルはすでに移行されている可能性があります。"
+          }
         }
       }
     },
-    "Missing" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Missing"
+    "Missing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不存在"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不存在"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不存在"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不存在"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不存在"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不存在"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不存在"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不存在"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不足"
           }
         }
       }
     },
-    "Move existing data to the new location" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Move existing data to the new location"
+    "Move existing data to the new location": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move existing data to the new location"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将现有数据迁移到新位置"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "将现有数据迁移到新位置"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將現有數據遷移到新位置"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "將現有數據遷移到新位置"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將現有數據遷移到新位置"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "將現有數據遷移到新位置"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將現有資料遷移到新位置"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "將現有資料遷移到新位置"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "既存のデータを新しい場所に移動"
           }
         }
       }
     },
-    "Moves data between storage locations." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Moves data between storage locations."
+    "Moves data between storage locations.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moves data between storage locations."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在存储位置之间迁移数据。"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在存储位置之间迁移数据。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在儲存位置之間搬移資料。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在儲存位置之間搬移資料。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在儲存位置之間搬移資料。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在儲存位置之間搬移資料。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在儲存位置之間搬移資料。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在儲存位置之間搬移資料。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ストレージ間をデータを移動します。"
           }
         }
       }
     },
-    "Name" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Name"
+    "Name": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "名称"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名称"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "名稱"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名稱"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "名稱"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名稱"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "名稱"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名稱"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前"
+          }
         }
       }
     },
-    "No storage location set" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No storage location set"
+    "No storage location set": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No storage location set"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未设置存储位置"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "尚未设置存储位置"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未设置存储位置"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "尚未设置存储位置"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未设置存储位置"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "尚未设置存储位置"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未设置存储位置"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "尚未设置存储位置"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ストレージの場所が設定されていません"
           }
         }
       }
     },
-    "Not Downloaded" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not Downloaded"
+    "Not Downloaded": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not Downloaded"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未下载"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未下载"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未下載"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未下載"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未下載"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未下載"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未下載"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未下載"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未ダウンロード"
           }
         }
       }
     },
-    "Not Set" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not Set"
+    "Not Set": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not Set"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未设置"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未设置"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未設置"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未設置"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未設置"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未設置"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未設定"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未設定"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未設定"
+          }
         }
       }
     },
-    "Notes" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notes"
+    "Notes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "说明"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "说明"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "說明"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "說明"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "說明"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "說明"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "說明"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "說明"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモ"
+          }
         }
       }
     },
-    "Open Current Repository" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Current Repository"
+    "Open Current Repository": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Current Repository"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开当前的仓库"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "打开当前的仓库"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開目前的倉庫"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "打開目前的倉庫"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開目前的倉庫"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "打開目前的倉庫"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開目前的倉庫"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "打開目前的倉庫"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在のリポジトリを開く"
           }
         }
       }
     },
-    "Overview" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Overview"
+    "Overview": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overview"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概述"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "概述"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概述"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "概述"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概述"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "概述"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概述"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "概述"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概要"
           }
         }
       }
     },
-    "Performs data migration when needed." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Performs data migration when needed."
+    "Performs data migration when needed.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Performs data migration when needed."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "需要时执行数据迁移。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要时执行数据迁移。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "需要時執行資料遷移。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要時執行資料遷移。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "需要時執行資料遷移。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要時執行資料遷移。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "需要時執行資料遷移。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要時執行資料遷移。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "必要に応じてデータ移行を実行します。"
+          }
         }
       }
     },
-    "Plugin" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plugin"
+    "Plugin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plugin"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "插件"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "插件"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛程式"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "外掛程式"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛程式"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "外掛程式"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛程式"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "外掛程式"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プラグイン"
           }
         }
       }
     },
-    "Retry" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Retry"
+    "Retry": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重试"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重试"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重試"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重試"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重試"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重試"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重試"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重試"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再試行"
           }
         }
       }
     },
-    "Retry Migration" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Retry Migration"
+    "Retry Migration": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry Migration"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重试迁移"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重试迁移"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重試遷移"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重試遷移"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重試遷移"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重試遷移"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重試遷移"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重試遷移"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移行を再試行"
           }
         }
       }
     },
-    "Size" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Size"
+    "Size": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "大小"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大小"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "大小"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大小"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "大小"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大小"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "大小"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大小"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サイズ"
+          }
         }
       }
     },
-    "Source folder not found" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Source folder not found"
+    "Source folder not found": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source folder not found"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法找到源文件夹"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无法找到源文件夹"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法找到源文件夾"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無法找到源文件夾"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法找到源文件夾"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無法找到源文件夾"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法找到原始檔夾"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無法找到原始檔夾"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元のフォルダが見つかりません"
           }
         }
       }
     },
-    "Source Library" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Source Library"
+    "Source Library": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source Library"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "源媒体库"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "源媒体库"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "源媒體庫"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "源媒體庫"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "源媒體庫"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "源媒體庫"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "源媒體庫"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "源媒體庫"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元のライブラリ"
           }
         }
       }
     },
-    "Status" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Status"
+    "Status": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "状态"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "状态"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "狀態"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "狀態"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "狀態"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "狀態"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "狀態"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "狀態"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステータス"
+          }
         }
       }
     },
-    "Storage Location" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Storage Location"
+    "Storage Location": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storage Location"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "存储位置"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存储位置"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "儲存位置"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存位置"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "儲存位置"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存位置"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "儲存位置"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存位置"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ストレージの場所"
+          }
         }
       }
     },
-    "Storage Location: configures the data storage directory." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Storage Location: configures the data storage directory."
+    "Storage Location: configures the data storage directory.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storage Location: configures the data storage directory."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存储位置：配置数据存储目录。"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "存储位置：配置数据存储目录。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存位置：設定資料儲存目錄。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "儲存位置：設定資料儲存目錄。"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存位置：設定資料儲存目錄。"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "儲存位置：設定資料儲存目錄。"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存位置：設定資料儲存目錄。"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "儲存位置：設定資料儲存目錄。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ストレージの場所：データ保存ディレクトリを構成します。"
           }
         }
       }
     },
-    "Storage Management" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Storage Management"
+    "Storage Management": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storage Management"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存储管理"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "存储管理"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存管理"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "儲存管理"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存管理"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "儲存管理"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存管理"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "儲存管理"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ストレージ管理"
           }
         }
       }
     },
-    "Storage Settings" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Storage Settings"
+    "Storage Settings": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storage Settings"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "存储设置"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存储设置"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "存儲設置"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存儲設置"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "存儲設置"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存儲設置"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "儲存設定"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存設定"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ストレージ設定"
+          }
         }
       }
     },
-    "Store media files in iCloud Drive" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Store media files in iCloud Drive"
+    "Store media files in iCloud Drive": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Store media files in iCloud Drive"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将媒体文件存储在 iCloud Drive"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "将媒体文件存储在 iCloud Drive"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將媒體文件存儲在 iCloud Drive"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "將媒體文件存儲在 iCloud Drive"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將媒體文件存儲在 iCloud Drive"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "將媒體文件存儲在 iCloud Drive"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將媒體檔案儲存在 iCloud Drive"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "將媒體檔案儲存在 iCloud Drive"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive にメディアファイルを保存"
           }
         }
       }
     },
-    "Store within app, data will be lost if app is deleted" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Store within app, data will be lost if app is deleted"
+    "Store within app, data will be lost if app is deleted": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Store within app, data will be lost if app is deleted"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存储在应用内，删除应用会丢失数据"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "存储在应用内，删除应用会丢失数据"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存儲在應用內，刪除應用會丟失數據"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "存儲在應用內，刪除應用會丟失數據"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存儲在應用內，刪除應用會丟失數據"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "存儲在應用內，刪除應用會丟失數據"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存在應用內，刪除應用會丟失資料"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "儲存在應用內，刪除應用會丟失資料"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリ内に保存、アプリが削除されるとデータは失われます"
           }
         }
       }
     },
-    "Switched to new location" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Switched to new location"
+    "Switched to new location": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switched to new location"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已切换到新位置"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已切换到新位置"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已切換到新位置"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已切換到新位置"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已切換到新位置"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已切換到新位置"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已切換到新位置"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已切換到新位置"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しい場所に切り替えました"
           }
         }
       }
     },
-    "Target folder cannot be inside the source folder" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Target folder cannot be inside the source folder"
+    "Target folder cannot be inside the source folder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target folder cannot be inside the source folder"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目标文件夹不能位于源文件夹内"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标文件夹不能位于源文件夹内"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目標文件夾不能位於源文件夾內"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目標文件夾不能位於源文件夾內"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目標文件夾不能位於源文件夾內"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目標文件夾不能位於源文件夾內"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目標資料夾不能位於原始檔夾內"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目標資料夾不能位於原始檔夾內"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対象フォルダを元のフォルダ内にすることはできません"
+          }
         }
       }
     },
-    "Target folder not found" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Target folder not found"
+    "Target folder not found": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target folder not found"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法找到目标文件夹"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无法找到目标文件夹"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法找到目標文件夾"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無法找到目標文件夾"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法找到目標文件夾"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無法找到目標文件夾"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法找到目標資料夾"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無法找到目標資料夾"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対象フォルダが見つかりません"
           }
         }
       }
     },
-    "Target Library" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Target Library"
+    "Target Library": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target Library"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标媒体库"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目标媒体库"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目標媒體庫"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目標媒體庫"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目標媒體庫"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目標媒體庫"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目標媒體庫"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目標媒體庫"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対象ライブラリ"
           }
         }
       }
     },
-    "Type" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Type"
+    "Type": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "类型"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "类型"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "類型"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "類型"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "類型"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイプ"
+          }
         }
       }
     },
-    "Unable to read file list" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unable to read file list"
+    "Unable to read file list": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to read file list"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取文件列表"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无法读取文件列表"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法讀取文件列表"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無法讀取文件列表"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法讀取文件列表"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無法讀取文件列表"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法讀取檔案列表"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無法讀取檔案列表"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルリストを読み取れません"
           }
         }
       }
     },
-    "Unavailable" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unavailable"
+    "Unavailable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unavailable"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不可用"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不可用"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不可用"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不可用"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不可用"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不可用"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不可用"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不可用"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "利用できません"
           }
         }
       }
     },
-    "Use Directly" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use Directly"
+    "Use Directly": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Directly"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "直接使用"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接使用"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "直接使用"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接使用"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "直接使用"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接使用"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "直接使用"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接使用"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接使用"
+          }
         }
       }
     },
-    "Use the new location directly and keep existing data unchanged" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use the new location directly and keep existing data unchanged"
+    "Use the new location directly and keep existing data unchanged": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the new location directly and keep existing data unchanged"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接使用新位置，原有数据保持不变"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "直接使用新位置，原有数据保持不变"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接使用新位置，原有數據保持不變"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "直接使用新位置，原有數據保持不變"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接使用新位置，原有數據保持不變"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "直接使用新位置，原有數據保持不變"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接使用新位置，原有資料保持不變"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "直接使用新位置，原有資料保持不變"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しい場所を直接使用し、既存のデータを変更せずに保持"
           }
         }
       }
     },
-    "Version" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Version"
+    "Version": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "版本"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "版本"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "版本"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "版本"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }
