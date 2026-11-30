@@ -10,10 +10,10 @@ README 顶部的横幅同样用 HTML/CSS 复刻界面，再由无头 Chrome 截�
 
 | 文件 | 用于 |
 | --- | --- |
-| `docs/readme-preview-en.png` | [README.md](../README.md) |
-| `docs/readme-preview-zh.png` | [README-zh.md](../README-zh.md) |
+| `docs/readme-preview-en.webp` | [README.md](../README.md) |
+| `docs/readme-preview-zh.webp` | [README-zh.md](../README-zh.md) |
 
-页面按 1400 × 700 的 CSS 画布排版，渲染时以 2 倍缩放输出 2800 × 1400。
+页面按 1400 × 700 的 CSS 画布排版，渲染时以 2 倍缩放截图为 2800 × 1400 的 PNG，再转码为 WebP（`cwebp -q 90`，缺失时回退 `sips`）。
 
 ```sh
 cd marketing/ReadmeImages
