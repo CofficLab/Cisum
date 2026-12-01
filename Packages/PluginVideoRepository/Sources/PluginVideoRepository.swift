@@ -10,13 +10,16 @@ import Foundation
 /// 该插件是视频仓库的唯一组装入口：它注册 `VideoRepositoryProviding`，
 /// 负责在共享存储根目录下建立视频子仓库、扫描目录，以及标签 / 评分 /
 /// 播放进度等用户元数据。UI 插件只消费 Provider，不自行碰文件系统。
+///
+/// 场景切换时通过 `VideoRepositorySceneObserver` 增减文档条目：
+/// 仅在视频场景时展示 AboutView，其余场景撤回。
 @MainActor
 public final class PluginVideoRepository: AsyncSuperPlugin {
     public let id = "com.coffic.cisum.plugin.video-repository"
 
     public static let shared = PluginVideoRepository()
     public let order = 10
-    public let iconName = "externaldrive.badge.timachine"
+    public let iconName = "externaldrive.badge.timemachine"
     public let metadata = PluginMetadata(
         id: "com.coffic.cisum.plugin.video-repository",
         name: "Video Repository",
@@ -30,18 +33,18 @@ public final class PluginVideoRepository: AsyncSuperPlugin {
 
     nonisolated(unsafe) private weak var kernel: KernelCoreContainer?
     nonisolated(unsafe) private var provider: VideoRepositoryProvider?
+    nonisolated(unsafe) private var sceneObserver: VideoRepositorySceneObserver?
 
     @MainActor
     public func onRegister(kernel: KernelCoreContainer) throws {
-        if let docs = kernel.resolveProvider((any DocsViewProviding).self) {
-            docs.addAbout(DocsEntry(id: self.id, name: metadata.name) { VideoRepositoryAboutView() })
-        }
+        // 文档条目由场景观察者按场景动态增减，此处不再直接注册
     }
 
     @MainActor
     public func onBootAsync(kernel: KernelCoreContainer) async throws {
         self.kernel = kernel
         try installProvider(kernel: kernel)
+        installSceneObserver(kernel: kernel)
     }
 
     @MainActor
@@ -55,19 +58,40 @@ public final class PluginVideoRepository: AsyncSuperPlugin {
     public func onEnable(kernel: KernelCoreContainer) async throws {
         self.kernel = kernel
         try installProvider(kernel: kernel)
+        installSceneObserver(kernel: kernel)
         provider?.reloadRepository()
     }
 
     @MainActor
     public func onDisable(kernel: KernelCoreContainer) async throws {
         removeProvider(from: kernel)
+        removeSceneObserver()
     }
 
     @MainActor
     public func onShutdownAsync(kernel: KernelCoreContainer) async throws {
         removeProvider(from: kernel)
+        removeSceneObserver()
         self.kernel = nil
     }
+
+    // MARK: - Scene Observer
+
+    @MainActor
+    private func installSceneObserver(kernel: KernelCoreContainer) {
+        guard sceneObserver == nil else { return }
+        sceneObserver = VideoRepositorySceneObserver(kernel: kernel, pluginID: id)
+    }
+
+    @MainActor
+    private func removeSceneObserver() {
+        sceneObserver?.cancel()
+        sceneObserver = nil
+        // 撤下文档条目
+        kernel?.resolveProvider((any DocsViewProviding).self)?.removeEntries(id: id)
+    }
+
+    // MARK: - UI Test Seed
 
     @MainActor
     private func seedUITestVideoIfRequested() async {
@@ -84,6 +108,8 @@ public final class PluginVideoRepository: AsyncSuperPlugin {
         }
         #endif
     }
+
+    // MARK: - Provider
 
     @MainActor
     private func installProvider(kernel: KernelCoreContainer) throws {
