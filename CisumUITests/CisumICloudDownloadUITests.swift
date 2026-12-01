@@ -158,6 +158,23 @@ final class CisumICloudDownloadOfflineUITests: CisumICloudTestBase {
             "离线失败后内核出现启动错误"
         )
     }
+
+    /// 失败就地显示在 Hero 区，并给出重试入口。
+    ///
+    /// 回归：iCloud 下载失败曾弹出全窗口模态提示，遮罩挡住整个播放器
+    /// 并吞掉点击，用户感受到的是「整个 App 卡死」。
+    func testOfflineFailureShowsInlineHeroError() throws {
+        guard waitForSeededTrackReady() else { return }
+
+        XCTAssertTrue(
+            element(identifier: "cisum.player.hero.error").waitForExistence(timeout: 10),
+            "离线失败后 Hero 区没有出现错误提示"
+        )
+        XCTAssertTrue(
+            element(identifier: "cisum.player.hero.retry").exists,
+            "Hero 区错误提示缺少重试入口"
+        )
+    }
 }
 
 // MARK: - success 模式（快速完成下载）

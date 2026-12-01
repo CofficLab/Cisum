@@ -168,6 +168,27 @@ public final class PlaybackProvider: PlaybackProviding, PlaybackMediaProviding, 
         playback.localization.downloading
     }
 
+    /// 失败态的用户可读文案：复用引擎的本地化资源，避免在插件里重复维护。
+    public func localizedFailureText(for failure: PlaybackFailure) -> String {
+        let localization = playback.localization
+        switch failure {
+        case .noAsset:
+            return localization.noMediaSelected
+        case .invalidAsset:
+            return localization.invalidOrCorrupted
+        case .networkError(let message):
+            return "\(localization.networkError): \(message)"
+        case .playbackError(let message):
+            return "\(localization.playbackError): \(message)"
+        case .unsupportedFormat(let ext):
+            return "\(localization.unsupportedFormat): \(ext)"
+        case .invalidURL(let url):
+            return "\(localization.invalidURL): \(url)"
+        case .iCloudDownloadFailed:
+            return localization.iCloudDownloadFailedReason
+        }
+    }
+
     // MARK: - Engine event bridge
 
     private func installEngineObservers() {

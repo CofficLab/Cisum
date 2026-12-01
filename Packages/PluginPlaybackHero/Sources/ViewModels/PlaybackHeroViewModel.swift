@@ -50,11 +50,15 @@ final class PlaybackHeroViewModel: ObservableObject, SuperLog {
     /// 媒体渲染能力（Capabilities 目录收窄），`weak` 持有。
     private weak var media: (any HeroMediaCapability)?
 
+    /// 播放能力（重试入口），`weak` 持有。
+    private weak var playback: (any HeroPlaybackCapability)?
+
     init(
         playback: (any HeroPlaybackCapability)?,
         media: (any HeroMediaCapability)? = nil,
         isMusicSceneActive: Bool = true
     ) {
+        self.playback = playback
         self.media = media
         self.currentURL = playback?.currentURL
         self.state = playback?.state ?? .idle
@@ -96,5 +100,30 @@ final class PlaybackHeroViewModel: ObservableObject, SuperLog {
     /// 避免同一屏出现两个百分比。
     func localizedDownloadingLabel() -> String {
         media?.localizedDownloadingLabel() ?? HeroFallbackText.downloading
+    }
+
+    /// 当前播放失败（若有）。
+    ///
+    /// 失败不再以模态弹窗呈现：模态遮罩会挡住整个播放器并吞掉点击，
+    /// 用户体验上等同「App 卡死」。封面区改为就地展示失败条与重试入口。
+    var failure: PlaybackFailure? {
+        guard case let .failed(failure) = state else { return nil }
+        return failure
+    }
+
+    /// 失败条文案；非失败态为 `nil`。
+    var failureText: String? {
+        guard let failure else { return nil }
+        return media?.localizedFailureText(for: failure) ?? String(describing: failure)
+    }
+
+    /// 重试入口的文案。
+    var retryLabel: String {
+        HeroFallbackText.retry
+    }
+
+    /// 重试当前失败的曲目。
+    func retry() async {
+        await playback?.retryCurrentPlayback()
     }
 }

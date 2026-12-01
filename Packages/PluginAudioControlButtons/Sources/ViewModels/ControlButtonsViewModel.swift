@@ -101,10 +101,19 @@ final class ControlButtonsViewModel: ObservableObject, SuperLog {
             return
         }
 
+        // 本按钮组所属场景（音乐）的失败由封面区的错误条就地展示，
+        // 提供原因与重试入口。这里绝不能再弹模态：Toast 的模态遮罩会
+        // 挡住整个播放器并吞掉点击，用户感受到的就是「App 卡死」。
+        if isTargetSceneActive {
+            lastPresentedFailure = nil
+            Self.log.error("\(Self.t)❌ Playback failed (shown in Hero): \(Self.failureDescription(failure))")
+            return
+        }
+
         // 有声书的 iCloud 载入失败由载入横幅负责取消/重试；这里再弹模态
         // 提示只会遮住横幅自己的恢复入口。其它场景外的失败仍然提示，
         // 避免有声书里的非 iCloud 失败变成静默失败。
-        if !isTargetSceneActive, case .iCloudDownloadFailed = failure {
+        if case .iCloudDownloadFailed = failure {
             lastPresentedFailure = nil
             return
         }
