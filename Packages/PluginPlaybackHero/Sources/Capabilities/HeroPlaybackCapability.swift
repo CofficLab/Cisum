@@ -34,6 +34,12 @@ protocol HeroPlaybackCapability: AnyObject {
     func addObserver(
         _ callback: @escaping (HeroPlaybackEvent) -> Void
     ) -> any HeroPlaybackObserverHandle
+
+    /// 重试当前失败的曲目；非失败态或已无当前曲目时静默返回。
+    ///
+    /// iCloud 载入失败走引擎的原请求重放（保留起始位置与自动播放语义），
+    /// 其余失败按当前资源重新发起播放。
+    func retryCurrentPlayback() async
 }
 
 /// 将内核 `PlaybackProviding` 收窄为封面区的播放能力。
@@ -63,6 +69,19 @@ final class HeroPlaybackCapabilityAdapter: HeroPlaybackCapability {
             }
         }
         return HeroPlaybackObserverHandleBox(cancelAction: handle.cancel)
+    }
+
+    func retryCurrentPlayback() async {
+        guard let playback else { return }
+        switch playback.state {
+        case .failed(.iCloudDownloadFailed):
+            await playback.retryLastFailedLoad()
+        case .failed:
+            guard let url = playback.currentURL else { return }
+            await playback.play(url)
+        default:
+            return
+        }
     }
 }
 

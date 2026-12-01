@@ -21,8 +21,13 @@ private final class PlaybackStub: PlaybackProviding {
     var isPlaying: Bool { state.isPlaying }
     var hasAsset: Bool { currentURL != nil }
     private let observers = PlaybackObserverStore<PlaybackProvidingEvent>()
+    private(set) var playedURLs: [URL] = []
+    private(set) var retriedLoadCount = 0
 
-    func play(_ url: URL) async { currentURL = url }
+    func play(_ url: URL) async {
+        playedURLs.append(url)
+        currentURL = url
+    }
     func pause() {}
     func toggle() {}
     func seek(toProgress progress: Double) {}
@@ -32,6 +37,10 @@ private final class PlaybackStub: PlaybackProviding {
     func setPlayMode(_ mode: PlaybackMode) { playMode = mode }
     func toggleCurrentLike() {}
     func togglePlayMode() {}
+
+    func retryLastFailedLoad() async {
+        retriedLoadCount += 1
+    }
 
     func addObserver(
         _ callback: @escaping (PlaybackProvidingEvent) -> Void
@@ -60,6 +69,10 @@ private final class MediaStub: PlaybackMediaProviding {
     /// 引擎侧的下载标签是纯文案（不含百分比），此处与真实实现保持一致。
     func localizedDownloadingLabel() -> String {
         "downloading"
+    }
+
+    func localizedFailureText(for failure: PlaybackFailure) -> String {
+        "failure:\(String(describing: failure))"
     }
 }
 
@@ -586,5 +599,80 @@ struct PlaybackHeroTests {
         #expect(!viewModel.showsIdlePlaceholder, "非音乐场景不得呈现占位")
 
         observer.cancel()
+    }
+
+    /// 失败态在 Hero 内就地暴露文案；恢复后立即消失。
+    @Test
+    func failedStateExposesInlineFailureText() {
+        let playback = PlaybackStub()
+        playback.state = .failed(.iCloudDownloadFailed("timed out"))
+        let media = MediaStub()
+        let playbackCapability = HeroPlaybackCapabilityAdapter(playback: playback)
+        let mediaCapability = HeroMediaCapabilityAdapter(media: media)
+        let viewModel = PlaybackHeroViewModel(playback: playbackCapability, media: mediaCapability)
+
+        #expect(viewModel.failure == .iCloudDownloadFailed("timed out"))
+        #expect(viewModel.failureText == "failure:iCloudDownloadFailed(\"timed out\")")
+        #expect(viewModel.retryLabel == "Retry")
+
+        viewModel.applyStateChanged(.playing)
+        #expect(viewModel.failure == nil)
+        #expect(viewModel.failureText == nil)
+    }
+
+    /// 引擎缺席时仍给出可读兜底，失败区不会变成空白。
+    @Test
+    func failedStateFallsBackWithoutMediaProvider() {
+        let playback = PlaybackStub()
+        playback.state = .failed(.noAsset)
+        let playbackCapability = HeroPlaybackCapabilityAdapter(playback: playback)
+        let viewModel = PlaybackHeroViewModel(playback: playbackCapability)
+
+        #expect(viewModel.failureText == String(describing: PlaybackFailure.noAsset))
+        #expect(!viewModel.retryLabel.isEmpty)
+    }
+
+    /// iCloud 失败的重试走引擎的原请求重放，保留起始位置与自动播放语义。
+    @Test
+    func retryReplaysICloudFailureThroughEngineRetry() async {
+        let playback = PlaybackStub()
+        playback.state = .failed(.iCloudDownloadFailed("timed out"))
+        let playbackCapability = HeroPlaybackCapabilityAdapter(playback: playback)
+        let viewModel = PlaybackHeroViewModel(playback: playbackCapability)
+
+        await viewModel.retry()
+
+        #expect(playback.retriedLoadCount == 1)
+        #expect(playback.playedURLs.isEmpty)
+    }
+
+    /// 非 iCloud 失败按当前资源重新发起播放。
+    @Test
+    func retryReplaysCurrentAssetForOtherFailures() async {
+        let playback = PlaybackStub()
+        let url = URL(fileURLWithPath: "/library/broken.mp3")
+        playback.currentURL = url
+        playback.state = .failed(.invalidAsset)
+        let playbackCapability = HeroPlaybackCapabilityAdapter(playback: playback)
+        let viewModel = PlaybackHeroViewModel(playback: playbackCapability)
+
+        await viewModel.retry()
+
+        #expect(playback.retriedLoadCount == 0)
+        #expect(playback.playedURLs == [url])
+    }
+
+    /// 非失败态的重试是安静的空操作。
+    @Test
+    func retryIsNoOpOutsideFailedState() async {
+        let playback = PlaybackStub()
+        playback.state = .paused
+        let playbackCapability = HeroPlaybackCapabilityAdapter(playback: playback)
+        let viewModel = PlaybackHeroViewModel(playback: playbackCapability)
+
+        await viewModel.retry()
+
+        #expect(playback.retriedLoadCount == 0)
+        #expect(playback.playedURLs.isEmpty)
     }
 }

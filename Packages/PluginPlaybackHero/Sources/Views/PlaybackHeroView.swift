@@ -10,6 +10,7 @@ struct PlaybackHeroView: View {
     @LumiTheme private var appTheme
 
     private let titleViewHeight: CGFloat = 60
+    private let failureRowHeight: CGFloat = 30
     private let isDemoMode: Bool
 
     init(viewModel: PlaybackHeroViewModel, isDemoMode: Bool) {
@@ -57,6 +58,14 @@ struct PlaybackHeroView: View {
                     // 标题下方**不再**渲染下载状态行：载入态由控制区插槽
                     // 内的载入横幅统一呈现（名称、百分比、取消/重试）。
                     // 封面区保持正常封面，不再用大圆环重复同一进度。
+
+                    // 失败就地呈现：不弹模态（模态遮罩会挡住整个播放器，
+                    // 体验上等同 App 卡死），在这里给出原因与重试入口。
+                    if let failureText = viewModel.failureText {
+                        failureCaption(failureText)
+                            .frame(width: max(0, geometry.size.width - 32))
+                            .frame(height: failureRowHeight)
+                    }
                 } else if viewModel.showsIdlePlaceholder {
                     // 占位态的提示文案：占据真实播放器里「曲目标题」的位置，
                     // 让这一屏看起来仍像一个播放器，而不是一块说明卡片。
@@ -91,7 +100,39 @@ struct PlaybackHeroView: View {
     }
 
     private func albumHeight(in geometry: GeometryProxy) -> CGFloat {
-        max(0, geometry.size.height - titleViewHeight)
+        let showsFailureRow = viewModel.isHeroVisible && viewModel.failureText != nil
+        let reserved = titleViewHeight + (showsFailureRow ? failureRowHeight : 0)
+        return max(0, geometry.size.height - reserved)
+    }
+
+    /// 失败条：原因 + 重试，窄到单行，绝不遮挡封面与控件。
+    private func failureCaption(_ message: String) -> some View {
+        HStack(spacing: 8) {
+            ErrorIconView(size: 12, weight: .semibold)
+
+            Text(message)
+                .font(.system(size: 12, weight: .medium))
+                .foregroundStyle(appTheme.error)
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .accessibilityIdentifier("cisum.player.hero.error")
+
+            Button {
+                Task { await viewModel.retry() }
+            } label: {
+                HStack(spacing: 4) {
+                    Image(systemName: "arrow.clockwise")
+                    Text(viewModel.retryLabel)
+                }
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(appTheme.error)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 3)
+                .background(appTheme.error.opacity(0.12), in: Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("cisum.player.hero.retry")
+        }
     }
 
     private var demoAlbumView: some View {

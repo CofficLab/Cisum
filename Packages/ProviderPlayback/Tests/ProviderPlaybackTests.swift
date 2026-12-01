@@ -289,6 +289,16 @@ struct ProviderPlaybackTests {
         provider.downloadingText = "正在下载"
         #expect(provider.localizedDownloadingLabel() == "正在下载")
     }
+
+    /// 引擎未覆写失败文案时，默认实现给出失败描述，失败区不会变成空白。
+    @Test
+    func defaultFailureTextFallsBackToFailureDescription() {
+        let provider = StubMediaProvider()
+
+        #expect(
+            provider.localizedFailureText(for: .noAsset) == String(describing: PlaybackFailure.noAsset)
+        )
+    }
 }
 
 /// 下载态文案的替身：模拟引擎的「文案 + 百分比」格式。

@@ -133,9 +133,21 @@ public protocol PlaybackMediaProviding: AnyObject {
     /// （如「正在下载 14%」），而 Hero 圆环已在中心单独显示百分比，
     /// 底部小字若再带百分比就会出现同一屏两个百分比。
     func localizedDownloadingLabel() -> String
+
+    /// 失败态的用户可读文案。
+    ///
+    /// 与 `localizedStateText(for:)` 分开：状态文案只表达「失败」，
+    /// 而就地展示的失败区需要说明是哪一类失败（如 iCloud 下载超时）。
+    /// 本地化资源由引擎侧持有，插件只负责展示。
+    func localizedFailureText(for failure: PlaybackFailure) -> String
 }
 
 public extension PlaybackMediaProviding {
+    /// 引擎侧未提供失败文案时的兜底：给出失败描述本身。
+    func localizedFailureText(for failure: PlaybackFailure) -> String {
+        String(describing: failure)
+    }
+
     /// 下载态的纯文案标签（不含百分比）。
     ///
     /// 默认实现从该 provider 自己的下载态状态文案中剥离尾部百分比

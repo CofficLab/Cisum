@@ -277,8 +277,12 @@ struct ControlButtonsViewModelTests {
         #expect(!viewModel.isPlaying)
     }
 
+    /// 音乐场景的失败由封面区的错误条就地展示，绝不弹模态。
+    ///
+    /// 回归：iCloud 下载失败时曾弹出全窗口模态提示，遮罩挡住整个播放器
+    /// 并吞掉点击，用户感受到的是「整个 App 卡死」。
     @Test
-    func failureStatePresentsErrorOnce() {
+    func playbackFailureInMusicSceneIsShownInHeroNotModal() {
         let toast = ToastProbe()
         let viewModel = ControlButtonsViewModel(
             playback: nil,
@@ -286,21 +290,13 @@ struct ControlButtonsViewModelTests {
             targetScene: .music
         )
 
+        viewModel.applyStateChanged(.failed(.iCloudDownloadFailed("timed out")))
         viewModel.applyStateChanged(.failed(.invalidAsset))
-        #expect(toast.errors.count == 1)
-
-        // 相同失败不重复弹窗。
-        viewModel.applyStateChanged(.failed(.invalidAsset))
-        #expect(toast.errors.count == 1)
-
-        // 不同失败再次弹窗。
         viewModel.applyStateChanged(.failed(.noAsset))
-        #expect(toast.errors.count == 2)
 
-        // 恢复后同失败可再次弹窗。
-        viewModel.applyStateChanged(.playing)
-        viewModel.applyStateChanged(.failed(.invalidAsset))
-        #expect(toast.errors.count == 3)
+        #expect(toast.errors.isEmpty, "音乐场景的失败应交给 Hero 区展示，不得弹模态")
+        #expect(!viewModel.isPlaying)
+        #expect(!viewModel.isBusy)
     }
 
     @Test
