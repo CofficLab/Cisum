@@ -14,7 +14,7 @@ Cisum uses **SwiftUI** for all user interface components with a plugin-based vie
 
 - **SwiftUI** (Primary UI framework)
 - **MagicUI** (Custom UI components)
-- **AVKit** (Audio/video player views)
+- **AVKit** (Audio player views)
 - **StoreKit** (Store views)
 
 ---

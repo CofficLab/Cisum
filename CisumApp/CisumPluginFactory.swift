@@ -40,9 +40,6 @@ import PluginSettingsButton
 import PluginStorage
 import PluginStore
 import PluginToast
-import PluginVideoLibrary
-import PluginVideoPlayback
-import PluginVideoRepository
 import PluginWelcome
 import ProviderRootView
 
@@ -110,7 +107,7 @@ enum CisumPluginFactory {
             ),
             // 共享远程包 LumiPluginPluginManager，注入 Cisum 品牌 id。
             //
-            // 默认 `.required` 策略：书库、视频库、欢迎页、仓库引导等模块
+            // 默认 `.required` 策略：书库、欢迎页、仓库引导等模块
             // 已改为 `enabledByDefault`，设置侧边栏会出现「插件管理」入口；
             // 入口可见性由插件管理器的默认策略
             // `.onlyWhenConfigurablePluginsExist` 自动判断。
@@ -142,14 +139,6 @@ enum CisumPluginFactory {
             PlaybackProgressPlugin.shared,
             RepositoryGuidePlugin.shared,
             WelcomePlugin.shared,
-        ] as [any SuperPlugin])
-
-        // 视频库场景：仓库（数据层）→ 播放（引擎层）→ 视频库 UI。
-        // 顺序保证视频库插件 ready 时，两个 Provider 插件已经注册好能力。
-        plugins.append(contentsOf: [
-            PluginVideoRepository.shared,
-            PluginVideoPlayback.shared,
-            VideoLibraryPlugin.shared,
         ] as [any SuperPlugin])
 
         return plugins
