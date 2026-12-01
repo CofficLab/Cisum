@@ -16,7 +16,7 @@ Cisum is a plugin-based SwiftUI audio player application for macOS and iOS. The 
 - SwiftUI (UI)
 - SwiftData (Persistence)
 - Combine (Reactive Programming)
-- AVKit (Audio/Video Playback)
+- AVKit (Audio Playback)
 - StoreKit (In-App Purchases)
 
 **External Libraries**:

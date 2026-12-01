@@ -4,34 +4,46 @@
     "Audiobooks": {
       "extractionState": "stale",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كتب صوتية"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hörbücher"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Audiobooks"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "有声书"
+            "value": "Audiolibros"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "有聲書"
+            "value": "Livres audio"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "有聲書"
+            "value": "Buku audio"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "有聲書"
+            "value": "Audiolibri"
           }
         },
         "ja": {
@@ -46,28 +58,16 @@
             "value": "오디오북"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Livres audio"
+            "value": "Audioboeken"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hörbücher"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Audiolibros"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Audiolibri"
+            "value": "Audiobooki"
           }
         },
         "pt-BR": {
@@ -82,10 +82,10 @@
             "value": "Аудиокниги"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "كتب صوتية"
+            "value": "หนังสือเสียง"
           }
         },
         "tr": {
@@ -94,68 +94,80 @@
             "value": "Sesli kitaplar"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Audioboeken"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Audiobooki"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Sách nói"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "หนังสือเสียง"
+            "value": "有聲書"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buku audio"
+            "value": "有声书"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有聲書"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有聲書"
           }
         }
       }
     },
     "Basic Operations": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العمليات الأساسية"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grundlegende Operationen"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Basic Operations"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "基本操作"
+            "value": "Operaciones básicas"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "基本操作"
+            "value": "Opérations de base"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "基本操作"
+            "value": "Operasi Dasar"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "基本操作"
+            "value": "Operazioni di base"
           }
         },
         "ja": {
@@ -170,28 +182,16 @@
             "value": "기본 작업"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opérations de base"
+            "value": "Basisbewerkingen"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Grundlegende Operationen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Operaciones básicas"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Operazioni di base"
+            "value": "Podstawowe operacje"
           }
         },
         "pt-BR": {
@@ -206,10 +206,10 @@
             "value": "Основные операции"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "العمليات الأساسية"
+            "value": "การดำเนินงานขั้นพื้นฐาน"
           }
         },
         "tr": {
@@ -218,68 +218,80 @@
             "value": "Temel İşlemler"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Basisbewerkingen"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Podstawowe operacje"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Hoạt động cơ bản"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "การดำเนินงานขั้นพื้นฐาน"
+            "value": "基本操作"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operasi Dasar"
+            "value": "基本操作"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         }
       }
     },
     "Browse and play the audiobooks": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصفح وتشغيل الكتب الصوتية"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durchsuchen und spielen Sie die Hörbücher"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Browse and play the audiobooks"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "浏览并播放有声书"
+            "value": "Explorar y reproducir los audiolibros."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "瀏覽並播放有聲書"
+            "value": "Parcourez et lisez les livres audio"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "瀏覽並播放有聲書"
+            "value": "Telusuri dan putar buku audio"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "瀏覽並播放有聲書"
+            "value": "Sfoglia e riproduci gli audiolibri"
           }
         },
         "ja": {
@@ -294,28 +306,16 @@
             "value": "오디오북 탐색 및 재생"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Parcourez et lisez les livres audio"
+            "value": "Blader door de audioboeken en speel deze af"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Durchsuchen und spielen Sie die Hörbücher"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Explorar y reproducir los audiolibros."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sfoglia e riproduci gli audiolibri"
+            "value": "Przeglądaj i odtwarzaj audiobooki"
           }
         },
         "pt-BR": {
@@ -330,10 +330,10 @@
             "value": "Просматривайте и воспроизводите аудиокниги"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "تصفح وتشغيل الكتب الصوتية"
+            "value": "เรียกดูและเล่นหนังสือเสียง"
           }
         },
         "tr": {
@@ -342,68 +342,80 @@
             "value": "Sesli kitaplara göz atın ve oynatın"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blader door de audioboeken en speel deze af"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Przeglądaj i odtwarzaj audiobooki"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Duyệt và phát sách nói"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "เรียกดูและเล่นหนังสือเสียง"
+            "value": "瀏覽並播放有聲書"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Telusuri dan putar buku audio"
+            "value": "浏览并播放有声书"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "瀏覽並播放有聲書"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "瀏覽並播放有聲書"
           }
         }
       }
     },
     "Browse and play the music library": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصفح وتشغيل مكتبة الموسيقى"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durchsuchen und spielen Sie die Musikbibliothek ab"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Browse and play the music library"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "浏览并播放音乐库"
+            "value": "Explora y reproduce la biblioteca de música."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "瀏覽並播放音樂庫"
+            "value": "Parcourez et écoutez la bibliothèque musicale"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "瀏覽並播放音樂庫"
+            "value": "Telusuri dan mainkan perpustakaan musik"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "瀏覽並播放音樂庫"
+            "value": "Sfoglia e riproduci la libreria musicale"
           }
         },
         "ja": {
@@ -418,28 +430,16 @@
             "value": "음악 라이브러리 탐색 및 재생"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Parcourez et écoutez la bibliothèque musicale"
+            "value": "Blader door de muziekbibliotheek en speel deze af"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Durchsuchen und spielen Sie die Musikbibliothek ab"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Explora y reproduce la biblioteca de música."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sfoglia e riproduci la libreria musicale"
+            "value": "Przeglądaj i odtwarzaj bibliotekę muzyczną"
           }
         },
         "pt-BR": {
@@ -454,10 +454,10 @@
             "value": "Просматривайте и воспроизводите музыкальную библиотеку"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "تصفح وتشغيل مكتبة الموسيقى"
+            "value": "เรียกดูและเล่นคลังเพลง"
           }
         },
         "tr": {
@@ -466,192 +466,80 @@
             "value": "Müzik kitaplığına göz atın ve çalın"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blader door de muziekbibliotheek en speel deze af"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Przeglądaj i odtwarzaj bibliotekę muzyczną"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Duyệt và phát thư viện nhạc"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "เรียกดูและเล่นคลังเพลง"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Telusuri dan mainkan perpustakaan musik"
-          }
-        }
-      }
-    },
-    "Browse and play the videos in your library": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ライブラリ内の動画を参照して再生"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Browse and play the videos in your library"
+            "value": "瀏覽並播放音樂庫"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "浏览并播放您媒体库中的视频"
+            "value": "浏览并播放音乐库"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "瀏覽並播放您媒體庫中的視頻"
-          }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "瀏覽並播放您媒體庫中的視頻"
+            "value": "瀏覽並播放音樂庫"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "瀏覽並播放您媒體庫中的視頻"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "라이브러리에서 비디오를 찾아보고 재생하세요."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parcourez et lisez les vidéos de votre bibliothèque"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Durchsuchen Sie die Videos in Ihrer Bibliothek und spielen Sie sie ab"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Explora y reproduce los vídeos de tu biblioteca."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sfoglia e riproduci i video nella tua libreria"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Navegue e reproduza os vídeos da sua biblioteca"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Просматривайте и воспроизводите видео в своей библиотеке"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تصفح وتشغيل مقاطع الفيديو في مكتبتك"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kitaplığınızdaki videolara göz atın ve oynatın"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blader door de video's in uw bibliotheek en speel deze af"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Przeglądaj i odtwarzaj filmy w swojej bibliotece"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Duyệt và phát video trong thư viện của bạn"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เรียกดูและเล่นวิดีโอในห้องสมุดของคุณ"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jelajahi dan putar video di perpustakaan Anda"
+            "value": "瀏覽並播放音樂庫"
           }
         }
       }
     },
     "Choose the target scene in the scene switcher.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر المشهد المستهدف في مبدل المشهد."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wählen Sie die Zielszene im Szenenumschalter aus."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Choose the target scene in the scene switcher."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "在场景切换器中选择目标场景。"
+            "value": "Elija la escena de destino en el selector de escenas."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "在場景切換器中選擇目標場景。"
+            "value": "Choisissez la scène cible dans le sélecteur de scène."
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "在場景切換器中選擇目標場景。"
+            "value": "Pilih adegan target di pengalih adegan."
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "在場景切換器中選擇目標場景。"
+            "value": "Scegli la scena di destinazione nel commutatore di scene."
           }
         },
         "ja": {
@@ -666,28 +554,16 @@
             "value": "장면 전환기에서 대상 장면을 선택합니다."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choisissez la scène cible dans le sélecteur de scène."
+            "value": "Kies de doelscène in de scèneschakelaar."
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wählen Sie die Zielszene im Szenenumschalter aus."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elija la escena de destino en el selector de escenas."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scegli la scena di destinazione nel commutatore di scene."
+            "value": "Wybierz scenę docelową w przełączniku scen."
           }
         },
         "pt-BR": {
@@ -702,10 +578,10 @@
             "value": "Выберите целевую сцену в переключателе сцен."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "اختر المشهد المستهدف في مبدل المشهد."
+            "value": "เลือกฉากเป้าหมายในตัวสลับฉาก"
           }
         },
         "tr": {
@@ -714,68 +590,80 @@
             "value": "Sahne değiştiricide hedef sahneyi seçin."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kies de doelscène in de scèneschakelaar."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wybierz scenę docelową w przełączniku scen."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Chọn cảnh mục tiêu trong trình chuyển cảnh."
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "เลือกฉากเป้าหมายในตัวสลับฉาก"
+            "value": "在場景切換器中選擇目標場景。"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pilih adegan target di pengalih adegan."
+            "value": "在场景切换器中选择目标场景。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在場景切換器中選擇目標場景。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在場景切換器中選擇目標場景。"
           }
         }
       }
     },
     "Core Capabilities": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القدرات الأساسية"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kernkompetenzen"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Core Capabilities"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "核心能力"
+            "value": "Capacidades principales"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "核心能力"
+            "value": "Capacités de base"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "核心能力"
+            "value": "Kemampuan Inti"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "核心能力"
+            "value": "Capacità fondamentali"
           }
         },
         "ja": {
@@ -790,28 +678,16 @@
             "value": "핵심 역량"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capacités de base"
+            "value": "Kerncapaciteiten"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kernkompetenzen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Capacidades principales"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Capacità fondamentali"
+            "value": "Podstawowe możliwości"
           }
         },
         "pt-BR": {
@@ -826,10 +702,10 @@
             "value": "Основные возможности"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "القدرات الأساسية"
+            "value": "ความสามารถหลัก"
           }
         },
         "tr": {
@@ -838,68 +714,80 @@
             "value": "Temel Yetenekler"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kerncapaciteiten"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Podstawowe możliwości"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Năng lực cốt lõi"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "ความสามารถหลัก"
+            "value": "核心能力"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kemampuan Inti"
+            "value": "核心能力"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
           }
         }
       }
     },
     "Enter Scene": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل المشهد"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Betreten Sie die Szene"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Enter Scene"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "进入场景"
+            "value": "Entrar en escena"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "進入場景"
+            "value": "Entrer dans la scène"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "進入場景"
+            "value": "Masuk ke Adegan"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "進入場景"
+            "value": "Entra in scena"
           }
         },
         "ja": {
@@ -914,28 +802,16 @@
             "value": "장면 입력"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Entrer dans la scène"
+            "value": "Scène invoeren"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Betreten Sie die Szene"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entrar en escena"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entra in scena"
+            "value": "Wejdź do sceny"
           }
         },
         "pt-BR": {
@@ -950,10 +826,10 @@
             "value": "Войти в сцену"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "أدخل المشهد"
+            "value": "Enter Scene"
           }
         },
         "tr": {
@@ -962,68 +838,80 @@
             "value": "Sahneye Girin"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scène invoeren"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wejdź do sceny"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Nhập cảnh"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter Scene"
+            "value": "進入場景"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Masuk ke Adegan"
+            "value": "进入场景"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進入場景"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進入場景"
           }
         }
       }
     },
     "Maintains the current scene state.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحافظ على حالة المشهد الحالي."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Behält den aktuellen Szenenstatus bei."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Maintains the current scene state."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "维护当前场景状态。"
+            "value": "Mantiene el estado actual de la escena."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "維護目前場景狀態。"
+            "value": "Conserve l’état actuel de la scène."
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "維護目前場景狀態。"
+            "value": "Mempertahankan kondisi pemandangan saat ini."
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "維護目前場景狀態。"
+            "value": "Mantiene lo stato attuale della scena."
           }
         },
         "ja": {
@@ -1038,28 +926,16 @@
             "value": "현재 장면 상태를 유지합니다."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Conserve l’état actuel de la scène."
+            "value": "Behoudt de huidige scènestatus."
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Behält den aktuellen Szenenstatus bei."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mantiene el estado actual de la escena."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mantiene lo stato attuale della scena."
+            "value": "Zachowuje bieżący stan sceny."
           }
         },
         "pt-BR": {
@@ -1074,10 +950,10 @@
             "value": "Сохраняет текущее состояние сцены."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "يحافظ على حالة المشهد الحالي."
+            "value": "รักษาสถานะฉากปัจจุบัน"
           }
         },
         "tr": {
@@ -1086,68 +962,80 @@
             "value": "Mevcut sahne durumunu korur."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Behoudt de huidige scènestatus."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zachowuje bieżący stan sceny."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Duy trì trạng thái cảnh hiện tại."
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "รักษาสถานะฉากปัจจุบัน"
+            "value": "維護目前場景狀態。"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mempertahankan kondisi pemandangan saat ini."
+            "value": "维护当前场景状态。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "維護目前場景狀態。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "維護目前場景狀態。"
           }
         }
       }
     },
     "Manages app scene switching and state (Music Library / Audiobooks)": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يدير تبديل مشهد التطبيق وحالته (مكتبة الموسيقى / الكتب الصوتية)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwaltet App-Szenenwechsel und -Status (Musikbibliothek/Hörbücher)"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Manages app scene switching and state (Music Library / Audiobooks)"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "管理应用场景（音乐库 / 有声书）的切换与状态。"
+            "value": "Gestiona el cambio de escena y el estado de la aplicación (Biblioteca de música/Audiolibros)"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "管理應用程式場景（音樂庫 / 有聲書）的切換與狀態。"
+            "value": "Gère le changement de scène et l'état de l'application (Bibliothèque musicale / Livres audio)"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "管理應用程式場景（音樂庫 / 有聲書）的切換與狀態。"
+            "value": "Mengelola peralihan dan status adegan aplikasi (Perpustakaan Musik / Buku Audio)"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "管理應用程式場景（音樂庫 / 有聲書）的切換與狀態。"
+            "value": "Gestisce il cambio di scena e lo stato dell'app (Libreria musicale/Audiolibri)"
           }
         },
         "ja": {
@@ -1162,28 +1050,16 @@
             "value": "앱 씬 전환 및 상태 관리(뮤직 라이브러리/오디오북)"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gère le changement de scène et l'état de l'application (Bibliothèque musicale / Livres audio)"
+            "value": "Beheert het schakelen tussen app-scènes en de status (muziekbibliotheek / audioboeken)"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verwaltet App-Szenenwechsel und -Status (Musikbibliothek/Hörbücher)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gestiona el cambio de escena y el estado de la aplicación (Biblioteca de música/Audiolibros)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gestisce il cambio di scena e lo stato dell'app (Libreria musicale/Audiolibri)"
+            "value": "Zarządza przełączaniem i stanem scen aplikacji (biblioteka muzyczna/książki audio)"
           }
         },
         "pt-BR": {
@@ -1198,10 +1074,10 @@
             "value": "Управляет переключением и состоянием сцен приложения (Музыкальная библиотека/Аудиокниги)"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "يدير تبديل مشهد التطبيق وحالته (مكتبة الموسيقى / الكتب الصوتية)"
+            "value": "จัดการการสลับฉากและสถานะของแอป (คลังเพลง / หนังสือเสียง)"
           }
         },
         "tr": {
@@ -1210,34 +1086,34 @@
             "value": "Uygulama sahnesi geçişini ve durumunu yönetir (Müzik Kitaplığı / Sesli Kitaplar)"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beheert het schakelen tussen app-scènes en de status (muziekbibliotheek / audioboeken)"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zarządza przełączaniem i stanem scen aplikacji (biblioteka muzyczna/książki audio)"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Quản lý trạng thái và chuyển đổi cảnh của ứng dụng (Thư viện nhạc / Sách nói)"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "จัดการการสลับฉากและสถานะของแอป (คลังเพลง / หนังสือเสียง)"
+            "value": "管理應用程式場景（音樂庫 / 有聲書）的切換與狀態。"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mengelola peralihan dan status adegan aplikasi (Perpustakaan Musik / Buku Audio)"
+            "value": "管理应用场景（音乐库 / 有声书）的切换与状态。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "管理應用程式場景（音樂庫 / 有聲書）的切換與狀態。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "管理應用程式場景（音樂庫 / 有聲書）的切換與狀態。"
           }
         }
       }
@@ -1245,34 +1121,46 @@
     "Music Library": {
       "extractionState": "stale",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مكتبة الموسيقى"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musikbibliothek"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Music Library"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "音乐库"
+            "value": "Biblioteca de música"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "音樂庫"
+            "value": "Bibliothèque musicale"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "音樂庫"
+            "value": "Perpustakaan Musik"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "音樂庫"
+            "value": "Biblioteca musicale"
           }
         },
         "ja": {
@@ -1287,28 +1175,16 @@
             "value": "음악 라이브러리"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bibliothèque musicale"
+            "value": "Muziekbibliotheek"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Musikbibliothek"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Biblioteca de música"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Biblioteca musicale"
+            "value": "Biblioteka muzyczna"
           }
         },
         "pt-BR": {
@@ -1323,10 +1199,10 @@
             "value": "Музыкальная библиотека"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "مكتبة الموسيقى"
+            "value": "ห้องสมุดดนตรี"
           }
         },
         "tr": {
@@ -1335,68 +1211,80 @@
             "value": "Müzik Kütüphanesi"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Muziekbibliotheek"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Biblioteka muzyczna"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Thư viện âm nhạc"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "ห้องสมุดดนตรี"
+            "value": "音樂庫"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Perpustakaan Musik"
+            "value": "音乐库"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音樂庫"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音樂庫"
           }
         }
       }
     },
     "Notes": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملاحظات"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notizen"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Notes"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "说明"
+            "value": "Notas"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "說明"
+            "value": "Remarques"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "說明"
+            "value": "Catatan"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "說明"
+            "value": "Note"
           }
         },
         "ja": {
@@ -1411,28 +1299,16 @@
             "value": "메모"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remarques"
+            "value": "Opmerkingen"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notizen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notas"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Note"
+            "value": "Notatki"
           }
         },
         "pt-BR": {
@@ -1447,10 +1323,10 @@
             "value": "Примечания"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ملاحظات"
+            "value": "หมายเหตุ"
           }
         },
         "tr": {
@@ -1459,68 +1335,80 @@
             "value": "Notlar"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opmerkingen"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notatki"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Ghi chú"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "หมายเหตุ"
+            "value": "說明"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Catatan"
+            "value": "说明"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "說明"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "說明"
           }
         }
       }
     },
     "Overview": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نظرة عامة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übersicht"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Overview"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "概述"
+            "value": "Descripción general"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "概述"
+            "value": "Aperçu"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "概述"
+            "value": "Ikhtisar"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "概述"
+            "value": "Panoramica"
           }
         },
         "ja": {
@@ -1535,28 +1423,16 @@
             "value": "개요"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aperçu"
+            "value": "Overzicht"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Übersicht"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Descripción general"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Panoramica"
+            "value": "Przegląd"
           }
         },
         "pt-BR": {
@@ -1571,10 +1447,10 @@
             "value": "Обзор"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "نظرة عامة"
+            "value": "ภาพรวม"
           }
         },
         "tr": {
@@ -1583,68 +1459,80 @@
             "value": "Genel Bakış"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overzicht"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Przegląd"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Tổng quan"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "ภาพรวม"
+            "value": "概述"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ikhtisar"
+            "value": "概述"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概述"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概述"
           }
         }
       }
     },
     "Plugin": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البرنامج المساعد"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plugin"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Plugin"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "插件"
+            "value": "Complemento"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "外掛程式"
+            "value": "Plugin"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "外掛程式"
+            "value": "Pengaya"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "外掛程式"
+            "value": "Plug-in"
           }
         },
         "ja": {
@@ -1659,28 +1547,16 @@
             "value": "플러그인"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plugin"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plugin"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Complemento"
-          }
-        },
-        "it": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
             "value": "Plug-in"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wtyczka"
           }
         },
         "pt-BR": {
@@ -1695,10 +1571,10 @@
             "value": "Плагин"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "البرنامج المساعد"
+            "value": "ปลั๊กอิน"
           }
         },
         "tr": {
@@ -1707,68 +1583,80 @@
             "value": "Eklenti"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plug-in"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wtyczka"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Trình cắm"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "ปลั๊กอิน"
+            "value": "外掛程式"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pengaya"
+            "value": "插件"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛程式"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛程式"
           }
         }
       }
     },
     "Scene": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشهد"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szene"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Scene"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "场景"
+            "value": "escena"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "場景"
+            "value": "Scène"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "場景"
+            "value": "Adegan"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "場景"
+            "value": "Scena"
           }
         },
         "ja": {
@@ -1783,25 +1671,13 @@
             "value": "장면"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
             "value": "Scène"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Szene"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "escena"
-          }
-        },
-        "it": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Scena"
@@ -1819,10 +1695,10 @@
             "value": "Сцена"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "المشهد"
+            "value": "ฉาก"
           }
         },
         "tr": {
@@ -1831,68 +1707,80 @@
             "value": "Sahne"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scène"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scena"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Cảnh"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "ฉาก"
+            "value": "場景"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adegan"
+            "value": "场景"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場景"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場景"
           }
         }
       }
     },
     "Scene Management": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إدارة المشهد"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szenenmanagement"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Scene Management"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "场景管理"
+            "value": "Gestión de escena"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "場景管理"
+            "value": "Gestion de scène"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "場景管理"
+            "value": "Manajemen Adegan"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "場景管理"
+            "value": "Gestione della scena"
           }
         },
         "ja": {
@@ -1907,28 +1795,16 @@
             "value": "장면 관리"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gestion de scène"
+            "value": "Scènebeheer"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Szenenmanagement"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gestión de escena"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gestione della scena"
+            "value": "Zarządzanie sceną"
           }
         },
         "pt-BR": {
@@ -1943,10 +1819,10 @@
             "value": "Управление сценой"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "إدارة المشهد"
+            "value": "การจัดการฉาก"
           }
         },
         "tr": {
@@ -1955,68 +1831,80 @@
             "value": "Sahne Yönetimi"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scènebeheer"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zarządzanie sceną"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Quản lý cảnh"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "การจัดการฉาก"
+            "value": "場景管理"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manajemen Adegan"
+            "value": "场景管理"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場景管理"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場景管理"
           }
         }
       }
     },
     "Scene Switching": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبديل المشهد"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szenenwechsel"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Scene Switching"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "场景切换"
+            "value": "Cambio de escena"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "場景切換"
+            "value": "Changement de scène"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "場景切換"
+            "value": "Pergantian Adegan"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "場景切換"
+            "value": "Cambio di scena"
           }
         },
         "ja": {
@@ -2031,28 +1919,16 @@
             "value": "장면 전환"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Changement de scène"
+            "value": "Scène wisselen"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Szenenwechsel"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cambio de escena"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cambio di scena"
+            "value": "Przełączanie scen"
           }
         },
         "pt-BR": {
@@ -2067,10 +1943,10 @@
             "value": "Переключение сцен"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "تبديل المشهد"
+            "value": "การสลับฉาก"
           }
         },
         "tr": {
@@ -2079,68 +1955,80 @@
             "value": "Sahne Değiştirme"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scène wisselen"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Przełączanie scen"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Chuyển cảnh"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "การสลับฉาก"
+            "value": "場景切換"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pergantian Adegan"
+            "value": "场景切换"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場景切換"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場景切換"
           }
         }
       }
     },
     "Scene Switching: switches between the music library and audiobooks.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبديل المشهد: التبديل بين مكتبة الموسيقى والكتب الصوتية."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szenenwechsel: Wechselt zwischen der Musikbibliothek und Hörbüchern."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Scene Switching: switches between the music library and audiobooks."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "场景切换：在音乐库与有声书之间切换。"
+            "value": "Cambio de escena: cambia entre la biblioteca de música y los audiolibros."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "場景切換：在音樂庫與有聲書之間切換。"
+            "value": "Changement de scène : bascule entre la bibliothèque musicale et les livres audio."
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "場景切換：在音樂庫與有聲書之間切換。"
+            "value": "Peralihan Adegan: beralih antara perpustakaan musik dan buku audio."
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "場景切換：在音樂庫與有聲書之間切換。"
+            "value": "Cambio scena: passa dalla libreria musicale agli audiolibri."
           }
         },
         "ja": {
@@ -2155,28 +2043,16 @@
             "value": "장면 전환: 음악 라이브러리와 오디오북 간을 전환합니다."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Changement de scène : bascule entre la bibliothèque musicale et les livres audio."
+            "value": "Scènewisseling: schakelt tussen de muziekbibliotheek en audioboeken."
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Szenenwechsel: Wechselt zwischen der Musikbibliothek und Hörbüchern."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cambio de escena: cambia entre la biblioteca de música y los audiolibros."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cambio scena: passa dalla libreria musicale agli audiolibri."
+            "value": "Przełączanie scen: przełącza pomiędzy biblioteką muzyczną a audiobookami."
           }
         },
         "pt-BR": {
@@ -2191,10 +2067,10 @@
             "value": "Переключение сцен: переключение между музыкальной библиотекой и аудиокнигами."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "تبديل المشهد: التبديل بين مكتبة الموسيقى والكتب الصوتية."
+            "value": "การสลับฉาก: สลับระหว่างคลังเพลงและหนังสือเสียง"
           }
         },
         "tr": {
@@ -2203,68 +2079,80 @@
             "value": "Sahne Değiştirme: müzik kitaplığı ve sesli kitaplar arasında geçiş yapar."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scènewisseling: schakelt tussen de muziekbibliotheek en audioboeken."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Przełączanie scen: przełącza pomiędzy biblioteką muzyczną a audiobookami."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Chuyển cảnh: chuyển đổi giữa thư viện nhạc và sách nói."
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "การสลับฉาก: สลับระหว่างคลังเพลงและหนังสือเสียง"
+            "value": "場景切換：在音樂庫與有聲書之間切換。"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Peralihan Adegan: beralih antara perpustakaan musik dan buku audio."
+            "value": "场景切换：在音乐库与有声书之间切换。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場景切換：在音樂庫與有聲書之間切換。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場景切換：在音樂庫與有聲書之間切換。"
           }
         }
       }
     },
     "Scenes are built into the app and fixed as the music library and audiobooks.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتم تضمين المشاهد في التطبيق ويتم إصلاحها كمكتبة الموسيقى والكتب الصوتية."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szenen sind in die App integriert und als Musikbibliothek und Hörbücher festgelegt."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Scenes are built into the app and fixed as the music library and audiobooks."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "场景由应用内置，固定为音乐库与有声书。"
+            "value": "Las escenas están integradas en la aplicación y fijadas como biblioteca de música y audiolibros."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "場景由應用程式內建，固定為音樂庫與有聲書。"
+            "value": "Les scènes sont intégrées à l'application et corrigées en tant que bibliothèque musicale et livres audio."
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "場景由應用程式內建，固定為音樂庫與有聲書。"
+            "value": "Adegan dibangun ke dalam aplikasi dan ditetapkan sebagai perpustakaan musik dan buku audio."
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "場景由應用程式內建，固定為音樂庫與有聲書。"
+            "value": "Le scene sono integrate nell'app e fissate come libreria musicale e audiolibri."
           }
         },
         "ja": {
@@ -2279,28 +2167,16 @@
             "value": "장면은 앱에 내장되어 음악 라이브러리와 오디오북으로 고정됩니다."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les scènes sont intégrées à l'application et corrigées en tant que bibliothèque musicale et livres audio."
+            "value": "Scènes zijn ingebouwd in de app en vastgelegd als de muziekbibliotheek en audioboeken."
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Szenen sind in die App integriert und als Musikbibliothek und Hörbücher festgelegt."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las escenas están integradas en la aplicación y fijadas como biblioteca de música y audiolibros."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le scene sono integrate nell'app e fissate come libreria musicale e audiolibri."
+            "value": "Sceny są wbudowane w aplikację i na stałe pełnią funkcję biblioteki muzycznej i książek audio."
           }
         },
         "pt-BR": {
@@ -2315,10 +2191,10 @@
             "value": "Сцены встроены в приложение и закреплены как в фонотеке, так и в аудиокнигах."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "يتم تضمين المشاهد في التطبيق ويتم إصلاحها كمكتبة الموسيقى والكتب الصوتية."
+            "value": "ฉากต่างๆ มีอยู่ในแอพและคงที่เป็นคลังเพลงและหนังสือเสียง"
           }
         },
         "tr": {
@@ -2327,68 +2203,80 @@
             "value": "Sahneler uygulamaya yerleşiktir ve müzik kitaplığı ve sesli kitaplar olarak sabitlenir."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scènes zijn ingebouwd in de app en vastgelegd als de muziekbibliotheek en audioboeken."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sceny są wbudowane w aplikację i na stałe pełnią funkcję biblioteki muzycznej i książek audio."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Các cảnh được tích hợp vào ứng dụng và cố định dưới dạng thư viện nhạc và sách nói."
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "ฉากต่างๆ มีอยู่ในแอพและคงที่เป็นคลังเพลงและหนังสือเสียง"
+            "value": "場景由應用程式內建，固定為音樂庫與有聲書。"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adegan dibangun ke dalam aplikasi dan ditetapkan sebagai perpustakaan musik dan buku audio."
+            "value": "场景由应用内置，固定为音乐库与有声书。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場景由應用程式內建，固定為音樂庫與有聲書。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場景由應用程式內建，固定為音樂庫與有聲書。"
           }
         }
       }
     },
     "State Management": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إدارة الدولة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Staatsmanagement"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "State Management"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "状态管理"
+            "value": "Gestión del Estado"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "狀態管理"
+            "value": "Gestion de l'État"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "狀態管理"
+            "value": "Manajemen Negara"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "狀態管理"
+            "value": "Gestione statale"
           }
         },
         "ja": {
@@ -2403,28 +2291,16 @@
             "value": "상태 관리"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gestion de l'État"
+            "value": "Staatsbeheer"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Staatsmanagement"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gestión del Estado"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gestione statale"
+            "value": "Zarządzanie Państwem"
           }
         },
         "pt-BR": {
@@ -2439,10 +2315,10 @@
             "value": "Государственное управление"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "إدارة الدولة"
+            "value": "การจัดการของรัฐ"
           }
         },
         "tr": {
@@ -2451,68 +2327,80 @@
             "value": "Devlet Yönetimi"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Staatsbeheer"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zarządzanie Państwem"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Quản lý nhà nước"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "การจัดการของรัฐ"
+            "value": "狀態管理"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manajemen Negara"
+            "value": "状态管理"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "狀態管理"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "狀態管理"
           }
         }
       }
     },
     "State Management: maintains the current scene state.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إدارة الحالة: تحافظ على حالة المشهد الحالي."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statusverwaltung: Behält den aktuellen Szenenstatus bei."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "State Management: maintains the current scene state."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "状态管理：维护当前场景状态。"
+            "value": "Gestión de estado: mantiene el estado actual de la escena."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "狀態管理：維護目前場景狀態。"
+            "value": "Gestion de l'état : maintient l'état actuel de la scène."
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "狀態管理：維護目前場景狀態。"
+            "value": "Manajemen Negara: mempertahankan keadaan adegan saat ini."
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "狀態管理：維護目前場景狀態。"
+            "value": "Gestione stato: mantiene lo stato corrente della scena."
           }
         },
         "ja": {
@@ -2527,28 +2415,16 @@
             "value": "상태 관리: 현재 장면 상태를 유지합니다."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gestion de l'état : maintient l'état actuel de la scène."
+            "value": "Statusbeheer: handhaaft de huidige scènestatus."
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Statusverwaltung: Behält den aktuellen Szenenstatus bei."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gestión de estado: mantiene el estado actual de la escena."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gestione stato: mantiene lo stato corrente della scena."
+            "value": "Zarządzanie stanem: utrzymuje bieżący stan sceny."
           }
         },
         "pt-BR": {
@@ -2563,10 +2439,10 @@
             "value": "Управление состоянием: поддерживает текущее состояние сцены."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "إدارة الحالة: تحافظ على حالة المشهد الحالي."
+            "value": "การจัดการสถานะ: รักษาสถานะฉากปัจจุบัน"
           }
         },
         "tr": {
@@ -2575,68 +2451,80 @@
             "value": "Durum Yönetimi: mevcut sahne durumunu korur."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Statusbeheer: handhaaft de huidige scènestatus."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zarządzanie stanem: utrzymuje bieżący stan sceny."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Quản lý trạng thái: duy trì trạng thái hiện tại của cảnh."
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "การจัดการสถานะ: รักษาสถานะฉากปัจจุบัน"
+            "value": "狀態管理：維護目前場景狀態。"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manajemen Negara: mempertahankan keadaan adegan saat ini."
+            "value": "状态管理：维护当前场景状态。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "狀態管理：維護目前場景狀態。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "狀態管理：維護目前場景狀態。"
           }
         }
       }
     },
     "Switch Scene": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبديل المشهد"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szene wechseln"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Switch Scene"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "切换场景"
+            "value": "Cambiar escena"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "切換場景"
+            "value": "Changer de scène"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "切換場景"
+            "value": "Ganti Adegan"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "切換場景"
+            "value": "Cambia scena"
           }
         },
         "ja": {
@@ -2651,28 +2539,16 @@
             "value": "장면 전환"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Changer de scène"
+            "value": "Van scène wisselen"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Szene wechseln"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cambiar escena"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cambia scena"
+            "value": "Przełącz scenę"
           }
         },
         "pt-BR": {
@@ -2687,10 +2563,10 @@
             "value": "Переключить сцену"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "تبديل المشهد"
+            "value": "สลับฉาก"
           }
         },
         "tr": {
@@ -2699,68 +2575,80 @@
             "value": "Sahneyi Değiştir"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Van scène wisselen"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Przełącz scenę"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Chuyển cảnh"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "สลับฉาก"
+            "value": "切換場景"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ganti Adegan"
+            "value": "切换场景"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切換場景"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切換場景"
           }
         }
       }
     },
     "Switches between the music library and audiobooks.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التبديل بين مكتبة الموسيقى والكتب الصوتية."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wechselt zwischen der Musikbibliothek und Hörbüchern."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Switches between the music library and audiobooks."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "在音乐库与有声书之间切换。"
+            "value": "Cambia entre la biblioteca de música y los audiolibros."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "在音樂庫與有聲書之間切換。"
+            "value": "Bascule entre la bibliothèque musicale et les livres audio."
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "在音樂庫與有聲書之間切換。"
+            "value": "Beralih antara perpustakaan musik dan buku audio."
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "在音樂庫與有聲書之間切換。"
+            "value": "Passa dalla libreria musicale agli audiolibri."
           }
         },
         "ja": {
@@ -2775,28 +2663,16 @@
             "value": "음악 라이브러리와 오디오북 사이를 전환합니다."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bascule entre la bibliothèque musicale et les livres audio."
+            "value": "Schakelt tussen de muziekbibliotheek en audioboeken."
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wechselt zwischen der Musikbibliothek und Hörbüchern."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cambia entre la biblioteca de música y los audiolibros."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Passa dalla libreria musicale agli audiolibri."
+            "value": "Przełącza między biblioteką muzyczną a książkami audio."
           }
         },
         "pt-BR": {
@@ -2811,10 +2687,10 @@
             "value": "Переключение между музыкальной библиотекой и аудиокнигами."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "التبديل بين مكتبة الموسيقى والكتب الصوتية."
+            "value": "สลับระหว่างคลังเพลงและหนังสือเสียง"
           }
         },
         "tr": {
@@ -2823,68 +2699,80 @@
             "value": "Müzik kitaplığı ve sesli kitaplar arasında geçiş yapar."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schakelt tussen de muziekbibliotheek en audioboeken."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Przełącza między biblioteką muzyczną a książkami audio."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Chuyển đổi giữa thư viện nhạc và sách nói."
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "สลับระหว่างคลังเพลงและหนังสือเสียง"
+            "value": "在音樂庫與有聲書之間切換。"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beralih antara perpustakaan musik dan buku audio."
+            "value": "在音乐库与有声书之间切换。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在音樂庫與有聲書之間切換。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在音樂庫與有聲書之間切換。"
           }
         }
       }
     },
     "The app switches to the corresponding scene interface.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتحول التطبيق إلى واجهة المشهد المقابلة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die App wechselt zur entsprechenden Szenenoberfläche."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The app switches to the corresponding scene interface."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "应用切换到对应场景界面。"
+            "value": "La aplicación cambia a la interfaz de escena correspondiente."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "應用程式切換到對應的場景介面。"
+            "value": "L'application passe à l'interface de scène correspondante."
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "應用程式切換到對應的場景介面。"
+            "value": "Aplikasi beralih ke antarmuka adegan yang sesuai."
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "應用程式切換到對應的場景介面。"
+            "value": "L'app passa all'interfaccia della scena corrispondente."
           }
         },
         "ja": {
@@ -2899,28 +2787,16 @@
             "value": "앱이 해당 장면 인터페이스로 전환됩니다."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'application passe à l'interface de scène correspondante."
+            "value": "De app schakelt naar de bijbehorende scène-interface."
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die App wechselt zur entsprechenden Szenenoberfläche."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La aplicación cambia a la interfaz de escena correspondiente."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'app passa all'interfaccia della scena corrispondente."
+            "value": "Aplikacja przełącza się na odpowiedni interfejs sceny."
           }
         },
         "pt-BR": {
@@ -2935,10 +2811,10 @@
             "value": "Приложение переключается на соответствующий интерфейс сцены."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "يتحول التطبيق إلى واجهة المشهد المقابلة."
+            "value": "แอปจะสลับไปที่อินเทอร์เฟซฉากที่เกี่ยวข้อง"
           }
         },
         "tr": {
@@ -2947,68 +2823,80 @@
             "value": "Uygulama ilgili sahne arayüzüne geçer."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De app schakelt naar de bijbehorende scène-interface."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplikacja przełącza się na odpowiedni interfejs sceny."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Ứng dụng chuyển sang giao diện cảnh tương ứng."
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "แอปจะสลับไปที่อินเทอร์เฟซฉากที่เกี่ยวข้อง"
+            "value": "應用程式切換到對應的場景介面。"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplikasi beralih ke antarmuka adegan yang sesuai."
+            "value": "应用切换到对应场景界面。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "應用程式切換到對應的場景介面。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "應用程式切換到對應的場景介面。"
           }
         }
       }
     },
     "Type": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typ"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Type"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "类型"
+            "value": "Tipo"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "類型"
+            "value": "Tapez"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "類型"
+            "value": "Ketik"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "類型"
+            "value": "Digitare"
           }
         },
         "ja": {
@@ -3023,28 +2911,16 @@
             "value": "유형"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tapez"
-          }
-        },
-        "de": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
             "value": "Typ"
           }
         },
-        "es": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tipo"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Digitare"
+            "value": "Wpisz"
           }
         },
         "pt-BR": {
@@ -3059,10 +2935,10 @@
             "value": "Тип"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "اكتب"
+            "value": "ประเภท"
           }
         },
         "tr": {
@@ -3071,68 +2947,80 @@
             "value": "Tür"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Typ"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wpisz"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "loại"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "ประเภท"
+            "value": "類型"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ketik"
+            "value": "类型"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
           }
         }
       }
     },
     "User Manual": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دليل المستخدم"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benutzerhandbuch"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "User Manual"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "用户手册"
+            "value": "Manual de usuario"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用者手冊"
+            "value": "Manuel d'utilisation"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用者手冊"
+            "value": "Panduan Pengguna"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用者手冊"
+            "value": "Manuale dell'utente"
           }
         },
         "ja": {
@@ -3147,28 +3035,16 @@
             "value": "사용설명서"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manuel d'utilisation"
+            "value": "Gebruikershandleiding"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Benutzerhandbuch"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Manual de usuario"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Manuale dell'utente"
+            "value": "Instrukcja obsługi"
           }
         },
         "pt-BR": {
@@ -3183,10 +3059,10 @@
             "value": "Руководство пользователя"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "دليل المستخدم"
+            "value": "คู่มือการใช้งาน"
           }
         },
         "tr": {
@@ -3195,68 +3071,80 @@
             "value": "Kullanım Kılavuzu"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gebruikershandleiding"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Instrukcja obsługi"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Hướng dẫn sử dụng"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "คู่มือการใช้งาน"
+            "value": "使用者手冊"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panduan Pengguna"
+            "value": "用户手册"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
           }
         }
       }
     },
     "Version": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإصدار"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Version"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "版本"
+            "value": "Versión"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "版本"
+            "value": "Version"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "版本"
+            "value": "Versi"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "版本"
+            "value": "Versione"
           }
         },
         "ja": {
@@ -3271,28 +3159,16 @@
             "value": "버전"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Versie"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Versión"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Versione"
+            "value": "Wersja"
           }
         },
         "pt-BR": {
@@ -3307,10 +3183,10 @@
             "value": "Версия"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "الإصدار"
+            "value": "เวอร์ชัน"
           }
         },
         "tr": {
@@ -3319,34 +3195,34 @@
             "value": "Sürüm"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Versie"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wersja"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Phiên bản"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "เวอร์ชัน"
+            "value": "版本"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versi"
+            "value": "版本"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
           }
         }
       }

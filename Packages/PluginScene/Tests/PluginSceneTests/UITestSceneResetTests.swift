@@ -37,15 +37,15 @@ struct UITestSceneResetTests {
         #expect(provider.currentScene == .music, "带开关时必须回到首个场景（音乐库）")
     }
 
-    @Test("UI 测试可直接启动到视频场景")
-    func requestedVideoSceneOverridesPersistedScene() throws {
+    @Test("UI 测试可直接启动到指定场景")
+    func requestedSceneOverridesPersistedScene() throws {
         let tempDir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("PluginSceneVideo-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("PluginSceneRequested-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: tempDir) }
 
         let persisted = tempDir.appendingPathComponent("current-scene.json")
-        try Data(#"{"sceneName":"Audiobooks","pluginID":null}"#.utf8).write(to: persisted)
+        try Data(#"{"sceneName":"Music Library","pluginID":null}"#.utf8).write(to: persisted)
 
         let provider = SceneProvider(
             pluginDataDirectory: tempDir,
@@ -53,11 +53,11 @@ struct UITestSceneResetTests {
         )
         let applied = provider.applyRequestedSceneForUITestingIfNeeded(arguments: [
             "--cisum-ui-testing",
-            "--cisum-ui-testing-scene=videos",
+            "--cisum-ui-testing-scene=audiobooks",
         ])
 
         #expect(applied)
-        #expect(provider.currentScene == .videos)
+        #expect(provider.currentScene == .audiobooks)
     }
 
     /// 不带开关时，磁盘上持久化的场景照常恢复。
