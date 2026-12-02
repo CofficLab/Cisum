@@ -30,7 +30,7 @@ struct BookControlPluginManualView: View {
 
             ManualSectionHeader(number: 4, title: String(localized: "Notes", bundle: .module))
             ManualBulletList(items: [
-                .init(String(localized: "Requires an audiobook that is currently playing.", bundle: .module)),
+                .init(String(localized: "Previous and Next chapter require a current audiobook; the chapter list opens with an empty hint when there is none.", bundle: .module)),
             ])
         }
         .frame(maxWidth: 620, alignment: .leading)

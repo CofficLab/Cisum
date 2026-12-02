@@ -121,7 +121,7 @@ struct BookChapterListTests {
     }
 
     @Test
-    func loadChaptersWithoutCurrentChapterReportsUnavailable() async {
+    func loadChaptersWithoutCurrentChapterShowsEmptyState() async {
         let playback = ChapterListPlaybackProbe()
         let toast = ChapterListToastProbe()
         let viewModel = BookControlViewModel(
@@ -133,10 +133,39 @@ struct BookChapterListTests {
 
         await viewModel.loadChapters()
 
-        #expect(toast.errors.count == 1)
+        // 没有当前章节时不弹错误提示，进入空态由弹层展示空提示。
+        #expect(toast.errors.isEmpty)
         #expect(viewModel.chapters.isEmpty)
         #expect(!viewModel.isChapterListLoading)
-        #expect(!viewModel.hasCurrentChapter)
+        #expect(viewModel.chapterListRoot == nil)
+        #expect(viewModel.currentChapterURL == nil)
+    }
+
+    @Test
+    func loadChaptersWithoutCurrentChapterClearsPreviousList() async throws {
+        let fixture = try ChapterListBookFixture.make(chapterNames: ["01.m4b", "02.m4b"])
+        defer { fixture.cleanUp() }
+
+        let playback = ChapterListPlaybackProbe()
+        playback.currentURL = fixture.chapters[0]
+        let library = ChapterListLibraryProbe()
+        library.bookDisk = fixture.disk
+        let viewModel = BookControlViewModel(
+            targetScene: .audiobooks,
+            playback: playback,
+            library: library
+        )
+        viewModel.handleSceneChange(.audiobooks)
+        await viewModel.loadChapters()
+        #expect(!viewModel.chapters.isEmpty)
+
+        // 播放被重置后再打开列表：不残留上一本书的章节。
+        playback.currentURL = nil
+        await viewModel.loadChapters()
+
+        #expect(viewModel.chapters.isEmpty)
+        #expect(viewModel.chapterListRoot == nil)
+        #expect(viewModel.currentChapterURL == nil)
     }
 
     @Test

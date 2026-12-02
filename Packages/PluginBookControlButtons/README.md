@@ -21,7 +21,8 @@ player control area, but only while the app is in the audiobooks scene.
   - `BookChapterListPopover` — sheet/popover listing every playable chapter of the
     current book (relative path, order preserved), highlights the playing chapter,
     auto-scrolls to it on open, and plays the tapped chapter before dismissing.
-    Loading and empty states are rendered inline.
+    Loading and empty states are rendered inline. With no current chapter the
+    sheet still opens and shows the empty hint instead of an error toast.
   - `BookControlViewModel` — `ObservableObject`; `@Published` `isPlaying`,
     `isLoading`, `chapters`, `isChapterListLoading`, `currentChapterURL`,
     `chapterListRoot`; `shouldActivateControl`; `toggle()`, `previous()`, `next()`,
@@ -63,7 +64,7 @@ player control area, but only while the app is in the audiobooks scene.
   - `Tests/BookControlPluginTests.swift` — covers metadata, chapter loader,
     navigation policy, book-root resolver, and view-model integration with probes.
   - `Tests/BookChapterListTests.swift` — covers chapter-list loading, the
-    no-current-chapter toast, scene gating, and direct chapter playback.
+    no-current-chapter empty state, scene gating, and direct chapter playback.
 - **Key scenarios tested:**
   - Registration metadata: `iconName == "playpause"`, `order == 8`.
   - Chapter navigation: `repeatAll` wraps around both ends, `sequence` stops at
@@ -83,7 +84,9 @@ player control area, but only while the app is in the audiobooks scene.
   - Chapter list: playable chapters load in playback order, the book root is
     resolved for the current asset, loading is scene-gated, selecting a chapter
     plays it once (re-selecting the current chapter is a no-op), and
-    `.assetChanged` keeps the highlighted chapter in sync.
+    `.assetChanged` keeps the highlighted chapter in sync. Without a current
+    chapter the list opens in the empty state (no error toast) and clears any
+    previously loaded chapters.
   - ViewModel integration via `BookControlPlaybackProbe` / `BookToastProbe`:
     init reflects playback state, unavailable-capability toasts, storage reset
     applies only in the active scene, deletion of the current chapter resets

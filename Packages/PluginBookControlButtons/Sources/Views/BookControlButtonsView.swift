@@ -52,7 +52,7 @@ struct BookControlButtonsView: View {
                     accessibilityLabel: String(localized: "Chapters", bundle: .module),
                     size: buttonSize,
                     isActive: showsChapterList,
-                    action: presentChapterList
+                    action: { showsChapterList.toggle() }
                 )
                 .accessibilityIdentifier("cisum.book.chapters.button")
                 .popover(isPresented: $showsChapterList) {
@@ -86,15 +86,6 @@ struct BookControlButtonsView: View {
         #else
         return diameter
         #endif
-    }
-
-    /// 章节按钮：没有播放内容时只提示，不打开空列表。
-    private func presentChapterList() {
-        guard viewModel.hasCurrentChapter else {
-            viewModel.reportNoCurrentChapter()
-            return
-        }
-        showsChapterList.toggle()
     }
 
     /// visionOS 注视 / 眼动瞄准目标的最小直径（HIG 建议 ≥60pt）。

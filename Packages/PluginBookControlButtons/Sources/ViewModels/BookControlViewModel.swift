@@ -90,19 +90,6 @@ final class BookControlViewModel: ObservableObject, SuperLog {
         currentChapterURL = url
     }
 
-    /// 是否有当前播放章节；没有时章节按钮只提示、不打开列表。
-    var hasCurrentChapter: Bool {
-        playback?.currentURL != nil
-    }
-
-    /// 章节按钮在没有播放内容时的提示。
-    func reportNoCurrentChapter() {
-        reportUnavailable(
-            operation: "show chapter list",
-            message: String(localized: "There is no current audiobook chapter.", bundle: .module)
-        )
-    }
-
     func toggle() {
         guard !isLoading else { return }
         guard let playback else {
@@ -276,10 +263,15 @@ final class BookControlViewModel: ObservableObject, SuperLog {
     // MARK: - Chapter list
 
     /// 载入当前书籍的章节列表（章节按钮弹层打开时调用）。
+    ///
+    /// 没有当前章节时不报错：清空列表进入空态，由弹层展示空提示。
     func loadChapters() async {
-        guard shouldActivateControl, let playback else { return }
-        guard let asset = playback.currentURL else {
-            reportNoCurrentChapter()
+        guard shouldActivateControl else { return }
+        guard let playback, let asset = playback.currentURL else {
+            chapters = []
+            chapterListRoot = nil
+            currentChapterURL = nil
+            isChapterListLoading = false
             return
         }
 
