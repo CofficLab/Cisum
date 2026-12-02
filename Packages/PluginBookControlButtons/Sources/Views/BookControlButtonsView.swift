@@ -5,6 +5,7 @@ import SwiftUI
 struct BookControlButtonsView: View {
     @ObservedObject private var viewModel: BookControlViewModel
     @Environment(\.toastWindowID) private var windowID
+    @State private var showsChapterList = false
     let toggleDBView: @MainActor () -> Void
 
     init(
@@ -46,6 +47,17 @@ struct BookControlButtonsView: View {
                     size: buttonSize,
                     action: viewModel.next
                 )
+                AppCircularIconButton(
+                    systemImage: "list.bullet",
+                    accessibilityLabel: String(localized: "Chapters", bundle: .module),
+                    size: buttonSize,
+                    isActive: showsChapterList,
+                    action: presentChapterList
+                )
+                .accessibilityIdentifier("cisum.book.chapters.button")
+                .popover(isPresented: $showsChapterList) {
+                    BookChapterListPopover(viewModel: viewModel)
+                }
             }
             .padding(.bottom, bottomPadding)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -57,7 +69,7 @@ struct BookControlButtonsView: View {
         }
     }
 
-    private let buttonCount: CGFloat = 4
+    private let buttonCount: CGFloat = 5
     private let buttonMaximumSize: CGFloat = 72
     private let buttonSpacing: CGFloat = 12
     private let bottomPadding: CGFloat = 20
@@ -74,6 +86,15 @@ struct BookControlButtonsView: View {
         #else
         return diameter
         #endif
+    }
+
+    /// 章节按钮：没有播放内容时只提示，不打开空列表。
+    private func presentChapterList() {
+        guard viewModel.hasCurrentChapter else {
+            viewModel.reportNoCurrentChapter()
+            return
+        }
+        showsChapterList.toggle()
     }
 
     /// visionOS 注视 / 眼动瞄准目标的最小直径（HIG 建议 ≥60pt）。

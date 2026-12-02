@@ -29,6 +29,14 @@ final class BookControlViewModel: ObservableObject, SuperLog {
     @Published private(set) var isPlaying = false
     /// 载入等待中：播放按钮暂时不可用，避免在下载/连接阶段切换播放态。
     @Published private(set) var isLoading = false
+    /// 当前书籍的章节列表（章节选择弹层渲染用，按播放顺序排序）。
+    @Published private(set) var chapters: [URL] = []
+    /// 章节列表扫描中。
+    @Published private(set) var isChapterListLoading = false
+    /// 当前播放章节；章节列表据此高亮。
+    @Published private(set) var currentChapterURL: URL?
+    /// 章节列表所属的书籍根目录；`nil` 表示尚未打开过章节列表。
+    @Published private(set) var chapterListRoot: URL?
     private weak var toast: (any BookControlToastCapability)?
     private var controlGeneration = 0
     private var currentScene: AppScene?
@@ -54,6 +62,7 @@ final class BookControlViewModel: ObservableObject, SuperLog {
         if let playback {
             isPlaying = playback.isPlaying
             isLoading = playback.isLoading
+            currentChapterURL = playback.currentURL
         }
     }
 
@@ -75,6 +84,23 @@ final class BookControlViewModel: ObservableObject, SuperLog {
     func applyStateChanged(_ state: PlaybackStatus) {
         isPlaying = state == .playing
         isLoading = state.isLoading
+    }
+
+    func applyAssetChanged(_ url: URL?) {
+        currentChapterURL = url
+    }
+
+    /// 是否有当前播放章节；没有时章节按钮只提示、不打开列表。
+    var hasCurrentChapter: Bool {
+        playback?.currentURL != nil
+    }
+
+    /// 章节按钮在没有播放内容时的提示。
+    func reportNoCurrentChapter() {
+        reportUnavailable(
+            operation: "show chapter list",
+            message: String(localized: "There is no current audiobook chapter.", bundle: .module)
+        )
     }
 
     func toggle() {
@@ -128,6 +154,7 @@ final class BookControlViewModel: ObservableObject, SuperLog {
     private func deactivateControl() {
         controlGeneration = BookControlPlaybackRequestPolicy.generationAfterDeactivation(controlGeneration)
         BookControlChapterCache.removeAll()
+        isChapterListLoading = false
     }
 
     // MARK: - Navigation
@@ -222,19 +249,7 @@ final class BookControlViewModel: ObservableObject, SuperLog {
         offset: Int,
         playMode: PlaybackMode
     ) async -> URL? {
-        if let chapters = BookControlChapterCache.cachedChapters(in: root) {
-            return BookControlChapterLoader.adjacentAsset(
-                in: chapters,
-                current: asset,
-                offset: offset,
-                playMode: playMode
-            )
-        }
-
-        let chapters = await Task.detached(priority: .userInitiated) {
-            BookControlChapterLoader.playableChapters(in: root)
-        }.value
-        BookControlChapterCache.store(chapters, in: root)
+        let chapters = await loadedChapters(in: root)
 
         return BookControlChapterLoader.adjacentAsset(
             in: chapters,
@@ -242,6 +257,64 @@ final class BookControlViewModel: ObservableObject, SuperLog {
             offset: offset,
             playMode: playMode
         )
+    }
+
+    /// 读取书籍根目录下的可播放章节；未缓存时在后台扫描并写入缓存。
+    static func loadedChapters(in root: URL) async -> [URL] {
+        if let cached = BookControlChapterCache.cachedChapters(in: root) {
+            return cached
+        }
+
+        let chapters = await Task.detached(priority: .userInitiated) {
+            BookControlChapterLoader.playableChapters(in: root)
+        }.value
+        BookControlChapterCache.store(chapters, in: root)
+
+        return chapters
+    }
+
+    // MARK: - Chapter list
+
+    /// 载入当前书籍的章节列表（章节按钮弹层打开时调用）。
+    func loadChapters() async {
+        guard shouldActivateControl, let playback else { return }
+        guard let asset = playback.currentURL else {
+            reportNoCurrentChapter()
+            return
+        }
+
+        let root = BookControlBookRootResolver.bookRoot(containing: asset, bookDisk: library?.bookDisk)
+        let generation = controlGeneration
+        chapterListRoot = root
+        currentChapterURL = asset
+        chapters = []
+        isChapterListLoading = true
+
+        let chapters = await Self.loadedChapters(in: root)
+
+        // 场景切换会让列表请求过期：放弃结果，避免把旧书的章节带进新场景。
+        guard controlGeneration == generation, shouldActivateControl else {
+            isChapterListLoading = false
+            return
+        }
+
+        self.chapters = chapters
+        currentChapterURL = playback.currentURL
+        isChapterListLoading = false
+    }
+
+    /// 直接播放用户从章节列表中选择的章节。
+    func playChapter(_ chapter: URL) {
+        guard shouldActivateControl, let playback else { return }
+        guard !BookControlFileLocationIdentity.representsSameFile(chapter, playback.currentURL) else {
+            return
+        }
+
+        // 先行高亮所选章节，避免播放器切换事件到达前列表仍停在旧章节上。
+        currentChapterURL = chapter
+        Task {
+            await playback.play(chapter, startTime: nil)
+        }
     }
 
     // MARK: - DB & storage events

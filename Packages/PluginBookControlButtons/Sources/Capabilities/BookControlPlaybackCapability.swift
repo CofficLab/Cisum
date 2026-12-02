@@ -1,11 +1,13 @@
 import Foundation
 import ProviderPlayback
 
-/// 有声书控制事件：只保留控制按钮组关心的三种事件。
+/// 有声书控制事件：只保留控制按钮组关心的事件。
 @MainActor
 enum BookControlPlaybackEvent {
     /// 播放状态变化。
     case stateChanged(PlaybackStatus)
+    /// 当前播放文件变化（章节列表据此高亮当前章节）。
+    case assetChanged(URL?)
     /// 播放引擎请求上一章。
     case previousRequested(URL)
     /// 播放引擎请求下一章。
@@ -99,6 +101,7 @@ final class BookControlPlaybackCapabilityAdapter: BookControlPlaybackCapability 
         let handle = playback.addObserver { event in
             switch event {
             case .stateChanged(let state): callback(.stateChanged(state))
+            case .assetChanged(let asset): callback(.assetChanged(asset))
             case .previousRequested(let asset): callback(.previousRequested(asset))
             case .nextRequested(let asset): callback(.nextRequested(asset))
             default: break

@@ -21,6 +21,8 @@ final class BookControlPlaybackObserver: SuperLog {
             switch event {
             case .stateChanged(let state):
                 self.viewModel?.applyStateChanged(state)
+            case .assetChanged(let asset):
+                self.viewModel?.applyAssetChanged(asset)
             case .previousRequested(let asset):
                 self.viewModel?.handlePreviousRequested(asset)
             case .nextRequested(let asset):

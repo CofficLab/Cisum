@@ -1,8 +1,8 @@
 # PluginBookControlButtons
 
 Audiobook playback-control plugin for Cisum. It injects a book-specific button row
-(a "more" button, previous chapter, play/pause, next chapter) into the player
-control area, but only while the app is in the audiobooks scene.
+(a "more" button, previous chapter, play/pause, next chapter, chapter list) into the
+player control area, but only while the app is in the audiobooks scene.
 
 ## Functional Logic
 
@@ -15,19 +15,26 @@ control area, but only while the app is in the audiobooks scene.
   - `BookControlButtonsPlugin` — `AsyncSuperPlugin`, `SuperLog`; singleton
     `shared`, `id = "BookControlButtonsPlugin"`, `order = 8`,
     `iconName = "playpause"`, `policy = .enabledByDefault`, `category = .feature`.
-  - `BookControlButtonsView` — the four `AppCircularIconButton` row (ellipsis /
-    previous / play-pause / next); sizes itself to the available geometry.
+  - `BookControlButtonsView` — the five `AppCircularIconButton` row (ellipsis /
+    previous / play-pause / next / chapter list); sizes itself to the available
+    geometry. The chapter-list button opens `BookChapterListPopover`.
+  - `BookChapterListPopover` — sheet/popover listing every playable chapter of the
+    current book (relative path, order preserved), highlights the playing chapter,
+    auto-scrolls to it on open, and plays the tapped chapter before dismissing.
+    Loading and empty states are rendered inline.
   - `BookControlViewModel` — `ObservableObject`; `@Published` `isPlaying`,
-    `isLoading`; `shouldActivateControl`; `toggle()`, `previous()`, `next()`;
-    chapter navigation with `controlGeneration` invalidation; handles book-DB
-    deletes, library refreshes and storage resets. Audiobooks expose no play-mode
-    toggle, so activation forces `PlaybackMode.sequence` to keep chapter order
-    deterministic regardless of the mode music left behind.
+    `isLoading`, `chapters`, `isChapterListLoading`, `currentChapterURL`,
+    `chapterListRoot`; `shouldActivateControl`; `toggle()`, `previous()`, `next()`,
+    `loadChapters()`, `playChapter(_:)`; chapter navigation with
+    `controlGeneration` invalidation; handles book-DB deletes, library refreshes
+    and storage resets. Audiobooks expose no play-mode toggle, so activation forces
+    `PlaybackMode.sequence` to keep chapter order deterministic regardless of the
+    mode music left behind.
   - `BookControlViewModel` consumes `PlaybackProviding` directly for playback state,
     play/pause, chapter playback, and reset.
   - `BookControlPlaybackObserver` / `BookControlSceneObserver` — forward
-    playback `.stateChanged` / `.previousRequested` / `.nextRequested` and scene
-    `.selectionChanged` events to the view model.
+    playback `.stateChanged` / `.assetChanged` / `.previousRequested` /
+    `.nextRequested` and scene `.selectionChanged` events to the view model.
   - `BookControlChapterSupport` — pure helpers: `BookControlBookRootResolver`
     (finds the top-level book folder for a chapter), `BookControlPathContainment`,
     `BookControlFileLocationIdentity`, `BookControlPlaybackRequestPolicy`
@@ -55,6 +62,8 @@ control area, but only while the app is in the audiobooks scene.
 - **Test files:**
   - `Tests/BookControlPluginTests.swift` — covers metadata, chapter loader,
     navigation policy, book-root resolver, and view-model integration with probes.
+  - `Tests/BookChapterListTests.swift` — covers chapter-list loading, the
+    no-current-chapter toast, scene gating, and direct chapter playback.
 - **Key scenarios tested:**
   - Registration metadata: `iconName == "playpause"`, `order == 8`.
   - Chapter navigation: `repeatAll` wraps around both ends, `sequence` stops at
@@ -71,6 +80,10 @@ control area, but only while the app is in the audiobooks scene.
   - Book-root resolution: standalone file at disk root, nested chapter maps to its
     top-level folder, outside-disk fallback to parent, symlinked disk mapping.
   - Chapter loader order (relative paths, skips hidden/unsupported files).
+  - Chapter list: playable chapters load in playback order, the book root is
+    resolved for the current asset, loading is scene-gated, selecting a chapter
+    plays it once (re-selecting the current chapter is a no-op), and
+    `.assetChanged` keeps the highlighted chapter in sync.
   - ViewModel integration via `BookControlPlaybackProbe` / `BookToastProbe`:
     init reflects playback state, unavailable-capability toasts, storage reset
     applies only in the active scene, deletion of the current chapter resets
