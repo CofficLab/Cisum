@@ -49,7 +49,7 @@ struct BookDBSettingView: View {
                             .strokeBorder(theme.divider, lineWidth: 1)
                     }
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .onAppear {
             viewModel.handleOnAppear()

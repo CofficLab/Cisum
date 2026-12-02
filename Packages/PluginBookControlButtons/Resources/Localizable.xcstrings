@@ -3,34 +3,46 @@
   "strings": {
     "Audiobook Controls": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضوابط الكتب الصوتية"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hörbuchsteuerung"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Audiobook Controls"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "有声书控制"
+            "value": "Controles de audiolibros"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "有聲書控制"
+            "value": "Commandes de livres audio"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "有聲書控制"
+            "value": "Kontrol Buku Audio"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "有聲書控制"
+            "value": "Controlli dell'audiolibro"
           }
         },
         "ja": {
@@ -45,28 +57,16 @@
             "value": "오디오북 컨트롤"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Commandes de livres audio"
+            "value": "Audioboekbediening"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hörbuchsteuerung"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Controles de audiolibros"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Controlli dell'audiolibro"
+            "value": "Sterowanie audiobookiem"
           }
         },
         "pt-BR": {
@@ -81,10 +81,10 @@
             "value": "Управление аудиокнигой"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ضوابط الكتب الصوتية"
+            "value": "การควบคุมหนังสือเสียง"
           }
         },
         "tr": {
@@ -93,68 +93,80 @@
             "value": "Sesli Kitap Kontrolleri"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Audioboekbediening"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sterowanie audiobookiem"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Điều khiển sách nói"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "การควบคุมหนังสือเสียง"
+            "value": "有聲書控制"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kontrol Buku Audio"
+            "value": "有声书控制"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有聲書控制"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有聲書控制"
           }
         }
       }
     },
     "Audiobook controls unavailable": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عناصر التحكم في الكتب الصوتية غير متاحة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steuerelemente für Hörbücher nicht verfügbar"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Audiobook controls unavailable"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "有声书控制不可用"
+            "value": "Controles de audiolibros no disponibles"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "有聲書控制無法使用"
+            "value": "Commandes de livres audio indisponibles"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "有聲書控制無法使用"
+            "value": "Kontrol buku audio tidak tersedia"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "有聲書控制無法使用"
+            "value": "Controlli dell'audiolibro non disponibili"
           }
         },
         "ja": {
@@ -169,28 +181,16 @@
             "value": "오디오북 컨트롤을 사용할 수 없습니다."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Commandes de livres audio indisponibles"
+            "value": "Audioboekbediening niet beschikbaar"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Steuerelemente für Hörbücher nicht verfügbar"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Controles de audiolibros no disponibles"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Controlli dell'audiolibro non disponibili"
+            "value": "Sterowanie książką audio jest niedostępne"
           }
         },
         "pt-BR": {
@@ -205,10 +205,10 @@
             "value": "Элементы управления аудиокнигой недоступны."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "عناصر التحكم في الكتب الصوتية غير متاحة"
+            "value": "การควบคุมหนังสือเสียงไม่พร้อมใช้งาน"
           }
         },
         "tr": {
@@ -217,68 +217,80 @@
             "value": "Sesli kitap kontrolleri kullanılamıyor"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Audioboekbediening niet beschikbaar"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sterowanie książką audio jest niedostępne"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Điều khiển sách nói không khả dụng"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "การควบคุมหนังสือเสียงไม่พร้อมใช้งาน"
+            "value": "有聲書控制無法使用"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kontrol buku audio tidak tersedia"
+            "value": "有声书控制不可用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有聲書控制無法使用"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有聲書控制無法使用"
           }
         }
       }
     },
     "Basic Operations": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العمليات الأساسية"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grundlegende Operationen"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Basic Operations"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "基本操作"
+            "value": "Operaciones básicas"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "基本操作"
+            "value": "Opérations de base"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "基本操作"
+            "value": "Operasi Dasar"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "基本操作"
+            "value": "Operazioni di base"
           }
         },
         "ja": {
@@ -293,28 +305,16 @@
             "value": "기본 작업"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opérations de base"
+            "value": "Basisbewerkingen"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Grundlegende Operationen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Operaciones básicas"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Operazioni di base"
+            "value": "Podstawowe operacje"
           }
         },
         "pt-BR": {
@@ -329,10 +329,10 @@
             "value": "Основные операции"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "العمليات الأساسية"
+            "value": "การดำเนินงานขั้นพื้นฐาน"
           }
         },
         "tr": {
@@ -341,68 +341,80 @@
             "value": "Temel İşlemler"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Basisbewerkingen"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Podstawowe operacje"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Hoạt động cơ bản"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "การดำเนินงานขั้นพื้นฐาน"
+            "value": "基本操作"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operasi Dasar"
+            "value": "基本操作"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本操作"
           }
         }
       }
     },
     "Book Playback Control": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التحكم في تشغيل الكتاب"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steuerung der Buchwiedergabe"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Book Playback Control"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "书籍播放控制"
+            "value": "Control de reproducción de libros"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "書籍播放控制"
+            "value": "Contrôle de la lecture des livres"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "書籍播放控制"
+            "value": "Kontrol Pemutaran Buku"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "書籍播放控制"
+            "value": "Controllo della riproduzione del libro"
           }
         },
         "ja": {
@@ -417,28 +429,16 @@
             "value": "책 재생 제어"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Contrôle de la lecture des livres"
+            "value": "Regeling voor afspelen van boeken"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Steuerung der Buchwiedergabe"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Control de reproducción de libros"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Controllo della riproduzione del libro"
+            "value": "Kontrola odtwarzania książek"
           }
         },
         "pt-BR": {
@@ -453,10 +453,10 @@
             "value": "Управление воспроизведением книги"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "التحكم في تشغيل الكتاب"
+            "value": "Book Playback Control"
           }
         },
         "tr": {
@@ -465,68 +465,80 @@
             "value": "Kitap Oynatma Kontrolü"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Regeling voor afspelen van boeken"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kontrola odtwarzania książek"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Kiểm soát phát lại sách"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "Book Playback Control"
+            "value": "書籍播放控制"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kontrol Pemutaran Buku"
+            "value": "书籍播放控制"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "書籍播放控制"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "書籍播放控制"
           }
         }
       }
     },
     "Book playback control, such as previous and next chapter": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التحكم في تشغيل الكتاب، مثل الفصل السابق والتالي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steuerung der Buchwiedergabe, z. B. vorheriges und nächstes Kapitel"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Book playback control, such as previous and next chapter"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "负责书籍播放控制功能，如上一章、下一章"
+            "value": "Control de reproducción de libros, como el capítulo anterior y siguiente"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "負責書籍播放控制功能，如上一章、下一章"
+            "value": "Contrôle de la lecture du livre, comme le chapitre précédent et suivant"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "負責書籍播放控制功能，如上一章、下一章"
+            "value": "Kontrol pemutaran buku, seperti bab sebelumnya dan berikutnya"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "負責書籍播放控制功能，如上一章、下一章"
+            "value": "Controllo della riproduzione del libro, come il capitolo precedente e successivo"
           }
         },
         "ja": {
@@ -541,28 +553,16 @@
             "value": "이전 및 다음 장과 같은 책 재생 제어"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Contrôle de la lecture du livre, comme le chapitre précédent et suivant"
+            "value": "Bediening voor het afspelen van boeken, zoals vorig en volgend hoofdstuk"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Steuerung der Buchwiedergabe, z. B. vorheriges und nächstes Kapitel"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Control de reproducción de libros, como el capítulo anterior y siguiente"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Controllo della riproduzione del libro, come il capitolo precedente e successivo"
+            "value": "Sterowanie odtwarzaniem książki, np. poprzedniego i następnego rozdziału"
           }
         },
         "pt-BR": {
@@ -577,10 +577,10 @@
             "value": "Управление воспроизведением книги, например, предыдущая и следующая глава"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "التحكم في تشغيل الكتاب، مثل الفصل السابق والتالي"
+            "value": "การควบคุมการเล่นหนังสือ เช่น บทก่อนหน้าและบทถัดไป"
           }
         },
         "tr": {
@@ -589,68 +589,80 @@
             "value": "Önceki ve sonraki bölüm gibi kitap oynatma kontrolü"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bediening voor het afspelen van boeken, zoals vorig en volgend hoofdstuk"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sterowanie odtwarzaniem książki, np. poprzedniego i następnego rozdziału"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Kiểm soát phát lại sách, chẳng hạn như chương trước và chương tiếp theo"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "การควบคุมการเล่นหนังสือ เช่น บทก่อนหน้าและบทถัดไป"
+            "value": "負責書籍播放控制功能，如上一章、下一章"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kontrol pemutaran buku, seperti bab sebelumnya dan berikutnya"
+            "value": "负责书籍播放控制功能，如上一章、下一章"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "負責書籍播放控制功能，如上一章、下一章"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "負責書籍播放控制功能，如上一章、下一章"
           }
         }
       }
     },
     "Cannot play next chapter": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن أن تلعب الفصل التالي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das nächste Kapitel kann nicht abgespielt werden"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Cannot play next chapter"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "无法播放下一章"
+            "value": "No se puede reproducir el siguiente capítulo."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "無法播放下一章"
+            "value": "Impossible de lire le chapitre suivant"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "無法播放下一章"
+            "value": "Tidak dapat memutar bab berikutnya"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "無法播放下一章"
+            "value": "Impossibile riprodurre il capitolo successivo"
           }
         },
         "ja": {
@@ -665,28 +677,16 @@
             "value": "다음 챕터를 재생할 수 없습니다"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossible de lire le chapitre suivant"
+            "value": "Kan het volgende hoofdstuk niet afspelen"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Das nächste Kapitel kann nicht abgespielt werden"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se puede reproducir el siguiente capítulo."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Impossibile riprodurre il capitolo successivo"
+            "value": "Nie można odtworzyć następnego rozdziału"
           }
         },
         "pt-BR": {
@@ -701,10 +701,10 @@
             "value": "Не могу воспроизвести следующую главу"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا يمكن أن تلعب الفصل التالي"
+            "value": "ไม่สามารถเล่นบทถัดไปได้"
           }
         },
         "tr": {
@@ -713,68 +713,80 @@
             "value": "Sonraki bölüm oynatılamıyor"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kan het volgende hoofdstuk niet afspelen"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nie można odtworzyć następnego rozdziału"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Không thể chơi chương tiếp theo"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "ไม่สามารถเล่นบทถัดไปได้"
+            "value": "無法播放下一章"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak dapat memutar bab berikutnya"
+            "value": "无法播放下一章"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法播放下一章"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法播放下一章"
           }
         }
       }
     },
     "Cannot play previous chapter": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن تشغيل الفصل السابق"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das vorherige Kapitel kann nicht abgespielt werden"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Cannot play previous chapter"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "无法播放上一章"
+            "value": "No se puede reproducir el capitulo anterior"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "無法播放上一章"
+            "value": "Impossible de lire le chapitre précédent"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "無法播放上一章"
+            "value": "Tidak dapat memutar bab sebelumnya"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "無法播放上一章"
+            "value": "Impossibile riprodurre il capitolo precedente"
           }
         },
         "ja": {
@@ -789,28 +801,16 @@
             "value": "이전 챕터를 재생할 수 없습니다"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossible de lire le chapitre précédent"
+            "value": "Kan vorig hoofdstuk niet afspelen"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Das vorherige Kapitel kann nicht abgespielt werden"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se puede reproducir el capitulo anterior"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Impossibile riprodurre il capitolo precedente"
+            "value": "Nie można odtworzyć poprzedniego rozdziału"
           }
         },
         "pt-BR": {
@@ -825,10 +825,10 @@
             "value": "Не могу воспроизвести предыдущую главу"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا يمكن تشغيل الفصل السابق"
+            "value": "ไม่สามารถเล่นบทก่อนหน้าได้"
           }
         },
         "tr": {
@@ -837,68 +837,452 @@
             "value": "Önceki bölüm oynatılamıyor"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kan vorig hoofdstuk niet afspelen"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nie można odtworzyć poprzedniego rozdziału"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Không thể phát chương trước"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "ไม่สามารถเล่นบทก่อนหน้าได้"
+            "value": "無法播放上一章"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法播放上一章"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法播放上一章"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法播放上一章"
+          }
+        }
+      }
+    },
+    "Chapter List: shows all chapters of the current audiobook and lets you jump to any chapter.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قائمة الفصول: تعرض جميع فصول الكتاب الصوتي الحالي وتتيح الانتقال مباشرة إلى أي فصل."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapitelliste: zeigt alle Kapitel des aktuellen Hörbuchs und springt direkt zu einem beliebigen Kapitel."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chapter List: shows all chapters of the current audiobook and lets you jump to any chapter."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lista de capítulos: muestra todos los capítulos del audiolibro actual y permite saltar a cualquiera de ellos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste des chapitres : affiche tous les chapitres du livre audio en cours et permet d’accéder directement à n’importe lequel."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak dapat memutar bab sebelumnya"
+            "value": "Daftar bab: menampilkan semua bab dari buku audio saat ini dan memungkinkan Anda melompat langsung ke bab mana pun."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elenco dei capitoli: mostra tutti i capitoli dell’audiolibro corrente e consente di passare direttamente a qualsiasi capitolo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "章一覧：現在のオーディオブックの全章を表示し、任意の章に直接ジャンプできます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "장 목록: 현재 오디오북의 모든 장을 표시하며 원하는 장으로 바로 이동할 수 있습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoofdstukkenlijst: toont alle hoofdstukken van het huidige audioboek en springt direct naar elk hoofdstuk."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lista rozdziałów: pokazuje wszystkie rozdziały bieżącej książki audio i pozwala przejść bezpośrednio do dowolnego z nich."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lista de capítulos: mostra todos os capítulos do audiolivro atual e permite ir diretamente a qualquer capítulo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Список глав: показывает все главы текущей аудиокниги и позволяет перейти к любой из них."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายการบท: แสดงทุกบทของหนังสือเสียงปัจจุบันและให้คุณข้ามไปยังบทใดก็ได้ทันที"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölüm listesi: geçerli sesli kitabın tüm bölümlerini gösterir ve herhangi birine doğrudan atlamanızı sağlar."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh sách chương: hiển thị tất cả các chương của sách nói hiện tại và cho phép chuyển ngay đến bất kỳ chương nào."
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "章節列表：顯示目前有聲書的全部章節，可直接跳轉到任意一章。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "章节列表：展示当前有声书的全部章节，可直接跳转到任意一章。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "章節列表：顯示目前有聲書的全部章節，可直接跳轉到任意一章。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "章節列表：顯示目前有聲書的全部章節，可直接跳轉到任意一章。"
+          }
+        }
+      }
+    },
+    "Chapters": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفصول"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapitel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chapters"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capítulos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chapitres"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bab"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capitoli"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "章"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "장"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoofdstukken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozdziały"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capítulos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Главы"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บท"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölümler"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chương"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "章節"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "章节"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "章節"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "章節"
+          }
+        }
+      }
+    },
+    "Click Chapter List to jump to any chapter.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقر على قائمة الفصول للانتقال مباشرة إلى أي فصل."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicken Sie auf die Kapitelliste, um direkt zu einem beliebigen Kapitel zu springen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click Chapter List to jump to any chapter."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en la lista de capítulos para saltar a cualquier capítulo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez sur la liste des chapitres pour accéder directement à n’importe quel chapitre."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klik daftar bab untuk melompat langsung ke bab mana pun."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fai clic sull’elenco dei capitoli per passare direttamente a qualsiasi capitolo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "章一覧をクリックすると、任意の章にジャンプできます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "장 목록을 클릭하면 원하는 장으로 바로 이동할 수 있습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klik op de hoofdstukkenlijst om direct naar elk hoofdstuk te springen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kliknij listę rozdziałów, aby przejść bezpośrednio do dowolnego rozdziału."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clique na lista de capítulos para ir diretamente a qualquer capítulo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите «Список глав», чтобы перейти к любой главе."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คลิกรายการบทเพื่อข้ามไปยังบทใดก็ได้ทันที"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herhangi bir bölüme atlamak için bölüm listesine tıklayın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhấp vào danh sách chương để chuyển ngay đến bất kỳ chương nào."
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點擊章節列表，即可跳轉到任意一章。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击章节列表，即可跳转到任意一章。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點擊章節列表，即可跳轉到任意一章。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點擊章節列表，即可跳轉到任意一章。"
           }
         }
       }
     },
     "Click Previous Chapter / Next Chapter to switch chapters.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقر فوق الفصل السابق / الفصل التالي لتبديل الفصول."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicken Sie auf „Vorheriges Kapitel“ / „Nächstes Kapitel“, um zwischen den Kapiteln zu wechseln."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Click Previous Chapter / Next Chapter to switch chapters."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "点击上一章 / 下一章切换章节。"
+            "value": "Haga clic en Capítulo anterior/Capítulo siguiente para cambiar de capítulo."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "按一下上一章 / 下一章切換章節。"
+            "value": "Cliquez sur Chapitre précédent / Chapitre suivant pour changer de chapitre."
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "按一下上一章 / 下一章切換章節。"
+            "value": "Klik Bab Sebelumnya / Bab Berikutnya untuk berpindah bab."
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "按一下上一章 / 下一章切換章節。"
+            "value": "Fare clic su Capitolo precedente/Capitolo successivo per cambiare capitolo."
           }
         },
         "ja": {
@@ -913,28 +1297,16 @@
             "value": "챕터를 전환하려면 이전 챕터/다음 챕터를 클릭하세요."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cliquez sur Chapitre précédent / Chapitre suivant pour changer de chapitre."
+            "value": "Klik op Vorig hoofdstuk / Volgend hoofdstuk om van hoofdstuk te wisselen."
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klicken Sie auf „Vorheriges Kapitel“ / „Nächstes Kapitel“, um zwischen den Kapiteln zu wechseln."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Haga clic en Capítulo anterior/Capítulo siguiente para cambiar de capítulo."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fare clic su Capitolo precedente/Capitolo successivo per cambiare capitolo."
+            "value": "Kliknij Poprzedni rozdział / Następny rozdział, aby przełączyć rozdziały."
           }
         },
         "pt-BR": {
@@ -949,10 +1321,10 @@
             "value": "Нажмите «Предыдущая глава» или «Следующая глава», чтобы переключить главы."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "انقر فوق الفصل السابق / الفصل التالي لتبديل الفصول."
+            "value": "คลิกบทก่อนหน้า / บทถัดไปเพื่อสลับบท"
           }
         },
         "tr": {
@@ -961,68 +1333,80 @@
             "value": "Bölümleri değiştirmek için Önceki Bölüm / Sonraki Bölüm'e tıklayın."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klik op Vorig hoofdstuk / Volgend hoofdstuk om van hoofdstuk te wisselen."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kliknij Poprzedni rozdział / Następny rozdział, aby przełączyć rozdziały."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Bấm vào Chương trước / Chương tiếp theo để chuyển chương."
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "คลิกบทก่อนหน้า / บทถัดไปเพื่อสลับบท"
+            "value": "按一下上一章 / 下一章切換章節。"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klik Bab Sebelumnya / Bab Berikutnya untuk berpindah bab."
+            "value": "点击上一章 / 下一章切换章节。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按一下上一章 / 下一章切換章節。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按一下上一章 / 下一章切換章節。"
           }
         }
       }
     },
     "Click the play / pause button in the player area.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقر فوق زر التشغيل / الإيقاف المؤقت في منطقة المشغل."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicken Sie im Player-Bereich auf die Schaltfläche „Wiedergabe/Pause“."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Click the play / pause button in the player area."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "在播放区域点击播放 / 暂停按钮。"
+            "value": "Haga clic en el botón reproducir/pausar en el área del reproductor."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "在播放區域按一下播放 / 暫停按鈕。"
+            "value": "Cliquez sur le bouton lecture/pause dans la zone du lecteur."
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "在播放區域按一下播放 / 暫停按鈕。"
+            "value": "Klik tombol putar / jeda di area pemutar."
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "在播放區域按一下播放 / 暫停按鈕。"
+            "value": "Fare clic sul pulsante Riproduci/Pausa nell'area del lettore."
           }
         },
         "ja": {
@@ -1037,28 +1421,16 @@
             "value": "플레이어 영역에서 재생/일시 정지 버튼을 클릭하세요."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cliquez sur le bouton lecture/pause dans la zone du lecteur."
+            "value": "Klik op de afspeel-/pauzeknop in het spelergebied."
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klicken Sie im Player-Bereich auf die Schaltfläche „Wiedergabe/Pause“."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Haga clic en el botón reproducir/pausar en el área del reproductor."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fare clic sul pulsante Riproduci/Pausa nell'area del lettore."
+            "value": "Kliknij przycisk odtwarzania/pauzy w obszarze odtwarzacza."
           }
         },
         "pt-BR": {
@@ -1073,10 +1445,10 @@
             "value": "Нажмите кнопку воспроизведения/паузы в области проигрывателя."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "انقر فوق زر التشغيل / الإيقاف المؤقت في منطقة المشغل."
+            "value": "คลิกปุ่มเล่น / หยุดชั่วคราวในพื้นที่ผู้เล่น"
           }
         },
         "tr": {
@@ -1085,68 +1457,80 @@
             "value": "Oynatıcı alanındaki oynat / duraklat düğmesine tıklayın."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klik op de afspeel-/pauzeknop in het spelergebied."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kliknij przycisk odtwarzania/pauzy w obszarze odtwarzacza."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Nhấp vào nút phát/tạm dừng trong khu vực trình phát."
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "คลิกปุ่มเล่น / หยุดชั่วคราวในพื้นที่ผู้เล่น"
+            "value": "在播放區域按一下播放 / 暫停按鈕。"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klik tombol putar / jeda di area pemutar."
+            "value": "在播放区域点击播放 / 暂停按钮。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在播放區域按一下播放 / 暫停按鈕。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在播放區域按一下播放 / 暫停按鈕。"
           }
         }
       }
     },
     "Control play, pause, and chapter navigation for the current audiobook": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التحكم في التشغيل والإيقاف المؤقت والتنقل بين الفصول للكتاب الصوتي الحالي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steuern Sie Wiedergabe, Pause und Kapitelnavigation für das aktuelle Hörbuch"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Control play, pause, and chapter navigation for the current audiobook"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "控制当前有声书的播放、暂停与上下章节。"
+            "value": "Controle la reproducción, pausa y navegación de capítulos del audiolibro actual"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "控制目前有聲書的播放、暫停與上下章節。"
+            "value": "Contrôler la lecture, la pause et la navigation dans les chapitres du livre audio en cours"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "控制目前有聲書的播放、暫停與上下章節。"
+            "value": "Kontrol putar, jeda, dan navigasi bab untuk buku audio saat ini"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "控制目前有聲書的播放、暫停與上下章節。"
+            "value": "Controlla la riproduzione, la pausa e la navigazione nei capitoli dell'audiolibro corrente"
           }
         },
         "ja": {
@@ -1161,28 +1545,16 @@
             "value": "현재 오디오북의 재생, 일시 정지 및 장 탐색 제어"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Contrôler la lecture, la pause et la navigation dans les chapitres du livre audio en cours"
+            "value": "Bedien het afspelen, pauzeren en hoofdstuknavigatie voor het huidige audioboek"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Steuern Sie Wiedergabe, Pause und Kapitelnavigation für das aktuelle Hörbuch"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Controle la reproducción, pausa y navegación de capítulos del audiolibro actual"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Controlla la riproduzione, la pausa e la navigazione nei capitoli dell'audiolibro corrente"
+            "value": "Steruj odtwarzaniem, wstrzymywaniem i nawigacją po rozdziałach bieżącego audiobooka"
           }
         },
         "pt-BR": {
@@ -1197,10 +1569,10 @@
             "value": "Управляйте воспроизведением, паузой и навигацией по главам текущей аудиокниги."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "التحكم في التشغيل والإيقاف المؤقت والتنقل بين الفصول للكتاب الصوتي الحالي"
+            "value": "ควบคุมการเล่น หยุดชั่วคราว และการนำทางบทสำหรับหนังสือเสียงปัจจุบัน"
           }
         },
         "tr": {
@@ -1209,68 +1581,80 @@
             "value": "Geçerli sesli kitap için oynatmayı, duraklatmayı ve bölümde gezinmeyi kontrol edin"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bedien het afspelen, pauzeren en hoofdstuknavigatie voor het huidige audioboek"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Steruj odtwarzaniem, wstrzymywaniem i nawigacją po rozdziałach bieżącego audiobooka"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Kiểm soát việc phát, tạm dừng và điều hướng chương cho sách nói hiện tại"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "ควบคุมการเล่น หยุดชั่วคราว และการนำทางบทสำหรับหนังสือเสียงปัจจุบัน"
+            "value": "控制目前有聲書的播放、暫停與上下章節。"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kontrol putar, jeda, dan navigasi bab untuk buku audio saat ini"
+            "value": "控制当前有声书的播放、暂停与上下章节。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "控制目前有聲書的播放、暫停與上下章節。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "控制目前有聲書的播放、暫停與上下章節。"
           }
         }
       }
     },
     "Core Capabilities": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القدرات الأساسية"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kernkompetenzen"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Core Capabilities"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "核心能力"
+            "value": "Capacidades principales"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "核心能力"
+            "value": "Capacités de base"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "核心能力"
+            "value": "Kemampuan Inti"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "核心能力"
+            "value": "Capacità fondamentali"
           }
         },
         "ja": {
@@ -1285,28 +1669,16 @@
             "value": "핵심 역량"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capacités de base"
+            "value": "Kerncapaciteiten"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kernkompetenzen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Capacidades principales"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Capacità fondamentali"
+            "value": "Podstawowe możliwości"
           }
         },
         "pt-BR": {
@@ -1321,10 +1693,10 @@
             "value": "Основные возможности"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "القدرات الأساسية"
+            "value": "ความสามารถหลัก"
           }
         },
         "tr": {
@@ -1333,68 +1705,328 @@
             "value": "Temel Yetenekler"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kerncapaciteiten"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Podstawowe możliwości"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Năng lực cốt lõi"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "ความสามารถหลัก"
+            "value": "核心能力"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核心能力"
+          }
+        }
+      }
+    },
+    "Current chapter": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفصل الحالي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktuelles Kapitel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current chapter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capítulo actual"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chapitre en cours"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kemampuan Inti"
+            "value": "Bab saat ini"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capitolo attuale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生中の章"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 장"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huidig hoofdstuk"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bieżący rozdział"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capítulo atual"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Текущая глава"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บทปัจจุบัน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçerli bölüm"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chương hiện tại"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前章節"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前章节"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前章節"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前章節"
+          }
+        }
+      }
+    },
+    "Loading chapters…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ تحميل الفصول…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapitel werden geladen…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading chapters…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cargando capítulos…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chargement des chapitres…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memuat bab…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caricamento dei capitoli…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "章を読み込み中…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "장을 불러오는 중…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoofdstukken laden…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ładowanie rozdziałów…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carregando capítulos…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузка глав…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังโหลดบท…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölümler yükleniyor…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang tải chương…"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在載入章節…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在载入章节…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在載入章節…"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在載入章節…"
           }
         }
       }
     },
     "Next Chapter": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفصل التالي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächstes Kapitel"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Next Chapter"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "下一章"
+            "value": "Siguiente capítulo"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "下一章"
+            "value": "Chapitre suivant"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "下一章"
+            "value": "Bab Berikutnya"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "下一章"
+            "value": "Capitolo successivo"
           }
         },
         "ja": {
@@ -1409,28 +2041,16 @@
             "value": "다음 장"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chapitre suivant"
+            "value": "Volgend hoofdstuk"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nächstes Kapitel"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Siguiente capítulo"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Capitolo successivo"
+            "value": "Następny rozdział"
           }
         },
         "pt-BR": {
@@ -1445,10 +2065,10 @@
             "value": "Следующая глава"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "الفصل التالي"
+            "value": "บทต่อไป"
           }
         },
         "tr": {
@@ -1457,68 +2077,80 @@
             "value": "Sonraki Bölüm"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Volgend hoofdstuk"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Następny rozdział"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Chương tiếp theo"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "บทต่อไป"
+            "value": "下一章"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bab Berikutnya"
+            "value": "下一章"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一章"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一章"
           }
         }
       }
     },
     "Next Chapter: switches to the next chapter.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفصل التالي: التبديل إلى الفصل التالي."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächstes Kapitel: Wechselt zum nächsten Kapitel."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Next Chapter: switches to the next chapter."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "下一章：切换到下一章节。"
+            "value": "Siguiente capítulo: cambia al siguiente capítulo."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "下一章：切換到下一章節。"
+            "value": "Chapitre suivant : passe au chapitre suivant."
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "下一章：切換到下一章節。"
+            "value": "Bab Berikutnya: beralih ke bab berikutnya."
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "下一章：切換到下一章節。"
+            "value": "Capitolo successivo: passa al capitolo successivo."
           }
         },
         "ja": {
@@ -1533,28 +2165,16 @@
             "value": "다음 챕터: 다음 챕터로 전환합니다."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chapitre suivant : passe au chapitre suivant."
+            "value": "Volgend hoofdstuk: schakelt naar het volgende hoofdstuk."
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nächstes Kapitel: Wechselt zum nächsten Kapitel."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Siguiente capítulo: cambia al siguiente capítulo."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Capitolo successivo: passa al capitolo successivo."
+            "value": "Następny rozdział: powoduje przejście do następnego rozdziału."
           }
         },
         "pt-BR": {
@@ -1569,10 +2189,10 @@
             "value": "Следующая глава: переход к следующей главе."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "الفصل التالي: التبديل إلى الفصل التالي."
+            "value": "บทถัดไป: สลับไปยังบทถัดไป"
           }
         },
         "tr": {
@@ -1581,68 +2201,204 @@
             "value": "Sonraki Bölüm: Bir sonraki bölüme geçer."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Volgend hoofdstuk: schakelt naar het volgende hoofdstuk."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Następny rozdział: powoduje przejście do następnego rozdziału."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Chương tiếp theo: chuyển sang chương tiếp theo."
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "บทถัดไป: สลับไปยังบทถัดไป"
+            "value": "下一章：切換到下一章節。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一章：切换到下一章节。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一章：切換到下一章節。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一章：切換到下一章節。"
+          }
+        }
+      }
+    },
+    "No chapters found.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتم العثور على فصول."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Kapitel gefunden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No chapters found."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontraron capítulos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun chapitre trouvé."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bab Berikutnya: beralih ke bab berikutnya."
+            "value": "Tidak ada bab ditemukan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun capitolo trovato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "章が見つかりません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "장을 찾을 수 없습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen hoofdstukken gevonden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie znaleziono rozdziałów."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum capítulo encontrado."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Главы не найдены."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่พบบท"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölüm bulunamadı."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tìm thấy chương."
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到章節。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有找到章节。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到章節。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到章節。"
           }
         }
       }
     },
     "No next chapter is available.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد الفصل التالي متاح."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist kein nächstes Kapitel verfügbar."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "No next chapter is available."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "没有可用的下一章。"
+            "value": "No hay ningún próximo capítulo disponible."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "沒有可用的下一章。"
+            "value": "Aucun chapitre suivant n'est disponible."
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "沒有可用的下一章。"
+            "value": "Tidak ada bab berikutnya yang tersedia."
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "沒有可用的下一章。"
+            "value": "Nessun capitolo successivo è disponibile."
           }
         },
         "ja": {
@@ -1657,28 +2413,16 @@
             "value": "다음 장을 사용할 수 없습니다."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucun chapitre suivant n'est disponible."
+            "value": "Er is geen volgend hoofdstuk beschikbaar."
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Es ist kein nächstes Kapitel verfügbar."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hay ningún próximo capítulo disponible."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nessun capitolo successivo è disponibile."
+            "value": "Żaden następny rozdział nie jest dostępny."
           }
         },
         "pt-BR": {
@@ -1693,10 +2437,10 @@
             "value": "Следующая глава недоступна."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا يوجد الفصل التالي متاح."
+            "value": "ไม่มีบทต่อไป"
           }
         },
         "tr": {
@@ -1705,68 +2449,80 @@
             "value": "Sonraki bölüm mevcut değil."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Er is geen volgend hoofdstuk beschikbaar."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Żaden następny rozdział nie jest dostępny."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Không có chương tiếp theo có sẵn."
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "ไม่มีบทต่อไป"
+            "value": "沒有可用的下一章。"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada bab berikutnya yang tersedia."
+            "value": "没有可用的下一章。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有可用的下一章。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有可用的下一章。"
           }
         }
       }
     },
     "No previous chapter is available.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد فصل سابق متاح."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist kein vorheriges Kapitel verfügbar."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "No previous chapter is available."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "没有可用的上一章。"
+            "value": "No hay ningún capítulo anterior disponible."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "沒有可用的上一章。"
+            "value": "Aucun chapitre précédent n'est disponible."
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "沒有可用的上一章。"
+            "value": "Tidak ada bab sebelumnya yang tersedia."
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "沒有可用的上一章。"
+            "value": "Nessun capitolo precedente è disponibile."
           }
         },
         "ja": {
@@ -1781,28 +2537,16 @@
             "value": "이전 장을 사용할 수 없습니다."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucun chapitre précédent n'est disponible."
+            "value": "Er is geen vorig hoofdstuk beschikbaar."
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Es ist kein vorheriges Kapitel verfügbar."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hay ningún capítulo anterior disponible."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nessun capitolo precedente è disponibile."
+            "value": "Żaden poprzedni rozdział nie jest dostępny."
           }
         },
         "pt-BR": {
@@ -1817,10 +2561,10 @@
             "value": "Предыдущая глава недоступна."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا يوجد فصل سابق متاح."
+            "value": "ไม่มีบทก่อนหน้า"
           }
         },
         "tr": {
@@ -1829,68 +2573,80 @@
             "value": "Önceki bölüm mevcut değil."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Er is geen vorig hoofdstuk beschikbaar."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Żaden poprzedni rozdział nie jest dostępny."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Không có chương trước có sẵn."
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "ไม่มีบทก่อนหน้า"
+            "value": "沒有可用的上一章。"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada bab sebelumnya yang tersedia."
+            "value": "没有可用的上一章。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有可用的上一章。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有可用的上一章。"
           }
         }
       }
     },
     "Notes": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملاحظات"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notizen"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Notes"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "说明"
+            "value": "Notas"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "說明"
+            "value": "Remarques"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "說明"
+            "value": "Catatan"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "說明"
+            "value": "Note"
           }
         },
         "ja": {
@@ -1905,28 +2661,16 @@
             "value": "메모"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remarques"
+            "value": "Opmerkingen"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notizen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notas"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Note"
+            "value": "Notatki"
           }
         },
         "pt-BR": {
@@ -1941,10 +2685,10 @@
             "value": "Примечания"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ملاحظات"
+            "value": "หมายเหตุ"
           }
         },
         "tr": {
@@ -1953,68 +2697,80 @@
             "value": "Notlar"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opmerkingen"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notatki"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Ghi chú"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "หมายเหตุ"
+            "value": "說明"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Catatan"
+            "value": "说明"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "說明"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "說明"
           }
         }
       }
     },
     "One-click toggle of the playback state.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بنقرة واحدة تبديل حالة التشغيل."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umschalten des Wiedergabestatus mit einem Klick."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "One-click toggle of the playback state."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "一键切换播放状态。"
+            "value": "Alternancia con un clic del estado de reproducción."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "一鍵切換播放狀態。"
+            "value": "Basculement en un clic de l’état de lecture."
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "一鍵切換播放狀態。"
+            "value": "Pengalih status pemutaran dengan sekali klik."
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "一鍵切換播放狀態。"
+            "value": "Attiva/disattiva lo stato di riproduzione con un clic."
           }
         },
         "ja": {
@@ -2029,28 +2785,16 @@
             "value": "재생 상태의 원클릭 토글."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basculement en un clic de l’état de lecture."
+            "value": "Met één klik schakelen tussen de afspeelstatus."
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Umschalten des Wiedergabestatus mit einem Klick."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alternancia con un clic del estado de reproducción."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Attiva/disattiva lo stato di riproduzione con un clic."
+            "value": "Przełączanie stanu odtwarzania jednym kliknięciem."
           }
         },
         "pt-BR": {
@@ -2065,10 +2809,10 @@
             "value": "Переключение состояния воспроизведения в один клик."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "بنقرة واحدة تبديل حالة التشغيل."
+            "value": "คลิกเพียงครั้งเดียวเพื่อสลับสถานะการเล่น"
           }
         },
         "tr": {
@@ -2077,68 +2821,80 @@
             "value": "Oynatma durumunun tek tıklamayla geçişi."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Met één klik schakelen tussen de afspeelstatus."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Przełączanie stanu odtwarzania jednym kliknięciem."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Chuyển đổi trạng thái phát lại bằng một cú nhấp chuột."
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "คลิกเพียงครั้งเดียวเพื่อสลับสถานะการเล่น"
+            "value": "一鍵切換播放狀態。"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pengalih status pemutaran dengan sekali klik."
+            "value": "一键切换播放状态。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一鍵切換播放狀態。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一鍵切換播放狀態。"
           }
         }
       }
     },
     "Overview": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نظرة عامة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übersicht"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Overview"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "概述"
+            "value": "Descripción general"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "概述"
+            "value": "Aperçu"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "概述"
+            "value": "Ikhtisar"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "概述"
+            "value": "Panoramica"
           }
         },
         "ja": {
@@ -2153,28 +2909,16 @@
             "value": "개요"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aperçu"
+            "value": "Overzicht"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Übersicht"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Descripción general"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Panoramica"
+            "value": "Przegląd"
           }
         },
         "pt-BR": {
@@ -2189,10 +2933,10 @@
             "value": "Обзор"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "نظرة عامة"
+            "value": "ภาพรวม"
           }
         },
         "tr": {
@@ -2201,68 +2945,80 @@
             "value": "Genel Bakış"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overzicht"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Przegląd"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Tổng quan"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "ภาพรวม"
+            "value": "概述"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ikhtisar"
+            "value": "概述"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概述"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概述"
           }
         }
       }
     },
     "Play / Pause": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تشغيل / إيقاف مؤقت"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abspielen/Pause"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Play / Pause"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "播放 / 暂停"
+            "value": "Reproducir/Pausar"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "播放 / 暫停"
+            "value": "Lecture/Pause"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "播放 / 暫停"
+            "value": "Putar / Jeda"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "播放 / 暫停"
+            "value": "Riproduci/Pausa"
           }
         },
         "ja": {
@@ -2277,28 +3033,16 @@
             "value": "재생/일시 정지"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lecture/Pause"
+            "value": "Afspelen / pauzeren"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abspielen/Pause"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reproducir/Pausar"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Riproduci/Pausa"
+            "value": "Odtwórz/Wstrzymaj"
           }
         },
         "pt-BR": {
@@ -2313,10 +3057,10 @@
             "value": "Воспроизведение / Пауза"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "تشغيل / إيقاف مؤقت"
+            "value": "เล่น / หยุดชั่วคราว"
           }
         },
         "tr": {
@@ -2325,68 +3069,80 @@
             "value": "Oynat / Duraklat"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afspelen / pauzeren"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Odtwórz/Wstrzymaj"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Phát / Tạm dừng"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "เล่น / หยุดชั่วคราว"
+            "value": "播放 / 暫停"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Putar / Jeda"
+            "value": "播放 / 暂停"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放 / 暫停"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放 / 暫停"
           }
         }
       }
     },
     "Play / Pause: one-click toggle of the playback state.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تشغيل / إيقاف مؤقت: تبديل حالة التشغيل بنقرة واحدة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiedergabe/Pause: Umschalten des Wiedergabestatus mit einem Klick."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Play / Pause: one-click toggle of the playback state."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "播放 / 暂停：一键切换播放状态。"
+            "value": "Reproducir/Pausar: alternar con un clic el estado de reproducción."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "播放 / 暫停：一鍵切換播放狀態。"
+            "value": "Lecture/Pause : bascule en un clic de l'état de lecture."
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "播放 / 暫停：一鍵切換播放狀態。"
+            "value": "Putar / Jeda: sakelar satu klik untuk status pemutaran."
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "播放 / 暫停：一鍵切換播放狀態。"
+            "value": "Riproduci/Pausa: attiva/disattiva lo stato di riproduzione con un clic."
           }
         },
         "ja": {
@@ -2401,28 +3157,16 @@
             "value": "재생/일시 중지: 한 번의 클릭으로 재생 상태를 전환합니다."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lecture/Pause : bascule en un clic de l'état de lecture."
+            "value": "Afspelen / Pauzeren: met één klik schakelen tussen de afspeelstatus."
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wiedergabe/Pause: Umschalten des Wiedergabestatus mit einem Klick."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reproducir/Pausar: alternar con un clic el estado de reproducción."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Riproduci/Pausa: attiva/disattiva lo stato di riproduzione con un clic."
+            "value": "Odtwórz / Pauza: przełączanie stanu odtwarzania jednym kliknięciem."
           }
         },
         "pt-BR": {
@@ -2437,10 +3181,10 @@
             "value": "Воспроизведение/Пауза: переключение состояния воспроизведения одним щелчком мыши."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "تشغيل / إيقاف مؤقت: تبديل حالة التشغيل بنقرة واحدة."
+            "value": "เล่น / หยุดชั่วคราว: คลิกเพียงครั้งเดียวเพื่อสลับสถานะการเล่น"
           }
         },
         "tr": {
@@ -2449,68 +3193,80 @@
             "value": "Oynat / Duraklat: oynatma durumunun tek tıklamayla geçişi."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afspelen / Pauzeren: met één klik schakelen tussen de afspeelstatus."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Odtwórz / Pauza: przełączanie stanu odtwarzania jednym kliknięciem."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Phát / Tạm dừng: chuyển đổi trạng thái phát lại bằng một cú nhấp chuột."
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "เล่น / หยุดชั่วคราว: คลิกเพียงครั้งเดียวเพื่อสลับสถานะการเล่น"
+            "value": "播放 / 暫停：一鍵切換播放狀態。"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Putar / Jeda: sakelar satu klik untuk status pemutaran."
+            "value": "播放 / 暂停：一键切换播放状态。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放 / 暫停：一鍵切換播放狀態。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放 / 暫停：一鍵切換播放狀態。"
           }
         }
       }
     },
     "Plugin": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البرنامج المساعد"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plugin"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Plugin"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "插件"
+            "value": "Complemento"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "外掛程式"
+            "value": "Plugin"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "外掛程式"
+            "value": "Pengaya"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "外掛程式"
+            "value": "Plug-in"
           }
         },
         "ja": {
@@ -2525,28 +3281,16 @@
             "value": "플러그인"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plugin"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plugin"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Complemento"
-          }
-        },
-        "it": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
             "value": "Plug-in"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wtyczka"
           }
         },
         "pt-BR": {
@@ -2561,10 +3305,10 @@
             "value": "Плагин"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "البرنامج المساعد"
+            "value": "ปลั๊กอิน"
           }
         },
         "tr": {
@@ -2573,68 +3317,80 @@
             "value": "Eklenti"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plug-in"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wtyczka"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Trình cắm"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "ปลั๊กอิน"
+            "value": "外掛程式"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pengaya"
+            "value": "插件"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛程式"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛程式"
           }
         }
       }
     },
     "Previous Chapter": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفصل السابق"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorheriges Kapitel"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Previous Chapter"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "上一章"
+            "value": "Capítulo anterior"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "上一章"
+            "value": "Chapitre précédent"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "上一章"
+            "value": "Bab Sebelumnya"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "上一章"
+            "value": "Capitolo precedente"
           }
         },
         "ja": {
@@ -2649,28 +3405,16 @@
             "value": "이전 장"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chapitre précédent"
+            "value": "Vorig hoofdstuk"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vorheriges Kapitel"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Capítulo anterior"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Capitolo precedente"
+            "value": "Poprzedni rozdział"
           }
         },
         "pt-BR": {
@@ -2685,10 +3429,10 @@
             "value": "Предыдущая глава"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "الفصل السابق"
+            "value": "บทก่อนหน้า"
           }
         },
         "tr": {
@@ -2697,68 +3441,80 @@
             "value": "Önceki Bölüm"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vorig hoofdstuk"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Poprzedni rozdział"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Chương trước"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "บทก่อนหน้า"
+            "value": "上一章"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bab Sebelumnya"
+            "value": "上一章"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一章"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一章"
           }
         }
       }
     },
     "Previous Chapter: switches to the previous chapter.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفصل السابق: التبديل إلى الفصل السابق."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorheriges Kapitel: Wechselt zum vorherigen Kapitel."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Previous Chapter: switches to the previous chapter."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "上一章：切换到上一章节。"
+            "value": "Capítulo anterior: cambia al capítulo anterior."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "上一章：切換到上一章節。"
+            "value": "Chapitre précédent : passe au chapitre précédent."
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "上一章：切換到上一章節。"
+            "value": "Bab Sebelumnya: beralih ke bab sebelumnya."
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "上一章：切換到上一章節。"
+            "value": "Capitolo precedente: passa al capitolo precedente."
           }
         },
         "ja": {
@@ -2773,28 +3529,16 @@
             "value": "이전 챕터: 이전 챕터로 전환합니다."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chapitre précédent : passe au chapitre précédent."
+            "value": "Vorig hoofdstuk: schakelt naar het vorige hoofdstuk."
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vorheriges Kapitel: Wechselt zum vorherigen Kapitel."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Capítulo anterior: cambia al capítulo anterior."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Capitolo precedente: passa al capitolo precedente."
+            "value": "Poprzedni rozdział: powoduje przejście do poprzedniego rozdziału."
           }
         },
         "pt-BR": {
@@ -2809,10 +3553,10 @@
             "value": "Предыдущая глава: переход к предыдущей главе."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "الفصل السابق: التبديل إلى الفصل السابق."
+            "value": "บทก่อนหน้า: สลับไปยังบทก่อนหน้า"
           }
         },
         "tr": {
@@ -2821,192 +3565,205 @@
             "value": "Önceki Bölüm: önceki bölüme geçer."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vorig hoofdstuk: schakelt naar het vorige hoofdstuk."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Poprzedni rozdział: powoduje przejście do poprzedniego rozdziału."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Chương trước: chuyển sang chương trước."
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "บทก่อนหน้า: สลับไปยังบทก่อนหน้า"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bab Sebelumnya: beralih ke bab sebelumnya."
-          }
-        }
-      }
-    },
-    "Requires an audiobook that is currently playing.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Requires an audiobook that is currently playing."
+            "value": "上一章：切換到上一章節。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "需先有正在播放的有声书。"
+            "value": "上一章：切换到上一章节。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "需要有正在播放的有聲書。"
-          }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "需要有正在播放的有聲書。"
+            "value": "上一章：切換到上一章節。"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "需要有正在播放的有聲書。"
+            "value": "上一章：切換到上一章節。"
           }
-        },
-        "ja": {
+        }
+      }
+    },
+    "Previous and Next chapter require a current audiobook; the chapter list opens with an empty hint when there is none.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在再生中のオーディオブックが必要です。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "현재 재생 중인 오디오북이 필요합니다."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nécessite un livre audio en cours de lecture."
+            "value": "يتطلب الفصل السابق والفصل التالي كتابًا صوتيًا حاليًا؛ وتعرض قائمة الفصول تلميحًا فارغًا في حال عدم وجوده."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erfordert ein gerade abgespieltes Hörbuch."
+            "value": "Vorheriges/Nächstes Kapitel erfordern ein aktuelles Hörbuch; ohne eines zeigt die Kapitelliste einen leeren Hinweis."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous and Next chapter require a current audiobook; the chapter list opens with an empty hint when there is none."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Requiere un audiolibro que se esté reproduciendo actualmente."
+            "value": "Los capítulos anterior y siguiente requieren un audiolibro actual; la lista de capítulos muestra un aviso vacío si no hay ninguno."
           }
         },
-        "it": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Richiede un audiolibro attualmente in riproduzione."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Requer um audiolivro que esteja sendo reproduzido no momento."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Требуется аудиокнига, которая воспроизводится в данный момент."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يتطلب كتابًا صوتيًا يتم تشغيله حاليًا."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Şu anda oynatılmakta olan bir sesli kitap gerektirir."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vereist een audioboek dat momenteel wordt afgespeeld."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wymaga aktualnie odtwarzanej książki audio."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yêu cầu sách nói hiện đang phát."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ต้องมีหนังสือเสียงที่กำลังเล่นอยู่"
+            "value": "Les chapitres précédent/suivant nécessitent un livre audio en cours ; la liste des chapitres affiche une indication vide s'il n'y en a pas."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Membutuhkan buku audio yang sedang diputar."
+            "value": "Bab Sebelumnya dan Bab Berikutnya memerlukan buku audio saat ini; jika tidak ada, daftar bab menampilkan petunjuk kosong."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I capitoli precedente e successivo richiedono un audiolibro corrente; l'elenco dei capitoli mostra un suggerimento vuoto se non ce n'è uno."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「前の章」/「次の章」には現在のオーディオブックが必要です。ない場合、チャプターリストには空のヒントが表示されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전/다음 챕터는 현재 오디오북이 필요합니다. 없으면 챕터 목록에 빈 안내가 표시됩니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorige en volgende hoofdstuk vereisen een actueel luisterboek; zonder een daarvan toont de hoofdstuklijst een lege hint."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poprzedni i następny rozdział wymagają bieżącego audiobooka; bez niego lista rozdziałów pokaże pustą wskazówkę."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os capítulos anterior e próximo exigem um audiolivro atual; a lista de capítulos mostra um aviso vazio se não houver nenhum."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для предыдущей и следующей главы нужна текущая аудиокнига; без неё список глав покажет пустую подсказку."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บทก่อนหน้าและบทถัดไปต้องมีหนังสือเสียงปัจจุบัน หากไม่มี รายการบทจะแสดงคำใบ้ว่างเปล่า"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki ve sonraki bölüm geçerli bir sesli kitap gerektirir; yoksa bölüm listesi boş bir ipucu gösterir."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chương trước và chương tiếp theo cần một sách nói hiện tại; nếu không có, danh sách chương sẽ hiển thị gợi ý trống."
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一章 / 下一章需要目前的有聲書；沒有時章節列表會顯示空白提示。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一章 / 下一章需要当前有声书；没有时章节列表会显示空提示。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一章 / 下一章需要目前的有聲書；沒有時章節列表會顯示空白提示。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一章 / 下一章需要目前的有聲書；沒有時章節列表會顯示空白提示。"
           }
         }
       }
     },
     "Switches to the next chapter.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التبديل إلى الفصل التالي."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wechselt zum nächsten Kapitel."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Switches to the next chapter."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "切换到下一章节。"
+            "value": "Cambia al siguiente capítulo."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "切換到下一章節。"
+            "value": "Passe au chapitre suivant."
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "切換到下一章節。"
+            "value": "Beralih ke bab berikutnya."
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "切換到下一章節。"
+            "value": "Passa al capitolo successivo."
           }
         },
         "ja": {
@@ -3021,28 +3778,16 @@
             "value": "다음 장으로 전환합니다."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passe au chapitre suivant."
+            "value": "Schakelt naar het volgende hoofdstuk."
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wechselt zum nächsten Kapitel."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cambia al siguiente capítulo."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Passa al capitolo successivo."
+            "value": "Przełącza do następnego rozdziału."
           }
         },
         "pt-BR": {
@@ -3057,10 +3802,10 @@
             "value": "Переключается на следующую главу."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "التبديل إلى الفصل التالي."
+            "value": "สลับไปยังบทถัดไป"
           }
         },
         "tr": {
@@ -3069,68 +3814,80 @@
             "value": "Bir sonraki bölüme geçer."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schakelt naar het volgende hoofdstuk."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Przełącza do następnego rozdziału."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Chuyển sang chương tiếp theo."
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "สลับไปยังบทถัดไป"
+            "value": "切換到下一章節。"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beralih ke bab berikutnya."
+            "value": "切换到下一章节。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切換到下一章節。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切換到下一章節。"
           }
         }
       }
     },
     "Switches to the previous chapter.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التبديل إلى الفصل السابق."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wechselt zum vorherigen Kapitel."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Switches to the previous chapter."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "切换到上一章节。"
+            "value": "Cambia al capítulo anterior."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "切換到上一章節。"
+            "value": "Passe au chapitre précédent."
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "切換到上一章節。"
+            "value": "Beralih ke bab sebelumnya."
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "切換到上一章節。"
+            "value": "Passa al capitolo precedente."
           }
         },
         "ja": {
@@ -3145,28 +3902,16 @@
             "value": "이전 장으로 전환합니다."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passe au chapitre précédent."
+            "value": "Schakelt naar het vorige hoofdstuk."
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wechselt zum vorherigen Kapitel."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cambia al capítulo anterior."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Passa al capitolo precedente."
+            "value": "Przełącza do poprzedniego rozdziału."
           }
         },
         "pt-BR": {
@@ -3181,10 +3926,10 @@
             "value": "Переход к предыдущей главе."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "التبديل إلى الفصل السابق."
+            "value": "สลับไปยังบทก่อนหน้า"
           }
         },
         "tr": {
@@ -3193,68 +3938,80 @@
             "value": "Önceki bölüme geçer."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schakelt naar het vorige hoofdstuk."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Przełącza do poprzedniego rozdziału."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Chuyển sang chương trước."
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "สลับไปยังบทก่อนหน้า"
+            "value": "切換到上一章節。"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beralih ke bab sebelumnya."
+            "value": "切换到上一章节。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切換到上一章節。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切換到上一章節。"
           }
         }
       }
     },
     "The playback service is unavailable.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خدمة التشغيل غير متوفرة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Wiedergabedienst ist nicht verfügbar."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The playback service is unavailable."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "播放服务不可用。"
+            "value": "El servicio de reproducción no está disponible."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "播放服務無法使用。"
+            "value": "Le service de lecture n'est pas disponible."
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "播放服務無法使用。"
+            "value": "Layanan pemutaran tidak tersedia."
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "播放服務無法使用。"
+            "value": "Il servizio di riproduzione non è disponibile."
           }
         },
         "ja": {
@@ -3269,28 +4026,16 @@
             "value": "재생 서비스를 이용할 수 없습니다."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le service de lecture n'est pas disponible."
+            "value": "De afspeelservice is niet beschikbaar."
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der Wiedergabedienst ist nicht verfügbar."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El servicio de reproducción no está disponible."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il servizio di riproduzione non è disponibile."
+            "value": "Usługa odtwarzania jest niedostępna."
           }
         },
         "pt-BR": {
@@ -3305,10 +4050,10 @@
             "value": "Служба воспроизведения недоступна."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "خدمة التشغيل غير متوفرة."
+            "value": "บริการการเล่นไม่พร้อมใช้งาน"
           }
         },
         "tr": {
@@ -3317,68 +4062,80 @@
             "value": "Oynatma hizmeti kullanılamıyor."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De afspeelservice is niet beschikbaar."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usługa odtwarzania jest niedostępna."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Dịch vụ phát lại không khả dụng."
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "บริการการเล่นไม่พร้อมใช้งาน"
+            "value": "播放服務無法使用。"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Layanan pemutaran tidak tersedia."
+            "value": "播放服务不可用。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放服務無法使用。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放服務無法使用。"
           }
         }
       }
     },
     "There is no current audiobook chapter.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد فصل حالي للكتاب الصوتي."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es gibt kein aktuelles Hörbuchkapitel."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "There is no current audiobook chapter."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前没有有声书章节。"
+            "value": "No hay ningún capítulo de audiolibro actual."
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前沒有有聲書章節。"
+            "value": "Il n’y a actuellement aucun chapitre de livre audio."
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前沒有有聲書章節。"
+            "value": "Tidak ada bab buku audio saat ini."
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前沒有有聲書章節。"
+            "value": "Al momento non esiste un capitolo dell'audiolibro."
           }
         },
         "ja": {
@@ -3393,28 +4150,16 @@
             "value": "현재 오디오북 장이 없습니다."
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il n’y a actuellement aucun chapitre de livre audio."
+            "value": "Er is momenteel geen hoofdstuk in het audioboek."
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Es gibt kein aktuelles Hörbuchkapitel."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hay ningún capítulo de audiolibro actual."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Al momento non esiste un capitolo dell'audiolibro."
+            "value": "Nie ma aktualnie rozdziału w audiobooku."
           }
         },
         "pt-BR": {
@@ -3429,10 +4174,10 @@
             "value": "Текущей главы аудиокниги нет."
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا يوجد فصل حالي للكتاب الصوتي."
+            "value": "ไม่มีบทหนังสือเสียงในปัจจุบัน"
           }
         },
         "tr": {
@@ -3441,68 +4186,80 @@
             "value": "Güncel sesli kitap bölümü yok."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Er is momenteel geen hoofdstuk in het audioboek."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nie ma aktualnie rozdziału w audiobooku."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Không có chương sách nói hiện tại."
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "ไม่มีบทหนังสือเสียงในปัจจุบัน"
+            "value": "目前沒有有聲書章節。"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada bab buku audio saat ini."
+            "value": "当前没有有声书章节。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前沒有有聲書章節。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前沒有有聲書章節。"
           }
         }
       }
     },
     "Type": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typ"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Type"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "类型"
+            "value": "Tipo"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "類型"
+            "value": "Tapez"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "類型"
+            "value": "Ketik"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "類型"
+            "value": "Digitare"
           }
         },
         "ja": {
@@ -3517,28 +4274,16 @@
             "value": "유형"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tapez"
-          }
-        },
-        "de": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
             "value": "Typ"
           }
         },
-        "es": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tipo"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Digitare"
+            "value": "Wpisz"
           }
         },
         "pt-BR": {
@@ -3553,10 +4298,10 @@
             "value": "Тип"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "اكتب"
+            "value": "ประเภท"
           }
         },
         "tr": {
@@ -3565,68 +4310,80 @@
             "value": "Tür"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Typ"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wpisz"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "loại"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "ประเภท"
+            "value": "類型"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ketik"
+            "value": "类型"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
           }
         }
       }
     },
     "User Manual": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دليل المستخدم"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benutzerhandbuch"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "User Manual"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "用户手册"
+            "value": "Manual de usuario"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用者手冊"
+            "value": "Manuel d'utilisation"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用者手冊"
+            "value": "Panduan Pengguna"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用者手冊"
+            "value": "Manuale dell'utente"
           }
         },
         "ja": {
@@ -3641,28 +4398,16 @@
             "value": "사용설명서"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manuel d'utilisation"
+            "value": "Gebruikershandleiding"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Benutzerhandbuch"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Manual de usuario"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Manuale dell'utente"
+            "value": "Instrukcja obsługi"
           }
         },
         "pt-BR": {
@@ -3677,10 +4422,10 @@
             "value": "Руководство пользователя"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "دليل المستخدم"
+            "value": "คู่มือการใช้งาน"
           }
         },
         "tr": {
@@ -3689,68 +4434,80 @@
             "value": "Kullanım Kılavuzu"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gebruikershandleiding"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Instrukcja obsługi"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Hướng dẫn sử dụng"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "คู่มือการใช้งาน"
+            "value": "使用者手冊"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panduan Pengguna"
+            "value": "用户手册"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用者手冊"
           }
         }
       }
     },
     "Version": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإصدار"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Version"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "版本"
+            "value": "Versión"
           }
         },
-        "zh-Hant": {
+        "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "版本"
+            "value": "Version"
           }
         },
-        "zh-HK": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "版本"
+            "value": "Versi"
           }
         },
-        "zh-TW": {
+        "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "版本"
+            "value": "Versione"
           }
         },
         "ja": {
@@ -3765,28 +4522,16 @@
             "value": "버전"
           }
         },
-        "fr": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Versie"
           }
         },
-        "de": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Versión"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Versione"
+            "value": "Wersja"
           }
         },
         "pt-BR": {
@@ -3801,10 +4546,10 @@
             "value": "Версия"
           }
         },
-        "ar": {
+        "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "الإصدار"
+            "value": "เวอร์ชัน"
           }
         },
         "tr": {
@@ -3813,34 +4558,34 @@
             "value": "Sürüm"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Versie"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wersja"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Phiên bản"
           }
         },
-        "th": {
+        "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "เวอร์ชัน"
+            "value": "版本"
           }
         },
-        "id": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versi"
+            "value": "版本"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
           }
         }
       }

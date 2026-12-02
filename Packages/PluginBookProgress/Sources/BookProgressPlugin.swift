@@ -1,3 +1,4 @@
+import Foundation
 import ProviderScene
 import ProviderDocsView
 import ProviderPlayback
@@ -69,8 +70,24 @@ public final class BookProgressPlugin: AsyncSuperPlugin, SuperLog {
     @MainActor
     public func onReadyAsync(kernel: KernelCoreContainer) async throws {
         if Self.verbose { os_log("\(Self.t)🟢 onReady") }
+        resetStoredProgressForUITestingIfNeeded(kernel: kernel)
         installState(kernel: kernel)
         installSceneActivation(kernel: kernel)
+    }
+
+    /// UI 测试隔离：清空跨启动保存的「当前书籍 / 进度」偏好，让每次 UI 测试
+    /// 启动都处于确定的「无当前章节」状态；否则上一轮用例播放过的章节会被
+    /// 恢复，空态类断言因此非确定（与 `PluginPlayBack` 清场景槽位同理）。
+    ///
+    /// 必须在 `installState`（场景恢复读取这两个偏好）之前执行。
+    @MainActor
+    private func resetStoredProgressForUITestingIfNeeded(kernel: KernelCoreContainer) {
+        #if DEBUG
+        guard ProcessInfo.processInfo.arguments.contains("--cisum-ui-testing"),
+              let books = kernel.resolveProvider((any BookDatabaseProviding).self) else { return }
+        books.storeCurrentBookURL(nil)
+        books.storeCurrentBookTime(0)
+        #endif
     }
 
     @MainActor
