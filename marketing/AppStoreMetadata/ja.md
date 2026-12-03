@@ -40,8 +40,9 @@
 
 ## 截图
 
-日文使用 `marketing/AppStoreScreenshots/` 下的 `iphone-ja/` 套图：
+日文使用 `marketing/AppStoreScreenshots/` 下的 `iphone-ja/` 与 `visionos-ja/` 套图：
 
 | 槽位 | 目录 | 尺寸 |
 | --- | --- | --- |
 | iPhone | `iphone-ja/` | 1290 × 2796 |
+| Apple Vision Pro | `visionos-ja/` | 3840 × 2160 |

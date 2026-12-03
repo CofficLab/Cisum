@@ -40,8 +40,9 @@
 
 ## 截图
 
-英文使用 `marketing/AppStoreScreenshots/` 下的 `iphone-en/` 套图：
+英文使用 `marketing/AppStoreScreenshots/` 下的 `iphone-en/` 与 `visionos-en/` 套图：
 
 | 槽位 | 目录 | 尺寸 |
 | --- | --- | --- |
 | iPhone | `iphone-en/` | 1290 × 2796 |
+| Apple Vision Pro | `visionos-en/` | 3840 × 2160 |

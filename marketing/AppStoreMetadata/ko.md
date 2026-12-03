@@ -40,8 +40,9 @@
 
 ## 截图
 
-韩文使用 `marketing/AppStoreScreenshots/` 下的 `iphone-ko/` 套图：
+韩文使用 `marketing/AppStoreScreenshots/` 下的 `iphone-ko/` 与 `visionos-ko/` 套图：
 
 | 槽位 | 目录 | 尺寸 |
 | --- | --- | --- |
 | iPhone | `iphone-ko/` | 1290 × 2796 |
+| Apple Vision Pro | `visionos-ko/` | 3840 × 2160 |

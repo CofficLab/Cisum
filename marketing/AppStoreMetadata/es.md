@@ -40,8 +40,9 @@
 
 ## 截图
 
-西班牙文使用 `marketing/AppStoreScreenshots/` 下的 `iphone-es/` 套图：
+西班牙文使用 `marketing/AppStoreScreenshots/` 下的 `iphone-es/` 与 `visionos-es/` 套图：
 
 | 槽位 | 目录 | 尺寸 |
 | --- | --- | --- |
 | iPhone | `iphone-es/` | 1290 × 2796 |
+| Apple Vision Pro | `visionos-es/` | 3840 × 2160 |
