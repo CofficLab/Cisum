@@ -12,7 +12,8 @@ import SwiftUI
 /// and keeps the menu items synchronized with the current theme service.
 ///
 /// ⌘, 设置入口与插件命令由 LumiFactory 的 `HostCommands` 提供；
-/// 这里只装 Cisum 特有的 DEBUG 目录菜单与主题菜单。
+/// 这里只装 Cisum 特有的主题菜单，以及仅在 Debug 构建中编译进去的
+/// DEBUG 目录菜单。
 @MainActor
 final class CisumMenuInstaller {
     static let shared = CisumMenuInstaller()
@@ -24,7 +25,9 @@ final class CisumMenuInstaller {
     private var actionTargets: [String: CisumMenuActionTarget] = [:]
     private var lastStructureSignature: String?
 
+    #if DEBUG
     private let debugMenuID = "com.coffic.cisum.menu.debug"
+    #endif
     private let themeMenuID = "com.coffic.cisum.menu.theme"
 
     func start() {
@@ -65,20 +68,27 @@ final class CisumMenuInstaller {
     }
 
     private func makeGroups(kernel: KernelCoreContainer) -> [CisumMenuGroup] {
-        [
+        var groups: [CisumMenuGroup] = []
+        #if DEBUG
+        groups.append(
             CisumMenuGroup(
                 id: debugMenuID,
                 name: menuString("DEBUG"),
                 items: makeDebugItems(kernel: kernel)
-            ),
+            )
+        )
+        #endif
+        groups.append(
             CisumMenuGroup(
                 id: themeMenuID,
                 name: menuString("Theme"),
                 items: makeThemeItems(kernel: kernel)
-            ),
-        ]
+            )
+        )
+        return groups
     }
 
+    #if DEBUG
     private func makeDebugItems(kernel: KernelCoreContainer) -> [CisumMenuItem] {
         [
             CisumMenuItem(id: "debug.openAppSupport", title: menuString("Open App Support Directory")) {
@@ -88,9 +98,14 @@ final class CisumMenuInstaller {
                 )
             },
             CisumMenuItem(id: "debug.openContainer", title: menuString("Open Container Directory")) {
-                let url = FileManager.default.containerURL(
-                    forSecurityApplicationGroupIdentifier: Bundle.main.bundleIdentifier ?? ""
-                )
+                // App Group id 与 bundle id 不同：必须读 Info.plist 里的
+                // `CisumAppGroupIdentifier`，否则 containerURL 永远返回 nil。
+                guard let identifier = Bundle.main.object(forInfoDictionaryKey: "CisumAppGroupIdentifier") as? String,
+                      !identifier.isEmpty else {
+                    self.openDirectory(nil, missingMessage: self.menuString("App group identifier is missing"))
+                    return
+                }
+                let url = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: identifier)
                 self.openDirectory(url, missingMessage: self.menuString("Container directory does not exist"))
             },
             CisumMenuItem(id: "debug.openDocuments", title: menuString("Open Documents Directory")) {
@@ -107,6 +122,7 @@ final class CisumMenuInstaller {
             },
         ]
     }
+    #endif
 
     private func makeThemeItems(kernel: KernelCoreContainer) -> [CisumMenuItem] {
         guard let theme = kernel.resolveProvider((any ThemeProviding).self) else { return [] }
