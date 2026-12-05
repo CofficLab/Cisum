@@ -20,12 +20,14 @@ import Foundation
 /// - 用户付费后应当立刻能听到全部已有文件。若兜底把超限文件从索引移除，
 ///   付费后还得等一次同步才回得来，体验上是「付了钱文件却不见了」。
 ///
-/// 因此策略是：**按稳定顺序保留前 N 个，其余留在磁盘上但不进索引**。
-/// 用户付费后额度放宽，下一次同步它们自然回到索引。
+/// 这条原则在全量同步里尤其要小心：全量同步会删除「不在本次快照里」的每一行。
+/// 一旦把快照截断成前 N 个，存量记录就会被当成「不在快照里」而整批删掉——
+/// 它们的排序与喜欢状态一起丢失，文件却还在磁盘上。因此**已经在索引里的
+/// 文件永远放行**，额度只从新增文件里扣。
 ///
 /// ## 稳定顺序
 ///
-/// 保留哪 N 个必须**确定**：每次同步都保留同样的 N 个，否则文件会在
+/// 保留哪几个新增文件必须**确定**：每次同步都保留同样的一批，否则文件会在
 /// 索引里忽进忽出。这里按路径排序后取前 N 个，与 `AudioDB` 已有的稳定
 /// 插入顺序（`sortedForStableInsertion`）一致。
 enum AudioSyncCapacityGuard {
@@ -33,22 +35,38 @@ enum AudioSyncCapacityGuard {
     ///
     /// - Parameters:
     ///   - urls: 待同步的候选文件（已去重、已过滤不支持的格式）。
-    ///   - existingCount: 已经在索引里的文件数量。
-    ///   - fileLimit: 免费档上限；`nil` 表示不限（付费用户）。
-    /// - Returns: 允许进入索引的文件。
+    ///   - indexedIdentities: 已经在索引里的文件身份；这些文件**永远放行**，
+    ///     否则全量同步会把它们当成「超限新增」而整批删除。
+    ///   - existingCount: 索引里当前的记录数（占用额度）。
+    ///   - fileLimit: 生效的文件上限；`nil` 表示不限。
+    ///   - identity: 文件身份函数；默认用 `AudioDB.canonicalAudioIdentity`。
+    /// - Returns: 允许进入索引的文件（保持 `urls` 的输入顺序）。
     static func admittedURLs(
         urls: [URL],
+        indexedIdentities: Set<String> = [],
         existingCount: Int,
-        fileLimit: Int?
+        fileLimit: Int?,
+        identity: (URL) -> String = AudioDB.canonicalAudioIdentity
     ) -> [URL] {
         // 不限容量：全部放行。
         guard let fileLimit else { return urls }
 
         // 已有文件已用掉的额度。
         let remaining = max(0, fileLimit - max(0, existingCount))
-        guard remaining < urls.count else { return urls }
 
-        // 超出的部分不进索引（文件仍留在磁盘上，付费后会自动回到索引）。
-        return Array(urls.prefix(remaining))
+        let newcomers = urls.filter { !indexedIdentities.contains(identity($0)) }
+        guard newcomers.count > remaining else { return urls }
+
+        let admittedNewcomers = Set(
+            AudioDB.sortedForStableInsertion(newcomers)
+                .prefix(remaining)
+                .map(identity)
+        )
+
+        // 超出的新增文件不进索引（文件仍留在磁盘上，额度放宽后自然回来）；
+        // 存量文件无条件保留。
+        return urls.filter {
+            indexedIdentities.contains(identity($0)) || admittedNewcomers.contains(identity($0))
+        }
     }
 }

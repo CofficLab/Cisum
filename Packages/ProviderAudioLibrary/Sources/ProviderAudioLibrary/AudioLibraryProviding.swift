@@ -56,6 +56,13 @@ public protocol AudioLibraryProviding: AnyObject, Sendable {
     /// 音频库是否已准备好访问。
     var isAvailable: Bool { get }
 
+    /// 当前存储根的世代令牌；存储位置每变化一次就推进一次。
+    ///
+    /// 跨越异步挂起的写入 / 发布路径必须在动手前复核自己捕获的世代：
+    /// 上一任存储根的扫描快照、导入结果一旦落到新根上，就会覆盖新库的索引、
+    /// 把文件拷进新目录，或把新库的扫描状态改写成旧库的结论。
+    var storageGeneration: AudioStorageGeneration { get }
+
     /// 音乐仓库是否确认为空。
     ///
     /// 只有在**完成过一次扫描**之后才有结论：还没扫过的仓库同样「数不出文件」，
@@ -103,6 +110,10 @@ public protocol AudioLibraryProviding: AnyObject, Sendable {
 }
 
 public extension AudioLibraryProviding {
+    /// 不跟踪存储世代的实现方（测试替身）落到一个恒定令牌：世代永不推进，
+    /// 因此绑定到它的操作不会被判为过期。
+    var storageGeneration: AudioStorageGeneration { AudioStorageGeneration(rawValue: 0) }
+
     /// 默认不认为仓库为空：不知道 ≠ 是空的。
     ///
     /// 不跟踪扫描状态的实现方（如测试替身）会落到这个默认值——引导不出现，

@@ -80,8 +80,16 @@ final class AudioRepositoryImporter: ObservableObject, SuperLog {
             return
         }
 
+        let generation = library.storageGeneration
         let admitted = await admit(urls: selection.importableURLs)
         guard !admitted.isEmpty else { return }
+
+        // 准入是一次异步调用：等待期间存储根可能已经切换，此时这批放行结果
+        // 属于上一任根，不能再往新根的仓库目录里复制。
+        guard library.storageGeneration == generation else {
+            report(.storageUnavailable)
+            return
+        }
 
         let outcome = await AudioRepositoryImportService.importFiles(
             AudioRepositoryImportSelection(
@@ -89,7 +97,11 @@ final class AudioRepositoryImporter: ObservableObject, SuperLog {
                 skippedUnsupported: selection.skippedUnsupported
             ),
             audioDisk: audioDisk(),
-            isLibraryAvailable: { [library] in library.isAvailable },
+            isLibraryAvailable: { [library] in
+                // 复制同样是异步的：复制途中换根，文件已经落在旧目录里，
+                // 绝不能把它们索引进新仓库。
+                library.isAvailable && library.storageGeneration == generation
+            },
             sync: { [library] urls in await library.sync(urls: urls, verbose: false, isFirst: false) }
         )
 

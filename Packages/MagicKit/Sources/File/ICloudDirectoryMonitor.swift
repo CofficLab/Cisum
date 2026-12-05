@@ -40,10 +40,6 @@ final class ICloudDirectoryMonitorLifecycle: @unchecked Sendable {
 public final class ICloudDirectoryMonitor: SuperLog {
     public static let emoji = "☁️"
 
-    private enum DirectoryScanError: Error {
-        case incompleteSnapshot
-    }
-    
     // MARK: - Types
 
     public typealias onChangeCallback = @Sendable (_ files: [URL], _ isInitialFetch: Bool, _ error: Error?) -> Void
@@ -342,6 +338,19 @@ public final class ICloudDirectoryMonitor: SuperLog {
             self.identities = identities
         }
 
+        /// 把已确认消失的身份移出基线。
+        ///
+        /// 基线只增不减时，「删除后又放回同一路径」（从废纸篓恢复、改回原名）
+        /// 会被判成已知成员而过滤掉，文件再也进不了库——直到下次冷启动做一次
+        /// 完整快照。删除确认时同步清掉基线，这条恢复路径才重新可见。
+        func remove(_ identities: [String]) {
+            lock.lock()
+            defer { lock.unlock() }
+            for identity in identities {
+                self.identities.remove(identity)
+            }
+        }
+
         /// 当前基线中的身份数量；供测试与诊断使用。
         var count: Int {
             lock.lock()
@@ -415,7 +424,7 @@ public final class ICloudDirectoryMonitor: SuperLog {
             guard !self.didDeliverInitialScan else { return }
 
             do {
-                let urls = try Self.scanDirectoryContents(at: self.directoryURL)
+                let urls = try DirectoryScan.contents(at: self.directoryURL)
                 self.didDeliverInitialScan = true
 
                 // 以首次快照作为「已知成员」基线。否则启动时就已经躺在目录里的
@@ -431,56 +440,6 @@ public final class ICloudDirectoryMonitor: SuperLog {
                 self.onChange([], true, error)
             }
         }
-    }
-
-    /// Enumerates directory entries without reading file contents. This is
-    /// intentionally compatible with iCloud placeholder files.
-    static func scanDirectoryContents(at directoryURL: URL) throws -> [URL] {
-        var isDirectory: ObjCBool = false
-        guard FileManager.default.fileExists(
-            atPath: directoryURL.path,
-            isDirectory: &isDirectory
-        ), isDirectory.boolValue else {
-            throw CocoaError(.fileNoSuchFile)
-        }
-
-        var enumerationError: Error?
-        guard let enumerator = FileManager.default.enumerator(
-            at: directoryURL,
-            includingPropertiesForKeys: [.isDirectoryKey, .isRegularFileKey],
-            options: [.skipsHiddenFiles],
-            errorHandler: { _, error in
-                enumerationError = error
-                return false
-            }
-        ) else {
-            throw URLError(.cannotOpenFile)
-        }
-
-        let urls = enumerator.compactMap { $0 as? URL }
-        if let enumerationError {
-            throw enumerationError
-        }
-
-        return try validateDirectoryScanResult(urls, at: directoryURL)
-    }
-
-    /// DirectoryEnumerator can stop early after a File Provider permission
-    /// failure without throwing from iteration. Detect the common silent
-    /// empty-result case so it is not mistaken for a genuinely empty library.
-    static func validateDirectoryScanResult(_ urls: [URL], at directoryURL: URL) throws -> [URL] {
-        guard urls.isEmpty else { return urls }
-
-        let visibleEntries = try FileManager.default.contentsOfDirectory(
-            at: directoryURL,
-            includingPropertiesForKeys: [.isDirectoryKey, .isRegularFileKey],
-            options: [.skipsHiddenFiles]
-        )
-        guard visibleEntries.isEmpty else {
-            throw DirectoryScanError.incompleteSnapshot
-        }
-
-        return urls
     }
 
     // MARK: - Private Methods - Processing
@@ -600,15 +559,19 @@ public final class ICloudDirectoryMonitor: SuperLog {
             }
         }
 
-        if !deletedUrls.isEmpty {
-            if verbose {
-                os_log("\(self.t)🗑️ (\(self.caller)) 调用 onDeleted")
-                os_log("\(self.t)  • 文件数量: \(deletedUrls.count)")
-            }
+        guard !deletedUrls.isEmpty else { return }
 
-            DispatchQueue.main.async {
-                self.onDeleted(deletedUrls)
-            }
+        // 删除一旦确认，路径就必须退出「已知成员」基线：否则用户从废纸篓把
+        // 文件放回同一路径时，它会被判成已知成员而过滤掉，再也进不了库。
+        knownIdentities.remove(deletedUrls.map(\.path))
+
+        if verbose {
+            os_log("\(self.t)🗑️ (\(self.caller)) 调用 onDeleted")
+            os_log("\(self.t)  • 文件数量: \(deletedUrls.count)")
+        }
+
+        DispatchQueue.main.async {
+            self.onDeleted(deletedUrls)
         }
     }
 

@@ -22,7 +22,7 @@ import Testing
     #expect(lifecycle.shouldStart(runID: replacementRun))
 }
 
-@Test func iCloudDirectoryMonitorDirectScanEnumeratesNestedPlaceholderLikeFiles() throws {
+@Test func directoryScanEnumeratesNestedPlaceholderLikeFiles() throws {
     let root = FileManager.default.temporaryDirectory
         .appendingPathComponent("cisum-icloud-monitor-\(UUID().uuidString)", isDirectory: true)
     let nested = root.appendingPathComponent("book", isDirectory: true)
@@ -32,23 +32,23 @@ import Testing
     try FileManager.default.createDirectory(at: nested, withIntermediateDirectories: true)
     try Data("placeholder metadata".utf8).write(to: audio)
 
-    let urls = try ICloudDirectoryMonitor.scanDirectoryContents(at: root)
+    let urls = try DirectoryScan.contents(at: root)
     let identities = Set(urls.map { $0.resolvingSymlinksInPath().standardizedFileURL.path })
 
     #expect(identities.contains(nested.resolvingSymlinksInPath().standardizedFileURL.path))
     #expect(identities.contains(audio.resolvingSymlinksInPath().standardizedFileURL.path))
 }
 
-@Test func iCloudDirectoryMonitorDirectScanAcceptsAReadableEmptyDirectory() throws {
+@Test func directoryScanAcceptsAReadableEmptyDirectory() throws {
     let root = FileManager.default.temporaryDirectory
         .appendingPathComponent("cisum-icloud-monitor-empty-\(UUID().uuidString)", isDirectory: true)
     defer { try? FileManager.default.removeItem(at: root) }
     try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
 
-    #expect(try ICloudDirectoryMonitor.scanDirectoryContents(at: root).isEmpty)
+    #expect(try DirectoryScan.contents(at: root).isEmpty)
 }
 
-@Test func iCloudDirectoryMonitorDoesNotAcceptAnEmptySnapshotForNonemptyDirectory() throws {
+@Test func directoryScanDoesNotAcceptAnEmptySnapshotForNonemptyDirectory() throws {
     let root = FileManager.default.temporaryDirectory
         .appendingPathComponent("cisum-icloud-monitor-incomplete-\(UUID().uuidString)", isDirectory: true)
     defer { try? FileManager.default.removeItem(at: root) }
@@ -56,7 +56,7 @@ import Testing
     try Data("visible entry".utf8).write(to: root.appendingPathComponent("track.mp3"))
 
     #expect(throws: (any Error).self) {
-        try ICloudDirectoryMonitor.validateDirectoryScanResult([], at: root)
+        try DirectoryScan.validate([], at: root)
     }
 }
 
@@ -193,5 +193,33 @@ struct ICloudDirectoryMonitorIdentityLedgerTests {
 
         // 无论交错顺序如何，已知路径都不会被重复计为新成员。
         #expect(ledger.count >= 1)
+    }
+
+    /// 删除确认必须把路径移出基线。
+    ///
+    /// 否则「误删 → 从废纸篓放回同一路径」会被判成已知成员而过滤掉，
+    /// 恢复出来的文件再也进不了库，只能等下次冷启动的完整快照。
+    @Test
+    func removedIdentityBecomesFreshAgain() {
+        let ledger = Ledger()
+        ledger.reset(to: ["/music/a.wav"])
+
+        ledger.remove(["/music/a.wav"])
+
+        #expect(ledger.count == 0)
+        #expect(ledger.insertNew(["/music/a.wav"]) == ["/music/a.wav"])
+    }
+
+    /// 移除只影响点名的身份，其余基线保持不变。
+    @Test
+    func removingUnknownIdentityLeavesBaselineUntouched() {
+        let ledger = Ledger()
+        ledger.reset(to: ["/music/a.wav", "/music/b.wav"])
+
+        ledger.remove(["/music/never-seen.wav"])
+
+        #expect(ledger.count == 2)
+        #expect(ledger.insertNew(["/music/a.wav"]) == [])
+        #expect(ledger.insertNew(["/music/b.wav"]) == [])
     }
 }
