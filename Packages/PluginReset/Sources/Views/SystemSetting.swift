@@ -2,7 +2,7 @@ import MagicKit
 import LumiUI
 import SwiftUI
 
-public typealias ResetSettingsAction = @Sendable () async -> Void
+public typealias ResetSettingsAction = @Sendable () async throws -> Void
 
 public struct SystemSetting: View, SuperLog {
     public nonisolated static let emoji = ResetPluginInfo.emoji

@@ -138,10 +138,26 @@ final class UbiquitousDownloadQuery: @unchecked Sendable {
         query.disableUpdates()
         defer { query.enableUpdates() }
 
-        // 完成信号：条目因下载完毕而离开结果集。
+        // 新一轮下载开始：条目重新进入结果集。必须清空上一轮的进度账本，
+        // 否则单调合并会把重试的进度当成「回退」全部吞掉。
+        if let added = notification.userInfo?[NSMetadataQueryUpdateAddedItemsKey] as? [NSMetadataItem] {
+            for item in added {
+                guard let key = CloudDownloadIdentity.key(for: item) else { continue }
+                lock.withLock { _ = lastPublished.removeValue(forKey: key) }
+            }
+        }
+
+        // 条目离开结果集：只有确实下载完成才补发完成信号。
         if let removed = notification.userInfo?[NSMetadataQueryUpdateRemovedItemsKey] as? [NSMetadataItem] {
             for item in removed {
                 guard let key = CloudDownloadIdentity.key(for: item) else { continue }
+                let url = URL(fileURLWithPath: key)
+
+                // 失败 / 取消 / 被删除：不得播发完成，并清空账本让重试能重新播发进度。
+                guard CloudDownloadRemovalPolicy.isDownloadComplete(item: item, url: url) else {
+                    lock.withLock { _ = lastPublished.removeValue(forKey: key) }
+                    continue
+                }
 
                 let alreadyFinished: Bool = lock.withLock {
                     (lastPublished[key] ?? 0) >= 1
@@ -149,7 +165,7 @@ final class UbiquitousDownloadQuery: @unchecked Sendable {
                 guard !alreadyFinished else { continue }
 
                 lock.withLock { lastPublished[key] = 1 }
-                onChange(Entry(url: URL(fileURLWithPath: key), progress: 1))
+                onChange(Entry(url: url, progress: 1))
             }
         }
 
@@ -205,9 +221,16 @@ final class UbiquitousDownloadQuery: @unchecked Sendable {
             return FileManager.default.fileExists(atPath: url.path) ? 1 : 0
         }
 
-        // `.current` 表示内容已在本地，与 kit 的快照口径保持一致。
-        if values.ubiquitousItemDownloadingStatus == .current { return 1 }
-        guard values.ubiquitousItemIsDownloading == true else { return 1 }
+        // `.current` / `.downloaded` 表示内容已在本地，与 kit 的快照口径保持一致。
+        if let status = values.ubiquitousItemDownloadingStatus, status == .current || status == .downloaded {
+            return 1
+        }
+
+        guard values.ubiquitousItemIsDownloading == true else {
+            // 明确处于「未下载」的占位文件不得报完成——否则失败 / 取消的下载
+            // 会在 UI 上一直显示为 100%。
+            return values.ubiquitousItemDownloadingStatus == .notDownloaded ? 0 : 1
+        }
 
         if let percent = values.allValues[percentKey] as? Double, percent > 0 {
             return CloudDownloadProgressPolicy.normalized(percent / 100)

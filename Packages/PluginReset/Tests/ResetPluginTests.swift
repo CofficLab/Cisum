@@ -1,3 +1,5 @@
+import CisumProviderStorage
+import Foundation
 import KernelCore
 import ProviderPlugin
 import Testing
@@ -95,4 +97,85 @@ import Testing
     try await plugin.onDisable(kernel: kernel)
     try await plugin.onShutdown(kernel: kernel)
     #expect(plugin.makeSettingEntry() != nil)
+}
+
+// MARK: - 重置必须以「配置真的被清除」为准（#78）
+
+@MainActor
+private final class StubStorageProvider: ObservableObject, StorageProviding {
+    @Published var currentStorageLocation: StorageLocation?
+    let databaseRoot = URL(fileURLWithPath: "/tmp/cisum-reset-test", isDirectory: true)
+
+    /// 非 nil 时，持久化请求一律失败。
+    var persistError: Error?
+    private(set) var persistedLocations: [StorageLocation?] = []
+
+    init(location: StorageLocation? = .local) {
+        currentStorageLocation = location
+    }
+
+    var storageRoot: URL? { currentStorageLocation.flatMap(storageRoot(for:)) }
+    var hasUsableStorageLocation: Bool { storageRoot != nil }
+    var isICloudStorageAvailable: Bool { true }
+
+    func storageRoot(for location: StorageLocation) -> URL? {
+        databaseRoot.appendingPathComponent(location.rawValue, isDirectory: true)
+    }
+
+    func databaseFile(name: String) throws -> URL {
+        databaseRoot.appendingPathComponent("\(name).db", isDirectory: false)
+    }
+
+    func pluginDataDirectory(for pluginID: String) -> URL {
+        databaseRoot.appendingPathComponent(pluginID, isDirectory: true)
+    }
+
+    func setStorageLocation(_ location: StorageLocation?) {
+        currentStorageLocation = location
+    }
+
+    func resetStorageLocation() {
+        currentStorageLocation = nil
+    }
+
+    func persistStorageLocation(_ location: StorageLocation?) throws {
+        if let persistError { throw persistError }
+        persistedLocations.append(location)
+        currentStorageLocation = location
+    }
+}
+
+@MainActor
+@Test func storageResetClearsConfigurationThroughPersistence() async throws {
+    let kernel = KernelCoreContainer()
+    let provider = StubStorageProvider(location: .local)
+    try kernel.registerProvider((any StorageProviding).self, provider)
+
+    try SystemPlugin().performStorageReset(kernel: kernel)
+
+    #expect(provider.persistedLocations.count == 1)
+    #expect(provider.persistedLocations.first ?? .local == nil)
+    #expect(provider.currentStorageLocation == nil)
+}
+
+@MainActor
+@Test func storageResetPropagatesPersistenceFailure() async throws {
+    let kernel = KernelCoreContainer()
+    let provider = StubStorageProvider(location: .local)
+    provider.persistError = CocoaError(.fileWriteNoPermission)
+    try kernel.registerProvider((any StorageProviding).self, provider)
+
+    #expect(throws: (any Error).self) {
+        try SystemPlugin().performStorageReset(kernel: kernel)
+    }
+    #expect(provider.currentStorageLocation == .local)
+}
+
+@MainActor
+@Test func storageResetWithoutProviderFails() {
+    let kernel = KernelCoreContainer()
+
+    #expect(throws: ResetError.self) {
+        try SystemPlugin().performStorageReset(kernel: kernel)
+    }
 }

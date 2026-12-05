@@ -1,4 +1,5 @@
 import CisumProviderStorage
+import CloudKit
 import Testing
 @testable import PluginStorage
 import Foundation
@@ -1328,4 +1329,176 @@ private final class TestStorageObserverHandle: CisumProviderStorage.StorageProvi
         provider?.removeObserver(id)
         provider = nil
     }
+}
+
+// MARK: - 迁移：同名目录必须并入（#77）
+
+/// 目标根下已存在同名仓库目录时，源目录必须并入，而不是改名成 `audios 2`。
+/// 应用只扫描固定名字的目录，整体改名会让迁过去的媒体永远扫不到。
+@Test func migrationMergesIntoExistingRepositoryDirectory() throws {
+    let root = FileManager.default.temporaryDirectory
+        .appendingPathComponent(UUID().uuidString, isDirectory: true)
+    let source = root.appendingPathComponent("source", isDirectory: true)
+    let target = root.appendingPathComponent("target", isDirectory: true)
+    defer {
+        try? FileManager.default.removeItem(at: root)
+    }
+
+    let sourceAudios = source.appendingPathComponent("audios", isDirectory: true)
+    let targetAudios = target.appendingPathComponent("audios", isDirectory: true)
+    try FileManager.default.createDirectory(at: sourceAudios, withIntermediateDirectories: true)
+    try FileManager.default.createDirectory(at: targetAudios, withIntermediateDirectories: true)
+    try Data("migrated".utf8).write(to: sourceAudios.appendingPathComponent("song.mp3"))
+    try Data("existing".utf8).write(to: targetAudios.appendingPathComponent("other.mp3"))
+
+    let manager = MigrationManager()
+    try manager.migrate(
+        from: source,
+        to: target,
+        progressCallback: nil,
+        downloadProgressCallback: nil,
+        verbose: false
+    )
+
+    #expect(FileManager.default.fileExists(atPath: targetAudios.appendingPathComponent("song.mp3").path))
+    #expect(FileManager.default.fileExists(atPath: targetAudios.appendingPathComponent("other.mp3").path))
+    #expect(!FileManager.default.fileExists(atPath: target.appendingPathComponent("audios 2").path))
+    #expect(!FileManager.default.fileExists(atPath: sourceAudios.path))
+}
+
+/// 并入时同名文件在**目标目录内部**改名，仍留在可被扫描的目录里。
+@Test func migrationMergesNestedDirectoriesAndRenamesConflictingFiles() throws {
+    let root = FileManager.default.temporaryDirectory
+        .appendingPathComponent(UUID().uuidString, isDirectory: true)
+    let source = root.appendingPathComponent("source", isDirectory: true)
+    let target = root.appendingPathComponent("target", isDirectory: true)
+    defer {
+        try? FileManager.default.removeItem(at: root)
+    }
+
+    let sourceBooks = source.appendingPathComponent("audios_book/author", isDirectory: true)
+    let targetBooks = target.appendingPathComponent("audios_book/author", isDirectory: true)
+    try FileManager.default.createDirectory(at: sourceBooks, withIntermediateDirectories: true)
+    try FileManager.default.createDirectory(at: targetBooks, withIntermediateDirectories: true)
+    try Data("migrated".utf8).write(to: sourceBooks.appendingPathComponent("chapter.mp3"))
+    try Data("existing".utf8).write(to: targetBooks.appendingPathComponent("chapter.mp3"))
+
+    let manager = MigrationManager()
+    try manager.migrate(
+        from: source,
+        to: target,
+        progressCallback: nil,
+        downloadProgressCallback: nil,
+        verbose: false
+    )
+
+    #expect(FileManager.default.fileExists(atPath: targetBooks.appendingPathComponent("chapter.mp3").path))
+    #expect(FileManager.default.fileExists(atPath: targetBooks.appendingPathComponent("chapter 2.mp3").path))
+    #expect(!FileManager.default.fileExists(atPath: source.appendingPathComponent("audios_book").path))
+}
+
+// MARK: - 存储配置写入失败不得广播（#78）
+
+private func isAvailabilityEvent(_ event: CisumProviderStorage.StorageProvidingEvent) -> Bool {
+    if case .storageAvailabilityChanged = event { return true }
+    return false
+}
+
+@MainActor
+@Test func failedLocationWriteDoesNotBroadcastOrPersist() throws {
+    let root = FileManager.default.temporaryDirectory
+        .appendingPathComponent(UUID().uuidString, isDirectory: true)
+    defer { try? FileManager.default.removeItem(at: root) }
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+
+    // 配置目录被同名普通文件占用：建目录与写入必然失败。
+    try Data("occupied".utf8).write(
+        to: root.appendingPathComponent(StoragePlugin.pluginID, isDirectory: false)
+    )
+
+    let provider = StorageProvider(databaseRoot: root)
+    var events: [CisumProviderStorage.StorageProvidingEvent] = []
+    let handle = provider.addObserver { events.append($0) }
+    defer { handle.cancel() }
+
+    #expect(throws: (any Error).self) {
+        try provider.persistStorageLocation(.local)
+    }
+    #expect(events.isEmpty)
+
+    // 协议入口同样不得把失败的写入广播成变更。
+    provider.setStorageLocation(.local)
+    #expect(events.isEmpty)
+    #expect(provider.currentStorageLocation == nil)
+}
+
+@MainActor
+@Test func failedLocationResetPropagatesAndKeepsConfigurationOnDisk() throws {
+    let root = FileManager.default.temporaryDirectory
+        .appendingPathComponent(UUID().uuidString, isDirectory: true)
+    let fileURL = root
+        .appendingPathComponent(StoragePlugin.pluginID, isDirectory: true)
+        .appendingPathComponent("storage-location.json", isDirectory: false)
+    defer {
+        try? FileManager.default.setAttributes([.immutable: false], ofItemAtPath: fileURL.path)
+        try? FileManager.default.removeItem(at: root)
+    }
+
+    let provider = StorageProvider(databaseRoot: root)
+    try provider.persistStorageLocation(.local)
+    #expect(provider.currentStorageLocation == .local)
+
+    // 配置文件不可删除：重置必须抛错，且旧配置必须留在磁盘上。
+    try FileManager.default.setAttributes([.immutable: true], ofItemAtPath: fileURL.path)
+
+    var events: [CisumProviderStorage.StorageProvidingEvent] = []
+    let handle = provider.addObserver { events.append($0) }
+    defer { handle.cancel() }
+
+    #expect(throws: (any Error).self) {
+        try provider.persistStorageLocation(nil)
+    }
+    #expect(events.isEmpty)
+    #expect(FileManager.default.fileExists(atPath: fileURL.path))
+
+    // 协议入口同样不得把失败的重置广播成「已重置」。
+    provider.resetStorageLocation()
+    #expect(events.isEmpty)
+    #expect(provider.currentStorageLocation == .local)
+}
+
+// MARK: - 运行时 iCloud 身份 / 账号变化（#79）
+
+@MainActor
+@Test func storageProviderBroadcastsAvailabilityOnICloudIdentityChange() {
+    let root = FileManager.default.temporaryDirectory
+        .appendingPathComponent(UUID().uuidString, isDirectory: true)
+    defer { try? FileManager.default.removeItem(at: root) }
+
+    let provider = StorageProvider(databaseRoot: root)
+    var events: [CisumProviderStorage.StorageProvidingEvent] = []
+    let handle = provider.addObserver { events.append($0) }
+    defer { handle.cancel() }
+
+    NotificationCenter.default.post(name: .NSUbiquityIdentityDidChange, object: nil)
+
+    #expect(events.count == 1)
+    #expect(isAvailabilityEvent(events[0]))
+}
+
+@MainActor
+@Test func storageProviderBroadcastsAvailabilityOnCloudKitAccountChange() {
+    let root = FileManager.default.temporaryDirectory
+        .appendingPathComponent(UUID().uuidString, isDirectory: true)
+    defer { try? FileManager.default.removeItem(at: root) }
+
+    let provider = StorageProvider(databaseRoot: root)
+    var events: [CisumProviderStorage.StorageProvidingEvent] = []
+    let handle = provider.addObserver { events.append($0) }
+    defer { handle.cancel() }
+
+    NotificationCenter.default.post(name: .CKAccountChanged, object: nil)
+
+    #expect(events.count == 1)
+    #expect(isAvailabilityEvent(events[0]))
 }

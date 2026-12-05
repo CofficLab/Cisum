@@ -100,13 +100,23 @@ class MigrationManager: ObservableObject, SuperLog, SuperThread, @unchecked Send
                     throw MigrationError.migrationCancelled
                 }
 
-                let targetFile = uniqueDestination(for: sourceFile, in: targetRoot)
                 do {
-                    try migrateItem(from: sourceFile, to: targetFile)
-                    os_log(.info, "\(self.t)Migrated successfully: \(fileName) -> \(targetFile.lastPathComponent)")
+                    if let existingDirectory = Self.existingDirectory(matching: sourceFile, in: targetRoot) {
+                        try mergeDirectory(from: sourceFile, into: existingDirectory)
+                        os_log(.info, "\(self.t)Merged directory into existing target: \(fileName)")
+                    } else {
+                        let targetFile = uniqueDestination(for: sourceFile, in: targetRoot)
+                        try migrateItem(from: sourceFile, to: targetFile)
+                        os_log(.info, "\(self.t)Migrated successfully: \(fileName) -> \(targetFile.lastPathComponent)")
+                    }
                     progressCallback?(Double(index + 1) / Double(files.count), fileName)
                 } catch {
                     os_log(.error, "\(self.t)Migration failed: \(fileName) - \(error.localizedDescription)")
+                    // 取消必须原样上抛：合并过程中触发的取消同样要走到「已取消」分支。
+                    if let migrationError = error as? MigrationError,
+                       case .migrationCancelled = migrationError {
+                        throw migrationError
+                    }
                     throw MigrationError.fileOperationFailed("\(fileName): \(error.localizedDescription)")
                 }
             }
@@ -249,6 +259,66 @@ class MigrationManager: ObservableObject, SuperLog, SuperThread, @unchecked Send
 
         try FileManager.default.copyItem(at: resolvedSource, to: targetFile)
         try FileManager.default.removeItem(at: sourceFile)
+    }
+
+    /// 目标下已存在的同名目录；源不是普通目录时返回 `nil`（符号链接按文件处理）。
+    private static func existingDirectory(matching sourceFile: URL, in directory: URL) -> URL? {
+        guard sourceFile.isFolder, !representsSymlink(sourceFile) else { return nil }
+
+        let candidate = directory.appendingPathComponent(sourceFile.lastPathComponent, isDirectory: true)
+        var isDirectory: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: candidate.path, isDirectory: &isDirectory),
+              isDirectory.boolValue else {
+            return nil
+        }
+
+        return candidate
+    }
+
+    /// 把源目录的内容并入已存在的同名目标目录。
+    ///
+    /// 应用只扫描固定名字的仓库目录（`audios` / `audios_book` 等）。整体改名成
+    /// `audios 2` 会让迁过去的媒体永远扫不到，因此同名目录必须**逐项并入**，
+    /// 个别重名文件在目标目录内部改名，冲突名保留在可被扫描的目录里。
+    private func mergeDirectory(from sourceDirectory: URL, into targetDirectory: URL) throws {
+        let children = try FileManager.default.contentsOfDirectory(
+            at: sourceDirectory,
+            includingPropertiesForKeys: nil
+        )
+        .filter { $0.lastPathComponent != ".DS_Store" }
+        .sorted { $0.lastPathComponent < $1.lastPathComponent }
+
+        for child in children {
+            if isCancelled {
+                os_log(.info, "\(self.t)Migration task was canceled")
+                throw MigrationError.migrationCancelled
+            }
+
+            if let existingDirectory = Self.existingDirectory(matching: child, in: targetDirectory) {
+                try mergeDirectory(from: child, into: existingDirectory)
+                continue
+            }
+
+            try migrateItem(from: child, to: uniqueDestination(for: child, in: targetDirectory))
+        }
+
+        try removeEmptiedSourceDirectory(sourceDirectory)
+    }
+
+    /// 合并完成后删除已被搬空的源目录。
+    ///
+    /// 只在目录确实搬空时删除：留下任何未迁移的内容都属于迁移失败，绝不能
+    /// 顺带把用户数据删掉。
+    private func removeEmptiedSourceDirectory(_ directory: URL) throws {
+        let leftovers = try FileManager.default.contentsOfDirectory(atPath: directory.path)
+            .filter { $0 != ".DS_Store" }
+        guard leftovers.isEmpty else {
+            throw MigrationError.fileOperationFailed(
+                "\(directory.lastPathComponent): source directory is not empty after merge"
+            )
+        }
+
+        try FileManager.default.removeItem(at: directory)
     }
 
     private static func representsSymlink(_ url: URL) -> Bool {

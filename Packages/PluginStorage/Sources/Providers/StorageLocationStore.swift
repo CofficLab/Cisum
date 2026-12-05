@@ -57,21 +57,31 @@ final class StorageLocationStore {
     /// 写入存储位置。
     ///
     /// - Parameter location: 要保存的位置；`nil` 表示清除配置。
-    func save(_ location: StorageLocation?) {
+    /// - Throws: 编码、建目录或原子写入失败时抛出——调用方必须据此判断
+    ///   「配置是否真的落盘」，不得把失败的写入当作成功广播出去。
+    func save(_ location: StorageLocation?) throws {
         guard let location else {
-            try? FileManager.default.removeItem(at: fileURL)
+            try removeConfigurationFile()
             return
         }
-        guard let data = try? JSONEncoder().encode(StoredLocation(location: location.rawValue)) else {
-            return
-        }
-        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        try? data.write(to: fileURL, options: .atomic)
+        let data = try JSONEncoder().encode(StoredLocation(location: location.rawValue))
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try data.write(to: fileURL, options: .atomic)
     }
 
     /// 清除存储位置配置。
-    func reset() {
-        try? FileManager.default.removeItem(at: fileURL)
+    ///
+    /// 配置文件本就不存在时视为成功——重置的目标是「磁盘上没有配置」。
+    func reset() throws {
+        try removeConfigurationFile()
+    }
+
+    private func removeConfigurationFile() throws {
+        let exists = FileManager.default.fileExists(atPath: fileURL.path)
+            || (try? FileManager.default.destinationOfSymbolicLink(atPath: fileURL.path)) != nil
+        guard exists else { return }
+
+        try FileManager.default.removeItem(at: fileURL)
     }
 
     /// 磁盘上的 JSON 结构。

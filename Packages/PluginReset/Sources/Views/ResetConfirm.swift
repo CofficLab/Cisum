@@ -11,6 +11,7 @@ public struct ResetConfirm: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var isResetting = false
+    @State private var resetError: String?
 
     private let resetSettings: ResetSettingsAction
 
@@ -72,6 +73,14 @@ public struct ResetConfirm: View {
                                 )
                             }
                             .padding(.vertical, 8)
+
+                            if let resetError {
+                                AppStatusBanner(
+                                    kind: .error,
+                                    title: String(localized: "Reset failed", bundle: .module),
+                                    message: resetError
+                                )
+                            }
                         }
                     }
                 }
@@ -107,13 +116,22 @@ public struct ResetConfirm: View {
         guard !isResetting else { return }
 
         isResetting = true
+        resetError = nil
 
         Task {
             try? await Task.sleep(nanoseconds: 2_000_000_000)
-            await resetSettings()
 
-            await MainActor.run {
-                dismiss()
+            do {
+                try await resetSettings()
+                await MainActor.run {
+                    dismiss()
+                }
+            } catch {
+                // 配置没被清除：留在本页并展示失败，让用户知道旧位置仍然生效。
+                await MainActor.run {
+                    isResetting = false
+                    resetError = error.localizedDescription
+                }
             }
         }
     }
