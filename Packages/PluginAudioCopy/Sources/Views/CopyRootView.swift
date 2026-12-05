@@ -2,6 +2,7 @@ import MagicKit
 #if os(macOS)
 import LumiUI
     import MagicKit
+    import KitAudioRepositoryImport
     import OSLog
     import ProviderAudioLibrary
     import ProviderToast
@@ -75,7 +76,11 @@ import LumiUI
             }
 
             let droppedFiles = await Self.droppedFileURLs(from: providers)
-            var sourceURLs = Self.uniqueSupportedAudioSources(droppedFiles.urls)
+            let selection = AudioRepositoryImportService.resolveImportSelection(
+                from: droppedFiles.urls,
+                supportedExtensions: AudioPluginInfo.supportedExtensions
+            )
+            var sourceURLs = selection.importableURLs
             var preparationErrors = droppedFiles.errors
 
             if Self.verbose {
@@ -103,7 +108,7 @@ import LumiUI
                 return false
             }
 
-            if Self.shouldReportSkippedUnsupportedSources(droppedFiles.urls, sourceURLs: sourceURLs) {
+            if Self.shouldReportSkippedUnsupportedSources(selection) {
                 await MainActor.run {
                     toastProvider?.warning(String(localized: "Some files were skipped because they are not supported audio files", bundle: .module))
                 }
@@ -113,16 +118,6 @@ import LumiUI
             let admission = await AudioCopyService.admission(requestedCount: sourceURLs.count)
             if admission.didReject {
                 let allowedTaskCount = admission.allowedCount(requestedCount: sourceURLs.count)
-                if allowedTaskCount == 0 {
-                    await MainActor.run {
-                        toastProvider?.error(String(localized: "Copy limit reached", bundle: .module))
-                    }
-                } else {
-                    sourceURLs = Array(sourceURLs.prefix(allowedTaskCount))
-                    await MainActor.run {
-                        toastProvider?.warning(String(localized: "Only \(allowedTaskCount) files were added because the free copy limit is almost full", bundle: .module))
-                    }
-                }
 
                 // 撞限后给出可点击的付费入口：提示会一闪而过，
                 // 没有入口的话用户只看到「已达上限」，却不知道去哪付费。
@@ -130,7 +125,19 @@ import LumiUI
                     self.outOfLimit = true
                     AudioCopyService.presentPurchase()
                 }
-                return false
+
+                guard allowedTaskCount > 0 else {
+                    await MainActor.run {
+                        toastProvider?.error(String(localized: "Copy limit reached", bundle: .module))
+                    }
+                    return false
+                }
+
+                // 部分放行：放行的部分照常排队复制，只有超出额度的被丢弃。
+                sourceURLs = Array(sourceURLs.prefix(allowedTaskCount))
+                await MainActor.run {
+                    toastProvider?.warning(String(localized: "Only \(allowedTaskCount) files were added because the free copy limit is almost full", bundle: .module))
+                }
             }
 
             guard let disk = await MainActor.run(body: { AudioCopyService.getAudioDisk() }) else {
@@ -181,30 +188,8 @@ import LumiUI
             return true
         }
 
-        nonisolated static func isSupportedAudioFile(_ url: URL) -> Bool {
-            guard !url.isFolder else { return false }
-            return AudioPluginInfo.supportedExtensions.contains(url.pathExtension.lowercased())
-        }
-
-        nonisolated static func uniqueSupportedAudioSources(_ urls: [URL]) -> [URL] {
-            var seenIdentities = Set<String>()
-            var uniqueURLs: [URL] = []
-            uniqueURLs.reserveCapacity(urls.count)
-
-            for url in urls where isSupportedAudioFile(url) {
-                let identity = canonicalCopySourceIdentity(for: url)
-                guard seenIdentities.insert(identity).inserted else {
-                    continue
-                }
-
-                uniqueURLs.append(url)
-            }
-
-            return uniqueURLs
-        }
-
-        nonisolated static func shouldReportSkippedUnsupportedSources(_ urls: [URL], sourceURLs: [URL]) -> Bool {
-            urls.count > sourceURLs.count && !sourceURLs.isEmpty
+        nonisolated static func shouldReportSkippedUnsupportedSources(_ selection: AudioRepositoryImportSelection) -> Bool {
+            selection.skippedUnsupported > 0 && !selection.importableURLs.isEmpty
         }
 
         nonisolated static func shouldReportPartialDroppedURLLoadFailure(sourceURLs: [URL], errors: [Error]) -> Bool {
@@ -274,22 +259,6 @@ import LumiUI
             }
 
             return (urls, errors)
-        }
-
-        nonisolated static func representsSameCopySource(_ lhs: URL, _ rhs: URL) -> Bool {
-            canonicalCopySourceIdentity(for: lhs) == canonicalCopySourceIdentity(for: rhs)
-        }
-
-        nonisolated static func canonicalCopySourceIdentity(for url: URL) -> String {
-            guard url.isFileURL else {
-                return url.standardized.absoluteString
-            }
-
-            guard FileManager.default.fileExists(atPath: url.path) else {
-                return url.standardizedFileURL.path
-            }
-
-            return url.resolvingSymlinksInPath().standardizedFileURL.path
         }
 
         nonisolated static func shouldShowNoFilesAdded(taskCount: Int, preparationErrors: [Error]) -> Bool {

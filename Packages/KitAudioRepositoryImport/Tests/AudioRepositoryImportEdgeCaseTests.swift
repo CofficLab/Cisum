@@ -60,9 +60,8 @@ struct AudioRepositoryImportEdgeCaseTests {
         let repository = root.appendingPathComponent("repo", isDirectory: true)
 
         let outcome = await AudioRepositoryImportService.importFiles(
-            [missing],
+            AudioRepositoryImportService.resolveImportSelection(from: [missing], supportedExtensions: ["mp3"]),
             audioDisk: repository,
-            supportedExtensions: ["mp3"],
             isLibraryAvailable: { true },
             sync: { _ in }
         )
@@ -88,9 +87,8 @@ struct AudioRepositoryImportEdgeCaseTests {
         let source = try makeAudioFile(named: "a.mp3", in: root)
 
         let outcome = await AudioRepositoryImportService.importFiles(
-            [source],
+            AudioRepositoryImportService.resolveImportSelection(from: [source], supportedExtensions: ["mp3"]),
             audioDisk: repository,
-            supportedExtensions: ["mp3"],
             isLibraryAvailable: { true },
             sync: { _ in }
         )

@@ -46,10 +46,16 @@ final class AudioRepositoryImporter: ObservableObject, SuperLog {
         self.purchase = purchase
     }
 
-    /// 导入一批文件：容量准入 → 复制进仓库目录 → 同步索引。
+    /// 导入一批文件：判定可导入项 → 容量准入 → 复制进仓库目录 → 同步索引。
     ///
     /// 复制与同步是同一件事的两半：文件先落到仓库目录（用户可见、可在 Finder
     /// 里管理），再把新文件并入索引（列表可见）。任一步失败都会给出提示。
+    ///
+    /// ## 判定在准入之前
+    ///
+    /// 容量只该被**可导入**的文件消耗：不受支持的输入既不该占额度，更不该把
+    /// 排在后面的受支持文件挤出放行前缀。因此先解析出可导入项，再对这一份结果
+    /// 请求准入并截取放行前缀。
     ///
     /// ## 容量准入在前
     ///
@@ -65,13 +71,24 @@ final class AudioRepositoryImporter: ObservableObject, SuperLog {
         isImporting = true
         defer { isImporting = false }
 
-        let admitted = await admit(urls: urls)
+        let selection = AudioRepositoryImportService.resolveImportSelection(
+            from: urls,
+            supportedExtensions: supportedExtensions
+        )
+        guard !selection.importableURLs.isEmpty else {
+            report(.noImportableFiles)
+            return
+        }
+
+        let admitted = await admit(urls: selection.importableURLs)
         guard !admitted.isEmpty else { return }
 
         let outcome = await AudioRepositoryImportService.importFiles(
-            admitted,
+            AudioRepositoryImportSelection(
+                importableURLs: admitted,
+                skippedUnsupported: selection.skippedUnsupported
+            ),
             audioDisk: audioDisk(),
-            supportedExtensions: supportedExtensions,
             isLibraryAvailable: { [library] in library.isAvailable },
             sync: { [library] urls in await library.sync(urls: urls, verbose: false, isFirst: false) }
         )
@@ -80,6 +97,9 @@ final class AudioRepositoryImporter: ObservableObject, SuperLog {
     }
 
     /// 容量准入：问闸门这批文件能进几个。
+    ///
+    /// 入参必须已经过 `resolveImportSelection` 过滤：额度按可导入的文件数申请，
+    /// 放行前缀也从同一份数组里截取。
     ///
     /// 返回放行的文件；被挡住时给出提示并提供购买入口。
     func admit(urls: [URL]) async -> [URL] {

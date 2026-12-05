@@ -12,33 +12,32 @@ import OSLog
 public enum AudioRepositoryImportService {
     private static let logger = Logger(subsystem: "com.coffic.cisum", category: "audio-repository-import")
 
-    /// 导入一批文件：复制进仓库目录 → 同步索引。
+    /// 导入一批已判定的文件：复制进仓库目录 → 同步索引。
+    ///
+    /// 「哪些能导入」由 `resolveImportSelection(from:supportedExtensions:)` 判定，
+    /// 调用方必须先解析再导入：容量准入也要用同一份结果，否则不受支持的输入
+    /// 会挤掉本可放行的受支持文件。
     ///
     /// - Parameters:
-    ///   - urls: 用户选择或拖入的原始文件。
+    ///   - selection: 已判定的导入选择。
     ///   - audioDisk: 仓库目录；`nil` 表示存储位置尚未就绪。
-    ///   - supportedExtensions: 当前实现支持的音频扩展名。
     ///   - isLibraryAvailable: 音频库是否已就绪（复制后、入索引前复核）。
     ///   - sync: 把复制后的文件并入索引。
     /// - Returns: 导入结果。
     @MainActor
     public static func importFiles(
-        _ urls: [URL],
+        _ selection: AudioRepositoryImportSelection,
         audioDisk: URL?,
-        supportedExtensions: [String],
         isLibraryAvailable: @escaping @MainActor () -> Bool,
         sync: @escaping @MainActor ([URL]) async -> Void
     ) async -> AudioRepositoryImportOutcome {
-        let importableURLs = supportedImportURLs(from: urls, supportedExtensions: supportedExtensions)
-        guard !importableURLs.isEmpty else { return .noImportableFiles }
-
-        let skippedUnsupported = urls.count - importableURLs.count
+        guard !selection.importableURLs.isEmpty else { return .noImportableFiles }
 
         guard let storageRoot = audioDisk else { return .storageUnavailable }
 
         let copiedURLs: [URL]
         do {
-            copiedURLs = try await copyFiles(importableURLs, to: storageRoot)
+            copiedURLs = try await copyFiles(selection.importableURLs, to: storageRoot)
         } catch AudioRepositoryImportError.permissionDenied {
             return .permissionDenied
         } catch {
@@ -54,21 +53,26 @@ public enum AudioRepositoryImportService {
         }
 
         await sync(copiedURLs)
-        return .imported(skippedUnsupported: skippedUnsupported)
+        return .imported(skippedUnsupported: selection.skippedUnsupported)
     }
 
-    /// 过滤出可导入的文件：排除文件夹、不受支持的扩展名与重复项。
-    public nonisolated static func supportedImportURLs(
+    /// 判定一批输入里哪些可导入，并单独统计因不受支持被跳过的数量。
+    ///
+    /// 去重（同一份文件的别名）与不受支持（文件夹 / 非音频扩展名）分开计数：
+    /// 前者静默去重，后者才是要提示用户的格式问题。
+    public nonisolated static func resolveImportSelection(
         from urls: [URL],
         supportedExtensions: [String]
-    ) -> [URL] {
+    ) -> AudioRepositoryImportSelection {
         let supportedExtensions = Set(supportedExtensions.map { $0.lowercased() })
         var seenIdentities = Set<String>()
-        var supportedURLs: [URL] = []
-        supportedURLs.reserveCapacity(urls.count)
+        var importableURLs: [URL] = []
+        importableURLs.reserveCapacity(urls.count)
+        var skippedUnsupported = 0
 
         for url in urls {
             guard !url.isFolder, supportedExtensions.contains(url.pathExtension.lowercased()) else {
+                skippedUnsupported += 1
                 continue
             }
 
@@ -77,10 +81,21 @@ public enum AudioRepositoryImportService {
                 continue
             }
 
-            supportedURLs.append(url)
+            importableURLs.append(url)
         }
 
-        return supportedURLs
+        return AudioRepositoryImportSelection(
+            importableURLs: importableURLs,
+            skippedUnsupported: skippedUnsupported
+        )
+    }
+
+    /// 过滤出可导入的文件：排除文件夹、不受支持的扩展名与重复项。
+    public nonisolated static func supportedImportURLs(
+        from urls: [URL],
+        supportedExtensions: [String]
+    ) -> [URL] {
+        resolveImportSelection(from: urls, supportedExtensions: supportedExtensions).importableURLs
     }
 
     /// 把文件复制进仓库目录（后台执行，避免阻塞主线程）。

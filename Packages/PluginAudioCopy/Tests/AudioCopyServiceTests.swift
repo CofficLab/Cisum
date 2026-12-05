@@ -112,37 +112,9 @@ import Testing
 }
 
 // MARK: - 服务装配
-
-/// 未注入库能力时，限额检查应放行而不是崩溃。
-@MainActor
-@Test func copyLimitAllowsWhenLibraryCapabilityMissing() async {
-    #expect(await AudioCopyService.isOutOfLimit() == false)
-}
-
-/// 未注入库能力时按请求数原样返回。
-@MainActor
-@Test func allowedTaskCountPassesThroughWithoutLibrary() async {
-    #expect(await AudioCopyService.allowedTaskCount(requestedTaskCount: 7) == 7)
-    #expect(await AudioCopyService.allowedTaskCount(requestedTaskCount: 0) == 0)
-}
-
-/// 安装复制状态应保持幂等：重复调用复用同一 ViewModel，
-/// 否则界面上会出现两份互不同步的状态。
-@MainActor
-@Test func installCopyStateIsIdempotent() {
-    AudioCopyService.installCopyState()
-    let first = AudioCopyService.copyViewModel
-    AudioCopyService.installCopyState()
-    #expect(AudioCopyService.copyViewModel === first)
-}
-
-/// 未装配时取状态视图不得崩溃。
-@MainActor
-@Test func stateViewIsAvailableEvenBeforeConfiguration() {
-    AudioCopyService.copyViewModel = nil
-    _ = AudioCopyService.getStateView()
-    // 不崩溃即为通过
-}
+//
+// 触及 `AudioCopyService` 静态装配状态的测试（含拖放流程）见 `CopyDropFlowTests.swift`：
+// 那些状态是进程级单例，必须与本文件的测试隔离开。
 
 // MARK: - 测试替身
 
