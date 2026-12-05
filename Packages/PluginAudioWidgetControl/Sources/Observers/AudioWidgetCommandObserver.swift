@@ -6,15 +6,18 @@ import MagicKit
 ///
 /// 注册 Darwin 通知中心监听器（Widget → App 跨进程通信），并订阅
 /// `.audioWidgetCommandReceived` 通知驱动 `AudioWidgetControlViewModel`
-/// 处理命令；取代原 `AudioWidgetControlRootView` 的
-/// `setupWidgetCommandListener()` + `.onReceive` 直接订阅。
+/// 处理命令；App 回到前台时补消费一次命令计数（挂起期间错过的 Darwin
+/// 通知不会补发）。
 @MainActor
 final class AudioWidgetCommandObserver: SuperLog {
     nonisolated static let emoji = "📟"
     nonisolated static let verbose = false
 
+    private static let darwinNotificationName = "com.yueyi.cisum.widgetCommand" as CFString
+
     private weak var viewModel: AudioWidgetControlViewModel?
     private var token: NSObjectProtocol?
+    private var activationToken: NSObjectProtocol?
     private var darwinRegistered = false
 
     init(viewModel: AudioWidgetControlViewModel) {
@@ -29,6 +32,15 @@ final class AudioWidgetCommandObserver: SuperLog {
                 self?.viewModel?.handleWidgetCommands()
             }
         }
+        activationToken = NotificationCenter.default.addObserver(
+            forName: AudioWidgetActivation.notificationName,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in
+                self?.viewModel?.handleWidgetCommands()
+            }
+        }
     }
 
     func cancel() {
@@ -36,6 +48,20 @@ final class AudioWidgetCommandObserver: SuperLog {
             NotificationCenter.default.removeObserver(token)
         }
         token = nil
+        if let activationToken {
+            NotificationCenter.default.removeObserver(activationToken)
+        }
+        activationToken = nil
+
+        if darwinRegistered {
+            CFNotificationCenterRemoveObserver(
+                CFNotificationCenterGetDarwinNotifyCenter(),
+                Unmanaged.passUnretained(self).toOpaque(),
+                CFNotificationName(Self.darwinNotificationName),
+                nil
+            )
+            darwinRegistered = false
+        }
     }
 
     private func setupDarwinListener() {
@@ -51,9 +77,9 @@ final class AudioWidgetCommandObserver: SuperLog {
 
         CFNotificationCenterAddObserver(
             center,
-            nil,
+            Unmanaged.passUnretained(self).toOpaque(),
             callback,
-            "com.yueyi.cisum.widgetCommand" as CFString,
+            Self.darwinNotificationName,
             nil,
             .deliverImmediately
         )

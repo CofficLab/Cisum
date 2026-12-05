@@ -1,4 +1,5 @@
 import KernelCore
+import PluginAudioWidgetControl
 import ProviderAppState
 import ProviderContentView
 import ProviderControlView
@@ -24,6 +25,13 @@ enum CisumHostWiring {
 
     static func wire(_ kernel: KernelCoreContainer) {
         CisumLegacyDiskCache.removeLegacyDirectories()
+
+        // 主屏小组件只读 App Group 里的 `WidgetData`：插件包不依赖 App target，
+        // 真正的写入实现必须由宿主注入，否则小组件永远停在「Not Playing」。
+        AudioWidgetDataHost.configure(saveWidgetData: { title, artist, isPlaying, coverArt in
+            WidgetData.save(title: title, artist: artist, isPlaying: isPlaying, coverArt: coverArt)
+        })
+
         injectViews(in: kernel)
 
         // 内容区显隐由协调器统一：AppState 是唯一真源（只有用户显式操作

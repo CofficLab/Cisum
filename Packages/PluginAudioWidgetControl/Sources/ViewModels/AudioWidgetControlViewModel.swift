@@ -7,8 +7,8 @@ import ProviderPlayback
 /// Widget 控制命令的集中状态容器（迁移 Phase 4）。
 ///
 /// 持有播放导航任务队列，处理 Widget 发来的播放/暂停/上一首/下一首
-/// 命令；取代原 `AudioWidgetControlRootView` 内的 `@State navigationTask`
-/// 与全部命令处理逻辑。
+/// 命令；命令由 `AudioWidgetCommandObserver` 在 Darwin 通知与 App 回到
+/// 前台时驱动。
 ///
 /// 通过 `WidgetPlaybackCapability` 与 `WidgetNavigationCapability` 执行播放与导航
 /// （见 Capabilities 目录）：原先注入的 4 个导航闭包各自在内部解析 Provider，
