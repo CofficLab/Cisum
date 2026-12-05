@@ -153,7 +153,7 @@ public final class BookControlButtonsPlugin: AsyncSuperPlugin, SuperLog {
     /// 创建并持有播放控制 ViewModel、场景 / 播放观察者与数据库通知（幂等）。
     @MainActor
     private func installState(kernel: KernelCoreContainer) {
-        guard controlViewModel == nil else { return }
+        guard sceneObserver == nil else { return }
 
         guard let scene = kernel.resolveProvider((any SceneProviding).self),
               let playback = kernel.resolveProvider((any PlaybackProviding).self) else { return }
@@ -172,19 +172,31 @@ public final class BookControlButtonsPlugin: AsyncSuperPlugin, SuperLog {
         self.libraryCapability = libraryCapability
         self.toastCapability = toastCapability
 
-        let viewModel = BookControlViewModel(
-            targetScene: .audiobooks,
-            playback: playbackCapability,
-            library: libraryCapability,
-            toast: toastCapability
-        )
+        // 视图贡献可能早于 onReady：此时已有临时 ViewModel，必须原地绑定能力，
+        // 而不是被 `controlViewModel == nil` 挡在门外。
+        let viewModel: BookControlViewModel
+        if let existing = controlViewModel {
+            existing.bind(
+                playback: playbackCapability,
+                library: libraryCapability,
+                toast: toastCapability
+            )
+            viewModel = existing
+        } else {
+            viewModel = BookControlViewModel(
+                targetScene: .audiobooks,
+                playback: playbackCapability,
+                library: libraryCapability,
+                toast: toastCapability
+            )
+            controlViewModel = viewModel
+        }
         sceneObserver = BookControlSceneObserver(scene: sceneCapability, viewModel: viewModel)
         playbackObserver = BookControlPlaybackObserver(
             playback: playbackCapability,
             viewModel: viewModel
         )
         libraryObserver = BookControlLibraryObserver(library: libraryCapability, viewModel: viewModel)
-        controlViewModel = viewModel
     }
 
 

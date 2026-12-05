@@ -174,7 +174,17 @@ final class BookGridViewModel: ObservableObject, SuperLog {
         isSyncing = false
     }
 
+    /// 同步失败：数据库未持久化。载入指示必须结束，但缓存与在途播放请求
+    /// 同样作废——磁盘与数据库已经不一致，不能再信任旧章节列表。
+    func handleBookDBSyncFailed() {
+        BookGridPlayableChildrenLoader.invalidateCache()
+        playBookGeneration = BookGridPlaybackRequestPolicy.generationAfterInvalidatingPendingPlayback(playBookGeneration)
+        scheduleUpdateBooksDebounced()
+        isSyncing = false
+    }
+
     func handleBookDBUpdated() {
+        BookGridPlayableChildrenLoader.invalidateCache()
         playBookGeneration = BookGridPlaybackRequestPolicy.generationAfterInvalidatingPendingPlayback(playBookGeneration)
         scheduleUpdateBooksDebounced()
     }
@@ -277,12 +287,16 @@ final class BookGridViewModel: ObservableObject, SuperLog {
 
     // MARK: - Playback
 
-    private func isPlayableSavedURL(_ savedURL: URL, in book: BookDTO, playableChildren: [URL]) -> Bool {
+    /// 存档章节是否仍可播放。
+    ///
+    /// 只认磁盘现状，不认章节缓存：缓存可能在失效之前被一次在途扫描重新写过，
+    /// 单凭「在缓存里出现过」会把已删除的章节送回播放器。
+    private func isPlayableSavedURL(_ savedURL: URL, in book: BookDTO) -> Bool {
         if BookPlaybackOrdering.representsSameFile(book.url, savedURL) {
             return FileManager.default.fileExists(atPath: savedURL.path)
                 && BookPluginInfo.supportedExtensions.contains(savedURL.pathExtension.lowercased())
         }
-        return BookPlaybackOrdering.contains(savedURL, in: playableChildren)
+        return BookPlaybackOrdering.containsPlayableChild(savedURL, in: book.url)
     }
 
     private func play(_ url: URL, in book: BookDTO, at time: TimeInterval?, generation: Int, reason: String) async {
@@ -307,14 +321,14 @@ final class BookGridViewModel: ObservableObject, SuperLog {
         if let bookState = await bookLibrary?.playbackState(for: book.url),
            let savedURL = bookState.currentURL,
            let savedTime = bookState.time,
-           isPlayableSavedURL(savedURL, in: book, playableChildren: playableChildren) {
+           isPlayableSavedURL(savedURL, in: book) {
             await play(savedURL, in: book, at: savedTime, generation: generation, reason: reason)
             return
         }
 
         if let savedURL = bookLibrary?.currentBookURL(),
            let savedTime = bookLibrary?.currentBookTime(),
-           isPlayableSavedURL(savedURL, in: book, playableChildren: playableChildren) {
+           isPlayableSavedURL(savedURL, in: book) {
             await play(savedURL, in: book, at: savedTime, generation: generation, reason: reason)
             return
         }

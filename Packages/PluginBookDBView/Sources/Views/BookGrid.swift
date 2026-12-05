@@ -69,6 +69,9 @@ enum BookGridPlayableChildrenLoader {
     /// In-memory cache for scanned playable children to avoid repeated directory I/O.
     /// Key: standardized book URL path, Value: sorted playable child URLs.
     nonisolated(unsafe) private static var cache: [String: [URL]] = [:]
+    /// 缓存代际。每次失效递增：失效之前发起的扫描不允许再写回缓存，
+    /// 否则一次在途扫描会把已删除的章节重新写进缓存。
+    nonisolated(unsafe) private static var generation = 0
 
     static func load(for bookURL: URL) async -> [URL] {
         let key = cacheKey(for: bookURL)
@@ -77,10 +80,12 @@ enum BookGridPlayableChildrenLoader {
             return cached
         }
 
+        let generation = self.generation
         let result = await Task.detached(priority: .userInitiated) {
             BookPlaybackOrdering.playableChildren(for: bookURL)
         }.value
 
+        guard generation == self.generation else { return result }
         cache[key] = result
         return result
     }
@@ -88,11 +93,13 @@ enum BookGridPlayableChildrenLoader {
     /// Invalidates the entire playable children cache.
     /// Called when books are refreshed, deleted, or synced.
     static func invalidateCache() {
+        generation += 1
         cache.removeAll()
     }
 
     /// Invalidates cache for a specific book URL.
     static func invalidateCache(for bookURL: URL) {
+        generation += 1
         cache.removeValue(forKey: cacheKey(for: bookURL))
     }
 

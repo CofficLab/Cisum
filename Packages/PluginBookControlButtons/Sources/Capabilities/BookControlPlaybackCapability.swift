@@ -103,7 +103,7 @@ final class BookControlPlaybackCapabilityAdapter: BookControlPlaybackCapability 
             case .stateChanged(let state): callback(.stateChanged(state))
             case .assetChanged(let asset): callback(.assetChanged(asset))
             case .previousRequested(let asset): callback(.previousRequested(asset))
-            case .nextRequested(let asset): callback(.nextRequested(asset))
+            case .nextRequested(let asset, _): callback(.nextRequested(asset))
             default: break
             }
         }

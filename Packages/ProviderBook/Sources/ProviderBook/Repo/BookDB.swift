@@ -15,6 +15,10 @@ public actor BookDB: ModelActor, ObservableObject, SuperLog, SuperThread {
     public let modelExecutor: any ModelExecutor
     public let context: ModelContext
     private let eventHandler: @MainActor @Sendable (BookProvidingEvent) -> Void
+    /// 仓库被关停后，本数据库不再对外发布任何事件：
+    /// 否则一次在途的同步会在存储根目录已失效之后继续报告「同步完成」。
+    /// 关停由 `BookRepo`（MainActor）发起，因此闸门必须是跨隔离域可读的。
+    private nonisolated let eventGate = BookDBEventGate()
     let queue = DispatchQueue(label: "DB")
 
 
@@ -44,6 +48,16 @@ public actor BookDB: ModelActor, ObservableObject, SuperLog, SuperThread {
         onUpdated = callback
     }
 
+    /// 关停数据库：停止一切后续事件发布。重复调用无副作用。
+    nonisolated func shutdown() {
+        eventGate.close()
+    }
+
+    private func publish(_ event: BookProvidingEvent) async {
+        guard !eventGate.isClosed else { return }
+        await eventHandler(event)
+    }
+
     func hasChanges() -> Bool {
         context.hasChanges
     }
@@ -58,6 +72,18 @@ public actor BookDB: ModelActor, ObservableObject, SuperLog, SuperThread {
     }
 }
 
+/// 事件发布闸门：可从任意隔离域关闭，供 `BookRepo.shutdown()` 静默在途同步。
+final class BookDBEventGate: @unchecked Sendable {
+    private let lock = NSLock()
+    private var closed = false
+
+    var isClosed: Bool { lock.withLock { closed } }
+
+    func close() {
+        lock.withLock { closed = true }
+    }
+}
+
 enum BookLibraryItemSupport {
     static func isSupported(_ url: URL) -> Bool {
         if isFolderLike(url) {
@@ -69,6 +95,12 @@ enum BookLibraryItemSupport {
 
     static func isCollection(_ url: URL) -> Bool {
         isFolderLike(url)
+    }
+
+    /// 展示标题：文件夹（有声书合集）保留完整目录名，
+    /// 只有真正的文件才去掉路径扩展名，否则 `Book 2.5` 这类目录名会被截断。
+    static func displayTitle(for url: URL) -> String {
+        isFolderLike(url) ? url.lastPathComponent : url.title
     }
 
     static func playableChildCount(for url: URL) -> Int {
@@ -217,17 +249,26 @@ extension BookDB {
             }
 
         if let existingState {
+            let chapterChanged = !Self.representsSameChapter(existingState.currentURL, currentURL)
             existingState.currentURL = currentURL
-            if let time {
-                existingState.time = time
-            }
+            existingState.time = time ?? (chapterChanged ? 0 : existingState.time)
             existingState.updateAt = .now
         } else {
             context.insert(BookState(url: bookURL, currentURL: currentURL, time: time ?? 0))
         }
 
         try context.save()
-        await eventHandler(.playbackStateChanged(url: bookURL))
+        await publish(.playbackStateChanged(url: bookURL))
+    }
+
+    /// 章节是否相同。`time: nil` 的写入表示「只切换章节」，此时旧章节的进度
+    /// 与新章节无关，必须归零，否则重开书会从上一章的位置继续。
+    private static func representsSameChapter(_ lhs: URL?, _ rhs: URL?) -> Bool {
+        switch (lhs, rhs) {
+        case (.none, .none): return true
+        case let (.some(lhs), .some(rhs)): return BookPathContainment.representsSameFile(lhs, rhs)
+        default: return false
+        }
     }
 }
 
@@ -360,7 +401,7 @@ extension BookDB {
         }
 
         if !deletedURLs.isEmpty {
-            await eventHandler(.libraryDeleted(urls: deletedURLs))
+            await publish(.libraryDeleted(urls: deletedURLs))
         }
 
         return next
@@ -371,11 +412,18 @@ extension BookDB {
             deleteModels(for: deletedURL)
         }
 
+        // 删除最后一个章节后父书籍必须重新计算 childCount，
+        // 否则空文件夹仍会以 childCount > 0 通过展示过滤。
+        do {
+            try updateBookParent()
+        } catch {
+            os_log(.error, "\(self.t)删除后重算父书籍失败: \(error.localizedDescription)")
+        }
         await saveAndNotifyDeleted(urls: urls)
     }
 
     public func sync(_ items: [URL], isFirst: Bool) async {
-        await eventHandler(.librarySyncing)
+        await publish(.librarySyncing)
         var message = "\(self.t)SyncBook(\(items.count))"
 
         if let first = items.first, first.checkIsDownloading() == true {
@@ -392,25 +440,35 @@ extension BookDB {
             os_log("\(message)")
         }
 
-        if isFirst {
-            await bookSyncWithDisk(items)
-        } else {
-            do {
+        do {
+            if isFirst {
+                try await bookSyncWithDisk(items)
+            } else {
                 try await bookSyncWithUpdatedItems(items)
-            } catch let e {
-                os_log(.error, "\(e.localizedDescription)")
             }
+        } catch {
+            os_log(.error, "\(error.localizedDescription)")
+            await publish(.librarySyncFailed)
+            return
         }
+
+        await publish(.librarySynced)
     }
 
     public func syncImportedItems(_ items: [URL]) async throws {
-        await eventHandler(.librarySyncing)
-        try await bookSyncWithUpdatedItems(items)
+        await publish(.librarySyncing)
+        do {
+            try await bookSyncWithUpdatedItems(items)
+        } catch {
+            await publish(.librarySyncFailed)
+            throw error
+        }
+        await publish(.librarySynced)
     }
 
     // MARK: SyncWithDisk
 
-    private func bookSyncWithDisk(_ items: [URL]) async {
+    private func bookSyncWithDisk(_ items: [URL]) async throws {
         let verbose = false
         let startTime: DispatchTime = .now()
 
@@ -420,47 +478,36 @@ extension BookDB {
             hashMap[element] = element
         }
 
-        do {
-            try context.enumerate(FetchDescriptor<BookModel>(), block: { book in
-                if let item = removeMatchingSyncItem(for: book.url, from: &hashMap) {
-                    // 更新数据库记录
-                    update(book, from: item)
+        try context.enumerate(FetchDescriptor<BookModel>(), block: { book in
+            if let item = removeMatchingSyncItem(for: book.url, from: &hashMap) {
+                // 更新数据库记录
+                update(book, from: item)
 
-                    // 记录存在哈希表中，同步完成，删除哈希表记录。
-                } else {
-                    // 记录不存在哈希表中，数据库删除
-                    if verbose {
-                        os_log("\(self.t) 删除 \(book.bookTitle)")
-                    }
-                    deleteStates(for: book.url)
-                    context.delete(book)
+                // 记录存在哈希表中，同步完成，删除哈希表记录。
+            } else {
+                // 记录不存在哈希表中，数据库删除
+                if verbose {
+                    os_log("\(self.t) 删除 \(book.bookTitle)")
                 }
-            })
-
-            // 余下的是需要插入数据库的，按路径稳定追加，避免首次导入后默认顺序随机。
-            var nextOrder = nextAppendOrder()
-            for value in Self.sortedForStableInsertion(Array(hashMap.values)) {
-                context.insert(BookModel(url: value, order: nextOrder))
-                nextOrder += 1
+                deleteStates(for: book.url)
+                context.delete(book)
             }
+        })
 
-            repairBookOrderIfNeeded()
-        } catch {
-            os_log(.error, "\(error.localizedDescription)")
+        // 余下的是需要插入数据库的，按路径稳定追加，避免首次导入后默认顺序随机。
+        var nextOrder = nextAppendOrder()
+        for value in Self.sortedForStableInsertion(Array(hashMap.values)) {
+            context.insert(BookModel(url: value, order: nextOrder))
+            nextOrder += 1
         }
 
-        do {
-            try context.save()
-        } catch {
-            os_log(.error, "\(error.localizedDescription)")
-        }
+        repairBookOrderIfNeeded()
+        try context.save()
+        try updateBookParent()
 
         if Self.verbose {
             os_log("\(self.jobEnd(startTime, title: "\(self.t)SyncBookWithDisk(\(items.count))", tolerance: 0.01))")
         }
-
-        self.updateBookParent()
-        await eventHandler(.librarySynced)
     }
 
     // MARK: SyncWithUpdatedItems
@@ -484,8 +531,8 @@ extension BookDB {
 
         repairBookOrderIfNeeded()
         try context.save()
-        updateBookParent()
-        await eventHandler(.libraryChanged(totalCount: (try? count(for: BookModel.self)) ?? 0))
+        try updateBookParent()
+        await publish(.libraryChanged(totalCount: (try? count(for: BookModel.self)) ?? 0))
 
         if verbose {
             os_log("\(self.jobEnd(startTime, title: "\(self.t)SyncBookWithUpdatedItems(\(metas.count))", tolerance: 0.01))")
@@ -572,7 +619,7 @@ extension BookDB {
 
     private func update(_ book: BookModel, from url: URL) {
         book.isCollection = BookLibraryItemSupport.isCollection(url)
-        book.bookTitle = url.title
+        book.bookTitle = BookLibraryItemSupport.displayTitle(for: url)
         book.parentBookURL = url.getParent()
         book.childCount = BookModel.playableChildCount(for: url)
     }
@@ -614,7 +661,7 @@ extension BookDB {
     private func saveAndNotifyDeleted(urls: [URL]) async {
         do {
             try context.save()
-            await eventHandler(.libraryDeleted(urls: urls))
+            await publish(.libraryDeleted(urls: urls))
         } catch let e {
             os_log(.error, "\(e.localizedDescription)")
         }
@@ -645,10 +692,9 @@ extension BookDB {
     public func updateBookCurrent(_ bookURL: URL, currentURL: URL?, time: TimeInterval? = nil) async {
         if let existingState = findBookState(bookURL) {
             // 更新现有状态
+            let chapterChanged = !Self.representsSameChapter(existingState.currentURL, currentURL)
             existingState.currentURL = currentURL
-            if let time = time {
-                existingState.time = time
-            }
+            existingState.time = time ?? (chapterChanged ? 0 : existingState.time)
             existingState.updateAt = .now
         } else {
             // 创建新状态
@@ -658,7 +704,7 @@ extension BookDB {
 
         do {
             try context.save()
-            await eventHandler(.playbackStateChanged(url: bookURL))
+            await publish(.playbackStateChanged(url: bookURL))
             if Self.verbose {
                 os_log("\(self.t)💾 保存书籍状态: \(bookURL.lastPathComponent)")
             }

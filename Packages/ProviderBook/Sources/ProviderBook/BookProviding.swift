@@ -1,10 +1,16 @@
 import Foundation
 
 /// 书籍库发生外部变化时，Provider 实现通过此事件通知消费者。
+///
+/// 同步事件的契约：每次发出 `.librarySyncing` 的同步，结束时**必须**发出且只发出
+/// 一个终态事件——成功发 `.librarySynced`，失败发 `.librarySyncFailed`。
+/// 消费者据此结束载入指示，不会出现「失败却报告成功」或「指示器永不结束」。
 @MainActor
 public enum BookProvidingEvent {
     case librarySyncing
     case librarySynced
+    /// 本次同步未能持久化（`ModelContext.save()` 失败等）。不可当作成功处理。
+    case librarySyncFailed
     case libraryChanged(totalCount: Int)
     case libraryDeleted(urls: [URL])
     case playbackStateChanged(url: URL?)

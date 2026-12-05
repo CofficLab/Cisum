@@ -35,7 +35,7 @@ public class BookModel: SuperLog, Equatable {
         self.url = url
         self.currentURL = currentURL
         self.order = order
-        self.bookTitle = self.url.title
+        self.bookTitle = BookLibraryItemSupport.displayTitle(for: self.url)
         self.isCollection = BookLibraryItemSupport.isCollection(self.url)
         self.parentBookURL = self.url.getParent()
         self.childCount = Self.playableChildCount(for: self.url)
