@@ -11,17 +11,52 @@ import UIKit
 @MainActor
 final class SettingViewManager: SettingViewProviding, ObservableObject {
     @Published private(set) var entries: [SettingEntryItem] = []
+    @Published private(set) var projectDetailSections: [ProjectDetailSectionItem] = []
     @Published private(set) var selectedEntryID: String?
 
+    private var observers: [UUID: (SettingViewEvent) -> Void] = [:]
+
+    @discardableResult
+    func addSettingViewObserver(
+        _ callback: @escaping (SettingViewEvent) -> Void
+    ) -> any SettingViewObserverHandle {
+        let id = UUID()
+        observers[id] = callback
+        return ObserverHandle { [weak self] in
+            self?.observers.removeValue(forKey: id)
+        }
+    }
+
     func registerEntries(_ entries: [SettingEntryItem]) {
+        let previousSelectedEntryID = selectedEntryID
         self.entries = entries.sorted { $0.order < $1.order }
         if selectedEntryID == nil || !self.entries.contains(where: { $0.id == selectedEntryID }) {
             selectedEntryID = self.entries.first?.id
         }
+        notify(.entriesChanged)
+        if previousSelectedEntryID != selectedEntryID {
+            notify(.selectedEntryChanged(selectedEntryID))
+        }
     }
 
     func selectEntry(id: String?) {
+        guard selectedEntryID != id else { return }
         selectedEntryID = id
+        notify(.selectedEntryChanged(id))
+    }
+
+    func addProjectDetailSections(_ newSections: [ProjectDetailSectionItem]) {
+        var merged = projectDetailSections
+        for section in newSections where !merged.contains(where: { $0.id == section.id }) {
+            merged.append(section)
+        }
+        projectDetailSections = merged.sorted { $0.order < $1.order }
+        notify(.projectDetailSectionsChanged)
+    }
+
+    func removeProjectDetailSections(ids: Set<String>) {
+        projectDetailSections.removeAll { ids.contains($0.id) }
+        notify(.projectDetailSectionsChanged)
     }
 
     func makeSettingView() -> AnyView {
@@ -30,6 +65,47 @@ final class SettingViewManager: SettingViewProviding, ObservableObject {
 #else
         AnyView(MobilePluginSettingsShell(provider: self))
 #endif
+    }
+
+    private func notify(_ event: SettingViewEvent) {
+        observers.values.forEach { $0(event) }
+    }
+
+    private final class ObserverHandle: SettingViewObserverHandle {
+        private var cancellation: (() -> Void)?
+
+        init(cancellation: @escaping () -> Void) {
+            self.cancellation = cancellation
+        }
+
+        func cancel() {
+            cancellation?()
+            cancellation = nil
+        }
+    }
+}
+
+/// Provider 选中项与 `SettingEntryRoute` 之间的映射。
+///
+/// 常规宽度列表的行值与紧凑宽度导航栈的元素都是 `SettingEntryRoute`，
+/// 列表选择绑定与栈必须使用同一类型，否则行点击无法改变选中项。
+@MainActor
+enum SettingEntryRouteMapping {
+    static func route(for entryID: String?) -> SettingEntryRoute? {
+        entryID.map(SettingEntryRoute.init(entryID:))
+    }
+
+    /// 紧凑宽度下选中项对应的导航栈；选中项为空时回到根列表。
+    static func stack(for entryID: String?) -> [SettingEntryRoute] {
+        route(for: entryID).map { [$0] } ?? []
+    }
+
+    /// 常规宽度列表的选择绑定：类型必须与行的 `NavigationLink(value:)` 一致。
+    static func selectionBinding(for provider: any SettingViewProviding) -> Binding<SettingEntryRoute?> {
+        Binding(
+            get: { route(for: provider.selectedEntryID) },
+            set: { provider.selectEntry(id: $0?.entryID) }
+        )
     }
 }
 
@@ -211,7 +287,6 @@ private struct MobilePluginSettingsShell<Provider: SettingViewProviding & Observ
                 compactSettings
             }
         }
-        .onAppear(perform: selectFirstEntryIfNeeded)
     }
 
     private var compactSettings: some View {
@@ -244,6 +319,11 @@ private struct MobilePluginSettingsShell<Provider: SettingViewProviding & Observ
             }
             .onChange(of: path) { _, newPath in
                 provider.selectEntry(id: newPath.last?.entryID)
+            }
+            .onChange(of: provider.selectedEntryID) { _, newEntryID in
+                let target = SettingEntryRouteMapping.stack(for: newEntryID)
+                guard path != target else { return }
+                path = target
             }
             .toolbar { doneButton }
         }
@@ -280,6 +360,7 @@ private struct MobilePluginSettingsShell<Provider: SettingViewProviding & Observ
             }
         }
         .navigationSplitViewStyle(.balanced)
+        .onAppear(perform: selectFirstEntryIfNeeded)
         .toolbar { doneButton }
     }
 
@@ -319,11 +400,8 @@ private struct MobilePluginSettingsShell<Provider: SettingViewProviding & Observ
         .padding(.vertical, 6)
     }
 
-    private var selection: Binding<String?> {
-        Binding(
-            get: { provider.selectedEntryID },
-            set: { provider.selectEntry(id: $0) }
-        )
+    private var selection: Binding<SettingEntryRoute?> {
+        SettingEntryRouteMapping.selectionBinding(for: provider)
     }
 
     @ToolbarContentBuilder

@@ -2,6 +2,7 @@ import MagicKit
 import ProviderScene
 import ProviderPlayback
 import Foundation
+import SwiftData
 @testable import PluginAudioLike
 import ProviderAudioLike
 import Testing
@@ -302,6 +303,49 @@ struct AudioLikeRepoTests {
         #expect(liked.first?.url == linkedURL)
         #expect(liked.first?.title == "Linked")
     }
+
+    @Test
+    @MainActor
+    func staleContainerDoesNotReplaceReconfiguredContainer() async throws {
+        let firstDatabaseURL = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AudioLikePluginTests-\(UUID().uuidString)-stale")
+            .appendingPathExtension("store")
+        let secondDatabaseURL = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AudioLikePluginTests-\(UUID().uuidString)-current")
+            .appendingPathExtension("store")
+        defer {
+            try? FileManager.default.removeItem(at: firstDatabaseURL)
+            try? FileManager.default.removeItem(at: secondDatabaseURL)
+        }
+
+        let started = ContainerConstructionSignal()
+        let gate = ContainerConstructionGate()
+        AudioLikeRepo.containerBuilderOverride = { schema, configuration in
+            if configuration.url == firstDatabaseURL {
+                await started.signal()
+                await gate.wait()
+            }
+            return try ModelContainer(for: schema, configurations: [configuration])
+        }
+        defer { AudioLikeRepo.containerBuilderOverride = nil }
+
+        let audioId = "file:///tmp/audio/container-race.mp3"
+
+        AudioLikeRepositoryConfiguration.configure(databaseURL: firstDatabaseURL)
+        let staleRead = Task { @MainActor in
+            _ = await AudioLikeRepo.shared.getAllLiked()
+        }
+        await started.wait()
+
+        AudioLikeRepositoryConfiguration.configure(databaseURL: secondDatabaseURL)
+        try await AudioLikeRepo.shared.updateLikeStatus(audioId: audioId, liked: true)
+        #expect(try await AudioLikeRepo.shared.findLikeModel(audioId: audioId) != nil)
+
+        await gate.release()
+        await staleRead.value
+
+        #expect(try await AudioLikeRepo.shared.findLikeModel(audioId: audioId) != nil)
+    }
 }
 
 // MARK: - ViewModel 集成
@@ -588,3 +632,104 @@ private final class PlaybackProbeStub: PlaybackProviding {
 private final class PlaybackNoopHandle: PlaybackProvidingObserverHandle {
     func cancel() {}
 }
+
+// MARK: - 喜欢保存竞态
+
+/// 每次保存都会挂起，直到测试显式放行；用于确定性地复现「旧保存后落地」。
+@MainActor
+private final class GatedLikeRepository: AudioLikeRepositoryCapability {
+    private(set) var startedLikes: [Bool] = []
+    private(set) var completedLikes: [Bool] = []
+    private var gates: [Bool: CheckedContinuation<Void, Never>] = [:]
+    private var released: Set<Bool> = []
+
+    func allLiked() async -> [AudioLikeItem] { [] }
+
+    func updateLikeStatus(
+        audioId: String,
+        liked: Bool,
+        url: URL?,
+        title: String?
+    ) async throws {
+        startedLikes.append(liked)
+        if !released.contains(liked) {
+            await withCheckedContinuation { gates[liked] = $0 }
+        }
+        completedLikes.append(liked)
+    }
+
+    /// 放行某个取值的保存；若它尚未启动，则启动后立即放行。
+    func release(_ liked: Bool) {
+        released.insert(liked)
+        gates[liked]?.resume()
+        gates[liked] = nil
+    }
+}
+
+@MainActor
+struct AudioLikeViewModelSaveOrderTests {
+    @Test
+    func supersededLikeSaveNeverLandsAfterTheNewerUnlike() async throws {
+        let repository = GatedLikeRepository()
+        let viewModel = AudioLikeViewModel(
+            isPlaybackAvailable: true,
+            repository: repository
+        )
+        viewModel.handleSceneChange(.music, targetScene: .music)
+
+        let url = URL(fileURLWithPath: "/tmp/audio/race.mp3")
+        viewModel.handleLikeStatusChanged(asset: url, liked: true)
+        await DeterministicWait.expect("第一个保存应已启动", timeout: 2.0) {
+            repository.startedLikes.count == 1
+        }
+
+        viewModel.handleLikeStatusChanged(asset: url, liked: false)
+
+        // 故意先放行较新的取消喜欢：没有串行化时，旧的喜欢会最后落地。
+        repository.release(false)
+        repository.release(true)
+
+        await DeterministicWait.expect("两个保存都应完成", timeout: 2.0) {
+            repository.completedLikes.count == 2
+        }
+
+        #expect(repository.completedLikes == [true, false])
+    }
+}
+
+// MARK: - 容器重配置竞态
+
+private actor ContainerConstructionGate {
+    private var isReleased = false
+    private var waiters: [CheckedContinuation<Void, Never>] = []
+
+    func wait() async {
+        guard !isReleased else { return }
+        await withCheckedContinuation { waiters.append($0) }
+    }
+
+    func release() {
+        isReleased = true
+        let pending = waiters
+        waiters.removeAll()
+        for waiter in pending { waiter.resume() }
+    }
+}
+
+private actor ContainerConstructionSignal {
+    private var isSignalled = false
+    private var waiters: [CheckedContinuation<Void, Never>] = []
+
+    func signal() {
+        isSignalled = true
+        let pending = waiters
+        waiters.removeAll()
+        for waiter in pending { waiter.resume() }
+    }
+
+    func wait() async {
+        guard !isSignalled else { return }
+        await withCheckedContinuation { waiters.append($0) }
+    }
+}
+

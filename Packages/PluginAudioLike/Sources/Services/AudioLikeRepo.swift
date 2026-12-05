@@ -45,12 +45,16 @@ public actor AudioLikeRepo: SuperLog {
 
     @MainActor
     private var container: ModelContainer?
+    /// 当前容器所属的配置代次；数据库 URL 重新配置时递增。
+    @MainActor
+    private var containerGeneration = 0
 
     private init() {}
 
     @MainActor
     fileprivate func resetContainerForConfigurationChange() {
         container = nil
+        containerGeneration += 1
     }
 
     @MainActor
@@ -63,22 +67,27 @@ public actor AudioLikeRepo: SuperLog {
 
     @MainActor
     private func ensureContainer() async throws {
-        guard container == nil else { return }
-        guard let databaseURL = AudioLikeRepositoryConfiguration.currentDatabaseURL() else {
-            throw AudioLikeRepoError.databaseURLNotConfigured
-        }
+        while container == nil {
+            guard let databaseURL = AudioLikeRepositoryConfiguration.currentDatabaseURL() else {
+                throw AudioLikeRepoError.databaseURLNotConfigured
+            }
 
-        let schema = Schema([AudioLikeModel.self])
-        let modelConfiguration = ModelConfiguration(
-            schema: schema,
-            url: databaseURL,
-            allowsSave: true,
-            cloudKitDatabase: .none
-        )
-        container = try await Self.makeContainer(
-            schema: schema,
-            configuration: modelConfiguration
-        )
+            let generation = containerGeneration
+            let schema = Schema([AudioLikeModel.self])
+            let modelConfiguration = ModelConfiguration(
+                schema: schema,
+                url: databaseURL,
+                allowsSave: true,
+                cloudKitDatabase: .none
+            )
+            let created = try await Self.makeContainer(
+                schema: schema,
+                configuration: modelConfiguration
+            )
+            // 构造期间配置已变更：这个容器属于过期 URL，丢弃并按新配置重建。
+            guard generation == containerGeneration else { continue }
+            container = created
+        }
     }
 
     /// SwiftData 容器初始化可能触发数据库文件创建和 schema 检查，
@@ -87,10 +96,16 @@ public actor AudioLikeRepo: SuperLog {
         schema: Schema,
         configuration: ModelConfiguration
     ) async throws -> ModelContainer {
-        try await Task.detached(priority: .utility) {
+        if let containerBuilderOverride {
+            return try await containerBuilderOverride(schema, configuration)
+        }
+        return try await Task.detached(priority: .utility) {
             try ModelContainer(for: schema, configurations: [configuration])
         }.value
     }
+
+    /// 容器构造实现；测试可替换以控制构造时机，生产保持 `nil`。
+    nonisolated(unsafe) static var containerBuilderOverride: (@Sendable (Schema, ModelConfiguration) async throws -> ModelContainer)?
 
     @MainActor
     public func isLiked(audioId: String) async -> Bool {
