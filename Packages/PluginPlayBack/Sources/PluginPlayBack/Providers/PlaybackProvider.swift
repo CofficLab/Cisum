@@ -63,9 +63,21 @@ public final class PlaybackProvider: PlaybackProviding, PlaybackMediaProviding, 
         }
         await playback.play(
             url,
-            autoPlay: false,
+            autoPlay: true,
             startTime: startTime,
             reason: "PlaybackProvider.playFromTime"
+        )
+    }
+
+    public func load(_ url: URL) async {
+        if Self.verbose {
+            Self.logger.info("\(Self.t)📥 load only: \(url.lastPathComponent)")
+        }
+        await playback.play(
+            url,
+            autoPlay: false,
+            startTime: nil,
+            reason: "PlaybackProvider.load"
         )
     }
 

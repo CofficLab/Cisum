@@ -190,6 +190,8 @@ public protocol PlaybackProviding: AnyObject {
 
     func play(_ url: URL) async
     func play(_ url: URL, startTime: TimeInterval?) async
+    /// 装载资源但不开始播放（`currentURL` 有值、保持暂停）。
+    func load(_ url: URL) async
     func pause()
     func toggle()
     func seek(toProgress progress: Double)
@@ -233,6 +235,10 @@ public extension PlaybackProviding {
 
     func play(_ url: URL, startTime: TimeInterval?) async {
         await play(url)
+    }
+
+    func load(_ url: URL) async {
+        await play(url, startTime: nil)
     }
 
     func reset() async {}
