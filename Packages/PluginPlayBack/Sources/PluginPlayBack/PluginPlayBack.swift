@@ -81,9 +81,6 @@ public final class PluginPlayBack: AsyncSuperPlugin {
 
     @MainActor
     public func onBootAsync(kernel: KernelCoreContainer) async throws {
-        if let contrib = kernel.resolveProvider((any PluginContributionProviding).self) {
-            if let entry = makeSettingEntry() { kernel.resolveProvider((any SettingViewProviding).self)?.addEntries([entry]) }
-        }
         let player = MagicPlayMan()
         magicPlayMan = player
         
@@ -112,6 +109,12 @@ public final class PluginPlayBack: AsyncSuperPlugin {
         }
         #endif
         stateStore = store
+
+        // 设置入口必须在 `stateStore` 就绪之后贡献：`makeSettingEntry()` 依赖它
+        // 创建 ViewModel，否则入口被静默跳过。
+        if let contrib = kernel.resolveProvider((any PluginContributionProviding).self) {
+            if let entry = makeSettingEntry() { kernel.resolveProvider((any SettingViewProviding).self)?.addEntries([entry]) }
+        }
 
         // 监听播放文件变化，记录到当前场景的磁盘槽位（场景由 sceneObserver 提供）
         observerHandle = playbackProvider.addObserver { [weak self] event in
