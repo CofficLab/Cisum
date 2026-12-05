@@ -191,6 +191,9 @@ final class AudioProgressViewModel: ObservableObject, SuperLog {
                     await playback.play(asset, startTime: timeTarget)
                 }
                 guard isCurrentRestoreRequest(generation) else { return }
+                // 等待播放期间用户可能已换曲：喜欢状态只能同步到「仍是恢复的那首」，
+                // 否则会把旧曲目的喜欢状态写到用户的新选择上。
+                guard AudioProgressPersistencePolicy.representsSameFile(asset, playback.currentURL) else { return }
                 setLike(liked, using: playback)
             } else {
                 if Self.verbose {

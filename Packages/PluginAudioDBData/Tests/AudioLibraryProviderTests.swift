@@ -255,9 +255,9 @@ struct AudioLibraryProviderTests {
         #expect(try await provider.firstURL() == first)
         #expect(try await provider.lastURL() == second)
         #expect(try await provider.nextURL(after: first, verbose: false) == second)
-        #expect(try await provider.nextURL(after: second, verbose: false) == first)
+        #expect(try await provider.nextURL(after: second, verbose: false) == nil)
         #expect(try await provider.previousURL(before: second, verbose: false) == first)
-        #expect(try await provider.previousURL(before: first, verbose: false) == second)
+        #expect(try await provider.previousURL(before: first, verbose: false) == nil)
 
         await provider.sort(url: second, reason: "test")
         await waitForLibraryNotifications()

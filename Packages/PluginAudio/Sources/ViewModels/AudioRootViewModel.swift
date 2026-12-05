@@ -25,8 +25,12 @@ final class AudioRootViewModel: ObservableObject, SuperLog {
     ///
     /// **强持有**：入口 teardown 先释放本容器再释放能力；能力内部对 Provider
     /// 为 `weak`，强持有能力不会延长 Provider 的生命周期。
-    private let storage: (any AudioRootStorageCapability)?
-    private let toast: (any AudioRootToastCapability)?
+    ///
+    /// 可变：根视图贡献可能早于存储 Provider 就绪，此时入口先建出「无 Provider」
+    /// 的占位容器；Provider 就绪后必须把能力绑定到**同一个**容器上，
+    /// 否则已贡献出去的视图永远停在「未配置存储」错误态。
+    private var storage: (any AudioRootStorageCapability)?
+    private var toast: (any AudioRootToastCapability)?
 
     init(
         storage: (any AudioRootStorageCapability)?,
@@ -34,6 +38,16 @@ final class AudioRootViewModel: ObservableObject, SuperLog {
     ) {
         self.storage = storage
         self.toast = toast
+    }
+
+    /// 绑定（或替换）存储与提示能力并重新判定就绪状态。
+    func bind(
+        storage: (any AudioRootStorageCapability)?,
+        toast: (any AudioRootToastCapability)? = nil
+    ) {
+        self.storage = storage
+        self.toast = toast
+        reloadContainer()
     }
 
     /// 重建容器。代际（generation）保护保证旧任务结果不会覆盖新状态。

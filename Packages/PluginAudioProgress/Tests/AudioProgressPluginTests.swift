@@ -1,6 +1,7 @@
 import Foundation
 import MagicKit
 import ProviderPlayback
+import ProviderScene
 import MagicPlayMan
 import Testing
 @testable import PluginAudioProgress
@@ -478,6 +479,122 @@ import Testing
         requestedAsset: requested,
         currentAsset: nil
     ))
+}
+
+// MARK: - 恢复期间换曲（#48）
+
+/// 挂起式播放能力：`play` 在测试显式恢复前不返回，用于复现
+/// 「恢复请求回来时用户已换曲」的过期场景。
+@MainActor
+private final class SuspendingPlaybackProgressCapability: PlaybackProgressCapability {
+    var currentURL: URL?
+    var state: PlaybackStatus = .paused
+    var currentTime: TimeInterval = 0
+    var likedAssets: Set<URL> = []
+    var playCallCount = 0
+    var toggleCurrentLikeCount = 0
+
+    private var pendingPlay: CheckedContinuation<Void, Never>?
+
+    func seek(toTime time: TimeInterval) { currentTime = time }
+
+    func play(_ url: URL, startTime: TimeInterval?) async {
+        playCallCount += 1
+        await withCheckedContinuation { pendingPlay = $0 }
+    }
+
+    func toggleCurrentLike() { toggleCurrentLikeCount += 1 }
+
+    @discardableResult
+    func addObserver(
+        _ callback: @escaping (PlaybackProgressEvent) -> Void
+    ) -> any PlaybackProgressObserverHandle {
+        NoopProgressObserverHandle()
+    }
+
+    func resumePlay() {
+        let continuation = pendingPlay
+        pendingPlay = nil
+        continuation?.resume()
+    }
+}
+
+@MainActor
+private final class NoopProgressObserverHandle: PlaybackProgressObserverHandle {
+    func cancel() {}
+}
+
+@MainActor
+private final class RestoreLibraryProbe: ProgressAudioLibraryCapability {
+    private let urls: [URL]
+
+    init(urls: [URL]) {
+        self.urls = urls
+    }
+
+    var isAvailable: Bool { true }
+
+    func contains(_ url: URL) async -> Bool { urls.contains(url) }
+
+    func allURLs(reason: String) async -> [URL] { urls }
+}
+
+@MainActor
+struct AudioProgressRestoreFreshnessTests {
+    /// #48 回归：恢复请求等待播放期间用户已换曲时，过期请求不得改动
+    /// 新曲目的喜欢状态。
+    @Test
+    func staleRestoreDoesNotChangeLikedStateOfNewerTrack() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let restored = root.appendingPathComponent("restored.mp3")
+        let switched = root.appendingPathComponent("switched.mp3")
+        try Data("audio".utf8).write(to: restored)
+        try Data("audio".utf8).write(to: switched)
+
+        let suiteName = "AudioProgressRestoreFreshnessTests-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suiteName))
+        defaults.removePersistentDomain(forName: suiteName)
+        let audioState = AudioStateRepo(
+            preferences: PreferenceStore(
+                defaults: defaults,
+                cloud: InMemoryCloudKeyValueStore(initialValues: [:])
+            )
+        )
+        audioState.storeCurrent(restored)
+
+        let playback = SuspendingPlaybackProgressCapability()
+        // 恢复目标的喜欢状态为「未喜欢」，而用户新选的曲目是「已喜欢」：
+        // 一旦过期请求落到新曲目上，就会误触发一次 toggle。
+        playback.likedAssets = [switched]
+        let library = RestoreLibraryProbe(urls: [restored, switched])
+
+        let viewModel = AudioProgressViewModel(
+            audioScene: .music,
+            playback: playback,
+            library: library,
+            audioLike: { nil },
+            saveWidgetData: { _, _, _, _ in },
+            audioState: audioState
+        )
+
+        viewModel.handleSceneChange(from: nil, to: .music)
+
+        await DeterministicWait.expect(
+            "恢复请求应已发起 play",
+            timeout: 2.0
+        ) { playback.playCallCount > 0 }
+
+        // 播放尚未返回时用户切到另一首。
+        playback.currentURL = switched
+        playback.resumePlay()
+
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(playback.toggleCurrentLikeCount == 0, "过期的恢复请求不得改动新曲目的喜欢状态")
+    }
 }
 
 // MARK: - AudioStateRepo 存取 round-trip

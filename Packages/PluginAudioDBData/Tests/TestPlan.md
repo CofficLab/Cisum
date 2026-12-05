@@ -49,7 +49,7 @@
 | 5 | 行为 | Audio d b unique supported files keeps distinct dangling symlink audio | P1 | ✅ 已覆盖 | `AudioDBPluginTests.swift` | `audioDBUniqueSupportedFilesKeepsDistinctDanglingSymlinkAudio` |
 | 6 | 行为 | Audio d b next of returns following ordered track | P0 | ✅ 已覆盖 | `AudioDBPluginTests.swift` | `audioDBNextOfReturnsFollowingOrderedTrack` |
 | 7 | 行为 | Audio d b next of returns nil at last track | P1 | ✅ 已覆盖 | `AudioDBPluginTests.swift` | `audioDBNextOfReturnsNilAtLastTrack` |
-| 8 | 行为 | Audio repo navigation wraps at audio d b boundaries | P0 | ✅ 已覆盖 | `AudioDBPluginTests.swift` | `audioRepoNavigationWrapsAtAudioDBBoundaries` |
+| 8 | 行为 | Audio repo navigation returns nil at audio d b boundaries | P0 | ✅ 已覆盖 | `AudioDBPluginTests.swift` | `audioRepoNavigationReturnsNilAtAudioDBBoundaries` |
 | 9 | 行为 | Audio d b next of skips symlinked duplicate track | P1 | ✅ 已覆盖 | `AudioDBPluginTests.swift` | `audioDBNextOfSkipsSymlinkedDuplicateTrack` |
 | 10 | 行为 | Audio d b prev of skips symlinked duplicate track | P1 | ✅ 已覆盖 | `AudioDBPluginTests.swift` | `audioDBPrevOfSkipsSymlinkedDuplicateTrack` |
 | 11 | 行为 | Audio d b delete returns following track after symlinked duplicate | P1 | ✅ 已覆盖 | `AudioDBPluginTests.swift` | `audioDBDeleteReturnsFollowingTrackAfterSymlinkedDuplicate` |

@@ -216,26 +216,13 @@ final class UbiquitousDownloadQuery: @unchecked Sendable {
             percentKey,
         ]) else { return 0 }
 
-        // 非 iCloud 文件不参与下载，直接视为完成。
-        guard values.isUbiquitousItem == true else {
-            return FileManager.default.fileExists(atPath: url.path) ? 1 : 0
-        }
-
-        // `.current` / `.downloaded` 表示内容已在本地，与 kit 的快照口径保持一致。
-        if let status = values.ubiquitousItemDownloadingStatus, status == .current || status == .downloaded {
-            return 1
-        }
-
-        guard values.ubiquitousItemIsDownloading == true else {
-            // 明确处于「未下载」的占位文件不得报完成——否则失败 / 取消的下载
-            // 会在 UI 上一直显示为 100%。
-            return values.ubiquitousItemDownloadingStatus == .notDownloaded ? 0 : 1
-        }
-
-        if let percent = values.allValues[percentKey] as? Double, percent > 0 {
-            return CloudDownloadProgressPolicy.normalized(percent / 100)
-        }
-        return 0
+        return CloudDownloadSnapshotPolicy.progress(
+            isUbiquitousItem: values.isUbiquitousItem == true,
+            downloadingStatus: values.ubiquitousItemDownloadingStatus,
+            isDownloading: values.ubiquitousItemIsDownloading == true,
+            percentDownloaded: values.allValues[percentKey] as? Double,
+            fileExists: FileManager.default.fileExists(atPath: url.path)
+        )
     }
 }
 

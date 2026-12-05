@@ -451,3 +451,81 @@ struct CloudDownloadFailureSnapshotTests {
         #expect(query.progressSnapshot(for: file) == 0)
     }
 }
+
+/// 资源键快照的状态矩阵：只有「内容已在本地」或「非 iCloud 文件」才算完成。
+struct CloudDownloadSnapshotPolicyTests {
+    /// #49 回归：明确处于「未下载」的占位文件不得报 100%，
+    /// 否则失败 / 被驱逐的文件会在 UI 上一直显示为已下载。
+    @Test
+    func notDownloadedPlaceholderIsNeverReportedComplete() {
+        #expect(CloudDownloadSnapshotPolicy.progress(
+            isUbiquitousItem: true,
+            downloadingStatus: .notDownloaded,
+            isDownloading: false,
+            percentDownloaded: nil,
+            fileExists: true
+        ) == 0)
+    }
+
+    /// 读不到下载状态同样无法判定完成，必须返回 0。
+    @Test
+    func indeterminateStatusIsNeverReportedComplete() {
+        #expect(CloudDownloadSnapshotPolicy.progress(
+            isUbiquitousItem: true,
+            downloadingStatus: nil,
+            isDownloading: false,
+            percentDownloaded: nil,
+            fileExists: true
+        ) == 0)
+    }
+
+    @Test
+    func localContentAndNonICloudFilesAreComplete() {
+        #expect(CloudDownloadSnapshotPolicy.progress(
+            isUbiquitousItem: true,
+            downloadingStatus: .current,
+            isDownloading: false,
+            percentDownloaded: nil,
+            fileExists: true
+        ) == 1)
+        #expect(CloudDownloadSnapshotPolicy.progress(
+            isUbiquitousItem: true,
+            downloadingStatus: .downloaded,
+            isDownloading: false,
+            percentDownloaded: nil,
+            fileExists: true
+        ) == 1)
+        #expect(CloudDownloadSnapshotPolicy.progress(
+            isUbiquitousItem: false,
+            downloadingStatus: nil,
+            isDownloading: false,
+            percentDownloaded: nil,
+            fileExists: true
+        ) == 1)
+        #expect(CloudDownloadSnapshotPolicy.progress(
+            isUbiquitousItem: false,
+            downloadingStatus: nil,
+            isDownloading: false,
+            percentDownloaded: nil,
+            fileExists: false
+        ) == 0)
+    }
+
+    @Test
+    func downloadingSnapshotUsesNormalizedSystemPercent() {
+        #expect(CloudDownloadSnapshotPolicy.progress(
+            isUbiquitousItem: true,
+            downloadingStatus: .notDownloaded,
+            isDownloading: true,
+            percentDownloaded: 42.5,
+            fileExists: true
+        ) == 0.425)
+        #expect(CloudDownloadSnapshotPolicy.progress(
+            isUbiquitousItem: true,
+            downloadingStatus: .notDownloaded,
+            isDownloading: true,
+            percentDownloaded: nil,
+            fileExists: true
+        ) == 0)
+    }
+}
