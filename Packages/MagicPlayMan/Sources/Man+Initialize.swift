@@ -212,7 +212,9 @@ internal extension MagicPlayMan {
                     Task { @MainActor in
                         self.setState(.stopped, reason: "playbackFinished")
                     }
-                    self.events.onNextRequested.send(currentAsset)
+                    self.events.onNextRequested.send(
+                        .init(asset: currentAsset, origin: .automaticCompletion)
+                    )
                 }
             }
             .store(in: &cancellables)

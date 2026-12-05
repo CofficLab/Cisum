@@ -26,6 +26,19 @@ extension MagicPlayMan {
             }
         }
 
+        /// 一次上一首/下一首请求。
+        public struct NavigationRequest: Equatable, Sendable {
+            /// 请求所针对的当前资源。
+            public let asset: URL
+            /// 谁发起了这次请求：用户操作，还是当前资源自然播完。
+            public let origin: PlaybackNavigationOrigin
+
+            public init(asset: URL, origin: PlaybackNavigationOrigin) {
+                self.asset = asset
+                self.origin = origin
+            }
+        }
+
         /// 事件订阅者信息
         public struct Subscriber {
             let id: UUID
@@ -50,8 +63,8 @@ extension MagicPlayMan {
         public let onPlaybackFailed = PassthroughSubject<PlaybackState.PlaybackError, Never>()
         public let onBufferingStateChanged = PassthroughSubject<Bool, Never>()
         public let onStateChanged = PassthroughSubject<PlaybackState, Never>()
-        public let onPreviousRequested = PassthroughSubject<URL, Never>()
-        public let onNextRequested = PassthroughSubject<URL, Never>()
+        public let onPreviousRequested = PassthroughSubject<NavigationRequest, Never>()
+        public let onNextRequested = PassthroughSubject<NavigationRequest, Never>()
         public let onNavigationFailed = PassthroughSubject<NavigationFailure, Never>()
         public let onLikeStatusChanged = PassthroughSubject<(asset: URL, isLiked: Bool), Never>()
         public let onPlayModeChanged = PassthroughSubject<PlaybackMode, Never>()
@@ -105,8 +118,8 @@ extension MagicPlayMan {
         onPlaybackFailed: ((PlaybackState.PlaybackError) -> Void)? = nil,
         onBufferingStateChanged: ((Bool) -> Void)? = nil,
         onStateChanged: ((PlaybackState) -> Void)? = nil,
-        onPreviousRequested: ((URL) -> Void)? = nil,
-        onNextRequested: ((URL) -> Void)? = nil,
+        onPreviousRequested: ((PlaybackEvents.NavigationRequest) -> Void)? = nil,
+        onNextRequested: ((PlaybackEvents.NavigationRequest) -> Void)? = nil,
         onLikeStatusChanged: ((URL, Bool) -> Void)? = nil,
         onPlayModeChanged: ((PlaybackMode) -> Void)? = nil,
         onCurrentURLChanged: ((URL?) -> Void)? = nil
@@ -169,11 +182,11 @@ extension MagicPlayMan {
         if let handler = onPreviousRequested {
             events.onPreviousRequested
                 .receive(on: DispatchQueue.main)
-                .sink { [weak self] asset in
+                .sink { [weak self] request in
                     if self?.verbose == true {
                         os_log("\(self?.t ?? "")Event: previous track requested - handled by \(name)")
                     }
-                    handler(asset)
+                    handler(request)
                 }
                 .store(in: &subscriberCancellables)
         }
@@ -181,11 +194,11 @@ extension MagicPlayMan {
         if let handler = onNextRequested {
             events.onNextRequested
                 .receive(on: DispatchQueue.main)
-                .sink { [weak self] asset in
+                .sink { [weak self] request in
                     if self?.verbose == true {
-                        os_log("\(self?.t ?? "")🍋 Event: current(\(asset.lastThreeComponents())), next track requested - handled by \(name)")
+                        os_log("\(self?.t ?? "")🍋 Event: current(\(request.asset.lastThreeComponents())), next track requested - handled by \(name)")
                     }
-                    handler(asset)
+                    handler(request)
                 }
                 .store(in: &subscriberCancellables)
         }

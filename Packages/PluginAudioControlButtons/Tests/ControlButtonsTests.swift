@@ -208,7 +208,7 @@ struct ControlButtonsCapabilityAdapterTests {
         provider.emit(.stateChanged(.playing))
         provider.emit(.playModeChanged(.shuffle))
         provider.emit(.previousRequested(asset))
-        provider.emit(.nextRequested(asset))
+        provider.emit(.nextRequested(asset: asset, origin: .userAction))
         provider.emit(.navigationFailed(
             PlaybackNavigationFailure(direction: .next, reason: "reached end")
         ))
@@ -345,7 +345,7 @@ struct ControlButtonsViewModelTests {
         )
         defer { observer.cancel() }
 
-        playback.emit(.nextRequested(chapter))
+        playback.emit(.nextRequested(asset: chapter, origin: .automaticCompletion))
 
         try await Task.sleep(for: .milliseconds(50))
         #expect(toast.errors.isEmpty)
@@ -447,7 +447,7 @@ struct ControlButtonsViewModelTests {
             targetScene: .music,
             currentScene: .music
         )
-        viewModel.handleNextRequested(current)
+        viewModel.handleNextRequested(current, origin: .userAction)
 
         await DeterministicWait.expect(
             "toast.errors 应非空",
@@ -455,6 +455,78 @@ struct ControlButtonsViewModelTests {
         ) { !toast.errors.isEmpty }
         #expect(!toast.errors.isEmpty)
         #expect(playback.playedURLs.isEmpty)
+    }
+
+    /// #95 回归：最后一首自然播完是正常结束，不得弹出「Cannot play next」。
+    @Test
+    func automaticCompletionAtEndOfLibraryStopsSilently() async throws {
+        let playback = PlaybackProbe()
+        let current = URL(fileURLWithPath: "/tmp/last.mp3")
+        playback.currentURL = current
+        playback.playMode = .sequence
+        let navigation = NavigationProbe()
+        navigation.nextResult = .success(nil)
+        let toast = ToastProbe()
+
+        let viewModel = ControlButtonsViewModel(
+            playback: playback,
+            navigation: navigation,
+            toast: toast,
+            targetScene: .music,
+            currentScene: .music
+        )
+        viewModel.handleNextRequested(current, origin: .automaticCompletion)
+
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(toast.errors.isEmpty, "曲库末尾自然播完被当成了导航失败：\(toast.errors)")
+        #expect(playback.playedURLs.isEmpty)
+    }
+
+    /// 自动播完仍要照常推进到下一首。
+    @Test
+    func automaticCompletionStillAdvancesToNextTrack() async throws {
+        let playback = PlaybackProbe()
+        let current = URL(fileURLWithPath: "/tmp/current.mp3")
+        let next = URL(fileURLWithPath: "/tmp/next.mp3")
+        playback.currentURL = current
+        let navigation = NavigationProbe()
+        navigation.nextResult = .success(next)
+        let toast = ToastProbe()
+
+        let viewModel = ControlButtonsViewModel(
+            playback: playback,
+            navigation: navigation,
+            toast: toast,
+            targetScene: .music,
+            currentScene: .music
+        )
+        viewModel.handleNextRequested(current, origin: .automaticCompletion)
+
+        await DeterministicWait.expect(
+            "playback.playedURLs 应非空",
+            timeout: 2.0
+        ) { !playback.playedURLs.isEmpty }
+        #expect(playback.playedURLs == [next])
+        #expect(toast.errors.isEmpty)
+    }
+
+    /// #82 回归：引擎的导航失败同样广播给所有场景，音乐按钮组不在自己的
+    /// 场景时不得替有声书弹错误。
+    @Test
+    func engineNavigationFailureOutsideMusicSceneIsIgnoredSilently() {
+        let toast = ToastProbe()
+        let viewModel = ControlButtonsViewModel(
+            playback: PlaybackProbe(),
+            toast: toast,
+            targetScene: .music,
+            currentScene: .audiobooks
+        )
+
+        viewModel.handleNavigationFailure(
+            PlaybackNavigationFailure(direction: .next, reason: "No media is currently loaded")
+        )
+
+        #expect(toast.errors.isEmpty)
     }
 
     @Test

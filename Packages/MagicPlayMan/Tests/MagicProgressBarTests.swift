@@ -40,22 +40,38 @@ final class MagicProgressBarTests: XCTestCase {
     }
 
     @MainActor
-    func testProgressBarBindingClampsAndReportsEffectiveSeekTime() {
+    func testProgressBarBuildsWithoutTouchingItsBinding() {
         var currentTime: TimeInterval = 150
-        var seekValues: [TimeInterval] = []
         let source = Binding(get: { currentTime }, set: { currentTime = $0 })
-        let progressBinding = MagicProgressBarPolicy.normalizedTimeBinding(
-            currentTime: source,
-            duration: 100,
-            onSeek: { seekValues.append($0) }
-        )
-
-        XCTAssertEqual(progressBinding.wrappedValue, 100)
-        progressBinding.wrappedValue = -5
-        XCTAssertEqual(currentTime, 0)
-        progressBinding.wrappedValue = 42
-        XCTAssertEqual(currentTime, 42)
-        XCTAssertEqual(seekValues, [0, 42])
         _ = MagicProgressBar(currentTime: source, duration: 100, onSeek: { _ in }).body
+        XCTAssertEqual(currentTime, 150, "构建视图不得改动绑定值")
+    }
+
+    /// #94 回归：拖动期间引擎的周期时间观察者不得把滑块拉回实时播放位置。
+    func testScrubbingIgnoresEngineTimeUntilRelease() {
+        var scrubbing = MagicProgressBarScrubbing()
+
+        scrubbing.begin(at: 20, duration: 100)
+        scrubbing.drag(to: 70, duration: 100)
+        XCTAssertEqual(scrubbing.displayedTime(engineTime: 21, duration: 100), 70)
+        XCTAssertEqual(scrubbing.displayedTime(engineTime: 22, duration: 100), 70)
+
+        XCTAssertEqual(scrubbing.end(), 70, "松手定位必须落在用户拖到的位置")
+        XCTAssertEqual(scrubbing.displayedTime(engineTime: 23, duration: 100), 23)
+    }
+
+    func testScrubbingClampsDraggedValueToDuration() {
+        var scrubbing = MagicProgressBarScrubbing()
+
+        scrubbing.begin(at: -5, duration: 100)
+        XCTAssertEqual(scrubbing.scrubbedTime, 0)
+        scrubbing.drag(to: 400, duration: 100)
+        XCTAssertEqual(scrubbing.end(), 100)
+    }
+
+    func testIdleProgressBarDisplaysNormalizedEngineTime() {
+        let scrubbing = MagicProgressBarScrubbing()
+        XCTAssertEqual(scrubbing.displayedTime(engineTime: 150, duration: 100), 100)
+        XCTAssertEqual(scrubbing.displayedTime(engineTime: .nan, duration: 100), 0)
     }
 }

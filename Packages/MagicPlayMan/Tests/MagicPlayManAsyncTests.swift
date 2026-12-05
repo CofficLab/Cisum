@@ -79,22 +79,36 @@ final class MagicPlayManAsyncTests: XCTestCase {
         let firstRequest = man.beginPlayRequest()
         let secondRequest = man.beginPlayRequest()
 
-        XCTAssertFalse(man.isCurrentPlayRequest(firstRequest))
-        XCTAssertTrue(man.isCurrentPlayRequest(secondRequest))
+        XCTAssertFalse(man.isCurrentRequest(firstRequest))
+        XCTAssertTrue(man.isCurrentRequest(secondRequest))
     }
 
     func testResetInvalidatesPendingPlayRequest() async {
         let man = MagicPlayMan()
         let request = man.beginPlayRequest()
         await man.reset(reason: "test")
-        XCTAssertFalse(man.isCurrentPlayRequest(request))
+        XCTAssertFalse(man.isCurrentRequest(request))
     }
 
     func testStopInvalidatesPendingPlayRequest() async {
         let man = MagicPlayMan()
         let request = man.beginPlayRequest()
         await man.stop(reason: "test")
-        XCTAssertFalse(man.isCurrentPlayRequest(request))
+        XCTAssertFalse(man.isCurrentRequest(request))
+    }
+
+    /// 请求凭证同时绑定资产身份：代际未变但 `currentURL` 已指向别的文件时，
+    /// 旧请求的结果同样不得落地。
+    func testRequestTokenRejectsChangedCurrentAsset() {
+        let man = MagicPlayMan()
+        let requested = URL(fileURLWithPath: "/tmp/requested.mp3")
+        man.setCurrentURL(requested)
+        let token = man.beginPlayRequest(for: requested)
+
+        XCTAssertTrue(man.isCurrentRequest(token))
+
+        man.setCurrentURL(URL(fileURLWithPath: "/tmp/switched.mp3"))
+        XCTAssertFalse(man.isCurrentRequest(token))
     }
 
     // MARK: - Notification Normalization

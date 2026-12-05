@@ -212,11 +212,13 @@ public final class PlaybackProvider: PlaybackProviding, PlaybackMediaProviding, 
             .store(in: &cancellables)
 
         playback.events.onPreviousRequested
-            .sink { [weak self] asset in self?.send(.previousRequested(asset)) }
+            .sink { [weak self] request in self?.send(.previousRequested(request.asset)) }
             .store(in: &cancellables)
 
         playback.events.onNextRequested
-            .sink { [weak self] asset in self?.send(.nextRequested(asset)) }
+            .sink { [weak self] request in
+                self?.send(.nextRequested(asset: request.asset, origin: request.origin))
+            }
             .store(in: &cancellables)
 
         playback.events.onNavigationFailed

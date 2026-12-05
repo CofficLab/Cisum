@@ -232,7 +232,11 @@ struct ControlView: View {
         #endif
     }
 
-    private let progressContentHeight: CGFloat = 18
+    /// 进度行预留高度：滑杆 + 标签行间距 + caption2 时间标签行。
+    ///
+    /// `MagicProgressBar` 是 `VStack(spacing: 4) { Slider; 时间标签 }`，约需
+    /// 20 + 4 + 14pt。槽位必须容得下它，否则滑杆被压缩、标签被裁切。
+    private let progressContentHeight: CGFloat = 40
     private let progressVerticalPadding: CGFloat = 8
 
     /// 呈现空仓库引导所需的最小控制区高度。

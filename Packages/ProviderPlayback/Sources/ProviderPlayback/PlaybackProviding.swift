@@ -60,6 +60,17 @@ public enum PlaybackNavigationDirection: Equatable, Sendable {
     case next
 }
 
+/// 谁发起了这次导航请求。
+///
+/// 「下一首」既可能来自用户点击/媒体键，也可能来自曲目自然播完。
+/// 曲库末尾对前者是导航失败（要提示），对后者是正常结束（必须静默）。
+public enum PlaybackNavigationOrigin: String, Equatable, Sendable {
+    /// 用户主动触发：按钮、媒体键、远程控制。
+    case userAction
+    /// 当前资源自然播放完毕，引擎自动请求后继。
+    case automaticCompletion
+}
+
 public struct PlaybackNavigationFailure: Equatable, Sendable {
     public let direction: PlaybackNavigationDirection
     public let reason: String
@@ -113,7 +124,7 @@ public enum PlaybackProvidingEvent {
     case likedAssetsChanged(Set<URL>)
     case likeStatusChanged(asset: URL, isLiked: Bool)
     case previousRequested(URL)
-    case nextRequested(URL)
+    case nextRequested(asset: URL, origin: PlaybackNavigationOrigin)
     case navigationFailed(PlaybackNavigationFailure)
 }
 
