@@ -29,8 +29,8 @@ public enum StoreKitProductType: String, Sendable, Codable, CaseIterable {
 /// 交易凭据摘要：把 StoreKit 交易压缩成权益聚合所需的最小信息。
 ///
 /// 存在意义：StoreKit 的 `Transaction` 没有公开构造入口，单测无法构造交易
-/// 对象；聚合只用到产品 ID / 产品类型 / 到期时间三个字段，用本摘要承载即可，
-/// 从而让聚合逻辑可以被完整单测覆盖。
+/// 对象；聚合只用到产品 ID / 产品类型 / 到期时间 / 撤销时间四个字段，用本
+/// 摘要承载即可，从而让聚合逻辑可以被完整单测覆盖。
 public struct StoreKitTransactionSummary: Sendable, Equatable {
     /// 商品 ID。
     public let productID: String
@@ -44,16 +44,21 @@ public struct StoreKitTransactionSummary: Sendable, Equatable {
     /// 购买时间。非续订订阅在缺失到期时间时据此推算有效期。
     public let purchaseDate: Date
 
+    /// 商店撤销（退款）这笔交易的时间；非 `nil` 表示权益已被收回。
+    public let revocationDate: Date?
+
     public init(
         productID: String,
         productType: StoreKitProductType,
         expirationDate: Date?,
-        purchaseDate: Date
+        purchaseDate: Date,
+        revocationDate: Date? = nil
     ) {
         self.productID = productID
         self.productType = productType
         self.expirationDate = expirationDate
         self.purchaseDate = purchaseDate
+        self.revocationDate = revocationDate
     }
 }
 
@@ -106,13 +111,14 @@ public struct StoreKitSubscriptionHolding: Sendable, Equatable {
 /// 1. 只有**订阅类**商品（自动续期 / 非续期）授予订阅权益；
 ///    消耗品与非消耗品（一次性解锁）不计入。
 /// 2. 多笔交易并存时，到期时间取**最晚**的那个有效值。
-/// 3. 已过期的交易不计入有效订阅。
+/// 3. 已过期或已被商店撤销（退款）的交易不计入有效订阅。
 public enum StoreKitSubscriptionAggregator {
 
-    /// 非续订订阅的有效期（当 StoreKit 未提供到期时间时的回退）。
+    /// 非续订订阅的默认有效期（配置未给出按商品的时长时使用）。
     ///
-    /// 非续订订阅是一次性付费、固定期限的权益；StoreKit 通常会给出
-    /// `expirationDate`，缺失时按「购买日起一年」推算。
+    /// 非续订订阅是一次性付费、固定期限的权益；StoreKit 不一定给出
+    /// `expirationDate`，缺失时按购买日加本时长推算。期限属于商品语义，
+    /// 由 App 通过 `StoreKitConfiguration` 按商品注入。
     public static let nonRenewingFallbackDuration: TimeInterval = 365 * 24 * 60 * 60
 
     /// 由交易凭据聚合出订阅持有情况。
@@ -120,25 +126,28 @@ public enum StoreKitSubscriptionAggregator {
     /// - Parameters:
     ///   - transactions: 交易凭据摘要列表。
     ///   - now: 当前时间（过期判定基准）。
+    ///   - nonRenewingDuration: 按商品 ID 给出非续订订阅的有效期（秒）。
     public static func aggregate(
         transactions: [StoreKitTransactionSummary],
-        now: Date = Date()
+        now: Date = Date(),
+        nonRenewingDuration: (String) -> TimeInterval = { _ in nonRenewingFallbackDuration }
     ) -> StoreKitSubscriptionHolding {
         var activeProductIDs: [String] = []
         var latestExpiration: Date?
 
         for transaction in transactions {
-            guard transaction.productType.isSubscription else {
-                // 消耗品与一次性解锁不计入订阅权益。
+            guard let expiration = effectiveExpiration(
+                for: transaction,
+                now: now,
+                nonRenewingDuration: nonRenewingDuration(transaction.productID)
+            ) else {
+                // 已过期、已撤销或非订阅类交易不贡献有效期。
                 continue
             }
 
-            guard let expiration = effectiveExpiration(for: transaction, now: now) else {
-                // 已过期的交易不贡献有效期。
-                continue
+            if !activeProductIDs.contains(transaction.productID) {
+                activeProductIDs.append(transaction.productID)
             }
-
-            activeProductIDs.append(transaction.productID)
             latestExpiration = max(latestExpiration ?? expiration, expiration)
         }
 
@@ -150,11 +159,15 @@ public enum StoreKitSubscriptionAggregator {
 
     /// 计算一笔交易的有效到期时间。
     ///
-    /// - Returns: 有效到期时间；已过期或无有效期限时为 `nil`。
+    /// - Returns: 有效到期时间；已过期、已撤销或无有效期限时为 `nil`。
     public static func effectiveExpiration(
         for transaction: StoreKitTransactionSummary,
-        now: Date
+        now: Date,
+        nonRenewingDuration: TimeInterval = nonRenewingFallbackDuration
     ) -> Date? {
+        // 撤销发生在到期之前：商店已收回权益，剩余的原到期时间不再算数。
+        guard transaction.revocationDate == nil else { return nil }
+
         let expiration: Date
 
         switch transaction.productType {
@@ -163,9 +176,9 @@ public enum StoreKitSubscriptionAggregator {
             guard let provided = transaction.expirationDate else { return nil }
             expiration = provided
         case .nonRenewable:
-            // 非续订订阅：优先用商店给出的到期时间，缺失时按购买日起一年推算。
+            // 非续订订阅：优先用商店给出的到期时间，缺失时按配置的期限推算。
             expiration = transaction.expirationDate
-                ?? transaction.purchaseDate.addingTimeInterval(nonRenewingFallbackDuration)
+                ?? transaction.purchaseDate.addingTimeInterval(nonRenewingDuration)
         default:
             return nil
         }
