@@ -92,10 +92,9 @@ internal extension MagicPlayMan {
     func setupObservers() {
         // 监听内部的Player的播放状态
         _player.publisher(for: \.status)
-            .receive(on: DispatchQueue.main)
             .sink { [weak self] status in
-                guard let self = self else { return }
-                Task { @MainActor in
+                Task { @MainActor [weak self] in
+                    guard let self = self else { return }
                     switch status {
                     case .readyToPlay:
                         self.setState(.paused, reason: self.className + ".systemObserver.readyToPlay")
@@ -114,10 +113,9 @@ internal extension MagicPlayMan {
             .store(in: &cancellables)
 
         _player.publisher(for: \.timeControlStatus)
-            .receive(on: DispatchQueue.main)
             .sink { [weak self] status in
-                guard let self = self else { return }
-                Task { @MainActor in
+                Task { @MainActor [weak self] in
+                    guard let self = self else { return }
                     switch status {
                     case .playing:
                         self.setState(.playing, reason: self.className + ".systemObserver")
@@ -147,16 +145,14 @@ internal extension MagicPlayMan {
 
         // 监听缓冲状态
         _player.publisher(for: \.currentItem?.isPlaybackBufferEmpty)
-            .receive(on: DispatchQueue.main)
             .sink { [weak self] isEmpty in
-                guard let self = self else { return }
-                if let isEmpty = isEmpty {
-                    Task { @MainActor in
-                        if isEmpty, case .playing = self.state {
-                            self.setState(.loading(.buffering), reason: "bufferObserver")
-                        } else if !isEmpty, case .loading(.buffering) = self.state {
-                            self.setState(.playing, reason: "bufferObserver")
-                        }
+                guard let isEmpty = isEmpty else { return }
+                Task { @MainActor [weak self] in
+                    guard let self = self else { return }
+                    if isEmpty, case .playing = self.state {
+                        self.setState(.loading(.buffering), reason: "bufferObserver")
+                    } else if !isEmpty, case .loading(.buffering) = self.state {
+                        self.setState(.playing, reason: "bufferObserver")
                     }
                 }
             }
@@ -164,7 +160,6 @@ internal extension MagicPlayMan {
 
         // 监听资源时长变化
         _player.publisher(for: \.currentItem?.duration)
-            .receive(on: DispatchQueue.main)
             .sink { [weak self] duration in
                 guard let self = self, let duration = duration else { return }
                 let durationInSeconds = duration.seconds
@@ -179,53 +174,48 @@ internal extension MagicPlayMan {
 
         // 监听播放完成
         NotificationCenter.default.publisher(for: .AVPlayerItemDidPlayToEndTime)
-            .receive(on: DispatchQueue.main)
             .sink { [weak self] notification in
-                guard let self = self else { return }
-                guard Self.isPlaybackNotificationForCurrentItem(
-                    notification.object,
-                    currentItem: self._player.currentItem
-                ) else {
-                    return
-                }
-
-                if let currentAsset = self.currentURL {
-                    if verbose {
-                        os_log("\(self.t)✅ Playback completed: \(currentAsset.title)")
-                    }
-
-                    // 如果是单曲循环模式，重新播放当前曲目
-                    if self.playMode == .loop {
-                        if verbose {
-                            os_log("\(self.t)Single-track loop mode, replaying: \(currentAsset.title)")
-                        }
-                        Task { @MainActor in
-                            self.playCurrent(reason: "Single-track loop mode, replaying")
-                        }
+                Task { @MainActor [weak self] in
+                    guard let self = self else { return }
+                    guard Self.isPlaybackNotificationForCurrentItem(
+                        notification.object,
+                        currentItem: self._player.currentItem
+                    ) else {
                         return
                     }
 
-                    // 播放完成后，通知订阅者
-                    if verbose {
-                        os_log("\(self.t)🌹 Playback completed, waiting for subscribers to handle the next track")
-                    }
-                    Task { @MainActor in
+                    if let currentAsset = self.currentURL {
+                        if self.verbose {
+                            os_log("\(self.t)✅ Playback completed: \(currentAsset.title)")
+                        }
+
+                        // 如果是单曲循环模式，重新播放当前曲目
+                        if self.playMode == .loop {
+                            if self.verbose {
+                                os_log("\(self.t)Single-track loop mode, replaying: \(currentAsset.title)")
+                            }
+                            self.playCurrent(reason: "Single-track loop mode, replaying")
+                            return
+                        }
+
+                        // 播放完成后，通知订阅者
+                        if self.verbose {
+                            os_log("\(self.t)🌹 Playback completed, waiting for subscribers to handle the next track")
+                        }
                         self.setState(.stopped, reason: "playbackFinished")
+                        self.events.onNextRequested.send(
+                            .init(asset: currentAsset, origin: .automaticCompletion)
+                        )
                     }
-                    self.events.onNextRequested.send(
-                        .init(asset: currentAsset, origin: .automaticCompletion)
-                    )
                 }
             }
             .store(in: &cancellables)
 
         // 监听播放过程中断失败
         NotificationCenter.default.publisher(for: .AVPlayerItemFailedToPlayToEndTime)
-            .receive(on: DispatchQueue.main)
             .sink { [weak self] notification in
-                guard let self = self else { return }
-                Task { @MainActor in
-                    self.handlePlaybackItemFailureNotification(notification)
+                Task { @MainActor [weak self] in
+                    self?.handlePlaybackItemFailureNotification(notification)
                 }
             }
             .store(in: &cancellables)

@@ -64,7 +64,7 @@ public class MagicLogger: ObservableObject, @unchecked Sendable {
         if Thread.isMainThread {
             logs.removeAll()
         } else {
-            DispatchQueue.main.async {
+            Task { @MainActor in
                 self.logs.removeAll()
             }
         }
@@ -78,7 +78,7 @@ public class MagicLogger: ObservableObject, @unchecked Sendable {
         lock.lock()
         defer { lock.unlock() }
 
-        DispatchQueue.main.async {
+        Task { @MainActor in
             self.logs.append(entry)
             if self.logs.count > self.maxLogCount {
                 self.logs.removeFirst(self.logs.count - self.maxLogCount)

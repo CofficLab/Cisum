@@ -116,7 +116,7 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                 // List may invoke the binding setter while SwiftUI is updating
                 // the view hierarchy. Defer the published-state mutation until
                 // that update has completed.
-                DispatchQueue.main.async {
+                Task { @MainActor in
                     self?.userSelected(url)
                 }
             }

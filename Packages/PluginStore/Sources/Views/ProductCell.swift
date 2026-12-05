@@ -304,7 +304,7 @@ private final class WindowSceneReportingView: UIView {
 
         let captured = window?.windowScene
         // 延后到本次视图更新之外再改写 @State。
-        DispatchQueue.main.async { [weak self] in
+        Task { @MainActor [weak self] in
             self?.onSceneChange?(captured)
         }
     }

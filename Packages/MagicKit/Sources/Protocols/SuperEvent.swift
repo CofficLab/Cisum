@@ -51,7 +51,7 @@ public extension SuperEvent {
             nc.post(name: name, object: object, userInfo: userInfo)
         } else {
             let payload = SuperEventNotificationPayload(name: name, object: object, userInfo: userInfo)
-            DispatchQueue.main.async {
+            Task { @MainActor in
                 nc.post(name: payload.name, object: payload.object, userInfo: payload.userInfo)
             }
         }

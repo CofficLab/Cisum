@@ -242,7 +242,7 @@ public final class ICloudDirectoryMonitor: SuperLog {
         let verbose = self.verbose
         let caller = self.caller
         let t = self.t
-        DispatchQueue.main.async {
+        Task { @MainActor in
             if verbose {
                 os_log("\(t)🎯 (\(caller)) 调用 query.start()")
                 os_log("\(t)🔧 (\(caller)) 查询状态：started=\(self.query.isStarted), gathering=\(self.query.isGathering)")
@@ -570,7 +570,7 @@ public final class ICloudDirectoryMonitor: SuperLog {
             os_log("\(self.t)  • 文件数量: \(deletedUrls.count)")
         }
 
-        DispatchQueue.main.async {
+        Task { @MainActor in
             self.onDeleted(deletedUrls)
         }
     }

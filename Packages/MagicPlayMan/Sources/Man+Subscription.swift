@@ -133,108 +133,117 @@ extension MagicPlayMan {
 
         if let handler = onTrackFinished {
             events.onTrackFinished
-                .receive(on: DispatchQueue.main)
                 .sink { [weak self] asset in
-                    if self?.verbose == true {
-                        os_log("\(self?.t ?? "")Event: single track completed - handled by \(name)")
+                    Task { @MainActor in
+                        if self?.verbose == true {
+                            os_log("\(self?.t ?? "")Event: single track completed - handled by \(name)")
+                        }
+                        handler(asset)
                     }
-                    handler(asset)
                 }
                 .store(in: &subscriberCancellables)
         }
 
         if let handler = onPlaybackFailed {
             events.onPlaybackFailed
-                .receive(on: DispatchQueue.main)
                 .sink { [weak self] error in
-                    if self?.verbose == true {
-                        os_log("\(self?.t ?? "")Event: playback failed - handled by \(name)")
+                    Task { @MainActor in
+                        if self?.verbose == true {
+                            os_log("\(self?.t ?? "")Event: playback failed - handled by \(name)")
+                        }
+                        handler(error)
                     }
-                    handler(error)
                 }
                 .store(in: &subscriberCancellables)
         }
 
         if let handler = onBufferingStateChanged {
             events.onBufferingStateChanged
-                .receive(on: DispatchQueue.main)
                 .sink { [weak self] isBuffering in
-                    if self?.verbose == true {
-                        os_log("\(self?.t ?? "")Event: buffering state changed - handled by \(name)")
+                    Task { @MainActor in
+                        if self?.verbose == true {
+                            os_log("\(self?.t ?? "")Event: buffering state changed - handled by \(name)")
+                        }
+                        handler(isBuffering)
                     }
-                    handler(isBuffering)
                 }
                 .store(in: &subscriberCancellables)
         }
 
         if let handler = onStateChanged {
             events.onStateChanged
-                .receive(on: DispatchQueue.main)
                 .sink { [weak self] state in
-                    if self?.verbose == true {
-                        os_log("\(self?.t ?? "")Event: playback state changed - handled by \(name)")
+                    Task { @MainActor in
+                        if self?.verbose == true {
+                            os_log("\(self?.t ?? "")Event: playback state changed - handled by \(name)")
+                        }
+                        handler(state)
                     }
-                    handler(state)
                 }
                 .store(in: &subscriberCancellables)
         }
 
         if let handler = onPreviousRequested {
             events.onPreviousRequested
-                .receive(on: DispatchQueue.main)
                 .sink { [weak self] request in
-                    if self?.verbose == true {
-                        os_log("\(self?.t ?? "")Event: previous track requested - handled by \(name)")
+                    Task { @MainActor in
+                        if self?.verbose == true {
+                            os_log("\(self?.t ?? "")Event: previous track requested - handled by \(name)")
+                        }
+                        handler(request)
                     }
-                    handler(request)
                 }
                 .store(in: &subscriberCancellables)
         }
 
         if let handler = onNextRequested {
             events.onNextRequested
-                .receive(on: DispatchQueue.main)
                 .sink { [weak self] request in
-                    if self?.verbose == true {
-                        os_log("\(self?.t ?? "")🍋 Event: current(\(request.asset.lastThreeComponents())), next track requested - handled by \(name)")
+                    Task { @MainActor in
+                        if self?.verbose == true {
+                            os_log("\(self?.t ?? "")🍋 Event: current(\(request.asset.lastThreeComponents())), next track requested - handled by \(name)")
+                        }
+                        handler(request)
                     }
-                    handler(request)
                 }
                 .store(in: &subscriberCancellables)
         }
 
         if let handler = onLikeStatusChanged {
             events.onLikeStatusChanged
-                .receive(on: DispatchQueue.main)
                 .sink { [weak self] event in
-                    if self?.verbose == true {
-                        os_log("\(self?.t ?? "")Event: like state changed - handled by \(name)")
+                    Task { @MainActor in
+                        if self?.verbose == true {
+                            os_log("\(self?.t ?? "")Event: like state changed - handled by \(name)")
+                        }
+                        handler(event.asset, event.isLiked)
                     }
-                    handler(event.asset, event.isLiked)
                 }
                 .store(in: &subscriberCancellables)
         }
 
         if let handler = onPlayModeChanged {
             events.onPlayModeChanged
-                .receive(on: DispatchQueue.main)
                 .sink { [weak self] mode in
-                    if self?.verbose == true {
-                        os_log("\(self?.t ?? "")Event: playback mode changed - handled by \(name)")
+                    Task { @MainActor in
+                        if self?.verbose == true {
+                            os_log("\(self?.t ?? "")Event: playback mode changed - handled by \(name)")
+                        }
+                        handler(mode)
                     }
-                    handler(mode)
                 }
                 .store(in: &subscriberCancellables)
         }
 
         if let handler = onCurrentURLChanged {
             events.onCurrentURLChanged
-                .receive(on: DispatchQueue.main)
                 .sink { [weak self] url in
-                    if self?.verbose == true {
-                        os_log("\(self?.t ?? "")Event: current URL changed - handled by \(name)")
+                    Task { @MainActor in
+                        if self?.verbose == true {
+                            os_log("\(self?.t ?? "")Event: current URL changed - handled by \(name)")
+                        }
+                        handler(url)
                     }
-                    handler(url)
                 }
                 .store(in: &subscriberCancellables)
         }

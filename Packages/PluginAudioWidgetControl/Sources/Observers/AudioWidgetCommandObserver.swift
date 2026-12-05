@@ -70,7 +70,7 @@ final class AudioWidgetCommandObserver: SuperLog {
 
         let center = CFNotificationCenterGetDarwinNotifyCenter()
         let callback: CFNotificationCallback = { _, _, _, _, _ in
-            DispatchQueue.main.async {
+            Task { @MainActor in
                 NotificationCenter.default.post(name: .audioWidgetCommandReceived, object: nil)
             }
         }

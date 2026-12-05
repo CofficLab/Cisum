@@ -86,7 +86,7 @@ struct RootLayoutView: View {
                         guard case .selectionChanged(let scene) = event else { return }
                         // @State 内部使用引用类型存储，通过闭包修改是安全的
                         // 句柄在 onDisappear 时取消，避免泄漏
-                        DispatchQueue.main.async {
+                        Task { @MainActor in
                             self.currentScene = scene
                         }
                     }
