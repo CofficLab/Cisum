@@ -40,8 +40,9 @@
 
 ## 截圖
 
-繁體中文使用 `marketing/AppStoreScreenshots/` 下的 `iphone-hant/` 套圖：
+繁體中文使用 `marketing/AppStoreScreenshots/` 下的 `iphone-hant/` 與 `visionos-hant/` 套圖：
 
 | 槽位 | 目錄 | 尺寸 |
 | --- | --- | --- |
 | iPhone | `iphone-hant/` | 1290 × 2796 |
+| Apple Vision Pro | `visionos-hant/` | 3840 × 2160 |

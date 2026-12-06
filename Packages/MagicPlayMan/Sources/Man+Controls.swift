@@ -99,7 +99,7 @@ public extension MagicPlayMan {
         }
 
         // 如果有订阅者，发送请求下一首事件
-        events.onNextRequested.send(currentAsset)
+        events.onNextRequested.send(.init(asset: currentAsset, origin: .userAction))
     }
 
     /// 暂停播放
@@ -124,7 +124,7 @@ public extension MagicPlayMan {
             return
         }
 
-        // 加载失败时 resetPlayerItemAfterFailedPlayback 会清空 item 但保留 currentURL，
+        // 加载失败时 detachAssetAndResetPosition 会清空 item 但保留 currentURL，
         // 此时 AVPlayer.play() 对 nil item 是静默无效的（表现为「点播放没反应、进度不动」）。
         // 检测到 item 缺失就重新加载，让「点击播放」自动退化为「重试」。
         guard _player.currentItem != nil else {
@@ -163,7 +163,7 @@ public extension MagicPlayMan {
             os_log("\(self.t)🚀 (\(reason)) Play: \(url.title), AutoPlay: \(autoPlay)")
         }
 
-        let requestGeneration = beginPlayRequest()
+        let token = beginPlayRequest(for: url)
 
         // 立即暂停当前播放，避免显示新歌信息但还在放旧歌
         _player.pause()
@@ -173,8 +173,12 @@ public extension MagicPlayMan {
         // 用户最后选择的是哪个文件，以便列表 selection 和 Hero 标题保持稳定。
         self.setCurrentURL(url)
 
+        // 新选择必须立刻卸掉旧 item 并清零播放位置：只要旧 item 还挂着，
+        // 周期时间观察者就会继续上报上一首的播放位置，新 URL 在下载 / 校验
+        // 期间会一直顶着上一首的 currentTime / duration / progress。
+        detachAssetAndResetPosition(reason: reason + ".play")
+
         if let validationError = MagicPlayManPlaybackRequestPolicy.basicValidationError(for: url) {
-            await resetPlayerItemAfterFailedPlayback(reason: reason + ".validation")
             setState(.failed(validationError), reason: reason + ".play")
             return
         }
@@ -211,7 +215,7 @@ public extension MagicPlayMan {
                 Task { @MainActor in
                     self?.publishDownloadProgress(
                         progress,
-                        requestGeneration: requestGeneration,
+                        token: token,
                         reason: reason + ".eventProgress"
                     )
                 }
@@ -224,11 +228,11 @@ public extension MagicPlayMan {
                 while !Task.isCancelled {
                     try? await Task.sleep(nanoseconds: 500_000_000)
                     guard !Task.isCancelled, let self else { return }
-                    guard self.isCurrentPlayRequest(requestGeneration) else { return }
+                    guard self.isCurrentRequest(token) else { return }
 
                     self.publishDownloadProgress(
                         ICloudDownloadControl.shared.downloader.downloadProgress(url),
-                        requestGeneration: requestGeneration,
+                        token: token,
                         reason: reason + ".pollProgress"
                     )
                 }
@@ -239,9 +243,9 @@ public extension MagicPlayMan {
             // 调用方 Task 被取消时，`withTaskCancellationHandler` 也会把它取消。
             let availabilityTask = Task { try await url.ensureLocalAvailability() }
             pendingAvailabilityTask = availabilityTask
-            pendingAvailabilityGeneration = requestGeneration
+            pendingAvailabilityGeneration = token.generation
             defer {
-                if pendingAvailabilityGeneration == requestGeneration {
+                if pendingAvailabilityGeneration == token.generation {
                     pendingAvailabilityTask = nil
                     pendingAvailabilityGeneration = nil
                 }
@@ -254,31 +258,24 @@ public extension MagicPlayMan {
                     availabilityTask.cancel()
                 })
             } catch {
+                // 请求已被更新的请求接管时，旧请求不得再发布任何状态。
+                guard isCurrentRequest(token) else { return }
+
                 // 取消不是失败：用户取消时状态已由 `cancelPendingLoad` 置为 `.stopped`；
                 // 调用方 Task 被取消时，这里补一个安静的 `.stopped`。
-                // 代际已变化说明有更新的请求接管，旧请求不得再发布任何状态。
-                let wasCancelled = error is CancellationError
+                let isCancelled = error is CancellationError
                     || (error as? ICloudDownloadError) == .cancelled
                     || Task.isCancelled
-                    || !isCurrentPlayRequest(requestGeneration)
 
-                guard !wasCancelled else {
-                    if isCurrentPlayRequest(requestGeneration) {
-                        await resetPlayerItemAfterFailedPlayback(reason: reason + ".iCloudDownload.cancelled")
-                        setState(.stopped, reason: reason + ".iCloudDownload.cancelled")
-                    }
+                guard !isCancelled else {
+                    detachAssetAndResetPosition(reason: reason + ".iCloudDownload.cancelled")
+                    setState(.stopped, reason: reason + ".iCloudDownload.cancelled")
                     return
                 }
 
                 os_log(.error, "\(self.t)❌ (\(reason)) iCloud download failed: \(error.localizedDescription)")
-                await resetPlayerItemAfterFailedPlayback(reason: reason + ".iCloudDownload")
+                detachAssetAndResetPosition(reason: reason + ".iCloudDownload")
                 setState(.failed(.iCloudDownloadFailed(error.localizedDescription)), reason: reason + ".play")
-                return
-            }
-
-            // 下载期间用户可能已经切歌
-            guard isCurrentPlayRequest(requestGeneration),
-                  MagicPlayManAssetIdentity.representsSameAsset(self.currentURL, url) else {
                 return
             }
         }
@@ -287,44 +284,31 @@ public extension MagicPlayMan {
             let asset = AVURLAsset(url: url)
             do {
                 guard try await asset.load(.isPlayable) else {
-                    guard isCurrentPlayRequest(requestGeneration) else { return }
-                    await resetPlayerItemAfterFailedPlayback(reason: reason + ".unplayable")
+                    guard canPublishResult(of: token) else { return }
                     setState(.failed(.invalidAsset), reason: reason + ".play")
                     return
                 }
             } catch {
-                guard isCurrentPlayRequest(requestGeneration) else { return }
-                await resetPlayerItemAfterFailedPlayback(reason: reason + ".unplayable")
+                guard canPublishResult(of: token) else { return }
                 setState(.failed(.invalidAsset), reason: reason + ".play")
                 return
             }
         }
 
-        guard isCurrentPlayRequest(requestGeneration) else { return }
-
-        // 切换资源时清掉旧资源时长，避免新资源加载期间显示上一首的总时长。
-        self.setDuration(0)
-        self.setProgress(0)
-        self.setCurrentTime(0, reason: reason + ".play")
-
-        guard MagicPlayManAssetIdentity.representsSameAsset(self.currentURL, url) else {
-            return
-        }
+        guard isCurrentRequest(token) else { return }
 
         self.setState(.loading(.preparing), reason: reason + ".play")
 
         if url.isNetworkURL {
             let item = AVPlayerItem(url: url)
-            load(item, autoPlay: autoPlay, startTime: startTime, requestGeneration: requestGeneration, reason: reason)
+            load(item, autoPlay: autoPlay, startTime: startTime, token: token, reason: reason)
             return
         }
 
         downloadAndCache(url, reason: reason) { [weak self] in
             guard let self = self else { return }
 
-            // 关键：确保当前仍是同一个 URL (用户可能在下载期间切歌了)
-            guard self.isCurrentPlayRequest(requestGeneration),
-                  MagicPlayManAssetIdentity.representsSameAsset(self.currentURL, url) else {
+            guard self.isCurrentRequest(token) else {
                 if self.verbose {
                     os_log("\(self.t)⚠️ URL changed during download, ignoring playback request for: \(url.title)")
                 }
@@ -332,7 +316,7 @@ public extension MagicPlayMan {
             }
 
             let item = AVPlayerItem(url: url)
-            self.load(item, autoPlay: autoPlay, startTime: startTime, requestGeneration: requestGeneration, reason: reason)
+            self.load(item, autoPlay: autoPlay, startTime: startTime, token: token, reason: reason)
         }
     }
 
@@ -344,7 +328,7 @@ public extension MagicPlayMan {
     func cancelPendingLoad(reason: String) {
         guard state.isDownloading else { return }
 
-        beginPlayRequest()
+        beginPlayRequest(for: currentURL)
         pendingAvailabilityTask?.cancel()
         pendingAvailabilityTask = nil
         pendingAvailabilityGeneration = nil
@@ -376,12 +360,12 @@ public extension MagicPlayMan {
     ///   （否则顶部 Hero 会卡在「0% 正在下载」，与列表进度环不一致）；
     /// - 下载完成后迟到的进度不得把 preparing/playing 覆盖回 downloading。
     @MainActor
-    func publishDownloadProgress(
+    internal func publishDownloadProgress(
         _ value: Double,
-        requestGeneration: UInt64,
+        token: MagicPlayManRequestToken,
         reason: String
     ) {
-        guard isCurrentPlayRequest(requestGeneration) else { return }
+        guard isCurrentRequest(token) else { return }
         guard case .loading(.downloading(let current)) = state else { return }
 
         let progress = MagicPlayManDownloadProgressPolicy.merged(current: current, incoming: value)
@@ -390,9 +374,9 @@ public extension MagicPlayMan {
         setState(.loading(.downloading(progress)), reason: reason)
     }
 
+    /// 卸掉当前 AVPlayerItem 并把播放位置归零，但保留 `currentURL` 作为用户选择。
     @MainActor
-    /// 清理失败的 AVPlayer item，但保留当前资源 URL 作为用户选择。
-    func resetPlayerItemAfterFailedPlayback(reason: String) async {
+    func detachAssetAndResetPosition(reason: String) {
         setCurrentDownloadObservers(nil)
         _player.replaceCurrentItem(with: nil)
         setCurrentTime(0, reason: reason)
@@ -423,7 +407,7 @@ public extension MagicPlayMan {
         }
 
         // 如果有订阅者，发送请求上一首事件
-        events.onPreviousRequested.send(currentAsset)
+        events.onPreviousRequested.send(.init(asset: currentAsset, origin: .userAction))
     }
 
     private func reportNavigationFailure(
@@ -527,11 +511,20 @@ public extension MagicPlayMan {
     /// 停止当前播放并将播放位置重置到开始位置
     @MainActor
     func stop(reason: String) async {
-        beginPlayRequest()
+        let token = beginPlayRequest(for: currentURL)
 
         _player.pause()
         setCurrentDownloadObservers(nil)
         await _player.seek(to: .zero)
+
+        applyStoppedState(token: token, reason: reason)
+    }
+
+    /// 把共享状态落到 `.stopped`；等待期间若已有更新的请求接管则放弃。
+    @MainActor
+    internal func applyStoppedState(token: MagicPlayManRequestToken, reason: String) {
+        guard isCurrentRequest(token) else { return }
+
         setCurrentTime(0, reason: reason)
         setProgress(0)
         setState(.stopped, reason: reason)
@@ -546,7 +539,7 @@ public extension MagicPlayMan {
     /// - Parameter reason: 重置原因（用于日志记录）
     @MainActor
     func reset(reason: String) async {
-        beginPlayRequest()
+        beginPlayRequest(for: nil)
 
         // 停止播放
         _player.pause()
@@ -603,10 +596,10 @@ private extension MagicPlayMan {
         _ item: AVPlayerItem,
         autoPlay: Bool,
         startTime: TimeInterval?,
-        requestGeneration: UInt64,
+        token: MagicPlayManRequestToken,
         reason: String
     ) {
-        guard isCurrentPlayRequest(requestGeneration) else { return }
+        guard isCurrentRequest(token) else { return }
 
         _player.replaceCurrentItem(with: item)
 
@@ -619,7 +612,7 @@ private extension MagicPlayMan {
 
         seekLoadedItem(time: startTime, reason: reason + ".load") { [weak self] in
             guard let self else { return }
-            guard self.isCurrentPlayRequest(requestGeneration) else { return }
+            guard self.isCurrentRequest(token) else { return }
             if autoPlay {
                 self.playCurrent(reason: reason + ".play")
             }

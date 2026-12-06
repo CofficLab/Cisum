@@ -34,28 +34,27 @@ public enum StoreService: SuperLog {
     public static let emoji = "💰"
     static let verbose = false
 
+    /// 商店配置：商品清单、持久化 key 与非续期期限的唯一真值。
+    private static let configuration = StoreKitConfiguration(
+        productIDs: CisumStoreCatalog.shared.allProductIds,
+        entitlementStorageKey: StoreState.Keys.purchase,
+        lastCheckedAtStorageKey: StoreState.Keys.lastCheckedAt,
+        nonRenewingDurations: CisumStoreCatalog.shared.nonRenewingDurations
+    )
+
     /// 共享机制层实例。
     ///
     /// 惰性创建：构造时需要 `onEntitlementChanged` 回调，回调要把权益变化
     /// 广播给 Cisum 的观察者。
     private static let sharedService: StoreKitService = {
-        let configuration = StoreKitConfiguration(
-            productIDs: CisumStoreCatalog.shared.allProductIds,
-            entitlementStorageKey: StoreState.Keys.purchase,
-            lastCheckedAtStorageKey: StoreState.Keys.lastCheckedAt
-        )
-
-        return StoreKitService(configuration: configuration) { holding in
+        StoreKitService(configuration: configuration) { holding in
             // 机制层的结论 → Cisum 的权益快照（档位映射由 Cisum 商品表决定）。
             let snapshot = CisumStoreCatalog.shared.entitlement(
                 activeProductIDs: holding.activeSubscriptionProductIDs,
                 latestExpiration: holding.latestExpiration
             )
             StoreState.update(entitlement: snapshot)
-            NotificationCenter.default.post(
-                name: .storeTransactionUpdated,
-                object: holding.activeSubscriptionProductIDs.first
-            )
+            postTransactionUpdated(productID: holding.activeSubscriptionProductIDs.first)
         }
     }()
 
@@ -146,7 +145,7 @@ public enum StoreService: SuperLog {
     ) {
         var purchasedCars: [ProductDTO] = []
         var purchasedSubscriptions: [ProductDTO] = []
-        var purchasedNonRenewableSubscriptions: [ProductDTO] = []
+        var nonRenewableTransactions: [StoreKitTransactionSummary] = []
 
         for await result in Transaction.currentEntitlements {
             do {
@@ -158,15 +157,15 @@ public enum StoreService: SuperLog {
                         purchasedCars.append(car)
                     }
                 case .nonRenewable:
-                    if let nonRenewable = nonRenewables.first(where: { $0.id == transaction.productID }),
-                       transaction.productID == "nonRenewing.standard" {
-                        let currentDate = Date()
-                        if let expirationDate = Calendar(identifier: .gregorian)
-                            .date(byAdding: DateComponents(year: 1), to: transaction.purchaseDate),
-                            currentDate < expirationDate {
-                            purchasedNonRenewableSubscriptions.append(nonRenewable)
-                        }
-                    }
+                    nonRenewableTransactions.append(
+                        StoreKitTransactionSummary(
+                            productID: transaction.productID,
+                            productType: .nonRenewable,
+                            expirationDate: transaction.expirationDate,
+                            purchaseDate: transaction.purchaseDate,
+                            revocationDate: transaction.revocationDate
+                        )
+                    )
                 case .autoRenewable:
                     if let subscription = subscriptions.first(where: { $0.id == transaction.productID }) {
                         purchasedSubscriptions.append(subscription)
@@ -182,82 +181,64 @@ public enum StoreService: SuperLog {
 
         return (
             cars: purchasedCars,
-            nonRenewables: purchasedNonRenewableSubscriptions,
+            nonRenewables: purchasedNonRenewables(from: nonRenewableTransactions, nonRenewables: nonRenewables),
             subscriptions: purchasedSubscriptions
         )
     }
 
+    /// 非续期商品里哪些仍然算「已购」。
+    ///
+    /// 抽成纯函数：StoreKit 的 `Transaction` 无法在单测里构造，而这里正是
+    /// 「买完仍显示可购买」的判定点。
+    ///
+    /// - Parameters:
+    ///   - transactions: 已验证的非续期交易摘要。
+    ///   - nonRenewables: 商店里实际存在的非续期商品。
+    ///   - now: 过期判定基准。
+    static func purchasedNonRenewables(
+        from transactions: [StoreKitTransactionSummary],
+        nonRenewables: [ProductDTO],
+        now: Date = Date()
+    ) -> [ProductDTO] {
+        transactions.compactMap { transaction in
+            guard let nonRenewable = nonRenewables.first(where: { $0.id == transaction.productID }) else {
+                return nil
+            }
+
+            // 期限判定交给共享机制层：商店给出到期时间就用它，缺失时按商品
+            // 登记的期限推算；已过期或已撤销的通行证不算「已购」。
+            guard StoreKitSubscriptionAggregator.effectiveExpiration(
+                for: transaction,
+                now: now,
+                nonRenewingDuration: configuration.nonRenewingDuration(for: transaction.productID)
+            ) != nil else {
+                return nil
+            }
+
+            return nonRenewable
+        }
+    }
+
     // MARK: - Pay
 
+    /// 发起购买。
+    ///
+    /// 购买、验证、权益推导与 `finish()` 全部交给共享机制层：与交易监听走
+    /// 同一条路径，权益才不会被单笔交易覆盖，也不会漏掉 finish。
 #if !os(visionOS)
     /// 发起购买（按商品 ID）。macOS / iOS 的购买面板无需场景承载。
     @discardableResult
-    public static func purchase(_ product: ProductDTO) async throws -> Transaction? {
-        let products = try await Product.products(for: [product.id])
-        guard let storekitProduct = products.first else { return nil }
-        return try await purchase(storekitProduct)
-    }
-
-    /// 发起购买（按 StoreKit 商品）。
-    private static func purchase(_ product: Product) async throws -> Transaction? {
-        if verbose {
-            os_log("\(self.t)🏬 Starting purchase")
-        }
-
-        let result = try await product.purchase()
-        return try await handlePurchaseResult(result)
+    public static func purchase(_ product: ProductDTO) async throws -> StoreKitTransactionSummary? {
+        try await sharedService.purchase(productID: product.id)
     }
 #else
     /// 发起购买（visionOS）：StoreKit 的购买面板必须由一个 `UIScene` 承载，
     /// 调用方传入承载购买按钮的当前场景，面板会在该场景的窗口内弹出。
     @discardableResult
-    public static func purchase(_ product: ProductDTO, confirmIn scene: UIScene) async throws -> Transaction? {
-        let products = try await Product.products(for: [product.id])
-        guard let storekitProduct = products.first else { return nil }
-
-        if verbose {
-            os_log("\(self.t)🏬 Starting purchase")
-        }
-
-        let result = try await storekitProduct.purchase(confirmIn: scene)
-        return try await handlePurchaseResult(result)
+    public static func purchase(_ product: ProductDTO, confirmIn scene: UIScene) async throws -> StoreKitTransactionSummary? {
+        try await sharedService.purchase(productID: product.id, scene: scene)
     }
 #endif
-
-    /// 验证交易、更新 StoreState 并 finish；取消/待定映射为 nil。
-    private static func handlePurchaseResult(_ result: Product.PurchaseResult) async throws -> Transaction? {
-        switch result {
-        case let .success(verification):
-            if verbose {
-                os_log("\(self.t)🧐 Purchase succeeded, verifying")
-            }
-            // Check whether the transaction is verified. If it isn't,
-            // this function rethrows the verification error.
-            let transaction = try checkVerified(verification)
-
-            if verbose {
-                os_log("\(self.t)✅ Purchase verification succeeded")
-            }
-
-            // Update StoreState.
-            await updateStoreStateAfterPurchase(transaction)
-
-            // Always finish a transaction.
-            await transaction.finish()
-
-            return transaction
-        case .userCancelled, .pending:
-            if verbose {
-                os_log("\(self.t)Purchase was canceled or is pending")
-            }
-            return nil
-        default:
-            if verbose {
-                os_log("\(self.t)Purchase result: \(String(describing: result))")
-            }
-            return nil
-        }
-    }
 
     /// 恢复购买。
     public static func restorePurchases() async throws {
@@ -266,25 +247,8 @@ public enum StoreService: SuperLog {
 
     // MARK: - Store State Updates
 
-    /// 更新 StoreState after a successful purchase.
-    private static func updateStoreStateAfterPurchase(_ transaction: Transaction) async {
-        let tier = CisumStoreCatalog.shared.tier(for: transaction.productID)
-        let expiresAt = transaction.expirationDate
-
-        if verbose {
-            os_log("\(self.t)🔄 Updating StoreState")
-        }
-
-        await MainActor.run {
-            StoreState.update(
-                entitlement: StoreEntitlementSnapshot(tier: tier, expiresAt: expiresAt)
-            )
-            postTransactionUpdated(productID: transaction.productID)
-        }
-    }
-
     @MainActor
-    static func postTransactionUpdated(productID: String) {
+    static func postTransactionUpdated(productID: String?) {
         NotificationCenter.default.post(name: .storeTransactionUpdated, object: productID)
     }
 

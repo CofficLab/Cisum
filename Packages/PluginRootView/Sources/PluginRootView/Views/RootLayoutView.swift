@@ -6,9 +6,6 @@ import ProviderPlayback
 import ProviderPlugin
 import ProviderScene
 import SwiftUI
-import os
-
-private let cisumDebugLogger = Logger(subsystem: "com.coffic.cisum", category: "root-layout-debug")
 
 @MainActor
 struct RootLayoutView: View {
@@ -89,7 +86,7 @@ struct RootLayoutView: View {
                         guard case .selectionChanged(let scene) = event else { return }
                         // @State 内部使用引用类型存储，通过闭包修改是安全的
                         // 句柄在 onDisappear 时取消，避免泄漏
-                        DispatchQueue.main.async {
+                        Task { @MainActor in
                             self.currentScene = scene
                         }
                     }
@@ -327,7 +324,6 @@ struct RootLayoutView: View {
         let window = contentWindow()
         guard let window else { return geometry.size.width }
         let w = min(geometry.size.width, max(0, window.frame.width))
-        cisumDebugLogger.error("LAYOUT-DEBUG geomW=\(geometry.size.width) geomH=\(geometry.size.height) winFrameW=\(window.frame.width) winContentW=\(window.contentLayoutRect.width) winContentH=\(window.contentLayoutRect.height) layoutW=\(w) overflow=\(self.horizontalOverflow(for: geometry)) screenW=\(window.screen?.frame.width ?? -1)")
         return w
 #else
         geometry.size.width
@@ -341,18 +337,6 @@ struct RootLayoutView: View {
         return min(geometry.size.height, max(0, window.contentLayoutRect.height))
 #else
         geometry.size.height
-#endif
-    }
-
-    private func horizontalOverflow(for geometry: GeometryProxy) -> CGFloat {
-#if os(macOS)
-        guard let window = contentWindow() else { return 0 }
-        return AppResponsivePlayerLayoutMetrics.shared.horizontalCenteringOffset(
-            proposedWidth: geometry.size.width,
-            visibleWidth: window.frame.width
-        )
-#else
-        0
 #endif
     }
 

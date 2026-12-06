@@ -31,8 +31,8 @@ final class StorageSettingsViewModel: ObservableObject, SuperLog {
     }
 
     /// 用户意图：设置存储位置。
-    func setStorageLocation(_ location: StorageLocation?) {
-        storage?.setStorageLocation(location)
+    func setStorageLocation(_ location: StorageLocation?) throws {
+        try storage?.setStorageLocation(location)
     }
 
     func handleProviderChanged() {

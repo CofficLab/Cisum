@@ -206,12 +206,19 @@ public final class AudioDBDataPlugin: AsyncSuperPlugin, SuperLog {
     private func startFileSystemMonitor() {
         guard storageObserver != nil, fileSystemMonitor == nil, let provider = libraryProvider else { return }
 
+        // 监控器整轮运行都绑定在启动时的存储世代上。事件一旦通过运行 ID 校验
+        // 进入异步同步，监控器被取消 / 存储根被切换都不会回头撤销它——只有
+        // 世代复核能挡住「上一任根的快照落到新仓库上」这件事。
+        let generation = provider.storageGeneration
+
         let monitor = AudioFileSystemMonitor(
             diskProvider: {
                 await MainActor.run { provider.audioDisk }
             },
             syncItems: { items, isFirst in
                 let disk = await MainActor.run { provider.audioDisk }
+                guard await MainActor.run(body: { provider.storageGeneration == generation }) else { return }
+
                 let shouldFullSync = AudioFileSystemMonitor.shouldPerformFullSync(
                     isFirst: isFirst,
                     disk: disk
@@ -223,13 +230,15 @@ public final class AudioDBDataPlugin: AsyncSuperPlugin, SuperLog {
                 await provider.sync(
                     urls: items,
                     verbose: AudioFileSystemMonitor.verbose,
-                    isFirst: shouldFullSync
+                    isFirst: shouldFullSync,
+                    generation: generation
                 )
             },
             deleteItems: { urls in
                 try await provider.delete(
                     urls: urls,
-                    verbose: AudioFileSystemMonitor.verbose
+                    verbose: AudioFileSystemMonitor.verbose,
+                    generation: generation
                 )
             }
         )

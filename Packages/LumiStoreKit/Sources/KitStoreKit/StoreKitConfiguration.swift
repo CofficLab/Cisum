@@ -27,25 +27,44 @@ public struct StoreKitConfiguration: Sendable {
 
     /// 权益存储介质。
     ///
-    /// 默认用 `UserDefaults.standard`。App 若需要 iCloud 同步或自定义容器，
-    /// 可注入自己的实现。
+    /// 默认用 `UserDefaults.standard`，并使用上面两个配置的 key。App 若需要
+    /// iCloud 同步或自定义容器，可注入自己的实现。
     public let entitlementStorage: any StoreKitEntitlementStoring
 
-    /// 非续订订阅的有效期（秒）。默认一年。
+    /// 非续订订阅的默认有效期（秒）。默认一年。
+    ///
+    /// 只对未在 `nonRenewingDurations` 里登记的商品生效。
     public let nonRenewingDuration: TimeInterval
+
+    /// 按商品 ID 登记的非续订订阅有效期（秒）。
+    ///
+    /// 非续订订阅的期限是商品语义（7 天 / 1 个月 / 1 年各不相同），StoreKit
+    /// 又不保证给出 `expirationDate`，因此必须由 App 按商品注入；否则所有
+    /// 非续订商品都会按同一个默认期限放行，短期限商品会被白送几个月权益。
+    public let nonRenewingDurations: [String: TimeInterval]
 
     public init(
         productIDs: [String],
         entitlementStorageKey: String = "store.purchase",
         lastCheckedAtStorageKey: String = "store.lastCheckedAt",
-        entitlementStorage: any StoreKitEntitlementStoring = UserDefaultsStoreKitEntitlementStorage(),
-        nonRenewingDuration: TimeInterval = StoreKitSubscriptionAggregator.nonRenewingFallbackDuration
+        entitlementStorage: (any StoreKitEntitlementStoring)? = nil,
+        nonRenewingDuration: TimeInterval = StoreKitSubscriptionAggregator.nonRenewingFallbackDuration,
+        nonRenewingDurations: [String: TimeInterval] = [:]
     ) {
         self.productIDs = productIDs
         self.entitlementStorageKey = entitlementStorageKey
         self.lastCheckedAtStorageKey = lastCheckedAtStorageKey
-        self.entitlementStorage = entitlementStorage
+        self.entitlementStorage = entitlementStorage ?? UserDefaultsStoreKitEntitlementStorage(
+            entitlementKey: entitlementStorageKey,
+            lastCheckedAtKey: lastCheckedAtStorageKey
+        )
         self.nonRenewingDuration = nonRenewingDuration
+        self.nonRenewingDurations = nonRenewingDurations
+    }
+
+    /// 某个非续订商品的有效期（秒）。
+    public func nonRenewingDuration(for productID: String) -> TimeInterval {
+        nonRenewingDurations[productID] ?? nonRenewingDuration
     }
 }
 

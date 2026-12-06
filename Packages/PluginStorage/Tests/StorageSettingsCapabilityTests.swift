@@ -33,10 +33,18 @@ final class StubStorageProvider: StorageProviding {
         }
     }
 
+    /// 模拟持久化失败：写入抛错，且不得广播任何事件。
+    var persistError: Error?
+
     func setStorageLocation(_ location: StorageLocation?) {
         setLocationCalls.append(location)
         currentStorageLocation = location
         callback?(.locationChanged(location))
+    }
+
+    func persistStorageLocation(_ location: StorageLocation?) throws {
+        if let persistError { throw persistError }
+        setStorageLocation(location)
     }
 
     func resetStorageLocation() {
@@ -134,10 +142,22 @@ struct StorageSettingsCapabilityAdapterTests {
     }
 
     @Test("Provider 缺失时写入是安全的空操作")
-    func missingProviderIgnoresWrite() {
+    func missingProviderIgnoresWrite() throws {
         let adapter = StorageSettingsCapabilityAdapter(storage: nil)
         // 不应崩溃。
-        adapter.setStorageLocation(.local)
+        try adapter.setStorageLocation(.local)
+    }
+
+    @Test("持久化失败必须抛给调用方")
+    func persistenceFailurePropagates() {
+        let provider = StubStorageProvider(location: .local)
+        provider.persistError = MigrationError.fileOperationFailed("disk full")
+        let adapter = StorageSettingsCapabilityAdapter(storage: provider)
+
+        #expect(throws: (any Error).self) {
+            try adapter.setStorageLocation(.icloud)
+        }
+        #expect(provider.setLocationCalls.isEmpty)
     }
 
     @Test("按位置解析存储根目录")
@@ -161,11 +181,11 @@ struct StorageSettingsCapabilityAdapterTests {
     }
 
     @Test("写入会被转发到 Provider")
-    func forwardsWrite() {
+    func forwardsWrite() throws {
         let provider = StubStorageProvider(location: .local)
         let adapter = StorageSettingsCapabilityAdapter(storage: provider)
 
-        adapter.setStorageLocation(.icloud)
+        try adapter.setStorageLocation(.icloud)
 
         #expect(provider.setLocationCalls.count == 1)
         #expect(provider.setLocationCalls.first == .icloud)
@@ -265,14 +285,14 @@ struct StorageSettingsViewModelTests {
     }
 
     @Test("切换存储位置会写入能力")
-    func settingLocationForwardsWrite() {
+    func settingLocationForwardsWrite() throws {
         let provider = StubStorageProvider(location: .local)
         // 注意：适配器必须由测试自己持有——它对 Provider 是 `weak`，
         // 临时创建的适配器会在初始化后立即释放，能力随之退化为空值。
         let adapter = StorageSettingsCapabilityAdapter(storage: provider)
         let viewModel = StorageSettingsViewModel(storage: adapter)
 
-        viewModel.setStorageLocation(.icloud)
+        try viewModel.setStorageLocation(.icloud)
 
         #expect(provider.setLocationCalls.count == 1)
         #expect(provider.setLocationCalls.first ?? nil == .icloud)

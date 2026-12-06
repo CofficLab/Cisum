@@ -44,11 +44,11 @@ final class ControlButtonsObserver: SuperLog {
                     Self.log.info("\(Self.t)⬅️ Playback emitted previous request: \(asset.lastPathComponent)")
                 }
                 self.viewModel?.handlePreviousRequested(asset)
-            case .nextRequested(let asset):
+            case .nextRequested(let asset, let origin):
                 if Self.verbose {
-                    Self.log.info("\(Self.t)➡️ Playback emitted next request: \(asset.lastPathComponent)")
+                    Self.log.info("\(Self.t)➡️ Playback emitted next request: \(asset.lastPathComponent) (\(origin.rawValue))")
                 }
-                self.viewModel?.handleNextRequested(asset)
+                self.viewModel?.handleNextRequested(asset, origin: origin)
             case .navigationFailed(let failure):
                 Self.log.error("\(Self.t)❌ Playback navigation failed: \(failure.reason)")
                 self.viewModel?.handleNavigationFailure(failure)

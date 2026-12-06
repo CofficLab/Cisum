@@ -116,7 +116,7 @@ import ProviderAudioLibrary
 
 @Test
 @MainActor
-func audioRepoNavigationWrapsAtAudioDBBoundaries() async throws {
+func audioRepoNavigationReturnsNilAtAudioDBBoundaries() async throws {
     let schema = Schema([AudioModel.self])
     let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
     let container = try ModelContainer(for: schema, configurations: [configuration])
@@ -124,7 +124,7 @@ func audioRepoNavigationWrapsAtAudioDBBoundaries() async throws {
     let repo = try AudioRepo(
         container: container,
         disk: URL(fileURLWithPath: "/tmp/cisum-audio-tests"),
-        reason: "audioRepoNavigationWrapsAtAudioDBBoundaries"
+        reason: "audioRepoNavigationReturnsNilAtAudioDBBoundaries"
     )
 
     let first = URL(fileURLWithPath: "/tmp/cisum-audio-tests/first.mp3")
@@ -135,8 +135,12 @@ func audioRepoNavigationWrapsAtAudioDBBoundaries() async throws {
     context.insert(AudioModel(last, order: 30))
     try context.save()
 
-    #expect(try await repo.getNextOf(last) == first)
-    #expect(try await repo.getPrevOf(first) == last)
+    // 仓库只回答「紧邻的一首」：边界必须如实返回 nil，是否回绕由按播放模式
+    // 决策的控制层负责（否则顺序播放会表现得像「列表循环」）。
+    #expect(try await repo.getNextOf(last) == nil)
+    #expect(try await repo.getPrevOf(first) == nil)
+    #expect(try await repo.getNextOf(first) == middle)
+    #expect(try await repo.getPrevOf(last) == middle)
 }
 
 @Test func audioDBNextOfSkipsSymlinkedDuplicateTrack() async throws {

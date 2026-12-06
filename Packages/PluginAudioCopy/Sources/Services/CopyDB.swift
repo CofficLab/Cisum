@@ -39,7 +39,20 @@ actor CopyDB: ModelActor, ObservableObject, SuperLog, SuperEvent, SuperThread {
 
     /// 将文件从外部复制到应用中
     func newCopyTask(bookmark: Data, destination: URL, originalFilename: String) {
-        if self.findCopyTask(bookmark: bookmark) != nil {
+        if let existing = self.findCopyTask(bookmark: bookmark) {
+            // 排队中 / 进行中的任务照常去重；失败的任务必须重新排队，否则用户
+            // 再拖一次同一个文件也只会被静默忽略，只能手动删掉失败行才能重试。
+            guard !existing.error.isEmpty else { return }
+
+            existing.error = ""
+            existing.isRunning = false
+            existing.destination = destination
+            existing.originalFilename = originalFilename
+            do {
+                try context.save()
+            } catch let e {
+                os_log(.error, "\(e.localizedDescription)")
+            }
             return
         }
 

@@ -35,6 +35,7 @@ public final class PluginSettingView: SuperPlugin {
         if let old = kernel.resolveProvider((any SettingViewProviding).self) {
             manager.registerEntries(old.entries)
             manager.selectEntry(id: old.selectedEntryID)
+            manager.addProjectDetailSections(old.projectDetailSections)
         }
 
         kernel.unregisterProvider((any SettingViewProviding).self)

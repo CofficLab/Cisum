@@ -441,6 +441,38 @@ struct AudioListRepositoryPresentationTests {
     }
 }
 
+// MARK: - 首页加载的优先级
+
+/// 回归：首页加载曾跑在 `.background` 优先级的分离任务里，只要系统里有更高
+/// 优先级的工作在跑，它就会被无限期饿死——列表停在骨架屏，既没有条目，也不会
+/// 进入空仓库态，更不会自动选中首曲。
+@MainActor
+struct AudioListInitialLoadPriorityTests {
+    @Test
+    func initialLoadIsNotDemotedToBackgroundPriority() {
+        #expect(AudioListViewModel.initialLoadPriority >= .userInitiated)
+    }
+
+    @Test
+    func initialLoadFinishesAndPublishesFirstPage() async throws {
+        let library = AudioLibraryProbe()
+        let first = URL(fileURLWithPath: "/tmp/cisum-initial-load-first.mp3")
+        library.urlsValue = [first]
+        library.totalCountValue = 1
+
+        let list = AudioListViewModel(library: library)
+        list.handleOnAppear()
+
+        for _ in 0 ..< 100 where list.isLoading {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+
+        #expect(!list.isLoading)
+        #expect(list.urls == [first])
+        #expect(list.totalCount == 1)
+    }
+}
+
 // MARK: - AudioDatabaseObserver
 
 @MainActor

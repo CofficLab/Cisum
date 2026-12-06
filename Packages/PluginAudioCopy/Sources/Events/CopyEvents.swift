@@ -47,7 +47,7 @@ public extension NotificationCenter {
         if Thread.isMainThread {
             NotificationCenter.default.post(name: .copyTaskCountChanged, object: nil, userInfo: ["count": count])
         } else {
-            DispatchQueue.main.async {
+            Task { @MainActor in
                 NotificationCenter.default.post(name: .copyTaskCountChanged, object: nil, userInfo: ["count": count])
             }
         }
@@ -57,7 +57,7 @@ public extension NotificationCenter {
         if Thread.isMainThread {
             NotificationCenter.default.post(name: .copyTaskStarted, object: nil, userInfo: ["count": count])
         } else {
-            DispatchQueue.main.async {
+            Task { @MainActor in
                 NotificationCenter.default.post(name: .copyTaskStarted, object: nil, userInfo: ["count": count])
             }
         }
@@ -67,7 +67,7 @@ public extension NotificationCenter {
         if Thread.isMainThread {
             NotificationCenter.default.post(name: .copyTaskFinished, object: nil, userInfo: ["count": count, "lastCount": lastCount])
         } else {
-            DispatchQueue.main.async {
+            Task { @MainActor in
                 NotificationCenter.default.post(name: .copyTaskFinished, object: nil, userInfo: ["count": count, "lastCount": lastCount])
             }
         }

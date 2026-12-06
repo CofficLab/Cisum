@@ -13,9 +13,8 @@ private func notifyMainApp() {
 }
 
 private func withWidgetCommandLock<T>(_ operation: () throws -> T) rethrows -> T {
-    let suiteName = "group.com.yueyi.cisum"
     guard let lockURL = FileManager.default
-        .containerURL(forSecurityApplicationGroupIdentifier: suiteName)?
+        .containerURL(forSecurityApplicationGroupIdentifier: WidgetData.suiteName)?
         .appendingPathComponent("widget-command.lock") else {
         return try operation()
     }
@@ -36,7 +35,7 @@ private func withWidgetCommandLock<T>(_ operation: () throws -> T) rethrows -> T
 
 private func incrementWidgetCommand(_ key: String) {
     withWidgetCommandLock {
-        let sharedDefaults = UserDefaults(suiteName: "group.com.yueyi.cisum")
+        let sharedDefaults = UserDefaults(suiteName: WidgetData.suiteName)
         let currentCount = sharedDefaults?.integer(forKey: key) ?? 0
         sharedDefaults?.set(currentCount + 1, forKey: key)
         sharedDefaults?.synchronize()

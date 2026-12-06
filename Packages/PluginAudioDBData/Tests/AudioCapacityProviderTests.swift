@@ -90,14 +90,14 @@ import Testing
 @Test func syncCapacityGuardKeepsExistingFilesAndBlocksNewOnes() {
     let urls = (1 ... 10).map { URL(fileURLWithPath: "/tmp/\($0).mp3") }
 
-    // 已有 98 个，上限 100 → 还能进 2 个。
+    // 已有 98 个，上限 100 → 还能进 2 个；新增按路径稳定排序取前两个。
+    // 排序用 `localizedStandardCompare`，它是数字感知的：1.mp3 排在 10.mp3 之前。
     let admitted = AudioSyncCapacityGuard.admittedURLs(
         urls: urls,
         existingCount: 98,
         fileLimit: 100
     )
-    #expect(admitted.count == 2)
-    #expect(admitted == Array(urls.prefix(2)))
+    #expect(admitted.map(\.lastPathComponent) == ["1.mp3", "2.mp3"])
 }
 
 /// 不限容量（付费用户）：全部放行。
@@ -140,6 +140,68 @@ import Testing
         fileLimit: 100
     )
     #expect(admitted.isEmpty)
+}
+
+/// 回归：全量同步会删除「不在快照里」的每一行。若把快照截断成前 N 个，
+/// 存量记录会被整批删掉（连同排序与喜欢状态），而文件还在磁盘上。
+/// 已经在索引里的文件因此必须无条件放行，额度只从新增文件里扣。
+@MainActor
+@Test func syncCapacityGuardKeepsIndexedFilesEvenWhenOverTheLimit() {
+    let indexed = (1 ... 150).map { URL(fileURLWithPath: "/tmp/indexed-\($0).mp3") }
+    let newcomers = (1 ... 10).map { URL(fileURLWithPath: "/tmp/new-\($0).mp3") }
+    let urls = indexed + newcomers
+    let indexedIdentities = Set(indexed.map { AudioDB.canonicalAudioIdentity(for: $0) })
+
+    let admitted = AudioSyncCapacityGuard.admittedURLs(
+        urls: urls,
+        indexedIdentities: indexedIdentities,
+        existingCount: 150,
+        fileLimit: 100
+    )
+
+    #expect(admitted.count == 150, "存量记录一个都不能被截断掉")
+    #expect(Set(admitted.map { AudioDB.canonicalAudioIdentity(for: $0) }) == indexedIdentities)
+}
+
+/// 选中的新增文件必须确定：每次同步保留同一批，否则文件会在索引里忽进忽出。
+@MainActor
+@Test func syncCapacityGuardPicksNewcomersInStablePathOrder() {
+    let urls = [
+        URL(fileURLWithPath: "/tmp/b.mp3"),
+        URL(fileURLWithPath: "/tmp/a.mp3"),
+        URL(fileURLWithPath: "/tmp/c.mp3"),
+    ]
+
+    let admitted = AudioSyncCapacityGuard.admittedURLs(
+        urls: urls,
+        existingCount: 0,
+        fileLimit: 2
+    )
+
+    #expect(admitted.map(\.lastPathComponent) == ["b.mp3", "a.mp3"])
+}
+
+// MARK: - 构建容量策略
+
+/// 自构建默认解除上限：开源用户没有付费墙，100 首的截断只会被读成「扫描坏了」。
+@MainActor
+@Test func capacityPolicyUnlimitedAdmitsEverything() async {
+    let gate = makeCapacityGate(libraryCount: 500, isCapacityLimited: true, policy: .unlimited)
+
+    #expect(gate.isCapacityUnlimited)
+    #expect(await gate.admit(requestedCount: 100, reservedCount: 0) == .admitted)
+}
+
+@MainActor
+@Test func capacityPolicyEnforcedKeepsTheFreeTierLimit() async {
+    let gate = makeCapacityGate(
+        libraryCount: 100,
+        isCapacityLimited: true,
+        policy: .enforced(limit: AudioPluginInfo.maxAudioCount)
+    )
+
+    #expect(!gate.isCapacityUnlimited)
+    #expect(await gate.admit(requestedCount: 3, reservedCount: 0) == .rejected)
 }
 
 // MARK: - 测试替身
@@ -195,10 +257,12 @@ private final class NoopAudioDataEntitlementHandle: AudioDataEntitlementObserver
 @MainActor
 private func makeCapacityGate(
     libraryCount: Int,
-    isCapacityLimited: Bool
+    isCapacityLimited: Bool,
+    policy: AudioCapacityPolicy = .enforced(limit: AudioPluginInfo.maxAudioCount)
 ) -> AudioCapacityProvider {
     AudioCapacityProvider(
         library: StubAudioLibrary(libraryCount: libraryCount),
-        entitlement: StubEntitlement(isCapacityLimited: isCapacityLimited)
+        entitlement: StubEntitlement(isCapacityLimited: isCapacityLimited),
+        policy: policy
     )
 }

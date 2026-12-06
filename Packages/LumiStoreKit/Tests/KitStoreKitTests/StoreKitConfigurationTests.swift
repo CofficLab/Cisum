@@ -108,6 +108,50 @@ struct StoreKitConfigurationTests {
         #expect(configuration.lastCheckedAtStorageKey == "store.lastCheckedAt")
     }
 
+    /// 未注入存储时，默认存储读写的是**配置的 key**，而不是写死的默认 key。
+    ///
+    /// 否则 App 以为自己在用独立的权益缓存，实际却在读写默认缓存。
+    @Test func defaultStorageUsesConfiguredKeys() {
+        let entitlementKey = "LumiStoreKitTests.\(UUID().uuidString).purchase"
+        let lastCheckedKey = "LumiStoreKitTests.\(UUID().uuidString).lastCheckedAt"
+        let configuration = StoreKitConfiguration(
+            productIDs: [],
+            entitlementStorageKey: entitlementKey,
+            lastCheckedAtStorageKey: lastCheckedKey
+        )
+        let expiration = Date(timeIntervalSince1970: 1_800_000_000)
+
+        let defaultEntitlementBefore = UserDefaults.standard.data(forKey: "store.purchase")
+        let defaultCheckedBefore = UserDefaults.standard.double(forKey: "store.lastCheckedAt")
+        defer {
+            UserDefaults.standard.removeObject(forKey: entitlementKey)
+            UserDefaults.standard.removeObject(forKey: lastCheckedKey)
+        }
+
+        configuration.entitlementStorage.saveExpiration(expiration)
+        configuration.entitlementStorage.saveLastCheckedAt(expiration)
+
+        #expect(configuration.entitlementStorage.loadExpiration() == expiration)
+        #expect(configuration.entitlementStorage.loadLastCheckedAt() == expiration)
+        #expect(UserDefaults.standard.data(forKey: entitlementKey) != nil)
+        #expect(UserDefaults.standard.double(forKey: lastCheckedKey) == expiration.timeIntervalSince1970)
+        // 默认 key 不应被写入。
+        #expect(UserDefaults.standard.data(forKey: "store.purchase") == defaultEntitlementBefore)
+        #expect(UserDefaults.standard.double(forKey: "store.lastCheckedAt") == defaultCheckedBefore)
+    }
+
+    /// 按商品登记的非续订期限优先于默认期限。
+    @Test func configuredProductDurationWinsOverDefault() {
+        let configuration = StoreKitConfiguration(
+            productIDs: [],
+            nonRenewingDuration: 365 * 24 * 60 * 60,
+            nonRenewingDurations: ["com.example.pro.day.7": 7 * 24 * 60 * 60]
+        )
+
+        #expect(configuration.nonRenewingDuration(for: "com.example.pro.day.7") == 7 * 24 * 60 * 60)
+        #expect(configuration.nonRenewingDuration(for: "com.example.pro.year.1") == 365 * 24 * 60 * 60)
+    }
+
     /// 商品清单为空时不报错（供尚未配置商品的 App 使用）。
     @Test func emptyProductListIsAllowed() {
         let configuration = StoreKitConfiguration(productIDs: [])

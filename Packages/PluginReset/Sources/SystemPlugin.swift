@@ -60,20 +60,33 @@ public final class SystemPlugin: AsyncSuperPlugin, SuperLog {
             systemImage: "gearshape.2",
             order: ResetPluginInfo.order,
             detail: {
-            SystemPluginSettingView(
-                                resetSettings: { [weak self] in
-                                    await MainActor.run {
-                                        self?.kernel?.resolveProvider((any StorageProviding).self)?.resetStorageLocation()
-        }
+                SystemPluginSettingView(
+                    resetSettings: { [weak self] in
+                        guard let self else { throw ResetError.storageUnavailable }
+                        try await MainActor.run {
+                            try self.performStorageReset(kernel: self.kernel)
+                        }
                     }
                 )
             }
         )
     }
+
+    /// 清除存储位置配置。
+    ///
+    /// 配置没被真的删掉时必须抛出：否则确认页会带着「已重置」关闭，
+    /// 而旧配置仍在磁盘上，重启后依旧指向旧仓库。
+    @MainActor
+    func performStorageReset(kernel: KernelCoreContainer?) throws {
+        guard let provider = kernel?.resolveProvider((any StorageProviding).self) else {
+            throw ResetError.storageUnavailable
+        }
+        try provider.persistStorageLocation(nil)
+    }
 }
 
 private struct SystemPluginSettingView: View {
-    let resetSettings: @Sendable () async -> Void
+    let resetSettings: ResetSettingsAction
 
     var body: some View {
         SystemSetting(

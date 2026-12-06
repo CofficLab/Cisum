@@ -71,6 +71,10 @@ public final class LocalDirectoryMonitor: SuperLog {
     private let caller: String
     private let onChange: onChangeCallback
 
+    /// 尾沿去抖：目录事件按突发到达，只有安静期之后的那一次才真正扫描。
+    private let debounce = TrailingDebounce()
+    private let debounceInterval: TimeInterval
+
     private var fileDescriptor: Int32 = -1
     private var monitor: DispatchSourceFileSystemObject?
     private var scanTask: Task<Void, Never>?
@@ -88,16 +92,20 @@ public final class LocalDirectoryMonitor: SuperLog {
     ///   - directoryURL: 要监听的目录 URL
     ///   - verbose: 是否打印详细日志
     ///   - caller: 调用者名称
+    ///   - debounceInterval: 尾沿去抖的安静期；必须小于轮询间隔，否则 iOS 上
+    ///     每次轮询都会重启计时，永远等不到交付。
     ///   - onChange: 变化回调
     public init(
         directoryURL: URL,
         verbose: Bool,
         caller: String,
+        debounceInterval: TimeInterval = 0.25,
         onChange: @escaping onChangeCallback
     ) {
         self.directoryURL = directoryURL
         self.verbose = verbose
         self.caller = caller
+        self.debounceInterval = debounceInterval
         self.onChange = onChange
         // 检测是否为 iOS 平台
         // visionOS 与 iOS 一样不能依赖文件系统事件通知（沙盒 + 应用容器
@@ -124,7 +132,9 @@ public final class LocalDirectoryMonitor: SuperLog {
             startPolling()
         } else {
             // macOS 使用 DispatchSource
-            guard ensureDirectoryExists() else {
+            do {
+                try ensureDirectoryExists()
+            } catch {
                 // 启动失败时通知调用者，避免 waitForInitialSync 永远等待
                 let onChange = self.onChange
                 Task {
@@ -151,17 +161,16 @@ public final class LocalDirectoryMonitor: SuperLog {
 
     // MARK: - Private Methods
 
-    private func ensureDirectoryExists() -> Bool {
+    private func ensureDirectoryExists() throws {
         let fileManager = FileManager.default
         var isDirectory: ObjCBool = false
 
         if fileManager.fileExists(atPath: directoryURL.path, isDirectory: &isDirectory) {
-            if isDirectory.boolValue {
-                return true
+            guard isDirectory.boolValue else {
+                os_log(.error, "\(self.t)❌ (\(self.caller)) 监控路径不是目录：\(self.directoryURL.path)")
+                throw BookDirectoryMonitorError.directoryUnavailable
             }
-
-            os_log(.error, "\(self.t)❌ (\(self.caller)) 监控路径不是目录：\(self.directoryURL.path)")
-            return false
+            return
         }
 
         do {
@@ -169,10 +178,9 @@ public final class LocalDirectoryMonitor: SuperLog {
             if verbose {
                 os_log("\(self.t)✅ (\(self.caller)) 已创建监控目录：\(self.directoryURL.path)")
             }
-            return true
         } catch {
             os_log(.error, "\(self.t)❌ (\(self.caller)) 创建监控目录失败：\(error.localizedDescription)")
-            return false
+            throw BookDirectoryMonitorError.directoryUnavailable
         }
     }
 
@@ -200,16 +208,7 @@ public final class LocalDirectoryMonitor: SuperLog {
 
         monitor?.setEventHandler { [weak self] in
             guard let self = self else { return }
-            // 使用 MainActor.run 确保在主线程上处理事件
-            Task.detached { [weak self] in
-                guard let self = self else { return }
-                do {
-                    try await self.scanDirectory()
-                } catch {
-                    let onChange = self.onChange
-                    await onChange([], false, error)
-                }
-            }
+            self.scheduleTrailingScan()
         }
 
         monitor?.resume()
@@ -239,36 +238,26 @@ public final class LocalDirectoryMonitor: SuperLog {
         }
     }
 
+    /// 突发目录事件合并成一次尾沿扫描：安静期结束后才真正枚举目录。
+    ///
+    /// 每次新事件都会重启计时，因此无论事件来得多密，最后一次之后一定会
+    /// 交付一次——调用方拿到的永远是目录的最终快照，不会停在突发中途。
+    private func scheduleTrailingScan() {
+        debounce.schedule(after: debounceInterval) { [weak self] in
+            guard let self else { return }
+            await self.handleFileSystemEvent()
+        }
+    }
+
     private func scanDirectory() async throws {
         if verbose {
             os_log("\(self.t)🔍 (\(self.caller)) 扫描目录")
             os_log("\(self.t)  • 路径：\(self.directoryURL.path)")
         }
 
-        let fileManager = FileManager.default
+        try ensureDirectoryExists()
 
-        // 如果目录不存在，尝试创建
-        if !fileManager.fileExists(atPath: self.directoryURL.path) {
-            if verbose {
-                os_log("\(self.t)📁 (\(self.caller)) 目录不存在，尝试创建")
-            }
-
-            do {
-                try fileManager.createDirectory(at: self.directoryURL, withIntermediateDirectories: true, attributes: nil)
-                if verbose {
-                    os_log("\(self.t)✅ (\(self.caller)) 目录创建成功")
-                }
-            } catch {
-                os_log(.error, "\(self.t)❌ (\(self.caller)) 目录创建失败：\(error.localizedDescription)")
-                throw URLError(.fileDoesNotExist)
-            }
-        }
-
-        let urls = try fileManager.contentsOfDirectory(
-            at: self.directoryURL,
-            includingPropertiesForKeys: [.contentModificationDateKey],
-            options: [.skipsHiddenFiles]
-        )
+        let urls = try DirectoryScan.contents(at: self.directoryURL)
 
         if verbose {
             os_log("\(self.t)📝 (\(self.caller)) 扫描完成")
@@ -297,6 +286,7 @@ public final class LocalDirectoryMonitor: SuperLog {
             os_log("\(self.t)⏹️ (\(self.caller)) 停止本地监控器")
         }
 
+        debounce.cancel()
         scanTask?.cancel()
         monitor?.cancel()
         pollingTask?.cancel()
@@ -354,17 +344,16 @@ public final class LocalDirectoryMonitor: SuperLog {
                     let previousFiles = await self.state.getFileList()
                     let currentFiles = try await self.scanDirectoryForPolling()
 
-                    // 只有当文件真正变化时才通知
+                    // 只有当文件真正变化时才通知；变化本身交给尾沿扫描交付，
+                    // 基线由交付时更新——否则一次复制过程中的每个中间快照都会
+                    // 各自通知一次，而最后一次（真正的最终状态）可能永远等不到。
                     if Self.hasFileListChanged(previous: previousFiles, current: currentFiles) {
                         if self.verbose {
                             os_log("\(self.t)🔄 (\(self.caller)) 检测到文件变化")
                             os_log("\(self.t)  • 之前文件数：\(previousFiles.count)")
                             os_log("\(self.t)  • 当前文件数：\(currentFiles.count)")
                         }
-                        await self.state.updateFileList(currentFiles)
-                        await self.state.updateScanTime()
-                        // 通知变化
-                        await self.onChange(currentFiles, false, nil)
+                        self.scheduleTrailingScan()
                     } else {
                         await self.state.updateScanTime()
                     }
@@ -389,25 +378,10 @@ public final class LocalDirectoryMonitor: SuperLog {
     }
 
     private func scanDirectoryForPolling() async throws -> [URL] {
-        let fileManager = FileManager.default
-
-        // 如果目录不存在，尝试创建
-        if !fileManager.fileExists(atPath: self.directoryURL.path) {
-            do {
-                try fileManager.createDirectory(at: self.directoryURL, withIntermediateDirectories: true, attributes: nil)
-            } catch {
-                throw URLError(.fileDoesNotExist)
-            }
-        }
-
-        let urls = try fileManager.contentsOfDirectory(
-            at: self.directoryURL,
-            includingPropertiesForKeys: [.contentModificationDateKey],
-            options: [.skipsHiddenFiles]
-        )
+        try ensureDirectoryExists()
 
         // 只返回文件列表，不调用 onChange（由调用者决定是否通知）
-        return Self.sortedFileList(urls)
+        return Self.sortedFileList(try DirectoryScan.contents(at: self.directoryURL))
     }
 
     static func hasFileListChanged(previous: [URL], current: [URL]) -> Bool {

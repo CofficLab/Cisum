@@ -20,16 +20,6 @@ public class BookRepo: ObservableObject, SuperEvent, SuperLog {
     private var initialSyncWaiters: [CheckedContinuation<Void, Never>] = []
     private var isShutdown = false
 
-    /// 目录变更去抖的时间戳存储。
-    ///
-    /// 过去这里直接写 `UserDefaults.standard["BookLastUpdateTime"]`——
-    /// 进程级全局状态，单元测试无法替换，且会污染开发者的真实偏好。
-    /// 现在改为注入的偏好存储，测试可用独立 suite 精确控制。
-    private let preferences: PreferenceStore
-
-    /// 目录变更去抖间隔（秒）。
-    private let debounceInterval: TimeInterval
-
     // MARK: - State
 
     enum SyncStatusBook: Equatable {
@@ -53,24 +43,15 @@ public class BookRepo: ObservableObject, SuperEvent, SuperLog {
     /// - Parameters:
     ///   - disk: 有声书仓库目录。
     ///   - db: 数据库。
-    ///   - preferences: 偏好存储（去抖时间戳）。生产传 ``PreferenceStore/shared``。
-    ///   - debounceInterval: 目录变更去抖间隔（秒）。
     public init(
         disk: URL,
-        db: BookDB,
-        preferences: PreferenceStore = .shared,
-        debounceInterval: TimeInterval = 2.5
+        db: BookDB
     ) throws {
         self.db = db
         self.disk = disk
-        self.preferences = preferences
-        self.debounceInterval = debounceInterval
         self.coverRepo = BookCoverRepo()
         self.monitor = try self.makeMonitor()
     }
-
-    /// 目录变更去抖时间戳的存储键。
-    static let lastUpdateTimeKey = "BookLastUpdateTime"
 
     /// Stop directory monitoring and release any pending initial-sync readers.
     public func shutdown() {
@@ -78,6 +59,8 @@ public class BookRepo: ObservableObject, SuperEvent, SuperLog {
         isShutdown = true
         monitor?.cancel()
         monitor = nil
+        // 在途的数据库同步必须一并静默：关停后它的完成事件不能影响新仓库的载入状态。
+        db.shutdown()
         completeInitialSyncIfNeeded()
     }
 
@@ -90,8 +73,6 @@ public class BookRepo: ObservableObject, SuperEvent, SuperLog {
             os_log(.error, "\(self.t)Error: \(self.disk.absoluteString) not exist")
             throw BookPluginError.DiskNotFound
         }
-
-        let debounceInterval = self.debounceInterval
 
         let monitoredDisk = self.disk
 
@@ -130,13 +111,6 @@ public class BookRepo: ObservableObject, SuperEvent, SuperLog {
                         return
                     }
                 }
-                if !isFirst,
-                   let lastTime = self.preferences.defaults.object(forKey: Self.lastUpdateTimeKey) as? Date {
-                    let now = Date()
-                    guard now.timeIntervalSince(lastTime) >= debounceInterval else { return }
-                }
-                self.preferences.defaults.set(Date(), forKey: Self.lastUpdateTimeKey)
-
                 let shouldFullSync = isFirst || !monitoredDisk.checkIsICloud(verbose: false)
                 await self.sync(items, isFirst: shouldFullSync)
             },
@@ -159,7 +133,7 @@ extension BookRepo {
     private func sync(_ items: [URL], isFirst: Bool) async {
         guard !isShutdown else { return }
         await self.db.sync(items, isFirst: isFirst)
-        if isFirst {
+        if isFirst, !isShutdown {
             completeInitialSyncIfNeeded()
         }
     }
@@ -193,6 +167,14 @@ extension BookRepo {
 
     public func syncImportedItems(_ items: [URL]) async throws {
         guard !items.isEmpty else { return }
+        guard !isShutdown else { return }
+
+        // 导入必须落在本仓库自己的磁盘上。存储根目录在复制期间切换后，
+        // 调用方可能把旧根目录的路径交给新仓库——这些路径不能被索引进新库。
+        let disk = self.disk
+        guard items.allSatisfy({ BookPathContainment.contains(disk, child: $0) }) else {
+            throw BookPluginError.initialization(reason: "Imported items are outside the current book repository")
+        }
 
         try await self.db.syncImportedItems(items)
     }

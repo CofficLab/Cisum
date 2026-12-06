@@ -25,13 +25,16 @@ public final class AudioWidgetControlPlugin: AsyncSuperPlugin, SuperLog {
         version: "1.0.0",
         category: .feature,
         stage: .stable,
-        policy: .disabled,
+        // Widget 的命令监听与数据同步必须常驻：`.disabled` 会被内核在注册前
+        // 过滤掉，Widget 按钮与小组件数据就永远没有接收方。
+        policy: .alwaysOn,
         permissions: []
     )
 
     nonisolated(unsafe) private weak var kernel: KernelCoreContainer?
     nonisolated(unsafe) private var widgetViewModel: AudioWidgetControlViewModel?
     nonisolated(unsafe) private var widgetObserver: AudioWidgetCommandObserver?
+    nonisolated(unsafe) private var widgetSync: AudioWidgetPlaybackSync?
 
     /// 本插件消费的能力 Adapter。ViewModel 以 `weak` 持有，故入口必须显式
     /// 强持有，否则能力会随装配调用返回而释放。
@@ -75,17 +78,6 @@ public final class AudioWidgetControlPlugin: AsyncSuperPlugin, SuperLog {
 
     public nonisolated var label: String { "widgetControl" }
 
-    @MainActor
-    public func addRootView<Content>(@ViewBuilder content: () -> Content) -> AnyView? where Content: View {
-        let viewModel = resolveViewModel()
-        return AnyView(
-            content()
-                .background(
-                    AudioWidgetControlRootView(viewModel: viewModel)
-                )
-        )
-    }
-
     // MARK: - State assembly
 
     @MainActor
@@ -104,26 +96,30 @@ public final class AudioWidgetControlPlugin: AsyncSuperPlugin, SuperLog {
 
         let viewModel = AudioWidgetControlViewModel(playback: playback, navigation: navigation)
         let observer = AudioWidgetCommandObserver(viewModel: viewModel)
+        let sync = AudioWidgetPlaybackSync(
+            playback: playback,
+            saveWidgetData: { title, artist, isPlaying, coverArt in
+                AudioWidgetDataHost.saveWidgetData(
+                    title: title,
+                    artist: artist,
+                    isPlaying: isPlaying,
+                    coverArt: coverArt
+                )
+            }
+        )
         widgetViewModel = viewModel
         widgetObserver = observer
+        widgetSync = sync
     }
 
     @MainActor
     private func teardownState() {
         widgetObserver?.cancel()
         widgetObserver = nil
+        widgetSync?.cancel()
+        widgetSync = nil
         widgetViewModel = nil
         playbackCapability = nil
         navigationCapability = nil
     }
-
-    @MainActor
-    private func resolveViewModel() -> AudioWidgetControlViewModel {
-        if let widgetViewModel {
-            return widgetViewModel
-        }
-        installState(kernel: kernel)
-        return widgetViewModel!
-    }
-
 }

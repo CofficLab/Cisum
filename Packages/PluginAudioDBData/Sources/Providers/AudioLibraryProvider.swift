@@ -22,16 +22,26 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
     /// 惰性解析商店 Provider（boot 顺序不固定）；未就绪时按「受限」处理，
     /// 宁可先挡住超限文件，也不要让免费用户绕过上限。
     private let entitlement: any AudioDataEntitlementCapability
+
+    /// 本构建的容量策略：自构建默认不限，发布构建保留免费档上限。
+    private let capacityPolicy: AudioCapacityPolicy
+
     private var storageObserver: AudioStorageObserver?
     private var observers: [WeakAudioLibraryObserver] = []
     private var repositoryIsKnownEmpty: Bool?
 
+    /// 上一次读到的存储根；用于惰性推进世代。
+    private var lastKnownStorageRoot: URL?
+    private var generationValue: UInt64 = 0
+
     init(
         storage: any StorageProviding,
-        entitlement: any AudioDataEntitlementCapability
+        entitlement: any AudioDataEntitlementCapability,
+        capacityPolicy: AudioCapacityPolicy = .buildDefault
     ) {
         self.storage = storage
         self.entitlement = entitlement
+        self.capacityPolicy = capacityPolicy
         storageObserver = AudioStorageObserver(
             storage: AudioDataStorageCapabilityAdapter(storage: storage)
         ) { [weak self] _ in
@@ -45,6 +55,28 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
         observers.removeAll()
         cachedRepo = nil
         repositoryIsKnownEmpty = nil
+    }
+
+    // MARK: - Storage generation
+
+    /// 当前存储根的世代令牌。
+    ///
+    /// 世代在**读取时**按存储根比对推进，而不是等存储观察者回调——观察者的
+    /// 触发顺序不受控（数据层与插件入口各订阅一次），靠回调推进会让「已经
+    /// 换根」与「世代已推进」之间出现一段谁也说不清的窗口。读取时推进则
+    /// 不存在这个窗口：任何一次复核看到的都是当下的真值。
+    var storageGeneration: AudioStorageGeneration {
+        let root = storage.storageRoot
+        if root != lastKnownStorageRoot {
+            lastKnownStorageRoot = root
+            generationValue &+= 1
+        }
+        return AudioStorageGeneration(rawValue: generationValue)
+    }
+
+    /// 复核一个绑定到某个世代的操作是否仍然有效。
+    private func isCurrent(_ generation: AudioStorageGeneration) -> Bool {
+        storageGeneration == generation
     }
 
     // MARK: - AudioLibraryProviding
@@ -62,12 +94,15 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
             let pluginDir = storage.pluginDataDirectory(for: pluginID)
             let databaseURL = pluginDir.appendingPathComponent("audio.db", isDirectory: false)
             guard let container = try? AudioConfigRepo.getContainer(databaseURL: databaseURL) else { return nil }
+            // 事件必须带着创建它的那一代仓库身份回来：旧仓库的延迟事件
+            // 不允许改写新根的扫描结论。
+            let generation = storageGeneration
             let repo = try? AudioRepo(
                 container: container,
                 disk: disk,
                 reason: "AudioDBDataPlugin",
                 eventHandler: { [weak self] event in
-                    await MainActor.run { self?.notify(event) }
+                    await MainActor.run { self?.notify(event, generation: generation) }
                 }
             )
             cachedRepo = repo
@@ -149,41 +184,65 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
     }
 
     func delete(urls: [URL], verbose: Bool) async throws {
+        try await delete(urls: urls, verbose: verbose, generation: storageGeneration)
+    }
+
+    /// 绑定到某个存储世代的删除：世代已失效说明存储位置已切换，这批 URL
+    /// 属于上一任根，整批丢弃而不是落到新仓库上。
+    func delete(urls: [URL], verbose: Bool, generation: AudioStorageGeneration) async throws {
+        guard isCurrent(generation) else { return }
         guard let repo = await repository else {
             throw AudioPluginError.hostNotConfigured
         }
+        guard isCurrent(generation) else { return }
+
         try await repo.deleteAudios(urls, verbose: verbose)
     }
 
     func sync(urls: [URL], verbose: Bool, isFirst: Bool) async {
+        await sync(urls: urls, verbose: verbose, isFirst: isFirst, generation: storageGeneration)
+    }
+
+    /// 绑定到某个存储世代的同步：世代已失效说明存储位置已切换，这批快照
+    /// 属于上一任根，整批丢弃——否则全量同步会用旧根的快照删掉新库的索引。
+    func sync(urls: [URL], verbose: Bool, isFirst: Bool, generation: AudioStorageGeneration) async {
+        guard isCurrent(generation) else { return }
         guard let repo = await repository else { return }
+        guard isCurrent(generation) else { return }
 
         // 容量兜底：应用内写入走闸门，但仓库目录对用户可见——用户可以直接
         // 把文件拷进去。目录监控会把它们同步进来，这里挡住超限的那部分，
-        // 只让它留在磁盘上而不进索引（付费后额度放宽，下一次同步自然回来）。
-        let admitted = await capacityAdmittedURLs(urls, isFirst: isFirst)
+        // 只让它留在磁盘上而不进索引（额度放宽后，下一次同步自然回来）。
+        let admitted = await capacityAdmittedURLs(urls, repo: repo)
+        guard isCurrent(generation) else { return }
 
         await repo.sync(admitted, verbose: verbose, isFirst: isFirst)
     }
 
     /// 按容量上限筛选本次同步允许进入索引的文件。
-    private func capacityAdmittedURLs(_ urls: [URL], isFirst: Bool) async -> [URL] {
+    ///
+    /// 已经在索引里的文件永远放行：全量同步会删除「不在快照里」的每一行，
+    /// 一旦把快照截断成前 N 个，存量记录就会连同排序与喜欢状态一起被删掉。
+    private func capacityAdmittedURLs(_ urls: [URL], repo: AudioRepo) async -> [URL] {
         guard !urls.isEmpty else { return urls }
-        guard entitlement.isCapacityLimited else { return urls }
+        guard capacityPolicy.isEnforced, entitlement.isCapacityLimited else { return urls }
 
-        // 首次全量同步：索引里还没有任何记录，existingCount 为 0。
-        // 增量同步：索引里已有的文件已占用额度。
-        let existingCount = isFirst ? 0 : await totalCount()
-        let limit = AudioPluginInfo.maxAudioCount
+        // 目录里还有文件夹与非音频文件：它们本来就会被 `AudioDB` 丢弃，
+        // 不能先占掉额度。
+        let candidates = AudioDB.uniqueSupportedAudioFiles(urls)
+        let indexed = await repo.getAll(reason: "capacity")
+        let indexedIdentities = Set(indexed.map { AudioDB.canonicalAudioIdentity(for: $0) })
+        let fileLimit = capacityPolicy.fileLimit
 
         let admitted = AudioSyncCapacityGuard.admittedURLs(
-            urls: urls,
-            existingCount: existingCount,
-            fileLimit: limit
+            urls: candidates,
+            indexedIdentities: indexedIdentities,
+            existingCount: indexed.count,
+            fileLimit: fileLimit
         )
-        if admitted.count < urls.count {
+        if admitted.count < candidates.count {
             Self.logger.warning(
-                "\(Self.t)⚠️ Sync capacity guard: admitted \(admitted.count)/\(urls.count) file(s) (limit \(limit), existing \(existingCount))"
+                "\(Self.t)⚠️ Sync capacity guard: admitted \(admitted.count)/\(candidates.count) file(s) (limit \(fileLimit ?? -1), existing \(indexed.count))"
             )
         }
         return admitted
@@ -216,6 +275,9 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
     func invalidateRepository() {
         cachedRepo = nil
         repositoryIsKnownEmpty = nil
+        // 世代本身按存储根惰性推进；这里只是立刻丢弃缓存，让下一次读取
+        // 重新解析到新根的仓库。
+        _ = storageGeneration
         notify(.repositoryAvailabilityChanged)
     }
 
@@ -237,6 +299,13 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
     func lastURL() async throws -> URL? {
         guard let repo = await repository else { throw AudioPluginError.hostNotConfigured }
         return try await repo.getLast()
+    }
+
+    /// 来自某个世代仓库的事件：世代已失效说明那座仓库属于上一任存储根，
+    /// 它延迟到达的 `.synced(0)` 不允许把当前仓库的扫描结论改写成「空」。
+    private func notify(_ event: AudioLibraryProvidingEvent, generation: AudioStorageGeneration) {
+        guard isCurrent(generation) else { return }
+        notify(event)
     }
 
     private func notify(_ event: AudioLibraryProvidingEvent) {

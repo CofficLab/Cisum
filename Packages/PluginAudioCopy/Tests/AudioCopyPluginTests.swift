@@ -1,4 +1,6 @@
 import Foundation
+import KitAudioRepositoryImport
+import ProviderAudioLibrary
 import SwiftData
 import SwiftUI
 import Testing
@@ -43,12 +45,20 @@ import UniformTypeIdentifiers
     try Data("notes".utf8).write(to: unsupportedFile)
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
 
-    #expect(CopyRootView<EmptyView>.isSupportedAudioFile(supportedAudio))
-    #expect(!CopyRootView<EmptyView>.isSupportedAudioFile(unsupportedFile))
-    #expect(!CopyRootView<EmptyView>.isSupportedAudioFile(folder))
+    let selection = AudioRepositoryImportService.resolveImportSelection(
+        from: [supportedAudio, unsupportedFile, folder],
+        supportedExtensions: AudioPluginInfo.supportedExtensions
+    )
+
+    #expect(selection.importableURLs == [supportedAudio])
+    #expect(selection.skippedUnsupported == 2)
 }
 
-@Test func copyDropDeduplicatesSymlinkedAudioSources() throws {
+/// 回归：受支持的重复别名不得被算成「不受支持」。
+///
+/// 旧实现用「输入数 − 去重后数量」倒推不受支持数，同一份文件的别名被去重后
+/// 也被计入，用户因此看到「有文件因格式不受支持被跳过」的假警告。
+@Test func copyDropDeduplicatesSymlinkedAudioSourcesWithoutReportingThemAsUnsupported() throws {
     let root = FileManager.default.temporaryDirectory
         .appendingPathComponent(UUID().uuidString, isDirectory: true)
     defer {
@@ -63,25 +73,30 @@ import UniformTypeIdentifiers
     try Data("notes".utf8).write(to: unsupported)
     try FileManager.default.createSymbolicLink(at: linkedFile, withDestinationURL: realFile)
 
-    #expect(CopyRootView<EmptyView>.representsSameCopySource(realFile, linkedFile))
-    #expect(CopyRootView<EmptyView>.canonicalCopySourceIdentity(for: realFile) == CopyRootView<EmptyView>.canonicalCopySourceIdentity(for: linkedFile))
-    #expect(CopyRootView<EmptyView>.uniqueSupportedAudioSources([
-        linkedFile,
-        unsupported,
-        realFile,
-    ]) == [linkedFile])
-    #expect(CopyRootView<EmptyView>.shouldReportSkippedUnsupportedSources(
-        [linkedFile, unsupported, realFile],
-        sourceURLs: [linkedFile]
-    ))
-    #expect(!CopyRootView<EmptyView>.shouldReportSkippedUnsupportedSources(
-        [linkedFile],
-        sourceURLs: [linkedFile]
-    ))
-    #expect(!CopyRootView<EmptyView>.shouldReportSkippedUnsupportedSources(
-        [unsupported],
-        sourceURLs: []
-    ))
+    #expect(AudioRepositoryFileIdentity.representsSameFile(realFile, linkedFile))
+
+    let withUnsupported = AudioRepositoryImportService.resolveImportSelection(
+        from: [linkedFile, unsupported, realFile],
+        supportedExtensions: AudioPluginInfo.supportedExtensions
+    )
+    #expect(withUnsupported.importableURLs == [linkedFile])
+    #expect(withUnsupported.skippedUnsupported == 1)
+    #expect(CopyRootView<EmptyView>.shouldReportSkippedUnsupportedSources(withUnsupported))
+
+    let duplicatesOnly = AudioRepositoryImportService.resolveImportSelection(
+        from: [linkedFile, realFile],
+        supportedExtensions: AudioPluginInfo.supportedExtensions
+    )
+    #expect(duplicatesOnly.importableURLs == [linkedFile])
+    #expect(duplicatesOnly.skippedUnsupported == 0)
+    #expect(!CopyRootView<EmptyView>.shouldReportSkippedUnsupportedSources(duplicatesOnly))
+
+    let noneSupported = AudioRepositoryImportService.resolveImportSelection(
+        from: [unsupported],
+        supportedExtensions: AudioPluginInfo.supportedExtensions
+    )
+    #expect(noneSupported.importableURLs.isEmpty)
+    #expect(!CopyRootView<EmptyView>.shouldReportSkippedUnsupportedSources(noneSupported))
 }
 
 @Test func copyDropKeepsDistinctDanglingSymlinkAudioSources() throws {
@@ -98,11 +113,14 @@ import UniformTypeIdentifiers
     try FileManager.default.createSymbolicLink(at: firstLink, withDestinationURL: missingFile)
     try FileManager.default.createSymbolicLink(at: secondLink, withDestinationURL: missingFile)
 
-    #expect(!CopyRootView<EmptyView>.representsSameCopySource(firstLink, secondLink))
-    #expect(CopyRootView<EmptyView>.uniqueSupportedAudioSources([
-        firstLink,
-        secondLink,
-    ]) == [firstLink, secondLink])
+    #expect(!AudioRepositoryFileIdentity.representsSameFile(firstLink, secondLink))
+
+    let selection = AudioRepositoryImportService.resolveImportSelection(
+        from: [firstLink, secondLink],
+        supportedExtensions: AudioPluginInfo.supportedExtensions
+    )
+
+    #expect(selection.importableURLs == [firstLink, secondLink])
 }
 
 @Test func copyDropReadsFileURLDataProvider() async throws {
@@ -424,6 +442,29 @@ private final class TestNotificationValue<Value>: @unchecked Sendable {
     let tasks = await db.allCopyTaskDTOs()
     #expect(tasks.count == 1)
     #expect(tasks.first?.originalFilename == "a.mp3")
+}
+
+/// 回归：失败的任务必须能被重新拖放唤醒。
+///
+/// 旧实现只要发现同 bookmark 的任务就一律去重，失败的任务因此永远留在
+/// 失败态（worker 只挑 `error` 为空的任务），用户只能手动删掉失败行才能重试。
+@Test func copyDBRequeuesFailedTaskWhenSameBookmarkIsDroppedAgain() async throws {
+    let schema = Schema([CopyTask.self])
+    let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+    let container = try ModelContainer(for: schema, configurations: [configuration])
+    let db = CopyDB(container, reason: "CopyDBRetry", verbose: false)
+    let bookmark = Data([31])
+    let destination = URL(fileURLWithPath: "/tmp/copy-db", isDirectory: true)
+
+    await db.newCopyTask(bookmark: bookmark, destination: destination, originalFilename: "song.mp3")
+    await db.setTaskError(bookmark: bookmark, error: "Permission denied")
+    #expect((await db.allCopyTaskDTOs()).first?.error == "Permission denied")
+
+    await db.newCopyTask(bookmark: bookmark, destination: destination, originalFilename: "song.mp3")
+
+    let tasks = await db.allCopyTaskDTOs()
+    #expect(tasks.count == 1)
+    #expect(tasks.first?.error.isEmpty == true)
 }
 
 @Test func copyDBFindAndHasTaskMatchByBookmark() async throws {

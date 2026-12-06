@@ -69,7 +69,6 @@ public class MagicPlayMan: ObservableObject, SuperLog {
     ///
     /// 只用于清理：新请求覆盖旧任务后，旧请求的 `defer` 不得把新任务的句柄清掉。
     internal var pendingAvailabilityGeneration: UInt64?
-
     /// 本地化配置
     public var localization = Localization(locale: .current)
 
@@ -276,15 +275,39 @@ extension MagicPlayMan {
 
     @MainActor
     @discardableResult
-    func beginPlayRequest() -> UInt64 {
+    func beginPlayRequest(for asset: URL? = nil) -> MagicPlayManRequestToken {
         playRequestGeneration &+= 1
-        return playRequestGeneration
+        return MagicPlayManRequestToken(generation: playRequestGeneration, asset: asset)
     }
 
+    /// 本次请求是否仍然拥有共享播放状态。
+    ///
+    /// 这是播放状态机唯一的过期判定入口：已被更新的请求接管，或 `currentURL`
+    /// 已不再指向本次请求的资源时返回 `false`，调用方必须静默丢弃结果。
     @MainActor
-    func isCurrentPlayRequest(_ generation: UInt64) -> Bool {
-        playRequestGeneration == generation
+    func isCurrentRequest(_ token: MagicPlayManRequestToken) -> Bool {
+        playRequestGeneration == token.generation
+            && MagicPlayManAssetIdentity.representsSameAsset(currentURL, token.asset)
     }
+
+    /// 异步续体是否仍可发布结果。
+    ///
+    /// 在 `isCurrentRequest(_:)` 之上再排除「调用方 Task 已被取消」：取消不是
+    /// 失败，不得被呈现为 `.failed`。
+    @MainActor
+    func canPublishResult(of token: MagicPlayManRequestToken) -> Bool {
+        !Task.isCancelled && isCurrentRequest(token)
+    }
+}
+
+/// 一次播放 / 停止 / 重置请求的代际凭证。
+///
+/// 播放链路上的每个 `await` 之后都必须先经 `isCurrentRequest(_:)` 复核，
+/// 否则旧请求的迟到结果会覆盖用户新选的资源。
+struct MagicPlayManRequestToken: Equatable {
+    let generation: UInt64
+    /// 本次请求负责的资产；`nil` 表示请求结束时不应留下任何当前资产。
+    let asset: URL?
 }
 
 // MARK: - Preview

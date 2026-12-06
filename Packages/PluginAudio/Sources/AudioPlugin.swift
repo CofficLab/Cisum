@@ -46,7 +46,7 @@ public final class AudioPlugin: AsyncSuperPlugin, SuperLog {
     /// 当前构建生效的仓库子目录名（Release `audios` / DEBUG `audios_debug`）。
     public static let dbDirName = AudioPluginInfo.effectiveDBDirName
 
-    nonisolated(unsafe) private var rootViewModel: AudioRootViewModel?
+    nonisolated(unsafe) var rootViewModel: AudioRootViewModel?
 
     /// 本插件消费的能力 Adapter。ViewModel 以 `weak` 持有，故入口必须显式
     /// 强持有，否则能力会随装配调用返回而释放。
@@ -103,7 +103,7 @@ public final class AudioPlugin: AsyncSuperPlugin, SuperLog {
 
     @MainActor
     private func installRootState(kernel: KernelCoreContainer) {
-        guard rootViewModel == nil else { return }
+        guard rootObserver == nil else { return }
         guard let storage = kernel.resolveProvider((any StorageProviding).self) else { return }
         let storageCapability = AudioRootStorageCapabilityAdapter(storage: storage)
         let toastCapability = AudioRootToastCapabilityAdapter(
@@ -111,10 +111,16 @@ public final class AudioPlugin: AsyncSuperPlugin, SuperLog {
         )
         self.storageCapability = storageCapability
         self.toastCapability = toastCapability
-        let viewModel = AudioRootViewModel(storage: storageCapability, toast: toastCapability)
-        let observer = AudioStorageObserver(storage: storageCapability, viewModel: viewModel)
+        // 根视图贡献可能早于存储 Provider 就绪，此时已缓存占位容器；
+        // 必须把能力绑定到同一个容器上，否则视图永远停在「未配置存储」错误态，
+        // 后续存储变化也不会被观察。
+        let viewModel = rootViewModel ?? AudioRootViewModel(
+            storage: storageCapability,
+            toast: toastCapability
+        )
+        viewModel.bind(storage: storageCapability, toast: toastCapability)
         rootViewModel = viewModel
-        rootObserver = observer
+        rootObserver = AudioStorageObserver(storage: storageCapability, viewModel: viewModel)
     }
 
     @MainActor

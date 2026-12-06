@@ -29,6 +29,16 @@ final class AudioLikeViewModel: ObservableObject, SuperLog {
     private weak var toast: (any AudioLikeToastCapability)?
     private var loadGeneration = 0
     private var isActive = false
+    /// 喜欢状态保存串行化：最后提交的喜欢/取消喜欢意图最后落地。
+    private lazy var likeSaves = SerialIntentQueue<LikeIntent> { [weak self] intent in
+        await self?.applyLikeIntent(intent)
+    }
+
+    private struct LikeIntent {
+        let audioId: String
+        let url: URL
+        let liked: Bool
+    }
 
     init(
         isPlaybackAvailable: Bool,
@@ -79,23 +89,29 @@ final class AudioLikeViewModel: ObservableObject, SuperLog {
     func handleLikeStatusChanged(asset url: URL, liked: Bool) {
         guard isActive else { return }
 
-        Task { @MainActor in
-            let audioId = url.absoluteString
+        likeSaves.submit(LikeIntent(audioId: url.absoluteString, url: url, liked: liked))
+    }
 
-            do {
-                try await self.repository?.updateLikeStatus(
-                    audioId: audioId,
-                    liked: liked,
-                    url: url,
-                    title: url.lastPathComponent
-                )
+    private func applyLikeIntent(_ intent: LikeIntent) async {
+        guard isActive else { return }
 
-                NotificationCenter.postAudioLikeStatusChanged(audioId: audioId, url: url, liked: liked)
-            } catch {
-                guard self.isActive else { return }
-                os_log(.error, "保存喜欢状态失败: \(error.localizedDescription)")
-                self.toast?.error(String(localized: "Failed to save like status: \(error.localizedDescription)", bundle: .module))
-            }
+        do {
+            try await repository?.updateLikeStatus(
+                audioId: intent.audioId,
+                liked: intent.liked,
+                url: intent.url,
+                title: intent.url.lastPathComponent
+            )
+
+            NotificationCenter.postAudioLikeStatusChanged(
+                audioId: intent.audioId,
+                url: intent.url,
+                liked: intent.liked
+            )
+        } catch {
+            guard isActive else { return }
+            os_log(.error, "保存喜欢状态失败: \(error.localizedDescription)")
+            toast?.error(String(localized: "Failed to save like status: \(error.localizedDescription)", bundle: .module))
         }
     }
 }

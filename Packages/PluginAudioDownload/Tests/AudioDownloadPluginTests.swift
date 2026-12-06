@@ -169,6 +169,27 @@ import ProviderScene
 // MARK: - ViewModel 门控
 
 @MainActor
+private final class StubAudioDownloadPlayback: AudioDownloadCapability {
+    var currentURL: URL?
+
+    init(currentURL: URL?) {
+        self.currentURL = currentURL
+    }
+
+    @discardableResult
+    func addObserver(
+        _ callback: @escaping (AudioDownloadEvent) -> Void
+    ) -> any AudioDownloadObserverHandle {
+        StubAudioDownloadObserverHandle()
+    }
+}
+
+@MainActor
+private final class StubAudioDownloadObserverHandle: AudioDownloadObserverHandle {
+    func cancel() {}
+}
+
+@MainActor
 struct AudioDownloadViewModelTests {
     @Test
     func inactiveSceneIgnoresAssetChanges() {
@@ -193,5 +214,37 @@ struct AudioDownloadViewModelTests {
         viewModel.handleSceneChange(.audiobooks)
         viewModel.handleSceneChange(.music)
         #expect(true) // 代际推进由 policy 覆盖；此处仅验证切换不崩溃
+    }
+
+    /// #47：同一场景内换资源时，旧资源的迟到下载失败不得再被呈现。
+    /// 场景与代际都没变，唯一能识别过期的就是文件身份。
+    @Test
+    func resultForReplacedAssetIsRejectedWithinSameSceneAndGeneration() {
+        let first = URL(fileURLWithPath: "/tmp/cisum-audio-download/first.mp3")
+        let second = URL(fileURLWithPath: "/tmp/cisum-audio-download/second.mp3")
+        let playback = StubAudioDownloadPlayback(currentURL: first)
+        let viewModel = AudioDownloadViewModel(playback: playback)
+        viewModel.handleSceneChange(.music)
+        let requestGeneration = 0
+
+        #expect(viewModel.shouldApply(requestedAsset: first, requestGeneration: requestGeneration))
+
+        playback.currentURL = second
+
+        #expect(!viewModel.shouldApply(requestedAsset: first, requestGeneration: requestGeneration))
+        #expect(viewModel.shouldApply(requestedAsset: second, requestGeneration: requestGeneration))
+    }
+
+    @Test
+    func resultIsRejectedAfterSceneDeactivation() {
+        let asset = URL(fileURLWithPath: "/tmp/cisum-audio-download/track.mp3")
+        let playback = StubAudioDownloadPlayback(currentURL: asset)
+        let viewModel = AudioDownloadViewModel(playback: playback)
+        viewModel.handleSceneChange(.music)
+        let requestGeneration = 0
+
+        viewModel.handleSceneChange(.audiobooks)
+
+        #expect(!viewModel.shouldApply(requestedAsset: asset, requestGeneration: requestGeneration))
     }
 }

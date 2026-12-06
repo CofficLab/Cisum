@@ -116,7 +116,7 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                 // List may invoke the binding setter while SwiftUI is updating
                 // the view hierarchy. Defer the published-state mutation until
                 // that update has completed.
-                DispatchQueue.main.async {
+                Task { @MainActor in
                     self?.userSelected(url)
                 }
             }
@@ -311,6 +311,13 @@ final class AudioListViewModel: ObservableObject, SuperLog {
 
     // MARK: - Loading
 
+    /// 首页加载的执行优先级。
+    ///
+    /// 首页内容直接挡住用户可见的列表：降到 `.background` 后，只要有更高优先级的
+    /// 工作在跑，它就能被无限期饿死——列表停在骨架屏，既没有条目也不会进入空仓库态，
+    /// 更不会自动选中首曲。因此首页加载不得低于 `.userInitiated`。
+    nonisolated static let initialLoadPriority: TaskPriority = .userInitiated
+
     /// 加载首页。
     private func loadInitial(phase: AudioLibraryLoadingPhase) {
         guard !isLoading else { return }
@@ -336,7 +343,7 @@ final class AudioListViewModel: ObservableObject, SuperLog {
             }
 
             let pageSize = self.pageSize
-            Task.detached(priority: .background) {
+            Task.detached(priority: Self.initialLoadPriority) {
                 // 仅 UI 测试注入：把首屏结果延后返回，让骨架屏有稳定观测窗口。
                 if let delay = AudioLibraryLoadDelayControl.firstPageDelay() {
                     try? await Task.sleep(for: .seconds(delay))

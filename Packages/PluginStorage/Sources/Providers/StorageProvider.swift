@@ -4,6 +4,7 @@ import ProviderPlugin
 import Foundation
 import KitEventObservation
 import MagicKit
+import OSLog
 import ProviderStorage
 
 private typealias CisumStorageProvidingEvent = CisumProviderStorage.StorageProvidingEvent
@@ -37,6 +38,9 @@ public final class StorageProvider: ObservableObject, CisumProviderStorage.Stora
     public let databaseRoot: URL
     private let eventObservers = EventObserverStore<CisumStorageProvidingEvent>()
 
+    /// 运行时 iCloud 身份 / 账号变化观察者。
+    private var identityObserver: UbiquityIdentityObserver?
+
     /// - Parameters:
     ///   - databaseRoot: 数据根目录。缺省按标准规则解析。
     ///   - pluginID: 本插件 id，决定配置文件的落盘目录。
@@ -51,6 +55,16 @@ public final class StorageProvider: ObservableObject, CisumProviderStorage.Stora
         try? FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         self.databaseRoot = root
         locationStore = StorageLocationStore(databaseRoot: root, pluginID: pluginID)
+
+        let observer = UbiquityIdentityObserver { [weak self] in
+            MainActor.assumeIsolated { self?.handleUbiquityIdentityChange() }
+        }
+        observer.start()
+        identityObserver = observer
+    }
+
+    deinit {
+        identityObserver?.stop()
     }
 
     // MARK: - Lumi ProviderStorage compatibility
@@ -112,14 +126,33 @@ public final class StorageProvider: ObservableObject, CisumProviderStorage.Stora
     }
 
     public func setStorageLocation(_ location: StorageLocation?) {
-        locationStore.save(location)
+        do {
+            try persistStorageLocation(location)
+        } catch {
+            os_log(.error, "Persisting storage location failed: \(error.localizedDescription)")
+        }
+    }
+
+    public func resetStorageLocation() {
+        do {
+            try persistStorageLocation(nil)
+        } catch {
+            os_log(.error, "Resetting storage location failed: \(error.localizedDescription)")
+        }
+    }
+
+    /// 持久化存储位置并广播变更事件。
+    ///
+    /// 事件只在配置**真的落盘之后**广播：写入失败时抛出，且一个事件都不发——
+    /// 否则迁移会把「没保存成功」报成完成，重置会把旧配置当成已清除。
+    public func persistStorageLocation(_ location: StorageLocation?) throws {
+        try locationStore.save(location)
         eventObservers.send(.locationChanged(location))
         eventObservers.send(.storageAvailabilityChanged)
     }
 
-    public func resetStorageLocation() {
-        locationStore.reset()
-        eventObservers.send(.locationChanged(nil))
+    /// iCloud 身份 / 账号变化后广播可用性事件，让所有消费方重新解析存储。
+    private func handleUbiquityIdentityChange() {
         eventObservers.send(.storageAvailabilityChanged)
     }
 

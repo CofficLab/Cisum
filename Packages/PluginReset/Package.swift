@@ -46,7 +46,10 @@ let package = Package(
         ),
         .testTarget(
             name: "ResetPluginTests",
-            dependencies: ["PluginReset"],
+            dependencies: [
+                "PluginReset",
+                .product(name: "CisumProviderStorage", package: "ProviderStorage"),
+            ],
             path: "Tests"
         )
     ]

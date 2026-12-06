@@ -22,6 +22,78 @@ enum MagicPlayManDownloadObserverPolicy {
     }
 }
 
+/// 固定间隔节流：窗口内首个值立即放行，窗口期间只保留最新值，窗口结束时补发一次。
+///
+/// 语义等价于 Combine 的 `throttle(for:scheduler:latest: true)`，但由 `Task.sleep`
+/// 计时而不是主队列。`cancel()` 是同步的：订阅被撤销后不得再有迟到的值被放行。
+final class MagicPlayManProgressThrottle: @unchecked Sendable {
+    private let lock = NSLock()
+    private let interval: Duration
+    private var isCancelled = false
+    private var windowTask: Task<Void, Never>?
+    private var pending: Double?
+
+    init(interval: Duration) {
+        self.interval = interval
+    }
+
+    func cancel() {
+        lock.lock()
+        isCancelled = true
+        pending = nil
+        let task = windowTask
+        windowTask = nil
+        lock.unlock()
+
+        task?.cancel()
+    }
+
+    func submit(_ value: Double, deliver: @escaping @Sendable (Double) -> Void) {
+        lock.lock()
+        guard !isCancelled else {
+            lock.unlock()
+            return
+        }
+
+        guard windowTask == nil else {
+            pending = value
+            lock.unlock()
+            return
+        }
+
+        let interval = self.interval
+        lock.unlock()
+
+        deliver(value)
+
+        let task = Task { [weak self] in
+            try? await Task.sleep(for: interval)
+            self?.closeWindow(deliver: deliver)
+        }
+
+        lock.lock()
+        guard !isCancelled else {
+            lock.unlock()
+            task.cancel()
+            return
+        }
+        windowTask = task
+        lock.unlock()
+    }
+
+    private func closeWindow(deliver: @escaping @Sendable (Double) -> Void) {
+        lock.lock()
+        windowTask = nil
+        let value = pending
+        pending = nil
+        let cancelled = isCancelled
+        lock.unlock()
+
+        guard !cancelled, let value else { return }
+        submit(value, deliver: deliver)
+    }
+}
+
 enum MagicPlayManAssetIdentity {
     static func representsSameAsset(_ lhs: URL?, _ rhs: URL?) -> Bool {
         switch (lhs, rhs) {
@@ -93,20 +165,23 @@ extension MagicPlayMan {
             progressSubject.send(progress)
         }
 
-        // 使用 Combine 的 throttle 操作符限制更新频率
+        // 使用节流限制更新频率
+        let progressThrottle = MagicPlayManProgressThrottle(interval: .milliseconds(1000))
         let progressUpdateObserver = progressSubject
-            .throttle(for: .milliseconds(1000), scheduler: DispatchQueue.main, latest: true)
+            .handleEvents(receiveCancel: { progressThrottle.cancel() })
             .sink { [weak self] progress in
                 guard let self = self else { return }
-                Task { @MainActor in
-                    // 只有在加载状态时才更新下载进度，避免与播放状态冲突
-                    if case .loading = self.state,
-                       MagicPlayManDownloadRequestPolicy.shouldApplyResult(
-                           requestedAsset: url,
-                           currentAsset: self.currentURL
-                       ) {
-                        let progress = MagicPlayManPlaybackTimePolicy.normalizedUnitProgress(progress)
-                        self.setState(.loading(.downloading(progress)), reason: "\(reason).\(self.className).downloadProgress")
+                progressThrottle.submit(progress) { [self] progress in
+                    Task { @MainActor in
+                        // 只有在加载状态时才更新下载进度，避免与播放状态冲突
+                        if case .loading = self.state,
+                           MagicPlayManDownloadRequestPolicy.shouldApplyResult(
+                               requestedAsset: url,
+                               currentAsset: self.currentURL
+                           ) {
+                            let progress = MagicPlayManPlaybackTimePolicy.normalizedUnitProgress(progress)
+                            self.setState(.loading(.downloading(progress)), reason: "\(reason).\(self.className).downloadProgress")
+                        }
                     }
                 }
             }

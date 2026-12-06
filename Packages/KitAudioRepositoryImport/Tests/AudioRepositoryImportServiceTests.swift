@@ -14,6 +14,21 @@ struct AudioRepositoryImportServiceTests {
         return url
     }
 
+    private func importFiles(
+        _ urls: [URL],
+        audioDisk: URL?,
+        supportedExtensions: [String],
+        isLibraryAvailable: @escaping @MainActor () -> Bool = { true },
+        sync: @escaping @MainActor ([URL]) async -> Void = { _ in }
+    ) async -> AudioRepositoryImportOutcome {
+        await AudioRepositoryImportService.importFiles(
+            AudioRepositoryImportService.resolveImportSelection(from: urls, supportedExtensions: supportedExtensions),
+            audioDisk: audioDisk,
+            isLibraryAvailable: isLibraryAvailable,
+            sync: sync
+        )
+    }
+
     @Test
     func supportedImportURLsFiltersUnsupportedFoldersAndDuplicates() throws {
         let root = FileManager.default.temporaryDirectory
@@ -39,12 +54,10 @@ struct AudioRepositoryImportServiceTests {
 
     @Test
     func importFilesReportsNoImportableFilesWhenNothingSupported() async {
-        let outcome = await AudioRepositoryImportService.importFiles(
+        let outcome = await importFiles(
             [URL(fileURLWithPath: "/tmp/does-not-matter.txt")],
             audioDisk: URL(fileURLWithPath: "/tmp"),
-            supportedExtensions: ["mp3"],
-            isLibraryAvailable: { true },
-            sync: { _ in }
+            supportedExtensions: ["mp3"]
         )
 
         #expect(outcome == .noImportableFiles)
@@ -52,12 +65,10 @@ struct AudioRepositoryImportServiceTests {
 
     @Test
     func importFilesReportsStorageUnavailableWhenDiskMissing() async {
-        let outcome = await AudioRepositoryImportService.importFiles(
+        let outcome = await importFiles(
             [URL(fileURLWithPath: "/tmp/a.mp3")],
             audioDisk: nil,
-            supportedExtensions: ["mp3"],
-            isLibraryAvailable: { true },
-            sync: { _ in }
+            supportedExtensions: ["mp3"]
         )
 
         #expect(outcome == .storageUnavailable)
@@ -74,11 +85,10 @@ struct AudioRepositoryImportServiceTests {
         let repository = root.appendingPathComponent("repo", isDirectory: true)
 
         var synced: [URL] = []
-        let outcome = await AudioRepositoryImportService.importFiles(
+        let outcome = await importFiles(
             [source],
             audioDisk: repository,
             supportedExtensions: ["mp3"],
-            isLibraryAvailable: { true },
             sync: { urls in synced = urls }
         )
 
@@ -99,7 +109,7 @@ struct AudioRepositoryImportServiceTests {
         let repository = root.appendingPathComponent("repo", isDirectory: true)
 
         var syncCalled = false
-        let outcome = await AudioRepositoryImportService.importFiles(
+        let outcome = await importFiles(
             [source],
             audioDisk: repository,
             supportedExtensions: ["mp3"],
@@ -125,14 +135,64 @@ struct AudioRepositoryImportServiceTests {
         let txt = try makeAudioFile(named: "b.txt", in: root)
         let repository = root.appendingPathComponent("repo", isDirectory: true)
 
-        let outcome = await AudioRepositoryImportService.importFiles(
+        let outcome = await importFiles(
             [mp3, txt],
             audioDisk: repository,
-            supportedExtensions: ["mp3"],
-            isLibraryAvailable: { true },
-            sync: { _ in }
+            supportedExtensions: ["mp3"]
         )
 
         #expect(outcome == .imported(skippedUnsupported: 1))
+    }
+
+    /// 回归：受支持的重复别名不算「不受支持」。
+    ///
+    /// 旧实现用「输入数 − 导入数」倒推不受支持数，同一份文件的别名被去重后
+    /// 也被计入，用户因此看到「有文件因格式不受支持被跳过」的假警告。
+    @Test
+    func importFilesDoesNotCountSupportedDuplicatesAsUnsupported() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("cisum-import-alias-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let song = try makeAudioFile(named: "song.mp3", in: root)
+        let alias = root.appendingPathComponent("alias.mp3")
+        try FileManager.default.createSymbolicLink(at: alias, withDestinationURL: song)
+        let repository = root.appendingPathComponent("repo", isDirectory: true)
+
+        var synced: [URL] = []
+        let outcome = await importFiles(
+            [song, alias],
+            audioDisk: repository,
+            supportedExtensions: ["mp3"],
+            sync: { urls in synced = urls }
+        )
+
+        #expect(outcome == .imported(skippedUnsupported: 0))
+        #expect(synced.count == 1)
+    }
+
+    /// 判定结果把「重复」与「不受支持」分开统计：只有后者进 `skippedUnsupported`。
+    @Test
+    func resolveImportSelectionSeparatesDuplicatesFromUnsupportedInputs() throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("cisum-import-selection-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let song = try makeAudioFile(named: "song.mp3", in: root)
+        let alias = root.appendingPathComponent("alias.mp3")
+        try FileManager.default.createSymbolicLink(at: alias, withDestinationURL: song)
+        let notes = try makeAudioFile(named: "notes.txt", in: root)
+        let folder = root.appendingPathComponent("album.mp3", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+
+        let selection = AudioRepositoryImportService.resolveImportSelection(
+            from: [song, alias, notes, folder],
+            supportedExtensions: ["mp3"]
+        )
+
+        #expect(selection.importableURLs == [song])
+        #expect(selection.skippedUnsupported == 2)
     }
 }

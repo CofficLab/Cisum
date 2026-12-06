@@ -36,7 +36,12 @@ private final class StubMetadataQuery: NSMetadataQuery {
 /// 1. **完成信号**：条目因下载完毕离开结果集时补发 100%，且只发一次；
 /// 2. **单调合并**：后到的更小百分比不得把已发布进度打回去。
 struct CloudDownloadQueryHandlerTests {
-    private func makeItem(path: String?, percent: Double?) -> StubMetadataItem {
+    private func makeItem(
+        path: String?,
+        percent: Double?,
+        downloadingStatus: String? = nil,
+        downloadingError: String? = nil
+    ) -> StubMetadataItem {
         let item = StubMetadataItem()
         var attributes: [String: Any] = [:]
         if let path {
@@ -45,17 +50,27 @@ struct CloudDownloadQueryHandlerTests {
         if let percent {
             attributes[NSMetadataUbiquitousItemPercentDownloadedKey] = percent
         }
+        if let downloadingStatus {
+            attributes[NSMetadataUbiquitousItemDownloadingStatusKey] = downloadingStatus
+        }
+        if let downloadingError {
+            attributes[NSMetadataUbiquitousItemDownloadingErrorKey] = downloadingError
+        }
         item.stubbedAttributes = attributes
         return item
     }
 
     private func updateNotification(
         object: NSMetadataQuery,
-        removed: [NSMetadataItem]? = nil
+        removed: [NSMetadataItem]? = nil,
+        added: [NSMetadataItem]? = nil
     ) -> Notification {
         var userInfo: [String: Any] = [:]
         if let removed {
             userInfo[NSMetadataQueryUpdateRemovedItemsKey] = removed
+        }
+        if let added {
+            userInfo[NSMetadataQueryUpdateAddedItemsKey] = added
         }
         return Notification(
             name: .NSMetadataQueryDidUpdate,
@@ -64,12 +79,16 @@ struct CloudDownloadQueryHandlerTests {
         )
     }
 
-    /// 条目下载完毕离开结果集时，必须补发一次 100% 的完成信号。
+    /// 条目下载完毕（系统报告内容已在本地）离开结果集时，必须补发一次 100% 的完成信号。
     @Test
-    func removedItemEmitsCompletionSignal() {
+    func removedItemWithLocalContentEmitsCompletionSignal() {
         let query = UbiquitousDownloadQuery()
         let stub = StubMetadataQuery()
-        let item = makeItem(path: "/tmp/cloud/intro.mp3", percent: nil)
+        let item = makeItem(
+            path: "/tmp/cloud/intro.mp3",
+            percent: nil,
+            downloadingStatus: NSMetadataUbiquitousItemDownloadingStatusCurrent
+        )
 
         var events: [UbiquitousDownloadQuery.Entry] = []
         query.handle(updateNotification(object: stub, removed: [item])) { events.append($0) }
@@ -85,7 +104,11 @@ struct CloudDownloadQueryHandlerTests {
     func removedItemIsReportedOnlyOnce() {
         let query = UbiquitousDownloadQuery()
         let stub = StubMetadataQuery()
-        let item = makeItem(path: "/tmp/cloud/intro.mp3", percent: nil)
+        let item = makeItem(
+            path: "/tmp/cloud/intro.mp3",
+            percent: nil,
+            downloadingStatus: NSMetadataUbiquitousItemDownloadingStatusCurrent
+        )
         let notification = updateNotification(object: stub, removed: [item])
 
         var events: [UbiquitousDownloadQuery.Entry] = []
@@ -93,6 +116,87 @@ struct CloudDownloadQueryHandlerTests {
         query.handle(notification) { events.append($0) }
 
         #expect(events.count == 1)
+    }
+
+    /// 下载失败（系统报告下载错误）离开结果集时不得补发完成信号。
+    @Test
+    func removedItemWithDownloadErrorIsNotReportedComplete() {
+        let query = UbiquitousDownloadQuery()
+        let stub = StubMetadataQuery()
+        let item = makeItem(
+            path: "/tmp/cloud/intro.mp3",
+            percent: nil,
+            downloadingStatus: NSMetadataUbiquitousItemDownloadingStatusNotDownloaded,
+            downloadingError: "network unavailable"
+        )
+
+        var events: [UbiquitousDownloadQuery.Entry] = []
+        query.handle(updateNotification(object: stub, removed: [item])) { events.append($0) }
+
+        #expect(events.isEmpty)
+    }
+
+    /// 失败 / 取消后账本必须清空：重试时更低的百分比也要能重新播发。
+    @Test
+    func failedRemovalClearsLedgerSoRetryProgressIsPublished() {
+        let query = UbiquitousDownloadQuery()
+        let stub = StubMetadataQuery()
+        let path = "/tmp/cloud/intro.mp3"
+
+        stub.stubbedResults = [makeItem(path: path, percent: 80)]
+        var events: [UbiquitousDownloadQuery.Entry] = []
+        query.handle(updateNotification(object: stub)) { events.append($0) }
+        #expect(events.count == 1)
+
+        // 条目已离开结果集：结果集里不再有它。
+        stub.stubbedResults = []
+        let failed = makeItem(
+            path: path,
+            percent: nil,
+            downloadingStatus: NSMetadataUbiquitousItemDownloadingStatusNotDownloaded
+        )
+        query.handle(updateNotification(object: stub, removed: [failed])) { events.append($0) }
+        #expect(events.count == 1, "失败不得补发完成信号")
+
+        // 重试：更低的百分比也必须重新播发（账本已被失败事件清空）。
+        stub.stubbedResults = [makeItem(path: path, percent: 10)]
+        query.handle(updateNotification(object: stub)) { events.append($0) }
+
+        #expect(events.count == 2)
+        #expect(events.last?.progress == 0.1)
+    }
+
+    /// 读不到任何下载状态的离开事件（条目已被删除 / 磁盘不可读）不得谎报完成。
+    @Test
+    func removedItemWithoutAnyStatusIsNotReportedComplete() {
+        let query = UbiquitousDownloadQuery()
+        let stub = StubMetadataQuery()
+        let item = makeItem(path: "/tmp/cloud/deleted-\(UUID().uuidString).mp3", percent: nil)
+
+        var events: [UbiquitousDownloadQuery.Entry] = []
+        query.handle(updateNotification(object: stub, removed: [item])) { events.append($0) }
+
+        #expect(events.isEmpty)
+    }
+
+    /// 新一轮下载开始（条目重新进入结果集）必须清空上一轮账本。
+    @Test
+    func addedItemResetsLedgerSoFreshProgressIsPublished() {
+        let query = UbiquitousDownloadQuery()
+        let stub = StubMetadataQuery()
+        let path = "/tmp/cloud/intro.mp3"
+
+        stub.stubbedResults = [makeItem(path: path, percent: 90)]
+        var events: [UbiquitousDownloadQuery.Entry] = []
+        query.handle(updateNotification(object: stub)) { events.append($0) }
+        #expect(events.map(\.progress) == [0.9])
+
+        stub.stubbedResults = [makeItem(path: path, percent: 5)]
+        query.handle(updateNotification(object: stub, added: [makeItem(path: path, percent: 5)])) {
+            events.append($0)
+        }
+
+        #expect(events.map(\.progress) == [0.9, 0.05])
     }
 
     /// 取不到完整路径的条目一律跳过——宁可漏推也不按文件名猜测（避免串扰）。
@@ -285,5 +389,143 @@ struct CloudDownloadSnapshotTests {
 
         #expect(events.count == 1)
         #expect(query.progressSnapshot(for: file) == 0.3)
+    }
+}
+
+/// 离开结果集的完成判定矩阵：只有系统明确报告内容已在本地才算完成。
+struct CloudDownloadRemovalPolicyTests {
+    @Test
+    func onlyLocalContentCountsAsComplete() {
+        #expect(CloudDownloadRemovalPolicy.isDownloadComplete(downloadingStatus: .current, hasDownloadingError: false))
+        #expect(CloudDownloadRemovalPolicy.isDownloadComplete(downloadingStatus: .downloaded, hasDownloadingError: false))
+        #expect(!CloudDownloadRemovalPolicy.isDownloadComplete(downloadingStatus: .notDownloaded, hasDownloadingError: false))
+        #expect(!CloudDownloadRemovalPolicy.isDownloadComplete(downloadingStatus: nil, hasDownloadingError: false))
+    }
+
+    @Test
+    func downloadingErrorNeverCountsAsComplete() {
+        #expect(!CloudDownloadRemovalPolicy.isDownloadComplete(downloadingStatus: .current, hasDownloadingError: true))
+        #expect(!CloudDownloadRemovalPolicy.isDownloadComplete(downloadingStatus: .downloaded, hasDownloadingError: true))
+    }
+}
+
+/// 失败 / 取消后的快照：账本不得残留，否则行会一直显示为已下载。
+struct CloudDownloadFailureSnapshotTests {
+    private func makeItem(path: String, percent: Double?, downloadingStatus: String? = nil) -> StubMetadataItem {
+        let item = StubMetadataItem()
+        var attributes: [String: Any] = [NSMetadataItemPathKey: path]
+        if let percent {
+            attributes[NSMetadataUbiquitousItemPercentDownloadedKey] = percent
+        }
+        if let downloadingStatus {
+            attributes[NSMetadataUbiquitousItemDownloadingStatusKey] = downloadingStatus
+        }
+        item.stubbedAttributes = attributes
+        return item
+    }
+
+    @Test
+    func failedRemovalDoesNotPoisonSnapshot() {
+        let query = UbiquitousDownloadQuery()
+        let stub = StubMetadataQuery()
+        let file = URL(fileURLWithPath: "/tmp/cloud-failure-\(UUID().uuidString).mp3")
+
+        stub.stubbedResults = [makeItem(path: file.path, percent: 50)]
+        query.handle(Notification(name: .NSMetadataQueryDidUpdate, object: stub, userInfo: nil)) { _ in }
+        #expect(query.progressSnapshot(for: file) == 0.5)
+
+        stub.stubbedResults = []
+        let failed = makeItem(
+            path: file.path,
+            percent: nil,
+            downloadingStatus: NSMetadataUbiquitousItemDownloadingStatusNotDownloaded
+        )
+        query.handle(
+            Notification(
+                name: .NSMetadataQueryDidUpdate,
+                object: stub,
+                userInfo: [NSMetadataQueryUpdateRemovedItemsKey: [failed]]
+            )
+        ) { _ in }
+
+        #expect(query.progressSnapshot(for: file) == 0)
+    }
+}
+
+/// 资源键快照的状态矩阵：只有「内容已在本地」或「非 iCloud 文件」才算完成。
+struct CloudDownloadSnapshotPolicyTests {
+    /// #49 回归：明确处于「未下载」的占位文件不得报 100%，
+    /// 否则失败 / 被驱逐的文件会在 UI 上一直显示为已下载。
+    @Test
+    func notDownloadedPlaceholderIsNeverReportedComplete() {
+        #expect(CloudDownloadSnapshotPolicy.progress(
+            isUbiquitousItem: true,
+            downloadingStatus: .notDownloaded,
+            isDownloading: false,
+            percentDownloaded: nil,
+            fileExists: true
+        ) == 0)
+    }
+
+    /// 读不到下载状态同样无法判定完成，必须返回 0。
+    @Test
+    func indeterminateStatusIsNeverReportedComplete() {
+        #expect(CloudDownloadSnapshotPolicy.progress(
+            isUbiquitousItem: true,
+            downloadingStatus: nil,
+            isDownloading: false,
+            percentDownloaded: nil,
+            fileExists: true
+        ) == 0)
+    }
+
+    @Test
+    func localContentAndNonICloudFilesAreComplete() {
+        #expect(CloudDownloadSnapshotPolicy.progress(
+            isUbiquitousItem: true,
+            downloadingStatus: .current,
+            isDownloading: false,
+            percentDownloaded: nil,
+            fileExists: true
+        ) == 1)
+        #expect(CloudDownloadSnapshotPolicy.progress(
+            isUbiquitousItem: true,
+            downloadingStatus: .downloaded,
+            isDownloading: false,
+            percentDownloaded: nil,
+            fileExists: true
+        ) == 1)
+        #expect(CloudDownloadSnapshotPolicy.progress(
+            isUbiquitousItem: false,
+            downloadingStatus: nil,
+            isDownloading: false,
+            percentDownloaded: nil,
+            fileExists: true
+        ) == 1)
+        #expect(CloudDownloadSnapshotPolicy.progress(
+            isUbiquitousItem: false,
+            downloadingStatus: nil,
+            isDownloading: false,
+            percentDownloaded: nil,
+            fileExists: false
+        ) == 0)
+    }
+
+    @Test
+    func downloadingSnapshotUsesNormalizedSystemPercent() {
+        #expect(CloudDownloadSnapshotPolicy.progress(
+            isUbiquitousItem: true,
+            downloadingStatus: .notDownloaded,
+            isDownloading: true,
+            percentDownloaded: 42.5,
+            fileExists: true
+        ) == 0.425)
+        #expect(CloudDownloadSnapshotPolicy.progress(
+            isUbiquitousItem: true,
+            downloadingStatus: .notDownloaded,
+            isDownloading: true,
+            percentDownloaded: nil,
+            fileExists: true
+        ) == 0)
     }
 }

@@ -1,15 +1,8 @@
 import CoreFoundation
 import Darwin
 import Foundation
-import LumiUI
-import MagicPlayMan
-import OSLog
+import MagicKit
 import ProviderPlayback
-import SwiftUI
-
-public typealias AudioWidgetAdjacentAssetProvider = @MainActor (_ current: URL?, _ verbose: Bool) async throws -> URL?
-public typealias AudioWidgetFirstAssetProvider = @MainActor () async throws -> URL?
-public typealias AudioWidgetLastAssetProvider = @MainActor () async throws -> URL?
 
 enum AudioWidgetPlayPauseAction {
     case play
@@ -101,20 +94,5 @@ enum AudioWidgetCommandStore {
         }
 
         return try operation()
-    }
-}
-
-public struct AudioWidgetControlRootView: View {
-    @ObservedObject private var viewModel: AudioWidgetControlViewModel
-
-    init(viewModel: AudioWidgetControlViewModel) {
-        self.viewModel = viewModel
-    }
-
-    public var body: some View {
-        EmptyView()
-            .onAppear {
-                viewModel.handleWidgetCommands()
-            }
     }
 }

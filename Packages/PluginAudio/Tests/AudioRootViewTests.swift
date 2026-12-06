@@ -1,5 +1,7 @@
 import CisumProviderStorage
 import Foundation
+import KernelCore
+import SwiftUI
 import Testing
 @testable import PluginAudio
 
@@ -144,8 +146,42 @@ struct AudioStorageObserverTests {
     }
 }
 
-// MARK: - AudioPlugin 元数据
+// MARK: - 根状态装配（#74）
 
+@MainActor
+struct AudioPluginRootStateTests {
+    /// #74 回归：根视图贡献早于存储 Provider 注册时，Provider 就绪后必须
+    /// 升级同一个占位容器并安装存储观察者——否则音频库永远停在
+    /// 「未配置存储」，且后续存储变化无人观察。
+    @Test
+    func earlyRootViewIsUpgradedWhenStorageBecomesReady() async throws {
+        let kernel = KernelCoreContainer()
+        let plugin = AudioPlugin()
+
+        // 贡献早于 Provider 注册：入口缓存了无 Provider 的占位容器。
+        _ = plugin.addRootView { EmptyView() }
+        let viewModel = try #require(plugin.rootViewModel)
+        viewModel.reloadContainer()
+        #expect(viewModel.error == .storageMissing)
+
+        let storage = StorageProviderProbe()
+        storage.hasUsableStorageLocation = true
+        try kernel.registerProvider((any StorageProviding).self, storage)
+
+        try await plugin.onReadyAsync(kernel: kernel)
+
+        #expect(viewModel.isInitializing == false)
+        #expect(viewModel.error == nil, "Provider 就绪后必须升级占位容器，而不是另起一个")
+
+        // 观察者必须已安装：存储变化驱动容器重建与提示信号。
+        storage.hasUsableStorageLocation = false
+        storage.notify(.storageAvailabilityChanged)
+        #expect(viewModel.error == .storageMissing)
+        #expect(viewModel.storageLocationDidChangeNotice != nil)
+    }
+}
+
+// MARK: - AudioPlugin 元数据
 @MainActor
 struct AudioPluginMetadataTests {
     @Test

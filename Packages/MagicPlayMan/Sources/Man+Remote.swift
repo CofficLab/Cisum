@@ -201,18 +201,15 @@ extension MagicPlayMan {
             }
         #endif
 
-        DispatchQueue.main.async { [weak self] in
-            guard let self else { return }
-            guard Self.shouldApplyNowPlayingMetadataResult(requestedAsset: requestedAsset, currentAsset: self.currentAsset) else {
-                if self.verbose {
-                    os_log("\(self.t)⚠️ Asset changed before applying now playing info, ignoring stale result for: \(requestedAsset.title)")
-                }
-                return
+        guard Self.shouldApplyNowPlayingMetadataResult(requestedAsset: requestedAsset, currentAsset: currentAsset) else {
+            if verbose {
+                os_log("\(self.t)⚠️ Asset changed before applying now playing info, ignoring stale result for: \(requestedAsset.title)")
             }
-
-            MPNowPlayingInfoCenter.default().nowPlayingInfo = info
-            self.nowPlayingInfo = info
+            return
         }
+
+        MPNowPlayingInfoCenter.default().nowPlayingInfo = info
+        nowPlayingInfo = info
     }
 
     /// 根据当前播放状态更新系统远程命令的激活态，

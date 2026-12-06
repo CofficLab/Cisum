@@ -64,11 +64,11 @@ final class AudioLibraryPlaybackCapabilityAdapter: AudioLibraryPlaybackCapabilit
 
     /// 加载但不自动播放。
     ///
-    /// 内核的 `play(_:startTime:)` 在 `PlaybackProvider` 内部走
-    /// `autoPlay: false`：资源被装入播放器（`currentURL` 有值），但不会出声。
-    /// 这正是「补齐当前曲目展示态、但不替用户决定开始播放」所需的语义。
+    /// 走内核的 `PlaybackProviding.load(_:)`：资源被装入播放器
+    /// （`currentURL` 有值），但不会出声。这正是「补齐当前曲目展示态、
+    /// 但不替用户决定开始播放」所需的语义。
     func load(_ url: URL) async {
-        await playback?.play(url, startTime: nil)
+        await playback?.load(url)
     }
 
     func reset() async {

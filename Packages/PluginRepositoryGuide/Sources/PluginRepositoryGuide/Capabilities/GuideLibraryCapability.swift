@@ -197,7 +197,7 @@ final class GuideBookLibraryCapabilityAdapter: GuideLibraryCapability {
             switch event {
             case let .libraryChanged(totalCount):
                 self?.apply(totalCount: totalCount)
-            case .librarySynced, .libraryDeleted, .storageLocationChanged:
+            case .librarySynced, .librarySyncFailed, .libraryDeleted, .storageLocationChanged:
                 self?.refresh()
             case .librarySyncing, .playbackStateChanged:
                 break

@@ -4,7 +4,7 @@ import ProviderBook
 /// 有声书库事件：只保留控制按钮关心的三种信号。
 @MainActor
 enum BookControlLibraryEvent {
-    /// 书库内容变化（需要刷新可播放章节缓存）。
+    /// 书库内容可能已变化（需要刷新可播放章节缓存）。
     case libraryChanged
     /// 书籍被删除。
     case libraryDeleted([URL])
@@ -55,10 +55,12 @@ final class BookControlLibraryCapabilityAdapter: BookControlLibraryCapability {
         guard let books else { return BookControlLibraryHandleBox(cancelAction: nil) }
         let handle = books.addObserver { event in
             switch event {
-            case .libraryChanged: callback(.libraryChanged)
+            // 全量同步完成与同步失败同样要作废章节缓存：磁盘内容已变，
+            // 缓存里的章节列表不再可信（新增章节 / 已删章节都可能被漏掉）。
+            case .libraryChanged, .librarySynced, .librarySyncFailed: callback(.libraryChanged)
             case .libraryDeleted(let urls): callback(.libraryDeleted(urls))
             case .storageLocationChanged: callback(.storageLocationReset)
-            case .librarySyncing, .librarySynced, .playbackStateChanged: break
+            case .librarySyncing, .playbackStateChanged: break
             }
         }
         return BookControlLibraryHandleBox(cancelAction: handle.cancel)

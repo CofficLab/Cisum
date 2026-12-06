@@ -6,7 +6,7 @@ public extension Notification.Name {
 
 public extension NotificationCenter {
     static func postAudioLikeStatusChanged(audioId: String, url: URL, liked: Bool) {
-        DispatchQueue.main.async {
+        Task { @MainActor in
             NotificationCenter.default.post(
                 name: .AudioLikeStatusChanged,
                 object: nil,

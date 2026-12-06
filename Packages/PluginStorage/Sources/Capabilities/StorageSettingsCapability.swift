@@ -38,7 +38,9 @@ protocol StorageSettingsCapability: AnyObject {
     var isICloudStorageAvailable: Bool { get }
 
     /// 设置存储位置并持久化（迁移成功后提交新位置时使用）。
-    func setStorageLocation(_ location: StorageLocation?)
+    ///
+    /// 持久化失败必须抛出：迁移只有在配置真的落盘之后才能报完成。
+    func setStorageLocation(_ location: StorageLocation?) throws
 
     /// 订阅存储变更；返回句柄需自行 `cancel()`。
     @discardableResult
@@ -66,8 +68,9 @@ final class StorageSettingsCapabilityAdapter: StorageSettingsCapability {
         storage?.storageRoot(for: location)
     }
 
-    func setStorageLocation(_ location: StorageLocation?) {
-        storage?.setStorageLocation(location)
+    func setStorageLocation(_ location: StorageLocation?) throws {
+        guard let storage else { return }
+        try storage.persistStorageLocation(location)
     }
 
     @discardableResult

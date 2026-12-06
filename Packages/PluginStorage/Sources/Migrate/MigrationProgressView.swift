@@ -318,14 +318,23 @@ struct MigrationProgressView: View {
                 }
             }
 
-            // 更新存储位置
+            // 更新存储位置：只有配置真的落盘之后才能报完成。
             await MainActor.run {
                 guard Self.shouldApplyMigrationUpdate(
                     currentGeneration: self.migrationGeneration,
                     updateGeneration: generation
                 ) else { return }
+
+                do {
+                    try storage.setStorageLocation(targetLocation)
+                } catch {
+                    // 写入失败：媒体已搬走但位置没保存，必须让用户看到失败并可重试。
+                    self.errorMessage = error.localizedDescription
+                    self.updateFileStatus(self.currentMigratingFile, error: error.localizedDescription)
+                    return
+                }
+
                 let completionMessage = Self.completionMessage(shouldMigrate: migrationRoots != nil)
-                storage.setStorageLocation(targetLocation)
                 self.migrationCompleted = true
                 self.completionMessage = completionMessage
                 self.currentMigratingFile = completionMessage
