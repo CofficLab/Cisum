@@ -1,13 +1,13 @@
 {
-  "originHash" : "6d8063ca7ebe7498aa9d63d2407bd4f3c297498c7d96c2444122ccc7abe466e5",
+  "originHash" : "9d871d96174400ccedbfecf7869a1ac4752095e6c88ebf838116563b928020cd",
   "pins" : [
     {
       "identity" : "id3tageditor",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/chicio/ID3TagEditor",
       "state" : {
-        "revision" : "bdbe1210b3f98938248612adbf20193a3690b469",
-        "version" : "5.6.0"
+        "revision" : "b32b210f05c8ef16830a6cc96e49363c19798a10",
+        "version" : "6.0.0"
       }
     },
     {
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/lumi-softworks/LumiUI",
       "state" : {
-        "revision" : "a6189c4512cc9cd99a5f077a112302a4011bbdb6",
-        "version" : "1.19.4"
+        "revision" : "476bede5aa487408d9b31cb6b8025d13f03f0892",
+        "version" : "1.23.0"
       }
     },
     {

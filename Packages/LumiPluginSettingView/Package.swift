@@ -24,10 +24,10 @@ let package = Package(
         .library(name: "PluginSettingView", targets: ["PluginSettingView"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/lumi-softworks/LumiKernel.git", from: "1.1.1"),
-        .package(url: "https://github.com/lumi-softworks/LumiLocalization.git", from: "1.0.2"),
-        .package(url: "https://github.com/lumi-softworks/LumiSettings.git", from: "1.1.1"),
-        .package(url: "https://github.com/lumi-softworks/LumiUI.git", from: "1.17.1"),
+        .package(url: "https://github.com/lumi-softworks/LumiKernel.git", from: "1.1.3"),
+        .package(url: "https://github.com/lumi-softworks/LumiLocalization.git", from: "1.0.5"),
+        .package(url: "https://github.com/lumi-softworks/LumiSettings.git", from: "1.1.3"),
+        .package(url: "https://github.com/lumi-softworks/LumiUI.git", from: "1.23.0"),
     ],
     targets: [
         .target(
