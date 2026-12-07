@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/chicio/ID3TagEditor",
       "state" : {
-        "revision" : "bdbe1210b3f98938248612adbf20193a3690b469",
-        "version" : "5.6.0"
+        "revision" : "b32b210f05c8ef16830a6cc96e49363c19798a10",
+        "version" : "6.0.0"
       }
     },
     {
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/lumi-softworks/LumiFactory.git",
       "state" : {
-        "revision" : "a47314517d33af5c9107984499bc50825826226b",
-        "version" : "1.7.11"
+        "revision" : "fa10717650fee6edc1944f7df27e820c0601825a",
+        "version" : "1.7.13"
       }
     },
     {
@@ -159,8 +159,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/lumi-softworks/LumiUI.git",
       "state" : {
-        "revision" : "f06ae8927628b2887109a92be7159fe7c7e78b1d",
-        "version" : "1.22.0"
+        "revision" : "476bede5aa487408d9b31cb6b8025d13f03f0892",
+        "version" : "1.23.0"
       }
     },
     {

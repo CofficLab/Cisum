@@ -29,7 +29,7 @@ let package = Package(
         .library(name: "KitStoreKit", targets: ["KitStoreKit"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/lumi-softworks/LumiLogging.git", from: "1.0.2"),
+        .package(url: "https://github.com/lumi-softworks/LumiLogging.git", from: "1.0.4"),
     ],
     targets: [
         .target(

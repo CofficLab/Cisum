@@ -15,7 +15,7 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "KitMagic", path: "../MagicKit"),
-        .package(url: "https://github.com/lumi-softworks/LumiUI", from: "1.17.1"),
+        .package(url: "https://github.com/lumi-softworks/LumiUI", from: "1.23.0"),
     ],
     targets: [
         .target(
