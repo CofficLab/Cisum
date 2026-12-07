@@ -112,6 +112,14 @@ extension BookDBView {
                     return
                 }
 
+                // 复制期间存储根目录可能已切换。此时文件仍在旧根目录里，
+                // 交给新根目录的仓库同步会把旧路径索引进新库，因此整批导入作废。
+                guard dependencies.bookDisk == bookDisk else {
+                    Self.cleanUpCopiedItems(copiedItems)
+                    toastProvider?.error(String(localized: "Storage location is unavailable", bundle: .module))
+                    return
+                }
+
                 guard let bookLibrary = dependencies.bookLibrary else {
                     toastProvider?.error(String(localized: "Book repository is unavailable", bundle: .module))
                     return
@@ -477,17 +485,24 @@ extension BookDBView {
     private nonisolated static func collectionTitle(for files: [URL]) -> String {
         let parents = Set(files.map { $0.deletingLastPathComponent() })
         guard parents.count == 1, let parent = parents.first, !parent.lastPathComponent.isEmpty else {
-            return "Imported Audiobook"
+            return importedAudiobookCollectionName
         }
         return parent.lastPathComponent
     }
 
+    /// 导入合集的兜底名称：随语言变化，不能写死英文。
+    nonisolated static var importedAudiobookCollectionName: String {
+        String(localized: "Imported Audiobook", bundle: .module)
+    }
+
     private nonisolated static func uniqueDestination(for source: URL, in directory: URL) -> URL {
-        uniqueDestination(
-            named: source.deletingPathExtension().lastPathComponent,
-            pathExtension: isFolderLikeImportSource(source) ? "" : source.pathExtension,
+        let isFolder = isFolderLikeImportSource(source)
+        return uniqueDestination(
+            // 文件夹名不是文件名，去扩展名只会把 `Dune.Chapterhouse` 截成 `Dune`。
+            named: isFolder ? source.lastPathComponent : source.deletingPathExtension().lastPathComponent,
+            pathExtension: isFolder ? "" : source.pathExtension,
             in: directory,
-            isDirectory: isFolderLikeImportSource(source)
+            isDirectory: isFolder
         )
     }
 
@@ -497,7 +512,7 @@ extension BookDBView {
         in directory: URL,
         isDirectory: Bool
     ) -> URL {
-        let baseName = name.isEmpty ? "Imported Audiobook" : name
+        let baseName = name.isEmpty ? importedAudiobookCollectionName : name
         var candidate = destination(
             named: baseName,
             pathExtension: pathExtension,

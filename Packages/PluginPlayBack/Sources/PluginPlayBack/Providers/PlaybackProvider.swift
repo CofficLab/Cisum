@@ -63,9 +63,21 @@ public final class PlaybackProvider: PlaybackProviding, PlaybackMediaProviding, 
         }
         await playback.play(
             url,
-            autoPlay: false,
+            autoPlay: true,
             startTime: startTime,
             reason: "PlaybackProvider.playFromTime"
+        )
+    }
+
+    public func load(_ url: URL) async {
+        if Self.verbose {
+            Self.logger.info("\(Self.t)📥 load only: \(url.lastPathComponent)")
+        }
+        await playback.play(
+            url,
+            autoPlay: false,
+            startTime: nil,
+            reason: "PlaybackProvider.load"
         )
     }
 
@@ -212,11 +224,13 @@ public final class PlaybackProvider: PlaybackProviding, PlaybackMediaProviding, 
             .store(in: &cancellables)
 
         playback.events.onPreviousRequested
-            .sink { [weak self] asset in self?.send(.previousRequested(asset)) }
+            .sink { [weak self] request in self?.send(.previousRequested(request.asset)) }
             .store(in: &cancellables)
 
         playback.events.onNextRequested
-            .sink { [weak self] asset in self?.send(.nextRequested(asset)) }
+            .sink { [weak self] request in
+                self?.send(.nextRequested(asset: request.asset, origin: request.origin))
+            }
             .store(in: &cancellables)
 
         playback.events.onNavigationFailed

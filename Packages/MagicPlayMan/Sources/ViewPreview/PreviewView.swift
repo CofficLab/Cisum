@@ -54,9 +54,9 @@ public struct MagicPlayManPreviewView: View {
                     os_log("\(playMan?.t ?? "")观察到事件：播放状态变化 - \(state.stateText)")
                 }
             },
-            onNextRequested: { [weak playMan] asset in
+            onNextRequested: { [weak playMan] request in
                 if playMan?.verbose == true {
-                    os_log("\(playMan?.t ?? "")观察到事件：请求下一个 - \(asset.absoluteString)")
+                    os_log("\(playMan?.t ?? "")观察到事件：请求下一个 - \(request.asset.absoluteString)")
                 }
             },
             onLikeStatusChanged: { [weak playMan] asset, isLiked in

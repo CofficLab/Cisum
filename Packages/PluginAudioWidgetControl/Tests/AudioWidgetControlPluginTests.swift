@@ -132,9 +132,39 @@ private final class WidgetPlaybackProbe: WidgetPlaybackCapability {
     var pauseCount = 0
     var playedURLs: [URL] = []
 
+    private var observers: [(WidgetPlaybackEvent) -> Void] = []
+
     func play(_ url: URL) async { playedURLs.append(url); currentURL = url }
     func pause() { pauseCount += 1 }
     func toggle() { toggleCount += 1 }
+
+    @discardableResult
+    func addObserver(
+        _ callback: @escaping (WidgetPlaybackEvent) -> Void
+    ) -> any WidgetPlaybackObserverHandle {
+        observers.append(callback)
+        return WidgetPlaybackProbeHandle { [weak self] in
+            self?.observers.removeAll()
+        }
+    }
+
+    func emit(_ event: WidgetPlaybackEvent) {
+        observers.forEach { $0(event) }
+    }
+}
+
+@MainActor
+private final class WidgetPlaybackProbeHandle: WidgetPlaybackObserverHandle {
+    private var cancelAction: (() -> Void)?
+
+    init(cancelAction: @escaping () -> Void) {
+        self.cancelAction = cancelAction
+    }
+
+    func cancel() {
+        cancelAction?()
+        cancelAction = nil
+    }
 }
 
 @MainActor
@@ -241,4 +271,150 @@ struct AudioWidgetControlViewModelTests {
 
         #expect(defaults.object(forKey: "widgetPlayPauseTrigger") == nil)
     }
+}
+
+// MARK: - Widget 数据同步
+
+/// `.disabled` 会被内核在注册前过滤掉：命令监听与数据同步必须常驻。
+@Test @MainActor func widgetBridgePluginStaysAlwaysOn() {
+    #expect(AudioWidgetControlPlugin.shared.metadata.policy.rawValue == "alwaysOn")
+}
+
+private final class WidgetDataRecorder: @unchecked Sendable {
+    private let lock = NSLock()
+    private var storage: [(title: String, artist: String, isPlaying: Bool, coverArt: Data?)] = []
+
+    var entries: [(title: String, artist: String, isPlaying: Bool, coverArt: Data?)] {
+        lock.lock()
+        defer { lock.unlock() }
+        return storage
+    }
+
+    func record(title: String, artist: String, isPlaying: Bool, coverArt: Data?) {
+        lock.lock()
+        defer { lock.unlock() }
+        storage.append((title, artist, isPlaying, coverArt))
+    }
+}
+
+@MainActor
+private func makeSync(
+    playback: WidgetPlaybackProbe,
+    recorder: WidgetDataRecorder,
+    loadCoverArt: @escaping @Sendable (URL) async -> Data? = { _ in Data("cover".utf8) }
+) -> AudioWidgetPlaybackSync {
+    AudioWidgetPlaybackSync(
+        playback: playback,
+        saveWidgetData: { title, artist, isPlaying, coverArt in
+            recorder.record(title: title, artist: artist, isPlaying: isPlaying, coverArt: coverArt)
+        },
+        loadCoverArt: loadCoverArt
+    )
+}
+
+@Test @MainActor func assetChangeWritesWidgetData() async throws {
+    let playback = WidgetPlaybackProbe()
+    let recorder = WidgetDataRecorder()
+    let sync = makeSync(playback: playback, recorder: recorder)
+    defer { sync.cancel() }
+
+    let url = URL(fileURLWithPath: "/tmp/track.mp3")
+    playback.currentURL = url
+    playback.state = .playing
+    playback.emit(.assetChanged(url: url))
+
+    await DeterministicWait.expect("Widget 数据应写入", timeout: 2.0) { !recorder.entries.isEmpty }
+    let entry = try #require(recorder.entries.first)
+    #expect(entry.title == "track")
+    #expect(entry.artist == "Cisum")
+    #expect(entry.isPlaying)
+    #expect(entry.coverArt == Data("cover".utf8))
+}
+
+@Test @MainActor func stateChangeWritesPlayingStateOfCurrentAsset() async {
+    let playback = WidgetPlaybackProbe()
+    let recorder = WidgetDataRecorder()
+    let sync = makeSync(playback: playback, recorder: recorder)
+    defer { sync.cancel() }
+
+    let url = URL(fileURLWithPath: "/tmp/track.mp3")
+    playback.currentURL = url
+    playback.state = .paused
+    playback.emit(.stateChanged(.paused))
+
+    await DeterministicWait.expect("Widget 数据应写入", timeout: 2.0) { !recorder.entries.isEmpty }
+    #expect(recorder.entries.first?.isPlaying == false)
+}
+
+@Test @MainActor func clearingAssetWritesIdleWidgetData() {
+    let playback = WidgetPlaybackProbe()
+    let recorder = WidgetDataRecorder()
+    let sync = makeSync(playback: playback, recorder: recorder)
+    defer { sync.cancel() }
+
+    playback.currentURL = nil
+    playback.emit(.assetChanged(url: nil))
+
+    #expect(recorder.entries.count == 1)
+    #expect(recorder.entries.first?.title == "Not Playing")
+    #expect(recorder.entries.first?.isPlaying == false)
+    #expect(recorder.entries.first?.coverArt == nil)
+}
+
+@Test @MainActor func coverArtOfReplacedAssetIsDropped() async {
+    let playback = WidgetPlaybackProbe()
+    let recorder = WidgetDataRecorder()
+    let sync = makeSync(playback: playback, recorder: recorder) { _ in
+        try? await Task.sleep(for: .milliseconds(20))
+        return Data("cover".utf8)
+    }
+    defer { sync.cancel() }
+
+    let first = URL(fileURLWithPath: "/tmp/first.mp3")
+    let second = URL(fileURLWithPath: "/tmp/second.mp3")
+    playback.currentURL = first
+    playback.emit(.assetChanged(url: first))
+    playback.currentURL = second
+    playback.emit(.assetChanged(url: second))
+
+    await DeterministicWait.expect("新曲目应写入", timeout: 2.0) { !recorder.entries.isEmpty }
+    #expect(recorder.entries.map(\.title) == ["second"])
+}
+
+@Test @MainActor func syncCurrentStateWritesRestoredAsset() async {
+    let playback = WidgetPlaybackProbe()
+    let recorder = WidgetDataRecorder()
+    let sync = makeSync(playback: playback, recorder: recorder)
+    defer { sync.cancel() }
+
+    playback.currentURL = URL(fileURLWithPath: "/tmp/restored.mp3")
+    playback.state = .paused
+    sync.syncCurrentState()
+
+    await DeterministicWait.expect("Widget 数据应写入", timeout: 2.0) { !recorder.entries.isEmpty }
+    #expect(recorder.entries.first?.title == "restored")
+}
+
+@Test func widgetDataHostForwardsToConfiguredHandler() {
+    let recorder = WidgetDataRecorder()
+    AudioWidgetDataHost.configure(saveWidgetData: { title, artist, isPlaying, coverArt in
+        recorder.record(title: title, artist: artist, isPlaying: isPlaying, coverArt: coverArt)
+    })
+
+    AudioWidgetDataHost.saveWidgetData(title: "T", artist: "A", isPlaying: true, coverArt: nil)
+
+    #expect(recorder.entries.count == 1)
+    #expect(recorder.entries.first?.title == "T")
+    #expect(recorder.entries.first?.artist == "A")
+    #expect(recorder.entries.first?.isPlaying == true)
+}
+
+@Test func widgetSyncPolicyDropsCoverArtForReplacedAsset() {
+    let requested = URL(fileURLWithPath: "/tmp/requested.mp3")
+    #expect(AudioWidgetSyncPolicy.shouldApply(requestedAsset: requested, currentAsset: requested))
+    #expect(!AudioWidgetSyncPolicy.shouldApply(requestedAsset: requested, currentAsset: nil))
+    #expect(!AudioWidgetSyncPolicy.shouldApply(
+        requestedAsset: requested,
+        currentAsset: URL(fileURLWithPath: "/tmp/other.mp3")
+    ))
 }

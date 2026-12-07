@@ -1,6 +1,7 @@
 import ProviderScene
 import ProviderPlayback
 import Foundation
+import MagicKit
 import MagicPlayMan
 import Testing
 @testable import PluginAudioPlayMode
@@ -448,5 +449,111 @@ struct AudioPlayModeObserverTests {
         scene.setCurrentScene(.music)
         try await Task.sleep(for: .milliseconds(100))
         #expect(capability.setModes.isEmpty)
+    }
+}
+
+// MARK: - 保存 / 队列重建顺序竞态
+
+/// 每次调用都挂起，直到测试显式放行；用于确定性地复现「旧操作后落地」。
+@MainActor
+private final class ModeOperationGate {
+    private(set) var started: [String] = []
+    private(set) var completed: [String] = []
+    private var gates: [String: CheckedContinuation<Void, Never>] = [:]
+    private var released: Set<String> = []
+
+    func pass(_ key: String) async {
+        started.append(key)
+        if !released.contains(key) {
+            await withCheckedContinuation { gates[key] = $0 }
+        }
+        completed.append(key)
+    }
+
+    /// 放行某个操作；若它尚未启动，则启动后立即放行。
+    func release(_ key: String) {
+        released.insert(key)
+        gates[key]?.resume()
+        gates[key] = nil
+    }
+}
+
+@MainActor
+struct AudioPlayModeIntentOrderTests {
+
+    @Test
+    func supersededPlayModeStoreNeverBecomesTheFinalValue() async throws {
+        let capability = PlaybackProbe()
+        capability.playMode = .sequence
+        let store = ModeOperationGate()
+        let viewModel = AudioPlayModeViewModel(
+            targetScene: .music,
+            playback: capability,
+            ordering: OrderingProbe(),
+            loadPlayMode: { .sequence },
+            storePlayMode: { rawValue, _ in await store.pass(rawValue) }
+        )
+
+        viewModel.handleSceneChange(.music)
+        try await Task.sleep(for: .milliseconds(100))
+
+        capability.playMode = .shuffle
+        viewModel.applyPlayModeChanged(.shuffle)
+        await DeterministicWait.expect("shuffle 保存应已启动", timeout: 2.0) {
+            store.started.contains(PlaybackMode.shuffle.rawValue)
+        }
+
+        capability.playMode = .sequence
+        viewModel.applyPlayModeChanged(.sequence)
+        try await Task.sleep(for: .milliseconds(100))
+
+        // 故意先放行较新的 sequence：没有串行化时，旧的 shuffle 会最后落地。
+        store.release(PlaybackMode.sequence.rawValue)
+        store.release(PlaybackMode.shuffle.rawValue)
+
+        await DeterministicWait.expect("两次保存都应完成", timeout: 2.0) {
+            store.completed.count == 2
+        }
+        #expect(store.completed == [PlaybackMode.shuffle.rawValue, PlaybackMode.sequence.rawValue])
+    }
+
+    @Test
+    func supersededQueueReorderNeverAppliesAfterTheNewerMode() async throws {
+        let capability = PlaybackProbe()
+        capability.playMode = .sequence
+        let ordering = ModeOperationGate()
+        let orderingProbe = OrderingProbe()
+        orderingProbe.onSort = { _ in await ordering.pass("sort") }
+        orderingProbe.onShuffle = { _ in await ordering.pass("shuffle") }
+
+        let viewModel = AudioPlayModeViewModel(
+            targetScene: .music,
+            playback: capability,
+            ordering: orderingProbe,
+            loadPlayMode: { .sequence },
+            storePlayMode: { _, _ in }
+        )
+
+        viewModel.handleSceneChange(.music)
+        try await Task.sleep(for: .milliseconds(100))
+
+        capability.playMode = .shuffle
+        viewModel.applyPlayModeChanged(.shuffle)
+        await DeterministicWait.expect("shuffle 队列重建应已启动", timeout: 2.0) {
+            ordering.started.contains("shuffle")
+        }
+
+        capability.playMode = .sequence
+        viewModel.applyPlayModeChanged(.sequence)
+        try await Task.sleep(for: .milliseconds(100))
+
+        // 故意先放行较新的 sort：没有串行化时，旧的 shuffle 会最后生效。
+        ordering.release("sort")
+        ordering.release("shuffle")
+
+        await DeterministicWait.expect("sort 队列重建应完成", timeout: 2.0) {
+            ordering.completed.contains("sort")
+        }
+        #expect(ordering.completed.last == "sort")
     }
 }

@@ -110,6 +110,8 @@ private final class BookEventRecorder {
             events.append("syncing")
         case .librarySynced:
             events.append("synced")
+        case .librarySyncFailed:
+            events.append("syncFailed")
         case let .libraryChanged(totalCount):
             events.append("changed:\(totalCount)")
         case let .libraryDeleted(urls):
@@ -265,6 +267,43 @@ struct BookDatabaseProviderTests {
         #expect(recorder.events.count == eventCountAfterCancellation)
         provider.shutdown()
         try? FileManager.default.removeItem(at: root)
+    }
+
+    @Test
+    func inFlightReadCannotOverwriteTheRepositoryOfANewStorageRoot() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("BookDatabaseStaleRead-\(UUID().uuidString)", isDirectory: true)
+        let firstStorageRoot = root.appendingPathComponent("First", isDirectory: true)
+        let secondStorageRoot = root.appendingPathComponent("Second", isDirectory: true)
+        let firstDisk = firstStorageRoot.appendingPathComponent(BookPluginInfo.dirName, isDirectory: true)
+        let secondDisk = secondStorageRoot.appendingPathComponent(BookPluginInfo.dirName, isDirectory: true)
+        try FileManager.default.createDirectory(at: firstDisk, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: secondDisk, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let firstBook = firstDisk.appendingPathComponent("first.mp3")
+        let secondBook = secondDisk.appendingPathComponent("second.mp3")
+        try Data([0x01]).write(to: firstBook)
+        try Data([0x02]).write(to: secondBook)
+
+        let storage = BookTestStorageProvider(storageRoot: firstStorageRoot, databaseRoot: root.appendingPathComponent("Database"))
+        let provider = BookDatabaseProvider(storage: storage)
+        defer { provider.shutdown() }
+
+        // 读取会触发一次异步的仓库构造；构造尚未落回缓存时切换根目录。
+        // 旧构造即使随后完成，也必须自行作废，不能覆盖新根目录的缓存。
+        let staleRead = Task { await provider.books(reason: "in-flight") }
+        await Task.yield()
+        storage.updateStorageRoot(secondStorageRoot)
+        _ = await staleRead.value
+
+        let books = await provider.books(reason: "after-switch")
+        #expect(canonicalBookPaths(books.map(\.url)) == canonicalBookPaths([secondBook]))
+        #expect(await provider.totalCount() == 1)
+
+        // 再读一次：缓存不能被任何在途构造回写成旧根目录。
+        let again = await provider.books(reason: "after-switch-again")
+        #expect(canonicalBookPaths(again.map(\.url)) == canonicalBookPaths([secondBook]))
     }
 
     @Test

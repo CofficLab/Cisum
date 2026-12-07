@@ -117,6 +117,58 @@ private final class ToastProbe: PlaybackControlToastCapability {
     }
 }
 
+private enum SuspendedNavigationError: Error {
+    case expected
+}
+
+/// 挂起式导航探针：请求在测试显式恢复之前不返回，用于复现
+/// 「结果回来时用户已换曲 / 世代已失效」的过期场景。
+@MainActor
+private final class SuspendingNavigationProbe: TrackNavigationCapability {
+    var nextCallCount = 0
+    var previousCallCount = 0
+    var firstCallCount = 0
+
+    private var pendingNext: CheckedContinuation<URL?, Error>?
+    private var pendingPrevious: CheckedContinuation<URL?, Error>?
+    private var pendingFirst: CheckedContinuation<URL?, Error>?
+
+    func nextURL(after current: URL) async throws -> URL? {
+        nextCallCount += 1
+        return try await withCheckedThrowingContinuation { pendingNext = $0 }
+    }
+
+    func previousURL(before current: URL) async throws -> URL? {
+        previousCallCount += 1
+        return try await withCheckedThrowingContinuation { pendingPrevious = $0 }
+    }
+
+    func firstURL() async throws -> URL? {
+        firstCallCount += 1
+        return try await withCheckedThrowingContinuation { pendingFirst = $0 }
+    }
+
+    func lastURL() async throws -> URL? { nil }
+
+    func resumeNext(with result: Result<URL?, Error>) {
+        let continuation = pendingNext
+        pendingNext = nil
+        continuation?.resume(with: result)
+    }
+
+    func resumePrevious(with result: Result<URL?, Error>) {
+        let continuation = pendingPrevious
+        pendingPrevious = nil
+        continuation?.resume(with: result)
+    }
+
+    func resumeFirst(with result: Result<URL?, Error>) {
+        let continuation = pendingFirst
+        pendingFirst = nil
+        continuation?.resume(with: result)
+    }
+}
+
 @MainActor
 private final class EnvironmentProbe: PlaybackEnvironmentCapability {
     var currentScene: AppScene?
@@ -208,7 +260,7 @@ struct ControlButtonsCapabilityAdapterTests {
         provider.emit(.stateChanged(.playing))
         provider.emit(.playModeChanged(.shuffle))
         provider.emit(.previousRequested(asset))
-        provider.emit(.nextRequested(asset))
+        provider.emit(.nextRequested(asset: asset, origin: .userAction))
         provider.emit(.navigationFailed(
             PlaybackNavigationFailure(direction: .next, reason: "reached end")
         ))
@@ -345,7 +397,7 @@ struct ControlButtonsViewModelTests {
         )
         defer { observer.cancel() }
 
-        playback.emit(.nextRequested(chapter))
+        playback.emit(.nextRequested(asset: chapter, origin: .automaticCompletion))
 
         try await Task.sleep(for: .milliseconds(50))
         #expect(toast.errors.isEmpty)
@@ -447,7 +499,7 @@ struct ControlButtonsViewModelTests {
             targetScene: .music,
             currentScene: .music
         )
-        viewModel.handleNextRequested(current)
+        viewModel.handleNextRequested(current, origin: .userAction)
 
         await DeterministicWait.expect(
             "toast.errors 应非空",
@@ -455,6 +507,78 @@ struct ControlButtonsViewModelTests {
         ) { !toast.errors.isEmpty }
         #expect(!toast.errors.isEmpty)
         #expect(playback.playedURLs.isEmpty)
+    }
+
+    /// #95 回归：最后一首自然播完是正常结束，不得弹出「Cannot play next」。
+    @Test
+    func automaticCompletionAtEndOfLibraryStopsSilently() async throws {
+        let playback = PlaybackProbe()
+        let current = URL(fileURLWithPath: "/tmp/last.mp3")
+        playback.currentURL = current
+        playback.playMode = .sequence
+        let navigation = NavigationProbe()
+        navigation.nextResult = .success(nil)
+        let toast = ToastProbe()
+
+        let viewModel = ControlButtonsViewModel(
+            playback: playback,
+            navigation: navigation,
+            toast: toast,
+            targetScene: .music,
+            currentScene: .music
+        )
+        viewModel.handleNextRequested(current, origin: .automaticCompletion)
+
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(toast.errors.isEmpty, "曲库末尾自然播完被当成了导航失败：\(toast.errors)")
+        #expect(playback.playedURLs.isEmpty)
+    }
+
+    /// 自动播完仍要照常推进到下一首。
+    @Test
+    func automaticCompletionStillAdvancesToNextTrack() async throws {
+        let playback = PlaybackProbe()
+        let current = URL(fileURLWithPath: "/tmp/current.mp3")
+        let next = URL(fileURLWithPath: "/tmp/next.mp3")
+        playback.currentURL = current
+        let navigation = NavigationProbe()
+        navigation.nextResult = .success(next)
+        let toast = ToastProbe()
+
+        let viewModel = ControlButtonsViewModel(
+            playback: playback,
+            navigation: navigation,
+            toast: toast,
+            targetScene: .music,
+            currentScene: .music
+        )
+        viewModel.handleNextRequested(current, origin: .automaticCompletion)
+
+        await DeterministicWait.expect(
+            "playback.playedURLs 应非空",
+            timeout: 2.0
+        ) { !playback.playedURLs.isEmpty }
+        #expect(playback.playedURLs == [next])
+        #expect(toast.errors.isEmpty)
+    }
+
+    /// #82 回归：引擎的导航失败同样广播给所有场景，音乐按钮组不在自己的
+    /// 场景时不得替有声书弹错误。
+    @Test
+    func engineNavigationFailureOutsideMusicSceneIsIgnoredSilently() {
+        let toast = ToastProbe()
+        let viewModel = ControlButtonsViewModel(
+            playback: PlaybackProbe(),
+            toast: toast,
+            targetScene: .music,
+            currentScene: .audiobooks
+        )
+
+        viewModel.handleNavigationFailure(
+            PlaybackNavigationFailure(direction: .next, reason: "No media is currently loaded")
+        )
+
+        #expect(toast.errors.isEmpty)
     }
 
     @Test
@@ -572,5 +696,133 @@ struct ControlButtonsViewModelTests {
 
         try await Task.sleep(for: .milliseconds(50))
         #expect(playback.resetCount == 0)
+    }
+
+    /// #50 回归：请求期间用户已换曲时，旧的「没有上一首」边界结论不属于
+    /// 当前曲目，不得弹错。
+    @Test
+    func stalePreviousBoundaryResultIsNotReported() async throws {
+        let playback = PlaybackProbe()
+        let current = URL(fileURLWithPath: "/tmp/current.mp3")
+        let switched = URL(fileURLWithPath: "/tmp/switched.mp3")
+        playback.currentURL = current
+        playback.playMode = .sequence
+        let navigation = SuspendingNavigationProbe()
+        let toast = ToastProbe()
+
+        let viewModel = ControlButtonsViewModel(
+            playback: playback,
+            navigation: navigation,
+            toast: toast,
+            targetScene: .music,
+            currentScene: .music
+        )
+        viewModel.handlePreviousRequested(current)
+
+        await DeterministicWait.expect(
+            "previousURL 请求应已发起",
+            timeout: 2.0
+        ) { navigation.previousCallCount > 0 }
+        playback.currentURL = switched
+        navigation.resumePrevious(with: .success(nil))
+
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(toast.errors.isEmpty, "过期的边界结论不得弹错：\(toast.errors)")
+        #expect(playback.playedURLs.isEmpty)
+    }
+
+    /// #50 回归：下一首边界同理。
+    @Test
+    func staleNextBoundaryResultIsNotReported() async throws {
+        let playback = PlaybackProbe()
+        let current = URL(fileURLWithPath: "/tmp/current.mp3")
+        let switched = URL(fileURLWithPath: "/tmp/switched.mp3")
+        playback.currentURL = current
+        playback.playMode = .sequence
+        let navigation = SuspendingNavigationProbe()
+        let toast = ToastProbe()
+
+        let viewModel = ControlButtonsViewModel(
+            playback: playback,
+            navigation: navigation,
+            toast: toast,
+            targetScene: .music,
+            currentScene: .music
+        )
+        viewModel.handleNextRequested(current, origin: .userAction)
+
+        await DeterministicWait.expect(
+            "nextURL 请求应已发起",
+            timeout: 2.0
+        ) { navigation.nextCallCount > 0 }
+        playback.currentURL = switched
+        navigation.resumeNext(with: .success(nil))
+
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(toast.errors.isEmpty, "过期的边界结论不得弹错：\(toast.errors)")
+        #expect(playback.playedURLs.isEmpty)
+    }
+
+    /// #51 回归：恢复查询期间用户已换到未被删除的曲目，旧任务不得重置新选择。
+    @Test
+    func staleDeletionRecoveryWithoutReplacementDoesNotResetNewSelection() async throws {
+        let playback = PlaybackProbe()
+        let deleted = URL(fileURLWithPath: "/tmp/deleted.mp3")
+        let switched = URL(fileURLWithPath: "/tmp/kept.mp3")
+        playback.currentURL = deleted
+        let navigation = SuspendingNavigationProbe()
+        let toast = ToastProbe()
+
+        let viewModel = ControlButtonsViewModel(
+            playback: playback,
+            navigation: navigation,
+            toast: toast,
+            targetScene: .music,
+            currentScene: .music
+        )
+        viewModel.handleDBDeleted(urlsToDelete: [deleted])
+
+        await DeterministicWait.expect(
+            "firstURL 查询应已发起",
+            timeout: 2.0
+        ) { navigation.firstCallCount > 0 }
+        playback.currentURL = switched
+        navigation.resumeFirst(with: .success(nil))
+
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(playback.resetCount == 0, "过期的删除恢复不得重置新选择")
+        #expect(toast.infos.isEmpty)
+        #expect(toast.errors.isEmpty)
+    }
+
+    /// #51 回归：恢复查询抛错时同样不得重置新选择，也不得弹错。
+    @Test
+    func staleDeletionRecoveryErrorDoesNotResetNewSelection() async throws {
+        let playback = PlaybackProbe()
+        let deleted = URL(fileURLWithPath: "/tmp/deleted.mp3")
+        let switched = URL(fileURLWithPath: "/tmp/kept.mp3")
+        playback.currentURL = deleted
+        let navigation = SuspendingNavigationProbe()
+        let toast = ToastProbe()
+
+        let viewModel = ControlButtonsViewModel(
+            playback: playback,
+            navigation: navigation,
+            toast: toast,
+            targetScene: .music,
+            currentScene: .music
+        )
+        viewModel.handleDBDeleted(urlsToDelete: [deleted])
+
+        await DeterministicWait.expect(
+            "firstURL 查询应已发起",
+            timeout: 2.0
+        ) { navigation.firstCallCount > 0 }
+        playback.currentURL = switched
+        navigation.resumeFirst(with: .failure(SuspendedNavigationError.expected))
+
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(playback.resetCount == 0, "过期的删除恢复不得重置新选择")
+        #expect(toast.errors.isEmpty)
     }
 }

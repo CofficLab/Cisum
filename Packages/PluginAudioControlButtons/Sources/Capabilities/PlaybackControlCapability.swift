@@ -14,8 +14,8 @@ enum PlaybackControlEvent {
     case playModeChanged(PlaybackMode)
     /// 播放引擎请求上一曲（由远程/媒体键等外部触发）。
     case previousRequested(URL)
-    /// 播放引擎请求下一曲。
-    case nextRequested(URL)
+    /// 播放引擎请求下一曲；`origin` 区分用户操作与曲目自然播完。
+    case nextRequested(asset: URL, origin: PlaybackNavigationOrigin)
     /// 导航请求被拒绝。
     case navigationFailed(PlaybackNavigationFailure)
 }
@@ -107,8 +107,8 @@ final class PlaybackControlCapabilityAdapter: PlaybackControlCapability {
                 callback(.playModeChanged(mode))
             case .previousRequested(let asset):
                 callback(.previousRequested(asset))
-            case .nextRequested(let asset):
-                callback(.nextRequested(asset))
+            case .nextRequested(let asset, let origin):
+                callback(.nextRequested(asset: asset, origin: origin))
             case .navigationFailed(let failure):
                 callback(.navigationFailed(failure))
             default:

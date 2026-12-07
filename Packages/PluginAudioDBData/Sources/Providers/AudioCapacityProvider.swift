@@ -43,6 +43,7 @@ public protocol AudioCapacityObserverHandle: AnyObject {
 final class AudioCapacityProvider: AudioCapacityProviding {
     private let library: any AudioLibraryProviding
     private let entitlement: any AudioDataEntitlementCapability
+    private let policy: AudioCapacityPolicy
 
     /// 权益变化时重算并回调，让关心额度的消费方刷新。
     private var entitlementHandle: (any AudioDataEntitlementObserverHandle)?
@@ -50,10 +51,12 @@ final class AudioCapacityProvider: AudioCapacityProviding {
 
     init(
         library: any AudioLibraryProviding,
-        entitlement: any AudioDataEntitlementCapability
+        entitlement: any AudioDataEntitlementCapability,
+        policy: AudioCapacityPolicy = .buildDefault
     ) {
         self.library = library
         self.entitlement = entitlement
+        self.policy = policy
         observeEntitlementChanges()
     }
 
@@ -66,11 +69,11 @@ final class AudioCapacityProvider: AudioCapacityProviding {
     // MARK: - AudioCapacityProviding
 
     var freeTierFileLimit: Int {
-        AudioPluginInfo.maxAudioCount
+        policy.fileLimit ?? AudioPluginInfo.maxAudioCount
     }
 
     var isCapacityUnlimited: Bool {
-        !entitlement.isCapacityLimited
+        !policy.isEnforced || !entitlement.isCapacityLimited
     }
 
     var tierDisplayName: String {

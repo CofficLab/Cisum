@@ -6,6 +6,8 @@ import ProviderBook
 public enum BookLibraryEvent {
     case librarySyncing
     case librarySynced
+    /// 本次同步失败：未持久化，载入指示必须结束但不能当作「已同步」。
+    case librarySyncFailed
     case libraryChanged
     case libraryDeleted
     case playbackStateChanged(url: URL?)
@@ -104,6 +106,7 @@ public final class BookLibraryCapabilityAdapter: BookLibraryCapability {
             switch event {
             case .librarySyncing: callback(.librarySyncing)
             case .librarySynced: callback(.librarySynced)
+            case .librarySyncFailed: callback(.librarySyncFailed)
             case .libraryChanged: callback(.libraryChanged)
             case .libraryDeleted: callback(.libraryDeleted)
             case .playbackStateChanged(let url): callback(.playbackStateChanged(url: url))

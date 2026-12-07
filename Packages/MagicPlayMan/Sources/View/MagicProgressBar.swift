@@ -6,6 +6,8 @@ public struct MagicProgressBar: View {
     private let duration: TimeInterval
     private let onSeek: (TimeInterval) -> Void
 
+    @State private var scrubbing = MagicProgressBarScrubbing()
+
     public init(
         currentTime: Binding<TimeInterval>,
         duration: TimeInterval,
@@ -19,12 +21,20 @@ public struct MagicProgressBar: View {
     public var body: some View {
         VStack(spacing: MagicProgressBarPolicy.timeLabelsSpacing) {
             Slider(
-                value: MagicProgressBarPolicy.normalizedTimeBinding(
-                    currentTime: $currentTime,
-                    duration: duration,
-                    onSeek: onSeek
+                value: Binding(
+                    get: { displayedTime },
+                    set: { scrubbing.drag(to: $0, duration: duration) }
                 ),
-                in: 0...MagicProgressBarPolicy.sliderUpperBound(forDuration: duration)
+                in: 0...MagicProgressBarPolicy.sliderUpperBound(forDuration: duration),
+                onEditingChanged: { isEditing in
+                    if isEditing {
+                        scrubbing.begin(at: currentTime, duration: duration)
+                    } else {
+                        let releasedTime = scrubbing.end()
+                        currentTime = releasedTime
+                        onSeek(releasedTime)
+                    }
+                }
             )
 
             // 已播 / 剩余时长：裸滑杆让人无从得知曲目有多长、还剩多久
@@ -32,7 +42,7 @@ public struct MagicProgressBar: View {
             // 时长未知（无当前曲目）时不显示，避免出现无意义的 0:00 / 0:00。
             if MagicProgressBarPolicy.normalizedDuration(duration) > 0 {
                 HStack {
-                    Text(MagicProgressBarPolicy.formattedTime(currentTime))
+                    Text(MagicProgressBarPolicy.formattedTime(displayedTime))
                         .foregroundStyle(.secondary)
                     Spacer()
                     Text(MagicProgressBarPolicy.formattedTime(remainingTime))
@@ -44,30 +54,50 @@ public struct MagicProgressBar: View {
         }
     }
 
+    private var displayedTime: TimeInterval {
+        scrubbing.displayedTime(engineTime: currentTime, duration: duration)
+    }
+
     /// 距播放结束的剩余时长；时长未知时退化为 0。
     private var remainingTime: TimeInterval {
-        max(0, duration - currentTime)
+        max(0, duration - displayedTime)
+    }
+}
+
+/// 拖动期间的位置仲裁。
+///
+/// 拖动中引擎的周期时间观察者仍会改写 `currentTime`；若滑杆直接读它，滑块
+/// 会每秒被拉回实时播放位置两次，松手时的定位也会落在最后一次观察者写入
+/// 的值上。拖动期间一律以用户拖到的值为准，松手才把结果交还给引擎。
+struct MagicProgressBarScrubbing: Equatable {
+    private(set) var isScrubbing = false
+    private(set) var scrubbedTime: TimeInterval = 0
+
+    mutating func begin(at engineTime: TimeInterval, duration: TimeInterval) {
+        scrubbedTime = MagicProgressBarPolicy.normalizedTime(engineTime, duration: duration)
+        isScrubbing = true
+    }
+
+    mutating func drag(to time: TimeInterval, duration: TimeInterval) {
+        scrubbedTime = MagicProgressBarPolicy.normalizedTime(time, duration: duration)
+    }
+
+    /// 结束拖动并返回用户松手时的位置。
+    mutating func end() -> TimeInterval {
+        isScrubbing = false
+        return scrubbedTime
+    }
+
+    func displayedTime(engineTime: TimeInterval, duration: TimeInterval) -> TimeInterval {
+        isScrubbing
+            ? scrubbedTime
+            : MagicProgressBarPolicy.normalizedTime(engineTime, duration: duration)
     }
 }
 
 enum MagicProgressBarPolicy {
     /// 时间标签行与滑杆的间距。
     static let timeLabelsSpacing: CGFloat = 4
-
-    static func normalizedTimeBinding(
-        currentTime: Binding<TimeInterval>,
-        duration: TimeInterval,
-        onSeek: @escaping (TimeInterval) -> Void
-    ) -> Binding<TimeInterval> {
-        Binding(
-            get: { normalizedTime(currentTime.wrappedValue, duration: duration) },
-            set: { value in
-                let normalizedValue = normalizedTime(value, duration: duration)
-                currentTime.wrappedValue = normalizedValue
-                onSeek(normalizedValue)
-            }
-        )
-    }
 
     static func normalizedDuration(_ duration: TimeInterval) -> TimeInterval {
         guard duration.isFinite, duration > 0 else { return 0 }

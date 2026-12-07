@@ -42,29 +42,32 @@ final class AudioDownloadViewModel: SuperLog {
         activeDownloadAssets.append(url!)
         Task { @MainActor [weak self] in
             defer { self?.activeDownloadAssets.removeAll { $0.isSameFileLocation(as: url!) } }
-            guard let self,
-                  AudioDownloadRequestPolicy.shouldApplyDownloadResult(
-                      requestedAsset: url,
-                      currentAsset: self.playback?.currentURL,
-                      isSceneActive: self.currentScene == .music,
-                      currentGeneration: self.generation,
-                      requestGeneration: requestGeneration
-                  ) else { return }
+            guard let self, shouldApply(requestedAsset: url, requestGeneration: requestGeneration) else { return }
             do {
                 try await url!.ensureLocalAvailability()
-                guard AudioDownloadRequestPolicy.shouldApplyDownloadResult(
-                    requestedAsset: url,
-                    currentAsset: self.playback?.currentURL,
-                    isSceneActive: self.currentScene == .music,
-                    currentGeneration: self.generation,
-                    requestGeneration: requestGeneration
-                ) else { return }
+                guard shouldApply(requestedAsset: url, requestGeneration: requestGeneration) else { return }
                 if Self.verbose { os_log("✅ 音频文件下载完成: %{public}@", url!.lastPathComponent) }
             } catch {
-                guard self.currentScene == .music, self.generation == requestGeneration else { return }
+                // 失败同样可能是过期请求的迟到结果：用户已经切走之后，旧资源的
+                // 下载失败不得弹到新资源上，因此与成功路径共用同一判定。
+                guard shouldApply(requestedAsset: url, requestGeneration: requestGeneration) else { return }
                 os_log(.error, "音频文件下载失败: %{public}@", error.localizedDescription)
                 toast?.error(String(localized: "Download failed: \(error.localizedDescription)", bundle: .module))
             }
         }
+    }
+
+    /// 本次下载结果是否仍应呈现给用户。
+    ///
+    /// 成功与失败共用这一个判定入口：只写「场景 + 代际」的话，用户在同一场景
+    /// 内换资源时，旧资源的迟到结果仍会被当成当前结果。
+    func shouldApply(requestedAsset: URL?, requestGeneration: Int) -> Bool {
+        AudioDownloadRequestPolicy.shouldApplyDownloadResult(
+            requestedAsset: requestedAsset,
+            currentAsset: playback?.currentURL,
+            isSceneActive: currentScene == .music,
+            currentGeneration: generation,
+            requestGeneration: requestGeneration
+        )
     }
 }

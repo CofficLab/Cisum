@@ -4,6 +4,38 @@ import SwiftUI
 import Testing
 @testable import PluginSettingView
 
+@MainActor
+private final class SettingViewEventRecorder {
+    private(set) var entriesChangedCount = 0
+    private(set) var projectDetailSectionsChangedCount = 0
+    private(set) var selectedEntryIDs: [String?] = []
+
+    func record(_ event: SettingViewEvent) {
+        switch event {
+        case .entriesChanged:
+            entriesChangedCount += 1
+        case .projectDetailSectionsChanged:
+            projectDetailSectionsChangedCount += 1
+        case .selectedEntryChanged(let id):
+            selectedEntryIDs.append(id)
+        }
+    }
+}
+
+@MainActor
+private func makeEntry(id: String, order: Int = 200) -> SettingEntryItem {
+    SettingEntryItem(id: id, title: id, systemImage: "gearshape", order: order) {
+        Text(id)
+    }
+}
+
+@MainActor
+private func makeSection(id: String, order: Int = 200) -> ProjectDetailSectionItem {
+    ProjectDetailSectionItem(id: id, order: order) { _ in
+        Text(id)
+    }
+}
+
 @Suite("PluginSettingView")
 @MainActor
 struct PluginSettingViewTests {
@@ -37,6 +69,23 @@ struct PluginSettingViewTests {
         #expect(replacement.selectedEntryID == nil)
     }
 
+    @Test("插件替换默认设置 Provider 时保留项目详情分区并可继续追加")
+    func preservesAndAcceptsProjectDetailSections() throws {
+        let kernel = KernelCoreContainer()
+        let settings = DefaultSettingViewProviding()
+        settings.registerEntries([makeEntry(id: "appearance")])
+        settings.addProjectDetailSections([makeSection(id: "legacy", order: 100)])
+        try kernel.registerProvider((any SettingViewProviding).self, settings)
+
+        try PluginSettingView().onBoot(kernel: kernel)
+
+        let replacement = try #require(kernel.resolveProvider((any SettingViewProviding).self))
+        #expect(replacement.projectDetailSections.map(\.id) == ["legacy"])
+
+        replacement.addProjectDetailSections([makeSection(id: "added", order: 300)])
+        #expect(replacement.projectDetailSections.map(\.id) == ["legacy", "added"])
+    }
+
     @Test("onShutdown 清理 manager")
     func shutdownClearsManager() throws {
         let kernel = KernelCoreContainer()
@@ -63,5 +112,103 @@ struct PluginSettingViewTests {
         #expect(plugin.id == "com.example.custom.plugin.setting-view")
         #expect(plugin.metadata.id == plugin.id)
         #expect(PluginSettingView.defaultPluginID == "com.coffic.kuzee.plugin.setting-view")
+    }
+}
+
+@Suite("SettingViewManager 观察者")
+@MainActor
+struct SettingViewManagerObserverTests {
+
+    @Test("注册入口与切换选中项都会派发事件")
+    func notifiesRegisteredObservers() throws {
+        let manager = SettingViewManager()
+        let recorder = SettingViewEventRecorder()
+        let handle = manager.addSettingViewObserver { recorder.record($0) }
+        defer { handle.cancel() }
+
+        manager.registerEntries([makeEntry(id: "first"), makeEntry(id: "second")])
+        manager.selectEntry(id: "second")
+
+        #expect(recorder.entriesChangedCount == 1)
+        #expect(recorder.selectedEntryIDs == ["first", "second"])
+    }
+
+    @Test("取消注册后不再派发事件")
+    func cancelledObserverStopsReceivingEvents() {
+        let manager = SettingViewManager()
+        let recorder = SettingViewEventRecorder()
+        let handle = manager.addSettingViewObserver { recorder.record($0) }
+
+        handle.cancel()
+        manager.registerEntries([makeEntry(id: "first")])
+
+        #expect(recorder.entriesChangedCount == 0)
+        #expect(recorder.selectedEntryIDs.isEmpty)
+    }
+}
+
+@Suite("SettingViewManager 项目详情分区")
+@MainActor
+struct SettingViewManagerProjectSectionTests {
+
+    @Test("分区按 order 排序并去重，移除后不再返回")
+    func storesSortsAndRemovesProjectDetailSections() {
+        let manager = SettingViewManager()
+        let recorder = SettingViewEventRecorder()
+        let handle = manager.addSettingViewObserver { recorder.record($0) }
+        defer { handle.cancel() }
+
+        manager.addProjectDetailSections([makeSection(id: "late", order: 300)])
+        manager.addProjectDetailSections([makeSection(id: "early", order: 100), makeSection(id: "late", order: 300)])
+
+        #expect(manager.projectDetailSections.map(\.id) == ["early", "late"])
+        #expect(recorder.projectDetailSectionsChangedCount == 2)
+
+        manager.removeProjectDetailSections(ids: ["late"])
+        #expect(manager.projectDetailSections.map(\.id) == ["early"])
+    }
+}
+
+@Suite("设置入口路由映射")
+@MainActor
+struct SettingEntryRouteMappingTests {
+
+    @Test("常规宽度列表的选择绑定与行值同为 SettingEntryRoute")
+    func regularSelectionBindingUsesEntryRoute() {
+        let manager = SettingViewManager()
+        manager.registerEntries([makeEntry(id: "first"), makeEntry(id: "second")])
+
+        let binding = SettingEntryRouteMapping.selectionBinding(for: manager)
+        #expect(binding.wrappedValue == SettingEntryRoute(entryID: "first"))
+
+        binding.wrappedValue = SettingEntryRoute(entryID: "second")
+        #expect(manager.selectedEntryID == "second")
+
+        manager.selectEntry(id: "first")
+        #expect(binding.wrappedValue == SettingEntryRoute(entryID: "first"))
+
+        binding.wrappedValue = nil
+        #expect(manager.selectedEntryID == nil)
+    }
+
+    @Test("紧凑导航栈跟随 Provider 选中项")
+    func compactStackFollowsProviderSelection() {
+        #expect(SettingEntryRouteMapping.stack(for: nil).isEmpty)
+        #expect(SettingEntryRouteMapping.stack(for: "second") == [SettingEntryRoute(entryID: "second")])
+    }
+}
+
+@Suite("设置文案本地化")
+struct SettingsLocalizationTests {
+
+    @Test("搜索提示在繁体中文下已本地化")
+    func searchPromptIsLocalizedForTraditionalChinese() throws {
+        for language in ["zh-Hant", "zh-HK", "zh-TW"] {
+            let languageBundle = try #require(
+                Bundle.module.path(forResource: language, ofType: "lproj").flatMap(Bundle.init(path:)),
+                "\(language).lproj 缺失"
+            )
+            #expect(languageBundle.localizedString(forKey: "Search", value: "Search", table: "Localizable") == "搜尋")
+        }
     }
 }

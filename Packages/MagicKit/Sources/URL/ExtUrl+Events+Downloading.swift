@@ -68,7 +68,7 @@ public extension URL {
                 if Thread.isMainThread {
                     onFinished()
                 } else {
-                    DispatchQueue.main.async {
+                    Task { @MainActor in
                         onFinished()
                     }
                 }

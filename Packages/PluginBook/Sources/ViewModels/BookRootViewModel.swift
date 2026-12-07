@@ -23,11 +23,20 @@ final class BookRootViewModel: ObservableObject, SuperLog {
     /// **强持有**：入口与本容器各自持有，入口 `teardownRootState` 先释放
     /// 本容器再释放 Adapter；Adapter 内部对 Provider 为 `weak`，强持有能力
     /// 不会延长数据层 Provider 的生命周期。
-    private let books: (any BookRootCapability)?
+    ///
+    /// 可变：根视图贡献可能早于数据层就绪，此时入口先建出「未就绪」占位容器，
+    /// Provider 就绪后必须把能力绑定到同一个容器上，而不是另起一个。
+    private var books: (any BookRootCapability)?
     private var initGeneration = 0
 
     init(books: (any BookRootCapability)?) {
         self.books = books
+    }
+
+    /// 绑定（或替换）数据层能力并重新判定就绪状态。
+    func bind(books: (any BookRootCapability)?) {
+        self.books = books
+        reloadContainer()
     }
 
     func reloadContainer() {

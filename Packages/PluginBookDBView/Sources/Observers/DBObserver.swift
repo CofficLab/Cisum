@@ -20,6 +20,7 @@ final class DBObserver: SuperLog {
             switch event {
             case .librarySyncing: self?.viewModel?.handleBookDBSyncing()
             case .librarySynced: self?.viewModel?.handleBookDBSynced()
+            case .librarySyncFailed: self?.viewModel?.handleBookDBSyncFailed()
             case .libraryChanged: self?.viewModel?.handleBookDBUpdated()
             case .libraryDeleted: self?.viewModel?.handleBookDBDeleted()
             case .playbackStateChanged(let url): self?.viewModel?.handleBookStateUpdated(url)

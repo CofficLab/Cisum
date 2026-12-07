@@ -4,7 +4,17 @@ import SwiftUI
 import WidgetKit
 
 struct WidgetData: Codable {
-    static let suiteName = "group.com.yueyi.cisum"
+    /// App 与 Widget 从各自 Info.plist 读取同一值（`$(CISUM_APP_GROUP_IDENTIFIER)`）：
+    /// Debug 构建用独立的 App Group，硬编码正式版 id 会读写到两个进程都没有
+    /// 权限的容器。
+    static var suiteName: String {
+        let configured = Bundle.main.object(forInfoDictionaryKey: "CisumAppGroupIdentifier") as? String
+        if let configured, !configured.isEmpty {
+            return configured
+        }
+        return "group.com.yueyi.cisum"
+    }
+
     static let emoji = "🐶"
     static let verbose = false
 

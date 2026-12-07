@@ -40,8 +40,9 @@
 
 ## 截图
 
-简体中文使用 `marketing/AppStoreScreenshots/` 下的 `iphone-hans/` 套图：
+简体中文使用 `marketing/AppStoreScreenshots/` 下的 `iphone-hans/` 与 `visionos-hans/` 套图：
 
 | 槽位 | 目录 | 尺寸 |
 | --- | --- | --- |
 | iPhone | `iphone-hans/` | 1290 × 2796 |
+| Apple Vision Pro | `visionos-hans/` | 3840 × 2160 |

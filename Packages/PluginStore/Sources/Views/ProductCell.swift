@@ -228,7 +228,9 @@ struct ProductCell: View, SuperLog {
                 }
 
                 #if os(visionOS)
-                guard let scene = hostingScene else {
+                // 首次点击可能早于场景捕获（视图尚未挂到窗口上），此时回退到
+                // 当前前台窗口场景，而不是直接判定为「平台不支持」。
+                guard let scene = hostingScene ?? Self.foregroundWindowScene() else {
                     throw StoreError.purchaseUnsupportedOnPlatform
                 }
                 let result = try await StoreService.purchase(product, confirmIn: scene)
@@ -247,9 +249,6 @@ struct ProductCell: View, SuperLog {
                         os_log("\(self.t)Purchase callback returned nil, treating as canceled")
                     }
                 }
-            } catch StoreError.failedVerification {
-                errorTitle = "App Store verification failed"
-                isShowingError = true
             } catch {
                 errorTitle = error.localizedDescription
                 isShowingError = true
@@ -258,6 +257,16 @@ struct ProductCell: View, SuperLog {
             purchasing = false
         }
     }
+
+    #if os(visionOS)
+    /// 当前前台的窗口场景。
+    @MainActor
+    static func foregroundWindowScene() -> UIScene? {
+        UIApplication.shared.connectedScenes.first {
+            $0 is UIWindowScene && $0.activationState == .foregroundActive
+        }
+    }
+    #endif
 }
 
 #if os(visionOS)
@@ -266,13 +275,37 @@ private struct HostingSceneCapture: UIViewRepresentable {
     @Binding var scene: UIScene?
 
     func makeUIView(context: Context) -> UIView {
-        UIView()
+        let view = WindowSceneReportingView()
+        report(from: view)
+        return view
     }
 
     func updateUIView(_ uiView: UIView, context: Context) {
-        let captured = uiView.window?.windowScene
-        DispatchQueue.main.async {
+        report(from: uiView)
+    }
+
+    private func report(from view: UIView) {
+        (view as? WindowSceneReportingView)?.onSceneChange = { captured in
             scene = captured
+        }
+    }
+}
+
+/// 在挂到窗口之后回报场景。
+///
+/// `updateUIView` 运行时视图还没进入窗口，`window?.windowScene` 必然是 `nil`；
+/// 而把 `nil` 赋给本来就是 `nil` 的 `@State` 不会触发重绘，于是第一次点击时
+/// 场景永远是空的。`didMoveToWindow` 才是「已经挂上窗口」的信号。
+private final class WindowSceneReportingView: UIView {
+    var onSceneChange: ((UIScene?) -> Void)?
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+
+        let captured = window?.windowScene
+        // 延后到本次视图更新之外再改写 @State。
+        Task { @MainActor [weak self] in
+            self?.onSceneChange?(captured)
         }
     }
 }

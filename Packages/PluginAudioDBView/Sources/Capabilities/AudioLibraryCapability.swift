@@ -49,6 +49,9 @@ public protocol AudioLibraryCapability: AnyObject, Sendable {
     /// 音频库是否已准备好访问。
     var isAvailable: Bool { get }
 
+    /// 当前存储根的世代令牌；存储位置切换后会变化。
+    var storageGeneration: AudioStorageGeneration { get }
+
     /// 当前音频库中的项目数量。
     func totalCount() async -> Int
 
@@ -69,6 +72,11 @@ public protocol AudioLibraryCapability: AnyObject, Sendable {
     func addObserver(
         _ callback: @escaping (AudioLibraryEvent) -> Void
     ) -> any AudioLibraryObserverHandle
+}
+
+/// 世代令牌对测试替身没有意义：默认给一个恒定值，替身不需要感知存储根切换。
+public extension AudioLibraryCapability {
+    var storageGeneration: AudioStorageGeneration { AudioStorageGeneration(rawValue: 0) }
 }
 
 /// 将内核 `AudioLibraryProviding` 收窄为音乐库的音频库能力。
@@ -101,6 +109,9 @@ public final class AudioLibraryCapabilityAdapter: AudioLibraryCapability {
     public var audioDisk: URL? { library?.audioDisk }
     public var supportedExtensions: [String] { library?.supportedExtensions ?? [] }
     public var isAvailable: Bool { library?.isAvailable ?? false }
+    public var storageGeneration: AudioStorageGeneration {
+        library?.storageGeneration ?? AudioStorageGeneration(rawValue: 0)
+    }
 
     public func totalCount() async -> Int {
         await library?.totalCount() ?? 0

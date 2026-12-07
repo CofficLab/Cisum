@@ -61,7 +61,8 @@ extension AvatarView {
                                 errorCopied = true
 
                                 // 2秒后重置复制状态
-                                DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                                Task { @MainActor in
+                                    try? await Task.sleep(for: .seconds(2))
                                     errorCopied = false
                                 }
                             }) {
@@ -78,7 +79,8 @@ extension AvatarView {
                                 urlCopied = true
 
                                 // 2秒后重置复制状态
-                                DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                                Task { @MainActor in
+                                    try? await Task.sleep(for: .seconds(2))
                                     urlCopied = false
                                 }
                             }) {

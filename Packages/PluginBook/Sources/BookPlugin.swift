@@ -102,17 +102,20 @@ public final class BookPlugin: AsyncSuperPlugin, SuperLog {
         storage: any StorageProviding,
         bookProvider: any BookDatabaseProviding
     ) {
-        guard rootViewModel == nil else { return }
+        guard rootObserver == nil else { return }
         if Self.verbose { os_log("\(Self.t)🔧 installRootState") }
         let capability = BookRootCapabilityAdapter(books: bookProvider)
         bookRootCapability = capability
-        let viewModel = BookRootViewModel(books: capability)
+        // 根视图贡献可能早于数据层就绪，此时已缓存占位容器；
+        // 必须绑定到同一个容器，否则视图永远停在「未就绪」错误态。
+        let viewModel = rootViewModel ?? BookRootViewModel(books: capability)
+        viewModel.bind(books: capability)
+        rootViewModel = viewModel
         // 观察者只在 init 期间使用能力安装订阅，之后仅依赖句柄；
         // 但为满足入口强持有的统一约定，能力同时被本插件持有。
         let storageCapability = BookStorageCapabilityAdapter(storage: storage)
         self.bookStorageCapability = storageCapability
         let observer = BookStorageObserver(storage: storageCapability, viewModel: viewModel)
-        rootViewModel = viewModel
         rootObserver = observer
     }
 
@@ -122,6 +125,8 @@ public final class BookPlugin: AsyncSuperPlugin, SuperLog {
         rootObserver?.cancel()
         rootObserver = nil
         rootViewModel = nil
+        bookRootCapability = nil
+        bookStorageCapability = nil
     }
 
     @MainActor

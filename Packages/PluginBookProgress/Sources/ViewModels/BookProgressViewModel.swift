@@ -27,6 +27,11 @@ final class BookProgressViewModel: ObservableObject, SuperLog {
     private weak var library: (any BookProgressLibraryCapability)?
     private weak var toast: (any BookProgressToastCapability)?
     private var restoreGeneration = 0
+    /// 存档写入的代际与串行链：每次新写入排在上一条之后，
+    /// 且开始写入前若已被更新的写入取代则直接丢弃，
+    /// 保证最后落盘的一定是最新一次选择（章节与进度）。
+    private var saveGeneration = 0
+    private var lastSaveTask: Task<Void, Never>?
     private var currentScene: AppScene?
     private let targetScene: AppScene
 
@@ -203,7 +208,7 @@ final class BookProgressViewModel: ObservableObject, SuperLog {
                 library?.storeCurrentBookTime(0)
             }
 
-            await saveBookState(currentURL: snapshot.currentURL, time: snapshot.time)
+            await enqueueSaveAndWait(currentURL: snapshot.currentURL, time: snapshot.time)
 
             if url.isNotDownloaded {
                 do {
@@ -264,13 +269,34 @@ final class BookProgressViewModel: ObservableObject, SuperLog {
 
         library?.storeCurrentBookTime(snapshot.time ?? 0)
 
-        Task {
-            await saveBookState(currentURL: snapshot.currentURL, time: snapshot.time)
-        }
+        enqueueSave(currentURL: snapshot.currentURL, time: snapshot.time)
 
         if Self.verbose {
             Self.log.debug("\(Self.tag)💾 (\(reason)) Saved audiobook playback time: \(snapshot.time ?? 0)s")
         }
+    }
+
+    /// 把一次存档排进串行链。
+    ///
+    /// 不排队的话，一条较早发起的保存可能比更新的保存更晚落盘，
+    /// 把用户已经切换到的章节改回旧章节（旧进度也会覆盖新进度）。
+    private func enqueueSave(currentURL: URL, time: TimeInterval?) {
+        saveGeneration += 1
+        let generation = saveGeneration
+        let previous = lastSaveTask
+
+        let task = Task { @MainActor [weak self] in
+            await previous?.value
+            guard let self, self.saveGeneration == generation else { return }
+            await self.saveBookState(currentURL: currentURL, time: time)
+        }
+        lastSaveTask = task
+    }
+
+    /// 把一次存档排进串行链并等待它结束（调用方需要在其后继续读数据库）。
+    private func enqueueSaveAndWait(currentURL: URL, time: TimeInterval?) async {
+        enqueueSave(currentURL: currentURL, time: time)
+        await lastSaveTask?.value
     }
 
     private func saveBookState(currentURL: URL, time: TimeInterval?) async {

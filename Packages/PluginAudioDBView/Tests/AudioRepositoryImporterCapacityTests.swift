@@ -67,6 +67,74 @@ import Testing
     #expect(purchase.presentCount == 0)
 }
 
+// MARK: - 导入前的判定顺序
+
+/// 回归：容量只由**可导入**的文件消耗，放行前缀也取自过滤后的数组。
+///
+/// 旧实现拿原始拖放数组去申请额度并截取前缀：不受支持的输入占掉名额，
+/// 排在它们后面的受支持文件被静默丢弃，用户导入的文件比放行的还少。
+@MainActor
+@Test func importFilesAdmitsCapacityOnlyForImportableFiles() async throws {
+    let root = FileManager.default.temporaryDirectory
+        .appendingPathComponent("cisum-import-capacity-\(UUID().uuidString)", isDirectory: true)
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: root) }
+
+    let notes = try makeFile(named: "notes.txt", in: root)
+    let first = try makeFile(named: "first.mp3", in: root)
+    let second = try makeFile(named: "second.mp3", in: root)
+    let third = try makeFile(named: "third.mp3", in: root)
+    let repository = root.appendingPathComponent("repo", isDirectory: true)
+
+    let library = RecordingImportLibrary(audioDisk: repository)
+    let toast = StubImportToast()
+    let importer = AudioRepositoryImporter(
+        library: library,
+        audioDisk: { repository },
+        supportedExtensions: AudioPluginInfo.supportedExtensions,
+        toast: toast,
+        capacity: StubImportCapacity(libraryCount: AudioPluginInfo.maxAudioCount - 2),
+        purchase: PurchaseSpy()
+    )
+
+    await importer.importFiles([notes, first, second, third])
+
+    // 剩 2 个额度：3 个可导入文件里放行 2 个，不受支持的 .txt 不占额度。
+    #expect(library.syncedURLs.map(\.lastPathComponent) == ["first.mp3", "second.mp3"])
+    #expect(toast.warnings.contains { $0.contains("Only 2 files were added") })
+    #expect(toast.warnings.contains { $0.contains("not supported audio files") })
+}
+
+/// 回归：受支持的重复别名不产生「格式不受支持」的警告。
+@MainActor
+@Test func importFilesDoesNotWarnAboutSupportedDuplicates() async throws {
+    let root = FileManager.default.temporaryDirectory
+        .appendingPathComponent("cisum-import-duplicate-\(UUID().uuidString)", isDirectory: true)
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: root) }
+
+    let song = try makeFile(named: "song.mp3", in: root)
+    let alias = root.appendingPathComponent("alias.mp3")
+    try FileManager.default.createSymbolicLink(at: alias, withDestinationURL: song)
+    let repository = root.appendingPathComponent("repo", isDirectory: true)
+
+    let library = RecordingImportLibrary(audioDisk: repository)
+    let toast = StubImportToast()
+    let importer = AudioRepositoryImporter(
+        library: library,
+        audioDisk: { repository },
+        supportedExtensions: AudioPluginInfo.supportedExtensions,
+        toast: toast,
+        capacity: StubImportCapacity(libraryCount: 0),
+        purchase: PurchaseSpy()
+    )
+
+    await importer.importFiles([song, alias])
+
+    #expect(library.syncedURLs.count == 1)
+    #expect(!toast.warnings.contains { $0.contains("not supported audio files") })
+}
+
 // MARK: - 测试替身
 
 /// 容量替身：可控的仓库计数。
@@ -111,6 +179,39 @@ final class PurchaseSpy: AudioPurchasePresentingCapability {
 @MainActor
 private func sampleURLs(count: Int) -> [URL] {
     (1 ... count).map { URL(fileURLWithPath: "/tmp/sample-\($0).mp3") }
+}
+
+@MainActor
+private func makeFile(named name: String, in directory: URL) throws -> URL {
+    let url = directory.appendingPathComponent(name)
+    try Data("fake-audio".utf8).write(to: url)
+    return url
+}
+
+/// 记录被同步进索引的文件：导入测试需要断言「到底导进去了哪几个」。
+@MainActor
+private final class RecordingImportLibrary: AudioLibraryCapability {
+    let audioDisk: URL?
+    var supportedExtensions: [String] { AudioPluginInfo.supportedExtensions }
+    var isAvailable: Bool { true }
+    private(set) var syncedURLs: [URL] = []
+
+    init(audioDisk: URL?) {
+        self.audioDisk = audioDisk
+    }
+
+    func totalCount() async -> Int { 0 }
+    func allURLs(reason: String) async -> [URL] { [] }
+    func urls(offset: Int, limit: Int, reason: String) async -> [URL] { [] }
+    func delete(urls: [URL], verbose: Bool) async throws {}
+    func sync(urls: [URL], verbose: Bool, isFirst: Bool) async { syncedURLs.append(contentsOf: urls) }
+
+    @discardableResult
+    func addObserver(
+        _ callback: @escaping (AudioLibraryEvent) -> Void
+    ) -> any AudioLibraryObserverHandle {
+        StubAudioLibraryObserverHandle()
+    }
 }
 
 @MainActor

@@ -16,13 +16,15 @@ struct StoreKitSubscriptionAggregatorTests {
         productID: String,
         type: StoreKitProductType,
         expirationDate: Date? = nil,
-        purchaseDate: Date? = nil
+        purchaseDate: Date? = nil,
+        revocationDate: Date? = nil
     ) -> StoreKitTransactionSummary {
         StoreKitTransactionSummary(
             productID: productID,
             productType: type,
             expirationDate: expirationDate,
-            purchaseDate: purchaseDate ?? now.addingTimeInterval(-3600)
+            purchaseDate: purchaseDate ?? now.addingTimeInterval(-3600),
+            revocationDate: revocationDate
         )
     }
 
@@ -173,6 +175,176 @@ struct StoreKitSubscriptionAggregatorTests {
         let expected = purchaseDate.addingTimeInterval(365 * 24 * 60 * 60)
         #expect(result.latestExpiration == expected)
         #expect(result.hasActiveSubscription)
+    }
+
+    /// 非续订订阅的有效期按商品配置，而不是一律一年。
+    ///
+    /// 7 天商品在第 8 天必须已经过期：写死一年会把 7 天的通行证白送成
+    /// 接近一年的 Pro。
+    @Test func nonRenewableUsesConfiguredDurationPerProduct() {
+        let sevenDays: TimeInterval = 7 * 24 * 60 * 60
+        let purchaseDate = now.addingTimeInterval(-8 * 24 * 60 * 60)
+
+        let result = StoreKitSubscriptionAggregator.aggregate(
+            transactions: [
+                transaction(
+                    productID: "com.example.pro.day.7",
+                    type: .nonRenewable,
+                    purchaseDate: purchaseDate
+                )
+            ],
+            now: now,
+            nonRenewingDuration: { $0 == "com.example.pro.day.7" ? sevenDays : 365 * 24 * 60 * 60 }
+        )
+
+        #expect(!result.hasActiveSubscription)
+        #expect(result.latestExpiration == nil)
+    }
+
+    /// 未过期的非续订订阅按配置期限推算到期时间。
+    @Test func nonRenewableWithinConfiguredDurationStaysActive() {
+        let sevenDays: TimeInterval = 7 * 24 * 60 * 60
+        let purchaseDate = now.addingTimeInterval(-24 * 60 * 60)
+
+        let result = StoreKitSubscriptionAggregator.aggregate(
+            transactions: [
+                transaction(
+                    productID: "com.example.pro.day.7",
+                    type: .nonRenewable,
+                    purchaseDate: purchaseDate
+                )
+            ],
+            now: now,
+            nonRenewingDuration: { _ in sevenDays }
+        )
+
+        #expect(result.hasActiveSubscription)
+        #expect(result.latestExpiration == purchaseDate.addingTimeInterval(sevenDays))
+    }
+
+    /// 商店给出的到期时间优先于配置期限。
+    @Test func nonRenewablePrefersStoreProvidedExpiration() {
+        let provided = now.addingTimeInterval(3600)
+        let result = StoreKitSubscriptionAggregator.aggregate(
+            transactions: [
+                transaction(
+                    productID: "com.example.pro.day.7",
+                    type: .nonRenewable,
+                    expirationDate: provided,
+                    purchaseDate: now.addingTimeInterval(-3600)
+                )
+            ],
+            now: now,
+            nonRenewingDuration: { _ in 7 * 24 * 60 * 60 }
+        )
+
+        #expect(result.latestExpiration == provided)
+    }
+
+    // MARK: - 撤销（退款）
+
+    /// 已撤销的订阅不再授予权益，哪怕原到期时间还没到。
+    @Test func revokedSubscriptionGrantsNothing() {
+        let result = StoreKitSubscriptionAggregator.aggregate(
+            transactions: [
+                transaction(
+                    productID: "com.example.pro.yearly",
+                    type: .autoRenewable,
+                    expirationDate: now.addingTimeInterval(30 * 24 * 60 * 60),
+                    revocationDate: now.addingTimeInterval(-60)
+                )
+            ],
+            now: now
+        )
+
+        #expect(!result.hasActiveSubscription)
+        #expect(result.latestExpiration == nil)
+    }
+
+    /// 已撤销的非续订订阅同样不授予权益。
+    @Test func revokedNonRenewableGrantsNothing() {
+        let result = StoreKitSubscriptionAggregator.aggregate(
+            transactions: [
+                transaction(
+                    productID: "com.example.pro.day.7",
+                    type: .nonRenewable,
+                    purchaseDate: now.addingTimeInterval(-3600),
+                    revocationDate: now.addingTimeInterval(-60)
+                )
+            ],
+            now: now
+        )
+
+        #expect(!result.hasActiveSubscription)
+    }
+
+    /// 撤销只影响被撤销的那笔交易：另一笔仍有效的订阅照常保留。
+    @Test func revocationDoesNotAffectOtherProducts() {
+        let result = StoreKitSubscriptionAggregator.aggregate(
+            transactions: [
+                transaction(
+                    productID: "com.example.pro.yearly",
+                    type: .autoRenewable,
+                    expirationDate: now.addingTimeInterval(3600),
+                    revocationDate: now.addingTimeInterval(-60)
+                ),
+                transaction(
+                    productID: "com.example.pro.monthly",
+                    type: .autoRenewable,
+                    expirationDate: now.addingTimeInterval(7200)
+                )
+            ],
+            now: now
+        )
+
+        #expect(result.activeSubscriptionProductIDs == ["com.example.pro.monthly"])
+        #expect(result.latestExpiration == now.addingTimeInterval(7200))
+    }
+
+    // MARK: - 一笔更新不得抹掉其它有效订阅
+
+    /// 一笔已过期的更新到达时，其它仍然有效的订阅必须保留。
+    @Test func expiredUpdateDoesNotClearOtherValidSubscriptions() {
+        let result = StoreKitSubscriptionAggregator.aggregate(
+            transactions: [
+                transaction(
+                    productID: "com.example.pro.yearly",
+                    type: .autoRenewable,
+                    expirationDate: now.addingTimeInterval(3600)
+                ),
+                transaction(
+                    productID: "com.example.pro.monthly",
+                    type: .autoRenewable,
+                    expirationDate: now.addingTimeInterval(-3600)
+                )
+            ],
+            now: now
+        )
+
+        #expect(result.activeSubscriptionProductIDs == ["com.example.pro.yearly"])
+        #expect(result.latestExpiration == now.addingTimeInterval(3600))
+    }
+
+    /// 同一商品的多笔有效交易只保留一个 ID，到期时间取最晚。
+    @Test func duplicateProductTransactionsCollapseToLatestExpiration() {
+        let result = StoreKitSubscriptionAggregator.aggregate(
+            transactions: [
+                transaction(
+                    productID: "com.example.pro.monthly",
+                    type: .autoRenewable,
+                    expirationDate: now.addingTimeInterval(3600)
+                ),
+                transaction(
+                    productID: "com.example.pro.monthly",
+                    type: .autoRenewable,
+                    expirationDate: now.addingTimeInterval(7200)
+                )
+            ],
+            now: now
+        )
+
+        #expect(result.activeSubscriptionProductIDs == ["com.example.pro.monthly"])
+        #expect(result.latestExpiration == now.addingTimeInterval(7200))
     }
 
     /// 非续订订阅的推算到期时间已过时不再计入。

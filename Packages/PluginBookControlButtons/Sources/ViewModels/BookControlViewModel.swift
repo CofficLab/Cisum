@@ -70,6 +70,26 @@ final class BookControlViewModel: ObservableObject, SuperLog {
         currentScene == targetScene
     }
 
+    /// 重新绑定能力。
+    ///
+    /// 控制按钮视图可能早于 `onReady` 就被贡献出去，那时入口只能先给出
+    /// 「能力可能缺失」的临时实例；Provider 就绪后必须把能力绑回同一个实例，
+    /// 否则按钮永远拿不到播放与书库能力。
+    func bind(
+        playback: (any BookControlPlaybackCapability)?,
+        library: (any BookControlLibraryCapability)?,
+        toast: (any BookControlToastCapability)?
+    ) {
+        self.playback = playback
+        self.library = library
+        self.toast = toast
+        if let playback {
+            isPlaying = playback.isPlaying
+            isLoading = playback.isLoading
+            currentChapterURL = playback.currentURL
+        }
+    }
+
     // MARK: - Scene activation
 
     func handleSceneChange(_ sceneValue: AppScene?) {

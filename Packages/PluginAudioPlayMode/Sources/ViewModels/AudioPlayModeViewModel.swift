@@ -35,6 +35,10 @@ final class AudioPlayModeViewModel: ObservableObject, SuperLog {
     private var currentScene: AppScene?
     private var generation = 0
     private var isActive = false
+    /// 模式持久化与队列重建串行化：最后选中的模式最后落地。
+    private lazy var modeChanges = SerialIntentQueue<PlaybackMode> { [weak self] mode in
+        await self?.applyPlayModeChange(mode)
+    }
 
     init(
         targetScene: AppScene = .music,
@@ -75,38 +79,42 @@ final class AudioPlayModeViewModel: ObservableObject, SuperLog {
     }
 
     private func handlePlayModeChanged(_ mode: PlaybackMode) {
-        guard isActive, let playback else { return }
+        guard isActive, playback != nil else { return }
         generation += 1
-        let requestGeneration = generation
-        let currentURL = playback.currentURL
-        let modeRawValue = mode.rawValue
+        modeChanges.submit(mode)
+    }
 
-        Task { @MainActor [weak self] in
-            guard let self, self.isActive, self.generation == requestGeneration else { return }
-            await storePlayMode(modeRawValue, mode.shortName)
-        }
-        Task { @MainActor [weak self] in
-            guard let self, let playback = self.playback, self.isActive,
-                  self.generation == requestGeneration,
-                  playback.playMode.rawValue == modeRawValue else { return }
-            do {
-                guard let ordering = self.ordering else {
-                    throw AudioLibraryProvidingError.unavailable
-                }
-                switch mode {
-                case .loop: self.toast?.info(String(localized: "Repeat One", bundle: .module))
-                case .sequence, .repeatAll:
-                    self.toast?.info(String(localized: "Sequential Play", bundle: .module))
-                    try await ordering.sort(currentURL: currentURL)
-                case .shuffle:
-                    self.toast?.info(String(localized: "Shuffle", bundle: .module))
-                    try await ordering.shuffle(currentURL: currentURL)
-                }
-            } catch {
-                guard self.isActive, self.generation == requestGeneration else { return }
-                Self.log.error("Failed to update audio play queue: \(error.localizedDescription)")
-                self.toast?.error(String(localized: "Cannot update play queue: \(error.localizedDescription)", bundle: .module))
+    /// 落地一次模式变更：先持久化，再按新模式重建队列。
+    ///
+    /// 整个过程在 `modeChanges` 里串行执行，所以较早的变更一定先落地；
+    /// 队列重建前再确认播放侧仍处于该模式，已被更新的选择取代时直接跳过。
+    private func applyPlayModeChange(_ mode: PlaybackMode) async {
+        guard isActive, let playback else { return }
+
+        let modeRawValue = mode.rawValue
+        let currentURL = playback.currentURL
+
+        await storePlayMode(modeRawValue, mode.shortName)
+
+        guard isActive, playback.playMode.rawValue == modeRawValue else { return }
+
+        do {
+            guard let ordering else {
+                throw AudioLibraryProvidingError.unavailable
             }
+            switch mode {
+            case .loop: toast?.info(String(localized: "Repeat One", bundle: .module))
+            case .sequence, .repeatAll:
+                toast?.info(String(localized: "Sequential Play", bundle: .module))
+                try await ordering.sort(currentURL: currentURL)
+            case .shuffle:
+                toast?.info(String(localized: "Shuffle", bundle: .module))
+                try await ordering.shuffle(currentURL: currentURL)
+            }
+        } catch {
+            guard isActive else { return }
+            Self.log.error("Failed to update audio play queue: \(error.localizedDescription)")
+            toast?.error(String(localized: "Cannot update play queue: \(error.localizedDescription)", bundle: .module))
         }
     }
 }

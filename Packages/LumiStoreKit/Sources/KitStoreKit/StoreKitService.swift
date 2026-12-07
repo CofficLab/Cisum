@@ -137,6 +137,33 @@ public actor StoreKitService {
     /// 商品缓存：避免重复拉取。
     private var cachedProducts: [StoreKitProductInfo]?
 
+    /// 已应用的交易代数：每应用一笔已验证的交易就 +1。
+    ///
+    /// 校准与交易应用都会读商店权益（异步）。读取前后比对代数即可发现
+    /// 「读取期间有更新的交易落地」，从而丢弃或重读过时的快照——否则一次
+    /// 迟到的旧校准会把刚买到的权益覆盖掉。
+    private var appliedTransactionGeneration = 0
+
+    /// 已 finish 的交易 ID：同一笔交易只 finish 一次。
+    private var finishedTransactionIDs: Set<UInt64> = []
+
+    /// 权益变更回调的串行队列尾：保证回调按提交顺序派发。
+    private var entitlementChangeTask: Task<Void, Never>?
+
+    /// 商店当前权益的读取源。
+    ///
+    /// 默认读 StoreKit；单测替换它以驱动「读取期间有交易落地」这类时序。
+    private var currentEntitlementReader: @Sendable () async -> [StoreKitTransactionSummary] = {
+        await StoreKitService.currentEntitlementTransactions()
+    }
+
+    /// 替换商店权益的读取源。仅供单元测试使用。
+    func setCurrentEntitlementReader(
+        _ reader: @escaping @Sendable () async -> [StoreKitTransactionSummary]
+    ) {
+        currentEntitlementReader = reader
+    }
+
     // MARK: - Init
 
     /// 创建服务。
@@ -202,11 +229,7 @@ public actor StoreKitService {
     /// 校准是「以商店为准」的权威同步：本地缓存可能因设备迁移、缓存过期
     /// 或退款而不准，启动时必须对齐。
     public func calibrateFromCurrentEntitlements() async {
-        let transactions = await Self.currentEntitlementTransactions()
-        guard !Task.isCancelled else { return }
-
-        let aggregated = StoreKitSubscriptionAggregator.aggregate(transactions: transactions)
-        await updateHolding(aggregated)
+        await refreshHolding(including: nil)
     }
 
     /// 拉取全部商品（按配置中的 ID 清单）。
@@ -269,6 +292,7 @@ public actor StoreKitService {
             let transaction = try Self.checkVerified(verification)
             let summary = Self.summary(for: transaction)
             await applyTransaction(summary)
+            await finish(transaction)
             return summary
         case .userCancelled, .pending:
             return nil
@@ -303,6 +327,7 @@ public actor StoreKitService {
             let transaction = try Self.checkVerified(verification)
             let summary = Self.summary(for: transaction)
             await applyTransaction(summary)
+            await finish(transaction)
             return summary
         case .userCancelled, .pending:
             return nil
@@ -325,9 +350,7 @@ public actor StoreKitService {
     ///
     /// 用于「重置本地状态」这类诊断操作。
     public func clearCachedEntitlement() async {
-        configuration.entitlementStorage.clearExpiration()
-        cachedHolding = .none
-        await onEntitlementChanged(cachedHolding)
+        await commit(.none).value
     }
 
     // MARK: - Verification
@@ -353,7 +376,7 @@ public actor StoreKitService {
                 try Task.checkCancellation()
                 let transaction = try Self.checkVerified(result)
                 await applyTransaction(Self.summary(for: transaction))
-                await transaction.finish()
+                await finish(transaction)
             } catch is CancellationError {
                 return
             } catch {
@@ -363,28 +386,48 @@ public actor StoreKitService {
         }
     }
 
-    /// 应用一笔交易：更新有效订阅与到期时间。
-    private func applyTransaction(_ summary: StoreKitTransactionSummary) async {
-        guard summary.productType.isSubscription else {
-            // 消耗品与一次性解锁不授予订阅权益。
+    /// 应用一笔交易：与商店当前的全部权益一起重新推导持有情况。
+    func applyTransaction(_ summary: StoreKitTransactionSummary) async {
+        appliedTransactionGeneration &+= 1
+        await refreshHolding(including: summary)
+    }
+
+    /// 读取商店当前权益并整体推导持有情况，写入缓存并广播。
+    ///
+    /// 一笔交易只描述它自己：把它当成完整权益就会抹掉其它仍然有效的订阅，
+    /// 一笔已过期或已撤销的更新更会把权益清空。因此每次都重新读取
+    /// `currentEntitlements` 并整体聚合。
+    ///
+    /// 读取期间若又有新交易落地，本次读取的快照已经过时，重读直到稳定。
+    private func refreshHolding(including incoming: StoreKitTransactionSummary?) async {
+        while true {
+            let generation = appliedTransactionGeneration
+            var transactions = await currentEntitlementReader()
+            guard !Task.isCancelled else { return }
+            guard generation == appliedTransactionGeneration else { continue }
+
+            if let incoming {
+                transactions.append(incoming)
+            }
+
+            let configuration = self.configuration
+            let holding = StoreKitSubscriptionAggregator.aggregate(
+                transactions: transactions,
+                nonRenewingDuration: { configuration.nonRenewingDuration(for: $0) }
+            )
+
+            // 「推导结论」到「写入」之间不能挂起：一旦挂起，更新的结论可能
+            // 先落盘，随后被这份旧结论覆盖。
+            await commit(holding).value
             return
         }
-
-        let expiration = StoreKitSubscriptionAggregator.effectiveExpiration(
-            for: summary,
-            now: Date()
-        )
-
-        let holding = StoreKitSubscriptionHolding(
-            activeSubscriptionProductIDs: expiration == nil ? [] : [summary.productID],
-            latestExpiration: expiration
-        )
-
-        await updateHolding(holding)
     }
 
     /// 写入权益并广播变更。
-    private func updateHolding(_ holding: StoreKitSubscriptionHolding) async {
+    ///
+    /// 回调按提交顺序串行派发：并发的校准与交易应用各自推导出的结论可能
+    /// 乱序送达下游，串行后最后一次送达的一定是最后一次提交的结论。
+    private func commit(_ holding: StoreKitSubscriptionHolding) -> Task<Void, Never> {
         cachedHolding = holding
 
         if let expiration = holding.latestExpiration {
@@ -394,7 +437,22 @@ public actor StoreKitService {
         }
         configuration.entitlementStorage.saveLastCheckedAt(Date())
 
-        await onEntitlementChanged(holding)
+        let previous = entitlementChangeTask
+        let task = Task { @MainActor [onEntitlementChanged] in
+            await previous?.value
+            onEntitlementChanged(holding)
+        }
+        entitlementChangeTask = task
+        return task
+    }
+
+    /// 结束交易：同一笔交易只 finish 一次。
+    ///
+    /// 直接购买返回的交易与监听收到的更新可能是同一笔；两边都 finish 不会
+    /// 报错，但会让「哪些交易还在未完成队列里」无法推理。
+    private func finish(_ transaction: Transaction) async {
+        guard finishedTransactionIDs.insert(transaction.id).inserted else { return }
+        await transaction.finish()
     }
 
     // MARK: - Entitlement Reading
@@ -419,7 +477,8 @@ public actor StoreKitService {
             productID: transaction.productID,
             productType: StoreKitProductType(transaction.productType),
             expirationDate: transaction.expirationDate,
-            purchaseDate: transaction.purchaseDate
+            purchaseDate: transaction.purchaseDate,
+            revocationDate: transaction.revocationDate
         )
     }
 }

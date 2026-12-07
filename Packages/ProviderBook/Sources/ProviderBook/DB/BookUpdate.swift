@@ -2,40 +2,36 @@ import Foundation
 import OSLog
 
 extension BookDB {
-    public func updateBookParent(verbose: Bool = false) {
+    /// 重新建立父子关系并按磁盘现状重算 childCount。
+    ///
+    /// 抛错而不是只记日志：调用方要据此决定是否发布「同步成功」，
+    /// 父书籍元数据没落盘就不能算同步完成。
+    public func updateBookParent(verbose: Bool = false) throws {
         if verbose {
             os_log("\(self.t)UpdateBookParent start(\(self.getBookCount()))")
         }
-        
-        do {
-            try context.enumerate(BookModel.descriptorOfNeedUpdateParent(), block: { book in
-                guard let parentBookURL = book.parentBookURL else { return }
-                book.parent = try context.fetch(BookModel.descriptorOf(parentBookURL)).first
-            })
-            
-            try context.save()
-        } catch {
-            os_log(.error, "\(error.localizedDescription)")
-        }
-        
+
+        try context.enumerate(BookModel.descriptorOfNeedUpdateParent(), block: { book in
+            guard let parentBookURL = book.parentBookURL else { return }
+            book.parent = try context.fetch(BookModel.descriptorOf(parentBookURL)).first
+        })
+
+        try context.save()
+
         if verbose {
             os_log("\(self.t)UpdateBookParent done")
         }
-        
-        self.updateChildCount()
+
+        try self.updateChildCount()
     }
-    
-    func updateChildCount() {
-        do {
-            try context.enumerate(BookModel.descriptorAll, block: { book in
-                book.childCount = BookModel.playableChildCount(for: book.url)
-            })
-            
-            try context.save()
-        } catch {
-            os_log(.error, "\(error.localizedDescription)")
-        }
-        
+
+    func updateChildCount() throws {
+        try context.enumerate(BookModel.descriptorAll, block: { book in
+            book.childCount = BookModel.playableChildCount(for: book.url)
+        })
+
+        try context.save()
+
         if Self.verbose {
             os_log("\(self.t)UpdateChildCount done")
         }

@@ -21,6 +21,7 @@ let package = Package(
         .package(url: "https://github.com/lumi-softworks/LumiUI", from: "1.17.1"),
         .package(url: "https://github.com/lumi-softworks/LumiKernel.git", from: "1.1.1"),
         .package(path: "../KitAppEvents"),
+        .package(path: "../KitAudioRepositoryImport"),
         .package(path: "../ProviderPlugin"),
         .package(path: "../ProviderAudioLibrary"),
         .package(path: "../ProviderStoreKit"),
@@ -36,6 +37,7 @@ let package = Package(
                 .product(name: "KernelCore", package: "LumiKernel"),
                 .product(name: "ProviderPlugin", package: "ProviderPlugin"),
                 .product(name: "KitAppEvents", package: "KitAppEvents"),
+                .product(name: "KitAudioRepositoryImport", package: "KitAudioRepositoryImport"),
                 .product(name: "ProviderDocsView", package: "LumiProviders"),
                 .product(name: "ProviderAudioLibrary", package: "ProviderAudioLibrary"),
                 .product(name: "ProviderStoreKit", package: "ProviderStoreKit"),
@@ -54,6 +56,7 @@ let package = Package(
             dependencies: [
                 "PluginAudioCopy",
                 .product(name: "ProviderAudioLibrary", package: "ProviderAudioLibrary"),
+                .product(name: "KitAudioRepositoryImport", package: "KitAudioRepositoryImport"),
             ],
             path: "Tests"
         ),

@@ -209,6 +209,10 @@ final class ControlButtonsViewModel: ObservableObject, SuperLog {
     }
 
     func handleNavigationFailure(_ failure: PlaybackNavigationFailure) {
+        // 引擎的导航失败同样广播给所有场景的按钮组；非本场景时静默忽略，
+        // 否则有声书的合法导航会在音乐按钮组里弹出一条无关错误。
+        guard shouldActivateControl else { return }
+
         let title: String
         switch failure.direction {
         case .previous:
@@ -253,6 +257,9 @@ final class ControlButtonsViewModel: ObservableObject, SuperLog {
                     await playback.reset()
                     toast?.info(String(localized: "No files in library", bundle: .module))
                 } else {
+                    // 边界结论同样只对「仍是请求时那首」负责：用户已换曲时，
+                    // 这条「没有上一首」不属于当前曲目，不得弹错。
+                    guard shouldReport(asset: asset, playback: playback, generation: generation, ignoreSceneCheck: ignoreSceneCheck) else { return }
                     Self.log.error("Previous navigation reached the beginning of the audio library")
                     presentError(title: String(localized: "Cannot play previous", bundle: .module), message: String(localized: "No previous audio file", bundle: .module))
                 }
@@ -263,7 +270,11 @@ final class ControlButtonsViewModel: ObservableObject, SuperLog {
         }
     }
 
-    func handleNextRequested(_ asset: URL, ignoreSceneCheck: Bool = false) {
+    func handleNextRequested(
+        _ asset: URL,
+        origin: PlaybackNavigationOrigin = .userAction,
+        ignoreSceneCheck: Bool = false
+    ) {
         guard shouldActivateControl || ignoreSceneCheck else { return }
         guard let playback else {
             reportUnavailable(operation: "play next")
@@ -287,6 +298,14 @@ final class ControlButtonsViewModel: ObservableObject, SuperLog {
                 }
 
                 guard playback.playMode == .repeatAll else {
+                    // 曲库末尾对自动播完是正常结束，只有用户主动点「下一首」才是失败。
+                    guard origin == .userAction else {
+                        Self.log.info("Reached the end of the audio library; stopping silently")
+                        return
+                    }
+                    // 边界结论同样只对「仍是请求时那首」负责：用户已换曲时，
+                    // 这条「没有下一首」不属于当前曲目，不得弹错。
+                    guard shouldReport(asset: asset, playback: playback, generation: generation, ignoreSceneCheck: ignoreSceneCheck) else { return }
                     Self.log.error("Next navigation reached the end of the audio library")
                     presentError(title: String(localized: "Cannot play next", bundle: .module), message: String(localized: "No next audio file", bundle: .module))
                     return
@@ -353,10 +372,24 @@ final class ControlButtonsViewModel: ObservableObject, SuperLog {
                     toast?.warning(String(localized: "Current file was deleted, playing the first", bundle: .module))
                     await playback.play(first)
                 } else {
+                    // 没有替代曲目同样可能是过期结论：用户已换到未被删除的曲目时，
+                    // 旧恢复任务不得把新选择重置掉。
+                    guard ControlButtonsPlaybackRequestPolicy.shouldApplyDeletionRecovery(
+                        currentAsset: playback.currentURL,
+                        deletedURLs: urlsToDelete,
+                        currentGeneration: controlGeneration,
+                        requestGeneration: generation
+                    ) else { return }
                     await playback.reset()
                     toast?.info(String(localized: "No files in library", bundle: .module))
                 }
             } catch {
+                guard ControlButtonsPlaybackRequestPolicy.shouldApplyDeletionRecovery(
+                    currentAsset: playback.currentURL,
+                    deletedURLs: urlsToDelete,
+                    currentGeneration: controlGeneration,
+                    requestGeneration: generation
+                ) else { return }
                 await playback.reset()
                 presentError(title: String(localized: "Cannot recover deleted audio", bundle: .module), error: error)
             }

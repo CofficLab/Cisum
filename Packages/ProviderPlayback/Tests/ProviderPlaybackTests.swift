@@ -218,8 +218,8 @@ struct ProviderPlaybackTests {
                 #expect(asset == url); #expect(!liked); cases.append("like")
             case .previousRequested(let value):
                 #expect(value == url); cases.append("previous")
-            case .nextRequested(let value):
-                #expect(value == url); cases.append("next")
+            case .nextRequested(let asset, let origin):
+                #expect(asset == url); #expect(origin == .userAction); cases.append("next")
             case .navigationFailed(let value):
                 #expect(value == failure); cases.append("failure")
             }
@@ -229,7 +229,7 @@ struct ProviderPlaybackTests {
             .assetChanged(nil), .timeChanged(currentTime: 12, progress: 0.25),
             .durationChanged(48), .playModeChanged(.repeatAll), .likedAssetsChanged([url]),
             .likeStatusChanged(asset: url, isLiked: false), .previousRequested(url),
-            .nextRequested(url), .navigationFailed(failure),
+            .nextRequested(asset: url, origin: .userAction), .navigationFailed(failure),
         ]
         events.forEach(store.send)
         #expect(cases == ["snapshot", "state", "asset", "time", "duration", "mode", "likes", "like", "previous", "next", "failure"])

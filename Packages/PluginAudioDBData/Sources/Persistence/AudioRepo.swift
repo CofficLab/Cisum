@@ -72,20 +72,16 @@ public class AudioRepo: ObservableObject, SuperLog, @unchecked Sendable {
         try await db.lastAudioURL()
     }
 
+    /// 紧邻的下一首；曲库末尾返回 `nil`（是否回绕由调用方按播放模式决定）。
     public func getNextOf(_ url: URL?, verbose: Bool = false) async throws -> URL? {
         guard let url, await db.hasAudio(url) else { return nil }
-        if let next = try await db.getNextAudioURLOf(url, verbose: verbose) {
-            return next
-        }
-        return try await db.firstAudioURL()
+        return try await db.getNextAudioURLOf(url, verbose: verbose)
     }
 
+    /// 紧邻的上一首；曲库开头返回 `nil`（是否回绕由调用方按播放模式决定）。
     public func getPrevOf(_ url: URL?, verbose: Bool = false) async throws -> URL? {
         guard let url, await db.hasAudio(url) else { return nil }
-        if let previous = try await db.getPrevAudioURLOf(url, verbose: verbose) {
-            return previous
-        }
-        return try await db.lastAudioURL()
+        return try await db.getPrevAudioURLOf(url, verbose: verbose)
     }
 
     public func getTotalCount() async -> Int {

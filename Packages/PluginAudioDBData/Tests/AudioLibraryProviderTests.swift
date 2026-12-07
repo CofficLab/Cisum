@@ -255,9 +255,9 @@ struct AudioLibraryProviderTests {
         #expect(try await provider.firstURL() == first)
         #expect(try await provider.lastURL() == second)
         #expect(try await provider.nextURL(after: first, verbose: false) == second)
-        #expect(try await provider.nextURL(after: second, verbose: false) == first)
+        #expect(try await provider.nextURL(after: second, verbose: false) == nil)
         #expect(try await provider.previousURL(before: second, verbose: false) == first)
-        #expect(try await provider.previousURL(before: first, verbose: false) == second)
+        #expect(try await provider.previousURL(before: first, verbose: false) == nil)
 
         await provider.sort(url: second, reason: "test")
         await waitForLibraryNotifications()
@@ -519,5 +519,193 @@ struct AudioLibraryProviderTests {
         try await plugin.onShutdownAsync(kernel: kernel)
         #expect(kernel.resolveProvider((any AudioTrackNavigationProviding).self) == nil)
         #expect(kernel.resolveProvider((any AudioLibraryProviding).self) == nil)
+    }
+
+    // MARK: - 存储世代
+
+    /// 回归 #38：上一任存储根的仓库延迟送达的 `.synced(0)` 不得把当前仓库
+    /// 的扫描结论改写成「空」——那会让非空仓库弹出空仓库引导。
+    @Test
+    func staleRepositoryEventsCannotRewriteCurrentScanState() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AudioLibraryStaleEventTests-\(UUID().uuidString)", isDirectory: true)
+        let firstRoot = root.appendingPathComponent("First", isDirectory: true)
+        let secondRoot = root.appendingPathComponent("Second", isDirectory: true)
+        try FileManager.default.createDirectory(at: firstRoot, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: secondRoot, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let storage = TestStorageProvider(storageRoot: firstRoot, databaseRoot: root.appendingPathComponent("Database"))
+        let provider = AudioLibraryProvider(storage: storage, entitlement: TestAudioDataEntitlement())
+        defer { provider.shutdown() }
+
+        let staleRepository = try #require(await provider.currentRepository())
+
+        storage.updateStorageRoot(secondRoot)
+        _ = try #require(await provider.currentRepository())
+
+        let secondDisk = try #require(provider.audioDisk)
+        let track = secondDisk.appendingPathComponent("second-root.mp3")
+        try Data([0x01]).write(to: track)
+        await provider.sync(urls: [track], verbose: false, isFirst: true)
+        await waitForLibraryNotifications()
+        #expect(provider.repositoryScanState == .nonEmpty)
+
+        // 旧根的仓库此时才完成一次空同步。
+        await staleRepository.sync([], isFirst: true)
+        await waitForLibraryNotifications()
+
+        #expect(await provider.totalCount() == 1)
+        #expect(provider.repositoryScanState == .nonEmpty)
+    }
+
+    /// 回归 #53：已经通过运行 ID 校验的旧监控事件，在存储根切换之后不得
+    /// 把上一任根的快照应用到新仓库上——全量同步会删掉新库自己的索引行。
+    @Test
+    func staleGenerationSyncCannotOverwriteTheNewRepository() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AudioLibraryStaleSyncTests-\(UUID().uuidString)", isDirectory: true)
+        let firstRoot = root.appendingPathComponent("First", isDirectory: true)
+        let secondRoot = root.appendingPathComponent("Second", isDirectory: true)
+        try FileManager.default.createDirectory(at: firstRoot, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: secondRoot, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let storage = TestStorageProvider(storageRoot: firstRoot, databaseRoot: root.appendingPathComponent("Database"))
+        let provider = AudioLibraryProvider(storage: storage, entitlement: TestAudioDataEntitlement())
+        defer { provider.shutdown() }
+
+        // 监控器启动时绑定的世代。
+        let firstGeneration = provider.storageGeneration
+        let firstDisk = try #require(provider.audioDisk)
+        let firstTrack = firstDisk.appendingPathComponent("first-root.mp3")
+        try Data([0x01]).write(to: firstTrack)
+
+        // 存储根切换之后，旧监控器的事件才到达。
+        storage.updateStorageRoot(secondRoot)
+        let secondDisk = try #require(provider.audioDisk)
+        let secondTrack = secondDisk.appendingPathComponent("second-root.mp3")
+        try Data([0x02]).write(to: secondTrack)
+        await provider.sync(urls: [secondTrack], verbose: false, isFirst: true)
+        await waitForLibraryNotifications()
+        #expect(await provider.allURLs(reason: "seeded") == [secondTrack])
+
+        await provider.sync(
+            urls: [firstTrack],
+            verbose: false,
+            isFirst: true,
+            generation: firstGeneration
+        )
+        await waitForLibraryNotifications()
+
+        #expect(await provider.allURLs(reason: "after-stale-sync") == [secondTrack])
+    }
+
+    /// 回归 #106：容量受限时的全量同步不得删除已有索引行。
+    ///
+    /// 兜底把快照截断成前 N 个之后，全量同步会把「不在快照里」的每一行删掉，
+    /// 存量记录连同排序与喜欢状态一起丢失，而文件还在磁盘上。
+    @Test
+    func capacityLimitedFullSyncKeepsAlreadyIndexedRows() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AudioLibraryCapacityFullSync-\(UUID().uuidString)", isDirectory: true)
+        let storageRoot = root.appendingPathComponent("Documents", isDirectory: true)
+        try FileManager.default.createDirectory(at: storageRoot, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let provider = AudioLibraryProvider(
+            storage: TestStorageProvider(storageRoot: storageRoot, databaseRoot: root.appendingPathComponent("Database")),
+            entitlement: TestAudioDataEntitlement(isCapacityLimited: true),
+            capacityPolicy: .enforced(limit: 3)
+        )
+        defer { provider.shutdown() }
+
+        let disk = try #require(provider.audioDisk)
+        let tracks = (1 ... 5).map { disk.appendingPathComponent("0\($0).mp3") }
+        for track in tracks {
+            try Data([0x01]).write(to: track)
+        }
+
+        // 先在不限额状态下把 5 首全部入索引（付费期 / 旧版本遗留）。
+        let unlimited = AudioLibraryProvider(
+            storage: TestStorageProvider(storageRoot: storageRoot, databaseRoot: root.appendingPathComponent("Database")),
+            entitlement: TestAudioDataEntitlement(isCapacityLimited: false),
+            capacityPolicy: .enforced(limit: 3)
+        )
+        await unlimited.sync(urls: tracks, verbose: false, isFirst: true)
+        await waitForLibraryNotifications()
+        #expect(await unlimited.totalCount() == 5)
+        unlimited.shutdown()
+
+        // 权益失效后再做一次全量同步：存量 5 行必须一个不少。
+        await provider.sync(urls: tracks, verbose: false, isFirst: true)
+        await waitForLibraryNotifications()
+
+        #expect(await provider.totalCount() == 5)
+        #expect(await provider.allURLs(reason: "after-full-sync") == tracks)
+    }
+
+    /// 回归 #105：目录里的文件夹与非音频文件本来就会被索引层丢弃，
+    /// 不能先占掉免费档额度。
+    @Test
+    func foldersAndUnsupportedFilesDoNotConsumeCapacitySlots() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AudioLibraryCapacityFolders-\(UUID().uuidString)", isDirectory: true)
+        let storageRoot = root.appendingPathComponent("Documents", isDirectory: true)
+        try FileManager.default.createDirectory(at: storageRoot, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let provider = AudioLibraryProvider(
+            storage: TestStorageProvider(storageRoot: storageRoot, databaseRoot: root.appendingPathComponent("Database")),
+            entitlement: TestAudioDataEntitlement(isCapacityLimited: true),
+            capacityPolicy: .enforced(limit: 2)
+        )
+        defer { provider.shutdown() }
+
+        let disk = try #require(provider.audioDisk)
+        let folder = disk.appendingPathComponent("Artist", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let notes = disk.appendingPathComponent("notes.txt")
+        let first = disk.appendingPathComponent("01.mp3")
+        let second = disk.appendingPathComponent("02.mp3")
+        let third = disk.appendingPathComponent("03.mp3")
+        try Data([0x01]).write(to: notes)
+        for track in [first, second, third] {
+            try Data([0x01]).write(to: track)
+        }
+
+        await provider.sync(urls: [folder, notes, first, second, third], verbose: false, isFirst: true)
+        await waitForLibraryNotifications()
+
+        #expect(await provider.totalCount() == 2)
+        #expect(await provider.allURLs(reason: "capacity") == [first, second])
+    }
+
+    /// #34：自构建策略下免费档上限整体失效，完整仓库可以进索引。
+    @Test
+    func unlimitedCapacityPolicyIndexesTheWholeRepository() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AudioLibraryUnlimitedPolicy-\(UUID().uuidString)", isDirectory: true)
+        let storageRoot = root.appendingPathComponent("Documents", isDirectory: true)
+        try FileManager.default.createDirectory(at: storageRoot, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let provider = AudioLibraryProvider(
+            storage: TestStorageProvider(storageRoot: storageRoot, databaseRoot: root.appendingPathComponent("Database")),
+            entitlement: TestAudioDataEntitlement(isCapacityLimited: true),
+            capacityPolicy: .unlimited
+        )
+        defer { provider.shutdown() }
+
+        let disk = try #require(provider.audioDisk)
+        let tracks = (1 ... 120).map { disk.appendingPathComponent(String(format: "%03d.mp3", $0)) }
+        for track in tracks {
+            try Data([0x01]).write(to: track)
+        }
+
+        await provider.sync(urls: tracks, verbose: false, isFirst: true)
+        await waitForLibraryNotifications()
+
+        #expect(await provider.totalCount() == 120)
     }
 }

@@ -252,20 +252,21 @@ extension AvatarView {
         // 创建新订阅
         let cancellable = await AvatarDownloadMonitor.shared
             .subscribe(url: capturedUrl, verbose: verbose)
-            .receive(on: DispatchQueue.main)
             .sink { [capturedState, capturedUrl] progress in
-                // 更新进度状态
-                capturedState.setProgress(progress)
+                Task { @MainActor in
+                    // 更新进度状态
+                    capturedState.setProgress(progress)
 
-                // 如果下载失败
-                if progress < 0 {
-                    os_log("\(Self.t)❌ 下载失败: \(capturedUrl.lastPathComponent)")
-                    capturedState.setError(ViewError.downloadFailed(nil))
-                }
+                    // 如果下载失败
+                    if progress < 0 {
+                        os_log("\(Self.t)❌ 下载失败: \(capturedUrl.lastPathComponent)")
+                        capturedState.setError(ViewError.downloadFailed(nil))
+                    }
 
-                // 如果下载完成
-                if progress >= 1.0 {
-                    capturedState.markNeedsReload()
+                    // 如果下载完成
+                    if progress >= 1.0 {
+                        capturedState.markNeedsReload()
+                    }
                 }
             }
 

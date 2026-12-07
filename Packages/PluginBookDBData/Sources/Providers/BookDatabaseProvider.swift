@@ -15,6 +15,13 @@ final class BookDatabaseProvider: BookDatabaseProviding, SuperLog {
     private var storageObserver: (any StorageProvidingObserverHandle)?
     private var observers: [WeakBookProvidingObserver] = []
 
+    /// 仓库构造的代际。每次 `invalidateRepository()` 递增，
+    /// 构造完成后若代际已变，说明存储根目录在构造期间切换过——
+    /// 该仓库必须关停而不是写进缓存。
+    private var repositoryGeneration = 0
+    /// 正在进行中的构造：并发的读取共享同一次构造，避免两个仓库同时监控同一磁盘。
+    private var activeConstruction: (id: UUID, task: Task<BookRepo?, Never>)?
+
     /// 当前书籍的持久化仓库。
     ///
     /// 注入而非直接用 `BookSettingRepo.shared`：让单元测试可以给它一个
@@ -55,6 +62,32 @@ final class BookDatabaseProvider: BookDatabaseProviding, SuperLog {
             return cachedRepository
         }
 
+        if let activeConstruction {
+            return await activeConstruction.task.value
+        }
+
+        let id = UUID()
+        let generation = repositoryGeneration
+        let task = Task<BookRepo?, Never> { @MainActor [weak self] in
+            guard let self else { return nil }
+            let repository = await self.constructRepository()
+            guard self.repositoryGeneration == generation else {
+                repository?.shutdown()
+                return nil
+            }
+            self.cachedRepository = repository
+            return repository
+        }
+        activeConstruction = (id, task)
+
+        let repository = await task.value
+        if activeConstruction?.id == id {
+            activeConstruction = nil
+        }
+        return repository
+    }
+
+    private func constructRepository() async -> BookRepo? {
         guard let disk = bookDisk else { return nil }
         let pluginID = "com.coffic.cisum.plugin.book-db-data"
         // 迁移旧目录（books_db/books_cover → BookDBDataPlugin → 当前 id）。
@@ -66,7 +99,7 @@ final class BookDatabaseProvider: BookDatabaseProviding, SuperLog {
         }.value
         guard let container else { return nil }
 
-        let repository = try? BookRepo(
+        return try? BookRepo(
             disk: disk,
             db: BookDB(
                 container,
@@ -74,8 +107,6 @@ final class BookDatabaseProvider: BookDatabaseProviding, SuperLog {
                 eventHandler: { [weak self] event in self?.notify(event) }
             )
         )
-        cachedRepository = repository
-        return repository
     }
 
     /// 迁移历史目录到当前插件目录（如果需要）。
@@ -178,13 +209,16 @@ final class BookDatabaseProvider: BookDatabaseProviding, SuperLog {
     }
 
     func invalidateRepository() {
+        // 递增代际让任何在途构造在完成时自行关停，而不是覆盖当前缓存。
+        repositoryGeneration += 1
+        activeConstruction = nil
         cachedRepository?.shutdown()
         cachedRepository = nil
     }
 
     private func notify(_ event: BookProvidingEvent) {
         switch event {
-        case .librarySyncing, .librarySynced, .libraryChanged, .libraryDeleted:
+        case .librarySyncing, .librarySynced, .librarySyncFailed, .libraryChanged, .libraryDeleted:
             BookCoverRepo.clearCache()
         case .playbackStateChanged, .storageLocationChanged:
             break

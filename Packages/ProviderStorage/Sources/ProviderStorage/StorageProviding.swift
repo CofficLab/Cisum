@@ -80,6 +80,12 @@ public protocol StorageProviding: AnyObject, ObservableObject {
     /// 清除存储位置配置并广播重置事件。
     func resetStorageLocation()
 
+    /// 持久化存储位置并广播变更事件；写入失败时抛出，且**不**广播任何事件。
+    ///
+    /// 迁移提交与重置这类「失败必须让 UI 知道」的动作走这里；`setStorageLocation`
+    /// 只用于可以容忍静默失败的调用方。
+    func persistStorageLocation(_ location: StorageLocation?) throws
+
     @discardableResult
     func addObserver(_ callback: @escaping (StorageProvidingEvent) -> Void) -> any StorageProvidingObserverHandle
 }
@@ -88,6 +94,13 @@ public extension StorageProviding {
     @discardableResult
     func addObserver(_ callback: @escaping (StorageProvidingEvent) -> Void) -> any StorageProvidingObserverHandle {
         NoopStorageProvidingObserverHandle()
+    }
+
+    /// 默认实现：把失败传播能力视为「不存在」，退化为普通写入。
+    ///
+    /// 只有真正落盘的实现才需要覆写它；替身与无持久化的实现保持既有语义。
+    func persistStorageLocation(_ location: StorageLocation?) throws {
+        setStorageLocation(location)
     }
 
     /// 默认实现：直接在数据根下拼接插件 ID，不创建目录。

@@ -1,5 +1,6 @@
 import MagicKit
 import Foundation
+import KitStoreKit
 import ProviderStore
 import StoreKit
 import SwiftUI
@@ -299,6 +300,117 @@ struct ProviderStoreKitTests {
         }
     }
 
+    // MARK: - 已购清单
+
+    /// 每个非续期商品都登记了固定期限。
+    ///
+    /// 缺登记的商品会退回默认的一年期限：7 天的通行证会被白送成接近一年的
+    /// Pro，同时「已购」状态也会按错误期限判定。
+    @Test
+    func everyNonRenewingProductHasConfiguredDuration() {
+        let nonRenewingIDs: Set<String> = [
+            "com.yueyi.cisum.pro.day.7",
+            "com.yueyi.cisum.pro.month.1",
+            "com.yueyi.cisum.pro.year.1",
+            "com.yueyi.kuaiyizhi.pro.day.7",
+            "com.yueyi.kuaiyizhi.pro.month.1",
+            "com.yueyi.kuaiyizhi.pro.year.1",
+        ]
+
+        let day: TimeInterval = 24 * 60 * 60
+
+        #expect(Set(CisumStoreCatalog.shared.nonRenewingDurations.keys) == nonRenewingIDs)
+        #expect(CisumStoreCatalog.shared.nonRenewingDurations["com.yueyi.cisum.pro.day.7"] == 7 * day)
+        #expect(CisumStoreCatalog.shared.nonRenewingDurations["com.yueyi.cisum.pro.month.1"] == 30 * day)
+        #expect(CisumStoreCatalog.shared.nonRenewingDurations["com.yueyi.cisum.pro.year.1"] == 365 * day)
+    }
+
+    /// 有效期内、商店里存在的非续期商品算「已购」。
+    ///
+    /// 这里的商品 ID 必须来自商品表：写死一个不存在的 ID 会让已购清单永远为空。
+    @Test
+    func purchasedNonRenewableWithinValidityIsListed() {
+        let now = Date()
+        let pass = nonRenewableProduct(id: "com.yueyi.cisum.pro.day.7")
+        let transaction = StoreKitTransactionSummary(
+            productID: pass.id,
+            productType: .nonRenewable,
+            expirationDate: nil,
+            purchaseDate: now.addingTimeInterval(-24 * 60 * 60)
+        )
+
+        let purchased = StoreService.purchasedNonRenewables(
+            from: [transaction],
+            nonRenewables: [pass],
+            now: now
+        )
+
+        #expect(purchased.map(\.id) == [pass.id])
+    }
+
+    /// 超过登记期限的非续期通行证不再算「已购」。
+    @Test
+    func expiredNonRenewableIsNotListed() {
+        let now = Date()
+        let pass = nonRenewableProduct(id: "com.yueyi.cisum.pro.day.7")
+        let transaction = StoreKitTransactionSummary(
+            productID: pass.id,
+            productType: .nonRenewable,
+            expirationDate: nil,
+            purchaseDate: now.addingTimeInterval(-8 * 24 * 60 * 60)
+        )
+
+        let purchased = StoreService.purchasedNonRenewables(
+            from: [transaction],
+            nonRenewables: [pass],
+            now: now
+        )
+
+        #expect(purchased.isEmpty)
+    }
+
+    /// 已撤销（退款）的非续期通行证不再算「已购」。
+    @Test
+    func revokedNonRenewableIsNotListed() {
+        let now = Date()
+        let pass = nonRenewableProduct(id: "com.yueyi.cisum.pro.day.7")
+        let transaction = StoreKitTransactionSummary(
+            productID: pass.id,
+            productType: .nonRenewable,
+            expirationDate: nil,
+            purchaseDate: now.addingTimeInterval(-24 * 60 * 60),
+            revocationDate: now.addingTimeInterval(-60)
+        )
+
+        let purchased = StoreService.purchasedNonRenewables(
+            from: [transaction],
+            nonRenewables: [pass],
+            now: now
+        )
+
+        #expect(purchased.isEmpty)
+    }
+
+    /// 商店里没有的商品不进入已购清单。
+    @Test
+    func unknownNonRenewableProductIsNotListed() {
+        let now = Date()
+        let transaction = StoreKitTransactionSummary(
+            productID: "nonRenewing.standard",
+            productType: .nonRenewable,
+            expirationDate: nil,
+            purchaseDate: now.addingTimeInterval(-60)
+        )
+
+        let purchased = StoreService.purchasedNonRenewables(
+            from: [transaction],
+            nonRenewables: [nonRenewableProduct(id: "com.yueyi.cisum.pro.day.7")],
+            now: now
+        )
+
+        #expect(purchased.isEmpty)
+    }
+
     // MARK: - 订阅状态查询
 
     /// 订阅选择能处理重复商品、宽限期与扣款重试。
@@ -483,4 +595,16 @@ private func status(
     productID: String?
 ) -> SubscriptionStatusSnapshot {
     SubscriptionStatusSnapshot(state: state.rawValue, currentProductID: productID)
+}
+
+/// 构造一个非续期商品。
+private func nonRenewableProduct(id: String) -> ProductDTO {
+    ProductDTO(
+        id: id,
+        displayName: id,
+        displayPrice: "1",
+        price: 1,
+        kind: .nonRenewable,
+        description: ""
+    )
 }
