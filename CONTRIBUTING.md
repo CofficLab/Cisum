@@ -441,6 +441,24 @@ String(localized: "Only %lld files were added because the free file limit is alm
 - A catalog key must not contain `>`. Xcode's string catalog compiler silently
   drops such entries, which leaves the UI showing the raw English key.
 
+### Testing localized resources
+
+Never assert that a `<locale>.lproj` directory exists in the resource bundle.
+Whether one is produced depends on the build backend: Xcode and newer SwiftPM
+compile the catalog into `.lproj/Localizable.strings`, older SwiftPM (what CI
+runs) ships only the source `.xcstrings`. The same assertion then reads green on
+a developer machine and red on CI for identical, correct resources.
+
+Assert what the bundle can *answer* instead, through `BundleLocalizationProbe`
+(the `LumiPluginSettingView` and `PluginBookDBView` test targets each have one).
+It walks the same lproj → catalog → miss chain the runtime uses, so it fails
+only when a translation is genuinely missing from the resources.
+
+Also do not assert a specific language through the runtime lookup
+(`LumiLocalization.string`): it resolves against the host's
+`Locale.preferredLanguages`, so the result depends on the machine running the
+tests. Verify the resource here, and the resolution chain in its own package.
+
 ### Resolving a locale at runtime
 
 `String(localized:bundle:locale:)` ignores its `locale` argument — the result

@@ -201,14 +201,21 @@ struct SettingEntryRouteMappingTests {
 @Suite("设置文案本地化")
 struct SettingsLocalizationTests {
 
+    /// 三种繁体语言都必须能从资源包里取到「搜尋」。
+    ///
+    /// 断言的是 bundle 能否就某个语言给出译文，而不是译文被编译成了哪种文件形态
+    /// ——`swift test` 的产物形态随构建后端变化，见 `BundleLocalizationProbe`。
+    ///
+    /// 这里不断言 `LumiPluginLocalization.string`：它按系统语言偏好解析，结果取决
+    /// 于跑测试的机器，断言具体语言会变成「本机能过、CI 不能」。
     @Test("搜索提示在繁体中文下已本地化")
     func searchPromptIsLocalizedForTraditionalChinese() throws {
         for language in ["zh-Hant", "zh-HK", "zh-TW"] {
-            let languageBundle = try #require(
-                Bundle.module.path(forResource: language, ofType: "lproj").flatMap(Bundle.init(path:)),
-                "\(language).lproj 缺失"
+            let translated = try #require(
+                BundleLocalizationProbe.string("Search", in: .module, locale: language),
+                "\(language) 缺少「Search」的译文：资源包里既没有 \(language).lproj，也没有 Localizable.xcstrings"
             )
-            #expect(languageBundle.localizedString(forKey: "Search", value: "Search", table: "Localizable") == "搜尋")
+            #expect(translated == "搜尋", "\(language) 的搜索提示应译作「搜尋」，实际是「\(translated)」")
         }
     }
 }

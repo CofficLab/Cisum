@@ -207,32 +207,27 @@ struct BookImportNamingTests {
         #expect(copied.map(\.lastPathComponent) == ["Chapter 01"])
     }
 
-    /// 兜底名称必须来自本地化目录，而不是写死的英文。
+    /// 兜底名称必须来自插件的本地化资源，而不是写死的英文。
     ///
-    /// 资源包不在测试目标里（`Bundle.module` 在测试目标中指向测试自己的包），
-    /// 所以显式定位插件的资源包再查中文目录。
+    /// 断言的是资源包能否就 `zh-Hans` 给出译文，而不是包里有没有 `zh-Hans.lproj`：
+    /// `swift test` 的产物形态随构建后端变化，见 `BundleLocalizationProbe`。
+    ///
+    /// 资源包用 `Bundle.module` 定位：它就是生产代码里 `bundle: .module` 的那个包，
+    /// 由 SPM 生成的访问器按构建产物布局查找；原先扫 `Bundle.allBundles` 的写法
+    /// 依赖资源包与测试产物同目录，换一套产物布局就找不到。
     @Test
     func importedAudiobookFallbackNameIsLocalized() throws {
-        let bundle = try #require(Self.pluginResourceBundle())
-        let chineseDirectory = try #require(bundle.url(forResource: "zh-Hans", withExtension: "lproj"))
-        let chineseBundle = try #require(Bundle(url: chineseDirectory))
-        let chinese = chineseBundle.localizedString(forKey: "Imported Audiobook", value: nil, table: nil)
+        let chinese = try #require(
+            BundleLocalizationProbe.string("Imported Audiobook", in: .module, locale: "zh-Hans"),
+            "插件资源包里缺少「Imported Audiobook」的 zh-Hans 译文"
+        )
 
-        #expect(chinese != "Imported Audiobook", "本地化目录里必须存在中文译文")
+        #expect(chinese == "导入的有声书", "中文译名应为「导入的有声书」，实际是「\(chinese)」")
         #expect(
             BookDBView.importedAudiobookCollectionName
-                == String(localized: "Imported Audiobook", bundle: bundle)
+                == String(localized: "Imported Audiobook", bundle: .module),
+            "兜底名称必须取自插件资源包里的「Imported Audiobook」"
         )
-    }
-
-    private static func pluginResourceBundle() -> Bundle? {
-        let bases = Bundle.allBundles.map { $0.bundleURL.deletingLastPathComponent() }
-            + [Bundle.main.bundleURL.deletingLastPathComponent()]
-        for base in bases {
-            let url = base.appendingPathComponent("PluginBookDBView_PluginBookDBView.bundle")
-            if let bundle = Bundle(url: url) { return bundle }
-        }
-        return nil
     }
 
     @Test
