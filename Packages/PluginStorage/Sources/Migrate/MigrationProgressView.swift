@@ -77,7 +77,13 @@ struct MigrationProgressView: View {
     }
 
     nonisolated static func completionMessageKey(shouldMigrate: Bool) -> String {
-        shouldMigrate ? "Migration completed" : "Switched to new location"
+        shouldMigrate
+            ? "Migration completed"
+            : "Switched to new location. Your existing files are still stored in the previous location."
+    }
+
+    nonisolated static var useDirectlyConsequenceKey: String {
+        "Your existing files will stay at the current location and won't appear in the library if you use the new location directly."
     }
 
     private nonisolated static func localizedCompletionMessage(for key: String) -> String {
@@ -95,7 +101,13 @@ struct MigrationProgressView: View {
         "• Migrate Data: Move existing data to the new location"
     }
     nonisolated static var migrationWarningUseDirectlyKey: String {
-        "• Use Directly: Use the new location and keep existing data unchanged"
+        "• Use Directly: Use the new location and leave existing data at the current location"
+    }
+
+    /// 有可迁移数据时，保住数据的「Migrate Data」才是主按钮；否则「Use
+    /// Directly」没有可丢的东西，可以作为主按钮。
+    nonisolated static func usesDataPreservingPrimary(canMigrateExistingData: Bool) -> Bool {
+        canMigrateExistingData
     }
     nonisolated static var migrationWarningCancelKey: String {
         "• Cancel: Keep the original location unchanged"
@@ -173,7 +185,7 @@ struct MigrationProgressView: View {
                 location: sourceLocation,
                 url: sourceURL
             )
-            .frame(height: 200)
+            .frame(minHeight: 160, maxHeight: 220)
 
             HStack {
                 Spacer()
@@ -190,7 +202,7 @@ struct MigrationProgressView: View {
                 location: targetLocation,
                 url: targetURL
             )
-            .frame(height: 200)
+            .frame(minHeight: 160, maxHeight: 220)
 
             AppCard(
                 style: .subtle,
@@ -240,9 +252,8 @@ struct MigrationProgressView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                // Give the text a finite proposal so long localized strings wrap
-                // instead of being measured at their intrinsic one-line width.
-                .frame(width: 400, alignment: .leading)
+                // 让长文案在可用宽度内换行，不锁死 400 点（iPhone 上会被裁切）。
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             .frame(maxWidth: .infinity)
 
@@ -512,42 +523,55 @@ struct MigrationProgressView: View {
     }
 
     private var confirmationButtons: some View {
-        HStack(spacing: DesignTokens.Spacing.sm) {
-            AppButton(
-                String(localized: "Cancel", bundle: .module),
-                style: .tonal,
-                size: .small
-            ) {
-                onDismiss()
-            }
-            .help(String(localized: "Keep the original location unchanged", bundle: .module))
+        let canMigrate = Self.canMigrateExistingData(sourceLocation: sourceLocation, sourceURL: sourceURL)
+        let dataPreservingIsPrimary = Self.usesDataPreservingPrimary(canMigrateExistingData: canMigrate)
 
-            AppButton(
-                String(localized: "Use Directly", bundle: .module),
-                style: .primary,
-                size: .small
-            ) {
-                showConfirmation = false
-                
-                Task {
-                    await startMigration(shouldMigrate: false)
-                }
-            }
-            .help(String(localized: "Use the new location directly and keep existing data unchanged", bundle: .module))
-
-            if Self.canMigrateExistingData(sourceLocation: sourceLocation, sourceURL: sourceURL) {
+        return VStack(spacing: DesignTokens.Spacing.xs) {
+            HStack(spacing: DesignTokens.Spacing.sm) {
                 AppButton(
-                    String(localized: "Migrate Data", bundle: .module),
-                    style: .secondary,
+                    String(localized: "Cancel", bundle: .module),
+                    style: .tonal,
+                    size: .small
+                ) {
+                    onDismiss()
+                }
+                .help(String(localized: "Keep the original location unchanged", bundle: .module))
+
+                AppButton(
+                    String(localized: "Use Directly", bundle: .module),
+                    style: dataPreservingIsPrimary ? .secondary : .primary,
                     size: .small
                 ) {
                     showConfirmation = false
 
                     Task {
-                        await startMigration(shouldMigrate: true)
+                        await startMigration(shouldMigrate: false)
                     }
                 }
-                .help(String(localized: "Move existing data to the new location", bundle: .module))
+                .help(String(localized: "Use the new location directly and leave existing data at the current location", bundle: .module))
+
+                if canMigrate {
+                    AppButton(
+                        String(localized: "Migrate Data", bundle: .module),
+                        style: dataPreservingIsPrimary ? .primary : .secondary,
+                        size: .small
+                    ) {
+                        showConfirmation = false
+
+                        Task {
+                            await startMigration(shouldMigrate: true)
+                        }
+                    }
+                    .help(String(localized: "Move existing data to the new location", bundle: .module))
+                }
+            }
+
+            if canMigrate {
+                Text(Self.localizedStorageText(Self.useDirectlyConsequenceKey))
+                    .font(DesignTokens.Typography.caption1)
+                    .foregroundStyle(appTheme.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(.top, DesignTokens.Spacing.xs)

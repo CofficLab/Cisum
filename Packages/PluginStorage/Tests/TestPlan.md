@@ -62,8 +62,9 @@
 | 23 | 行为 | Repository info only opens existing local paths | P0 | ✅ 已覆盖 | `StoragePluginTests.swift` | `repositoryInfoOnlyOpensExistingLocalPaths` |
 | 24 | 视图 | Repository info open entry follows platform capability | P2 | ✅ 已覆盖 | `StoragePluginTests.swift` | `repositoryInfoOpenEntryFollowsPlatformCapability` |
 | 25 | 视图 | Storage setting open repository entry follows platform capability | P2 | ✅ 已覆盖 | `StoragePluginTests.swift` | `storageSettingOpenRepositoryEntryFollowsPlatformCapability` |
-| 26 | 行为 | Direct storage switch uses accurate completion message | P0 | ✅ 已覆盖 | `StoragePluginTests.swift` | `directStorageSwitchUsesAccurateCompletionMessage` |
-| 27 | 迁移 | Migration warning text uses English resource keys | P0 | ✅ 已覆盖 | `StoragePluginTests.swift` | `migrationWarningTextUsesEnglishResourceKeys` |
+| 26 | 行为 | Direct storage switch says where old files remain | P0 | ✅ 已覆盖 | `StoragePluginTests.swift` | `directStorageSwitchUsesAccurateCompletionMessage` |
+| 26b | 行为 | #136 有可迁移数据时保数据的动作做主按钮 | P0 | ✅ 已覆盖 | `StoragePluginTests.swift` | `dataPreservingActionIsPrimaryWhenExistingDataCanMigrate` |
+| 27 | 迁移 | #136 警告文案如实说明 Use Directly 的后果 | P0 | ✅ 已覆盖 | `StoragePluginTests.swift` | `migrationWarningTextUsesEnglishResourceKeys` | P0 | ✅ 已覆盖 | `StoragePluginTests.swift` | `migrationWarningTextUsesEnglishResourceKeys` |
 | 28 | 迁移 | Migration error alert uses English recovery guidance | P1 | ✅ 已覆盖 | `StoragePluginTests.swift` | `migrationErrorAlertUsesEnglishRecoveryGuidance` |
 | 29 | 迁移 | Migration error alert includes cancellation recovery note | P1 | ✅ 已覆盖 | `StoragePluginTests.swift` | `migrationErrorAlertIncludesCancellationRecoveryNote` |
 | 30 | 迁移 | Migration error alert falls back for blank errors | P1 | ✅ 已覆盖 | `StoragePluginTests.swift` | `migrationErrorAlertFallsBackForBlankErrors` |
@@ -146,7 +147,7 @@
 - P1: 39 / 39 ✅
 - P2: 5 / 5 ✅
 
-**总计: 102 / 102**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
+**总计: 103 / 103**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
 
 ## 测试文件
 

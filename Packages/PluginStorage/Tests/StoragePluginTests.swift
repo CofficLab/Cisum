@@ -350,7 +350,7 @@ import ProviderStorage
 
 @Test func directStorageSwitchUsesAccurateCompletionMessage() {
     #expect(MigrationProgressView.completionMessageKey(shouldMigrate: true) == "Migration completed")
-    #expect(MigrationProgressView.completionMessageKey(shouldMigrate: false) == "Switched to new location")
+    #expect(MigrationProgressView.completionMessageKey(shouldMigrate: false) == "Switched to new location. Your existing files are still stored in the previous location.")
     #expect(MigrationProgressView.completionMessage(shouldMigrate: true).isEmpty == false)
     #expect(MigrationProgressView.completionMessage(shouldMigrate: false).isEmpty == false)
 }
@@ -360,8 +360,14 @@ import ProviderStorage
     #expect(MigrationProgressView.migrationWarningICloudKey.hasPrefix("• If source data is in iCloud"))
     #expect(MigrationProgressView.migrationWarningDoNotCloseKey.hasPrefix("• Do not close the app"))
     #expect(MigrationProgressView.migrationWarningMigrateKey == "• Migrate Data: Move existing data to the new location")
-    #expect(MigrationProgressView.migrationWarningUseDirectlyKey == "• Use Directly: Use the new location and keep existing data unchanged")
+    #expect(MigrationProgressView.migrationWarningUseDirectlyKey == "• Use Directly: Use the new location and leave existing data at the current location")
     #expect(MigrationProgressView.migrationWarningCancelKey == "• Cancel: Keep the original location unchanged")
+}
+
+@Test func dataPreservingActionIsPrimaryWhenExistingDataCanMigrate() {
+    #expect(MigrationProgressView.usesDataPreservingPrimary(canMigrateExistingData: true))
+    #expect(!MigrationProgressView.usesDataPreservingPrimary(canMigrateExistingData: false))
+    #expect(MigrationProgressView.useDirectlyConsequenceKey.contains("won't appear in the library"))
 }
 
 @Test func migrationErrorAlertUsesEnglishRecoveryGuidance() {
