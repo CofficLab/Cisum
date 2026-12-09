@@ -83,12 +83,24 @@ ProviderStorage 定义应用持久化存储位置能力,统一描述数据可落
 
 > 用例 21 在 root 下自动跳过（root 绕过目录读权限）。
 
+### 数据根整根迁移（来源 `DataRootMigrationTests.swift`，#128 / #138）
+
+| ID | 类别 | 描述 | 前置条件 | 操作步骤 | 预期结果 | 优先级 | 状态 | 测试方法 |
+|----|------|------|----------|----------|----------|------|------|----------|
+| 25 | 解析 | 只识别 `db_<env>` 与 `db_<env>_v<N>` | - | 解析合法/非法名称 | 非法名称返回 nil | P0 | ✅ 已覆盖 | `nameParsingOnlyAcceptsVersionedOrUnversionedRoots` |
+| 26 | 迁移 | 3.x 无版本号根整根并入当前根 | `db_production` 有数据 | 调 `migrateLegacyRoots` | 数据出现在当前根，旧根被移除 | P0 | ✅ 已覆盖 | `unversionedRootIsMergedIntoCurrentRoot` |
+| 27 | 迁移 | 多个旧版本根从新到旧合并 | v2、v3 都有冲突条目 | 调 `migrateLegacyRoots` | v3 胜出，v2 只补空缺 | P0 | ✅ 已覆盖 | `olderVersionedRootsAreMergedNewestFirst` |
+| 28 | 安全 | 当前根条目绝不被覆盖，非空旧根保留 | 新旧根同名文件 | 调 `migrateLegacyRoots` | 当前内容不变，旧根原样保留 | P0 | ✅ 已覆盖 | `currentRootEntriesAreNeverOverwritten` |
+| 29 | 幂等 | 重复执行无副作用 | 已迁移一次 | 再调 `migrateLegacyRoots` | 返回 false，数据不变 | P1 | ✅ 已覆盖 | `migrationIsIdempotent` |
+| 30 | 边界 | 不同环境（debug/production）的根互不迁移 | 仅 `db_debug` 存在 | 调 `migrateLegacyRoots` | 返回 false | P1 | ✅ 已覆盖 | `otherEnvironmentRootsAreIgnored` |
+| 31 | 边界 | 更高版本号的根不被吞并 | 仅 `db_production_v9` 存在 | 调 `migrateLegacyRoots` | 返回 false | P1 | ✅ 已覆盖 | `futureVersionRootsAreIgnored` |
+
 ## 覆盖率统计
 
 - P0: 15 / 15 ✅
 - P1: 3 / 8（用例 6-10 仍为缺失）
 - P2: 1 / 1 ✅
-- **合计: 19 / 24**
+- **合计: 26 / 31**（30/31 覆盖率基准：用例 6-10 仍为缺失）
 
 ## 优先级说明
 

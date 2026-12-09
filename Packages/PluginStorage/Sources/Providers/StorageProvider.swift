@@ -44,15 +44,24 @@ public final class StorageProvider: ObservableObject, CisumProviderStorage.Stora
     /// - Parameters:
     ///   - databaseRoot: 数据根目录。缺省按标准规则解析。
     ///   - pluginID: 本插件 id，决定配置文件的落盘目录。
+    ///   - migratesLegacyRoots: 是否把历史数据根合并进当前根。生产启动必须
+    ///     开启；只想验证存储契约的测试可关闭，避免触碰真实应用目录。
     public init(
         databaseRoot: URL? = nil,
-        pluginID: String = StoragePlugin.pluginID
+        pluginID: String = StoragePlugin.pluginID,
+        migratesLegacyRoots: Bool = true
     ) {
         dataRootDirectoryName = DataRootDirectoryNaming.directoryName()
         let root = databaseRoot
             ?? MagicApp.getAppSpecificSupportDirectory()
                 .appendingPathComponent(dataRootDirectoryName, isDirectory: true)
-        try? FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        if migratesLegacyRoots {
+            // 先合并更早的数据根（无版本号的 3.x 根、更老版本号的根），
+            // 再让任何插件看到当前根：否则升级后曲库/书籍/iCloud 选择都「消失」。
+            DataRootMigration.migrateLegacyRoots(into: root)
+        } else {
+            try? FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        }
         self.databaseRoot = root
         locationStore = StorageLocationStore(databaseRoot: root, pluginID: pluginID)
 
