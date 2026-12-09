@@ -137,13 +137,15 @@
 | 94 | 行为 | Progress falls back to snapshot when no event recorded | P0 | ✅ 已覆盖 | `CloudDownloadProgressStoreTests.swift` | `progressFallsBackToSnapshotWhenNoEventRecorded` |
 | 95 | 行为 | Has active downloads only when progress incomplete | P0 | ✅ 已覆盖 | `CloudDownloadProgressStoreTests.swift` | `hasActiveDownloadsOnlyWhenProgressIncomplete` |
 | 96 | 行为 | Remove clears deleted files | P0 | ✅ 已覆盖 | `CloudDownloadProgressStoreTests.swift` | `removeClearsDeletedFiles` |
-| 97 | 行为 | Retain only drops entries no longer displayed | P0 | ✅ 已覆盖 | `CloudDownloadProgressStoreTests.swift` | `retainOnlyDropsEntriesNoLongerDisplayed` |
+| 97 | 行为 | 进度是文件的属性:无关列表活动与别的文件删除都不丢记录 | P0 | ✅ 已覆盖 | `CloudDownloadProgressStoreTests.swift` | `progressSurvivesUnrelatedListActivity` |
 | 98 | 行为 | Identity matches through symbolic link | P0 | ✅ 已覆盖 | `CloudDownloadProgressStoreTests.swift` | `identityMatchesThroughSymbolicLink` |
 | 99 | 行为 | Reload token is zero until download completes | P0 | ✅ 已覆盖 | `CloudDownloadProgressStoreTests.swift` | `reloadTokenIsZeroUntilDownloadCompletes` |
 | 100 | 行为 | Reload token increments on completion | P0 | ✅ 已覆盖 | `CloudDownloadProgressStoreTests.swift` | `reloadTokenIncrementsOnCompletion` |
 | 101 | 行为 | Reload token does not double count repeated completion | P0 | ✅ 已覆盖 | `CloudDownloadProgressStoreTests.swift` | `reloadTokenDoesNotDoubleCountRepeatedCompletion` |
 | 102 | 行为 | Reload token allows repeat after eviction | P0 | ✅ 已覆盖 | `CloudDownloadProgressStoreTests.swift` | `reloadTokenAllowsRepeatAfterEviction` |
-| 103 | 观察者 | Progress change publishes to observers | P0 | ✅ 已覆盖 | `CloudDownloadProgressStoreTests.swift` | `progressChangePublishesToObservers` |
+| 103 | 观察者 | #117 进度只发布给该文件自己的模型,节流窗口内合并且完成立即发布 | P0 | ✅ 已覆盖 | `CloudDownloadProgressStoreTests.swift` | `progressPublishesToTheFilesOwnModel` |
+| 114 | 观察者 | #117 别的文件进度更新不触碰本文件模型 | P0 | ✅ 已覆盖 | `CloudDownloadProgressStoreTests.swift` | `otherFilesModelIsNotInvalidated` |
+| 115 | 行为 | 晚创建的行模型按最新进度补建 | P1 | ✅ 已覆盖 | `CloudDownloadProgressStoreTests.swift` | `modelCreatedLaterHydratesLatestProgress` |
 | 104 | 行为 | 只有进行中的进度才渲染进度环 | P0 | ✅ 已覆盖 | `AudioItemAvatarPolicyTests.swift` | `activeProgressOnlyForInFlightDownloads` / `activeProgressIsNilWhenNotDownloading` / `activeProgressRejectsOutOfRangeValues` |
 | 105 | 行为 | 头像重建标记随下载完成次数变化 | P0 | ✅ 已覆盖 | `AudioItemAvatarPolicyTests.swift` | `avatarIdentityChangesWithReloadToken` |
 | 106 | 行为 | 仓库有文件且未选择时自动选中第一项 | P0 | ✅ 已覆盖 | `AudioDBViewCoverageTests.swift` | `selectsFirstFileWhenRepositoryHasFilesAndNothingIsSelected` |
@@ -157,11 +159,11 @@
 
 ## 覆盖率统计
 
-- P0: 63 / 63 ✅
-- P1: 47 / 47 ✅
+- P0: 65 / 65 ✅
+- P1: 48 / 48 ✅
 - P2: 3 / 3 ✅
 
-**总计: 113 / 113**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
+**总计: 115 / 115**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
 
 ## 测试文件
 
@@ -171,7 +173,7 @@
 - `AudioItemAvatarPolicyTests.swift` — 4 条用例
 - `AudioLibrarySkeletonViewTests.swift` — 6 条用例
 - `AudioRepositoryUnavailablePolicyTests.swift` — 4 条用例
-- `CloudDownloadProgressStoreTests.swift` — 13 条用例
+- `CloudDownloadProgressStoreTests.swift` — 16 条用例
 
 ## 优先级说明
 
