@@ -53,6 +53,9 @@ protocol PlaybackControlCapability: AnyObject {
     /// 播放/暂停切换。
     func toggle()
 
+    /// 取消当前挂起的载入（如 iCloud 下载），不再等待其完成。
+    func cancelPendingLoad()
+
     /// 切换播放模式（顺序 / 单曲 / 随机）。
     func togglePlayMode()
 
@@ -88,6 +91,10 @@ final class PlaybackControlCapabilityAdapter: PlaybackControlCapability {
 
     func toggle() {
         playback?.toggle()
+    }
+
+    func cancelPendingLoad() {
+        playback?.cancelPendingLoad()
     }
 
     func togglePlayMode() {

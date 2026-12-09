@@ -63,12 +63,14 @@ private final class PlaybackProbe: PlaybackControlCapability {
     var playMode: PlaybackMode = .sequence
     var isPlaying = false
     var toggleCount = 0
+    var cancelPendingLoadCount = 0
     var togglePlayModeCount = 0
     var playedURLs: [URL] = []
     var resetCount = 0
     private var observers: [UUID: (PlaybackControlEvent) -> Void] = [:]
 
     func toggle() { toggleCount += 1 }
+    func cancelPendingLoad() { cancelPendingLoadCount += 1 }
     func togglePlayMode() { togglePlayModeCount += 1 }
     func play(_ url: URL) async { playedURLs.append(url); currentURL = url }
     func reset() async { resetCount += 1 }
@@ -327,6 +329,25 @@ struct ControlButtonsViewModelTests {
         #expect(!viewModel.isPlaying)
         viewModel.applyStateChanged(.idle)
         #expect(!viewModel.isPlaying)
+    }
+
+    /// 回归 #113：载入（iCloud 下载）期间，播放/暂停按钮改为取消挂起加载，
+    /// 而不是被禁用后毫无反应。
+    @Test
+    func busyPlayPauseCancelsThePendingLoadInsteadOfToggling() {
+        let probe = PlaybackProbe()
+        let viewModel = ControlButtonsViewModel(playback: probe, targetScene: .music)
+        viewModel.applyStateChanged(.loading(.downloading(0.3)))
+
+        #expect(viewModel.isBusy)
+        viewModel.toggle()
+
+        #expect(probe.cancelPendingLoadCount == 1)
+        #expect(probe.toggleCount == 0)
+
+        viewModel.applyStateChanged(.playing)
+        viewModel.toggle()
+        #expect(probe.toggleCount == 1)
     }
 
     /// 音乐场景的失败由封面区的错误条就地展示，绝不弹模态。

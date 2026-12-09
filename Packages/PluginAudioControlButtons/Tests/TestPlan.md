@@ -46,14 +46,15 @@
 | 19 | 状态 | 有声书 iCloud 失败不弹提示（归自己的横幅），其它失败仍提示 | P1 | ✅ 已覆盖 | `ControlButtonsTests.swift` | `iCloudFailureOutsideTargetScenePresentsNoError` |
 | 20 | 行为 | 非音乐场景收到引擎 nextRequested 广播时静默忽略（不弹「音乐场景未激活」、不导航） | P1 | ✅ 已覆盖 | `ControlButtonsTests.swift` | `engineNextRequestOutsideMusicSceneIsIgnoredSilently` |
 | 21 | 行为 | 非音乐场景收到引擎 previousRequested 广播时静默忽略（不弹错、不导航） | P1 | ✅ 已覆盖 | `ControlButtonsTests.swift` | `enginePreviousRequestOutsideMusicSceneIsIgnoredSilently` |
+| 22 | 回归 | 载入期间播放/暂停按钮改为取消挂起加载（#113） | P0 | ✅ 已覆盖 | `ControlButtonsTests.swift` | `busyPlayPauseCancelsThePendingLoadInsteadOfToggling` |
 
 ## 覆盖率统计
 
-- P0: 8 / 8 ✅
+- P0: 9 / 9 ✅
 - P1: 13 / 13 ✅
 - P2: 0 / 0
 
-**总计: 21 / 21**（本表登记 `ControlButtonsTests.swift` 的全部 `@Test`；`AudioControlButtonsPluginLifecycleTests.swift` 9 条与 `RepositoryGuidanceTests.swift` 15 条为既有基线，尚未登记，整包实测 45 条）
+**总计: 22 / 22**（本表逐条登记 22 条；`ControlButtonsTests.swift` 另含 8 条较新用例、`AudioControlButtonsPluginLifecycleTests.swift` 9 条与 `RepositoryGuidanceTests.swift` 16 条尚未逐条登记，整包实测 54 条）
 
 ## 测试文件
 

@@ -35,15 +35,15 @@ struct ControlButtonsView: View {
                     size: buttonSize,
                     action: viewModel.previous
                 )
+                // 载入期间按钮不置灰：点击含义变为「取消挂起加载」，
+                // 长下载里用户始终有中止的出口。
                 AppCircularIconButton(
-                    systemImage: viewModel.isPlaying ? "pause.fill" : "play.fill",
-                    accessibilityLabel: viewModel.isPlaying ? "Pause" : "Play",
+                    systemImage: playPauseIconName,
+                    accessibilityLabel: playPauseAccessibilityLabel,
                     size: buttonSize,
-                    isActive: viewModel.isPlaying,
+                    isActive: viewModel.isPlaying && !viewModel.isBusy,
                     action: viewModel.toggle
                 )
-                // 下载/加载期间禁用：否则点击会被状态机静默忽略（点了没反应）。
-                .disabled(viewModel.isBusy)
                 AppCircularIconButton(
                     systemImage: "forward.end.fill",
                     accessibilityLabel: "Next",
@@ -90,8 +90,17 @@ struct ControlButtonsView: View {
         #endif
     }
 
-    private var playModeIconName: String {
-        switch viewModel.playMode {
+    private var playPauseIconName: String {
+        if viewModel.isBusy { return "xmark" }
+        return viewModel.isPlaying ? "pause.fill" : "play.fill"
+    }
+
+    private var playPauseAccessibilityLabel: String {
+        if viewModel.isBusy { return "Cancel download" }
+        return viewModel.isPlaying ? "Pause" : "Play"
+    }
+
+    private var playModeIconName: String {        switch viewModel.playMode {
         case .sequence: "music.note.list"
         case .loop: "repeat.1"
         case .shuffle: "shuffle"

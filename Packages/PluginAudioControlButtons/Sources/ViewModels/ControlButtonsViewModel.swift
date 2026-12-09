@@ -171,6 +171,12 @@ final class ControlButtonsViewModel: ObservableObject, SuperLog {
             reportUnavailable(operation: "toggle playback")
             return
         }
+        // 载入（含 iCloud 下载）期间，播放/暂停按钮改为「取消挂起加载」：
+        // 长下载里把整个控制条变成死按钮，等于剥夺用户中止的出口。
+        guard !isBusy else {
+            playback.cancelPendingLoad()
+            return
+        }
         playback.toggle()
     }
 
