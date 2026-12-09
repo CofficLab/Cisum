@@ -6451,6 +6451,52 @@
           }
         }
       }
+    },
+    "Your music library is empty. Add music to start playing.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your music library is empty. Add music to start playing."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音乐库还是空的，添加音乐后即可播放。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音樂庫還是空的，加入音樂後即可播放。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音樂庫還是空的，加入音樂後即可播放。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音樂庫還是空的，加入音樂後即可播放。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音楽ライブラリが空です。音楽を追加すると再生できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "음악 보관함이 비어 있습니다. 음악을 추가하면 재생할 수 있습니다."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

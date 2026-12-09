@@ -681,6 +681,44 @@ struct ControlButtonsViewModelTests {
         #expect(!toast.errors.isEmpty)
     }
 
+    /// #131 回归：空仓库里点播放不能什么都不发生。
+    @Test
+    func playWithEmptyLibraryPresentsGuidanceInsteadOfSilence() {
+        let playback = PlaybackProbe()
+        let toast = ToastProbe()
+        let viewModel = ControlButtonsViewModel(
+            playback: playback,
+            toast: toast,
+            targetScene: .music,
+            currentScene: .music
+        )
+        viewModel.applyRepositoryState(.empty)
+
+        viewModel.toggle()
+
+        #expect(playback.toggleCount == 0)
+        #expect(toast.infos.count == 1)
+    }
+
+    /// 空仓库引导不得影响正常播放路径。
+    @Test
+    func playWithNonEmptyLibraryStillTogglesPlayback() {
+        let playback = PlaybackProbe()
+        let toast = ToastProbe()
+        let viewModel = ControlButtonsViewModel(
+            playback: playback,
+            toast: toast,
+            targetScene: .music,
+            currentScene: .music
+        )
+        viewModel.applyRepositoryState(.filled)
+
+        viewModel.toggle()
+
+        #expect(playback.toggleCount == 1)
+        #expect(toast.infos.isEmpty)
+    }
+
     @Test
     func deletionOfCurrentAssetResetsPlayback() async throws {
         let playback = PlaybackProbe()

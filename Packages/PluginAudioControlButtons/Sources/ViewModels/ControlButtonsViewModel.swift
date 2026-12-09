@@ -177,6 +177,12 @@ final class ControlButtonsViewModel: ObservableObject, SuperLog {
             playback.cancelPendingLoad()
             return
         }
+        // 空仓库里播放是引擎的静默 no-op：必须给新手一句可执行的说明，
+        // 而不是让「播放」成为死按钮。
+        if playback.currentURL == nil, isRepositoryEmpty {
+            toast?.info(String(localized: "Your music library is empty. Add music to start playing.", bundle: .module))
+            return
+        }
         playback.toggle()
     }
 
