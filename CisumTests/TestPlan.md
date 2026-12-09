@@ -52,45 +52,46 @@ App 宿主单元测试（`bundle.unit-test`，注入 Cisum 进程运行，`@test
 | ID | 类别 | 描述 | 优先级 | 状态 | 测试方法 |
 |----|------|------|--------|------|----------|
 | 19 | 边界 | legacy 键不存在时不做迁移 | P1 | ✅ 已覆盖 | `doesNothingWhenLegacyKeyIsAbsent` |
-| 20 | 回归 | legacy 键指向已移除主题时安全忽略 | P0 | ✅ 已覆盖 | `ignoresLegacyIDThatIsNotInAvailableThemes` |
-| 21 | 行为 | legacy 键指向可用主题时完成迁移 | P0 | ✅ 已覆盖 | `migratesLegacySelectionWhenThemeIsAvailable` |
+| 20 | 回归 | legacy 键指向已移除主题时安全忽略并清理残留键 | P0 | ✅ 已覆盖 | `ignoresLegacyIDThatIsNotInAvailableThemes` |
+| 21 | 行为 | legacy 键指向可用主题时完成迁移并清理键 | P0 | ✅ 已覆盖 | `migratesLegacySelectionWhenThemeIsAvailable` |
+| 22 | 回归 | 迁移一次性执行：用户改选的新主题在下次启动不被回退 | P0 | ✅ 已覆盖 | `migrationIsOneShotSoNewerChoiceSurvivesRelaunch` |
 
 ### 插件 ID 兼容映射（来源 `PluginIDCompatibilityTests.swift`）
 
 | ID | 类别 | 描述 | 优先级 | 状态 | 测试方法 |
 |----|------|------|--------|------|----------|
-| 22 | 规范 | 新 id 全部为反向 DNS 形式 | P1 | ✅ 已覆盖 | `allNewIDsUseReverseDNSForm` |
-| 23 | 规范 | 旧 id 与新 id 不同且非空 | P1 | ✅ 已覆盖 | `legacyIDsDifferFromNewIDs` |
-| 24 | 回归 | 别名表键值均无重复 | P0 | ✅ 已覆盖 | `aliasTableHasNoDuplicates` |
-| 25 | 规范 | 历史目录名不等于新 id 且非空 | P1 | ✅ 已覆盖 | `legacyDirectoryNamesDifferFromNewID` |
-| 26 | 回归 | 目录迁移表只覆盖别名表内的插件 | P0 | ✅ 已覆盖 | `directoryMigrationCoversOnlyKnownPlugins` |
-| 27 | 回归 | 内核用旧 id 存的状态恢复启用状态 | P0 | ✅ 已覆盖 | `kernelRestoresEnabledStateFromLegacyID` |
-| 28 | 回归 | 写入启用状态时新旧 id 双写（回滚兼容） | P0 | ✅ 已覆盖 | `persistingEnabledStateWritesBothNewAndLegacyID` |
-| 29 | 边界 | 无历史状态时保持策略默认 | P1 | ✅ 已覆盖 | `pluginWithoutStoredStateKeepsPolicyDefault` |
+| 23 | 规范 | 新 id 全部为反向 DNS 形式 | P1 | ✅ 已覆盖 | `allNewIDsUseReverseDNSForm` |
+| 24 | 规范 | 旧 id 与新 id 不同且非空 | P1 | ✅ 已覆盖 | `legacyIDsDifferFromNewIDs` |
+| 25 | 回归 | 别名表键值均无重复 | P0 | ✅ 已覆盖 | `aliasTableHasNoDuplicates` |
+| 26 | 规范 | 历史目录名不等于新 id 且非空 | P1 | ✅ 已覆盖 | `legacyDirectoryNamesDifferFromNewID` |
+| 27 | 回归 | 目录迁移表只覆盖别名表内的插件 | P0 | ✅ 已覆盖 | `directoryMigrationCoversOnlyKnownPlugins` |
+| 28 | 回归 | 内核用旧 id 存的状态恢复启用状态 | P0 | ✅ 已覆盖 | `kernelRestoresEnabledStateFromLegacyID` |
+| 29 | 回归 | 写入启用状态时新旧 id 双写（回滚兼容） | P0 | ✅ 已覆盖 | `persistingEnabledStateWritesBothNewAndLegacyID` |
+| 30 | 边界 | 无历史状态时保持策略默认 | P1 | ✅ 已覆盖 | `pluginWithoutStoredStateKeepsPolicyDefault` |
 
 ### 插件管理器启用状态（来源 `PluginManagerEnablementTests.swift`）
 
 | ID | 类别 | 描述 | 优先级 | 状态 | 测试方法 |
 |----|------|------|--------|------|----------|
-| 30 | 回归 | 插件管理器在 Cisum 是 required 策略 | P0 | ✅ 已覆盖 | `pluginManagerIsRequired` |
-| 31 | 回归 | 插件目录包含用户可配置插件 | P0 | ✅ 已覆盖 | `pluginCatalogHasConfigurablePlugins` |
-| 32 | 回归 | required 策略的插件管理器会被内核启动 | P0 | ✅ 已覆盖 | `requiredPluginIsStarted` |
+| 31 | 回归 | 插件管理器在 Cisum 是 required 策略 | P0 | ✅ 已覆盖 | `pluginManagerIsRequired` |
+| 32 | 回归 | 插件目录包含用户可配置插件 | P0 | ✅ 已覆盖 | `pluginCatalogHasConfigurablePlugins` |
+| 33 | 回归 | required 策略的插件管理器会被内核启动 | P0 | ✅ 已覆盖 | `requiredPluginIsStarted` |
 
 ### visionOS 平台语义（来源 `DeviceServiceVisionOSTests.swift`，仅 visionOS 编译执行）
 
 | ID | 类别 | 描述 | 优先级 | 状态 | 测试方法 |
 |----|------|------|--------|------|----------|
-| 33 | 回归 | visionOS 上既非 Mac 也非 iPad | P0 | ✅ 已覆盖 | `isNotPadNorDesktopOnVisionOS` |
-| 34 | 回归 | visionOS 无主屏幕，屏幕尺寸为零值 | P0 | ✅ 已覆盖 | `primaryScreenSizeIsZeroBecauseVisionOSHasNoMainScreen` |
-| 35 | 行为 | 设备型号 / 系统版本描述非空 | P1 | ✅ 已覆盖 | `exposesNonEmptySystemDescription` |
+| 34 | 回归 | visionOS 上既非 Mac 也非 iPad | P0 | ✅ 已覆盖 | `isNotPadNorDesktopOnVisionOS` |
+| 35 | 回归 | visionOS 无主屏幕，屏幕尺寸为零值 | P0 | ✅ 已覆盖 | `primaryScreenSizeIsZeroBecauseVisionOSHasNoMainScreen` |
+| 36 | 行为 | 设备型号 / 系统版本描述非空 | P1 | ✅ 已覆盖 | `exposesNonEmptySystemDescription` |
 
 ## 覆盖率统计
 
-- P0: 25 / 25 ✅
+- P0: 26 / 26 ✅
 - P1: 9 / 9 ✅
 - P2: 1 / 1 ✅
 
-**总计: 35 / 35**（macOS / iOS 执行 32 条，visionOS 执行全部 35 条）
+**总计: 36 / 36**（macOS / iOS 执行 33 条，visionOS 执行全部 36 条）
 
 ## 迁移说明
 
