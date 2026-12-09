@@ -185,8 +185,7 @@ struct AudioDataEntitlementCapabilityAdapterTests {
     }
 
     @Test("Provider 未就绪时稍后注册能自动补上订阅")
-    func subscribesWhenProviderAppearsLater() async throws {
-        var provider: StubStoreEntitlementProvider?
+    func subscribesWhenProviderAppearsLater() async throws {        var provider: StubStoreEntitlementProvider?
         let adapter = AudioDataEntitlementCapabilityAdapter(resolve: { provider })
 
         var changedCount = 0
@@ -206,6 +205,28 @@ struct AudioDataEntitlementCapabilityAdapterTests {
         #expect(changedCount == 1)
 
         handle.cancel()
+    }
+
+    /// 回归 #120：所有订阅者取消后监听循环退出，`retryTask` 必须复位，
+    /// 否则之后新增的订阅者永远不会被订阅。
+    @Test("所有订阅者取消后再新增订阅者会重新开始监听")
+    func watchingRestartsAfterAllObserversLeave() async throws {
+        var provider: StubStoreEntitlementProvider?
+        let adapter = AudioDataEntitlementCapabilityAdapter(resolve: { provider })
+
+        let first = adapter.addObserver { _ in }
+        first.cancel()
+        // 让监听循环观察到「没有订阅者」并退出。
+        try await Task.sleep(nanoseconds: 400_000_000)
+
+        let late = StubStoreEntitlementProvider(tier: .pro)
+        provider = late
+        let second = adapter.addObserver { _ in }
+
+        try await Self.waitUntil { late.observerCount == 1 }
+        #expect(late.observerCount == 1)
+
+        second.cancel()
     }
 
     /// 等待条件成立（最多约 2 秒）。

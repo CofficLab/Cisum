@@ -55,7 +55,6 @@ final class RepositoryStateCapabilityAdapter: RepositoryStateCapability {
     private var retryTask: Task<Void, Never>?
 
     /// 补订阅的最大重试次数；超过后仍会等待 Provider 就绪后的事件。
-    private static let maxRetryCount = 10
     private static let retryInterval: UInt64 = 200_000_000
 
     init(resolve: @escaping @MainActor @Sendable () -> (any AudioLibraryProviding)?) {
@@ -71,6 +70,7 @@ final class RepositoryStateCapabilityAdapter: RepositoryStateCapability {
         subscribeIfPossible()
         return RepositoryStateObserverHandleBox { [weak self] in
             self?.observers[token] = nil
+            self?.stopRetryingIfUnused()
         }
     }
 
@@ -89,19 +89,30 @@ final class RepositoryStateCapabilityAdapter: RepositoryStateCapability {
     }
 
     /// 延迟重试补订阅（Provider 注册可能晚于本插件 boot）。
+    ///
+    /// 重试在订阅成功、没有订阅者或任务被取消时结束；结束时一定把
+    /// `retryTask` 清空，否则后续的 `scheduleRetry()` 会被 `nil` 检查永久挡掉。
     private func scheduleRetry() {
-        guard retryTask == nil else { return }
+        guard retryTask == nil, observers.isEmpty == false else { return }
 
         retryTask = Task { @MainActor [weak self] in
-            for _ in 0 ..< Self.maxRetryCount {
+            defer { self?.retryTask = nil }
+            while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: Self.retryInterval)
-                guard let self else { return }
+                guard let self, !Task.isCancelled else { return }
                 guard self.observers.isEmpty == false else { return }
                 guard self.resolve() != nil else { continue }
                 self.subscribeIfPossible()
                 return
             }
         }
+    }
+
+    /// 没有订阅者时停止轮询，避免无谓的重试。
+    private func stopRetryingIfUnused() {
+        guard observers.isEmpty else { return }
+        retryTask?.cancel()
+        retryTask = nil
     }
 
     /// 刷新结论：读数据层的判定，只有结论变化才广播。

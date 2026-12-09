@@ -59,6 +59,7 @@ final class AudioDataEntitlementCapabilityAdapter: AudioDataEntitlementCapabilit
         startWatchingIfNeeded()
         return AudioDataEntitlementHandleBox { [weak self] in
             self?.observers[token] = nil
+            self?.stopWatchingIfUnused()
         }
     }
 
@@ -92,19 +93,30 @@ final class AudioDataEntitlementCapabilityAdapter: AudioDataEntitlementCapabilit
     /// 用户在插件管理页停用后重新启用（此时注册的是**新实例**）。
     /// 因此这里持续复查 Provider 实例，发生变化就重新订阅——
     /// 否则用户升级订阅后，容量上限会一直按免费档计算。
+    ///
+    /// 循环在取消或没有订阅者时退出，退出时一定清空 `retryTask`：
+    /// 否则之后新增订阅者会被 `retryTask == nil` 检查永久挡在监听之外。
     private func startWatchingIfNeeded() {
         guard retryTask == nil else { return }
         guard observers.isEmpty == false else { return }
 
         retryTask = Task { @MainActor [weak self] in
+            defer { self?.retryTask = nil }
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: Self.retryInterval)
-                guard let self else { return }
+                guard let self, !Task.isCancelled else { return }
                 // 没有订阅者时停止监听，避免无谓的轮询。
                 guard self.observers.isEmpty == false else { return }
                 self.subscribeIfPossible()
             }
         }
+    }
+
+    /// 没有订阅者时停止轮询；下次新增订阅者会重新启动监听。
+    private func stopWatchingIfUnused() {
+        guard observers.isEmpty else { return }
+        retryTask?.cancel()
+        retryTask = nil
     }
 
     /// 派发权益变化。
