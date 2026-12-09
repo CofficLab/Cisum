@@ -73,7 +73,8 @@ internal extension MagicPlayMan {
             forInterval: CMTime(seconds: 0.5, preferredTimescale: 600),
             queue: .main
         ) { [weak self] time in
-            Task { @MainActor [weak self] in
+            // 回调已投递到主队列，不需要再包一层 Task 延迟一帧。
+            MainActor.assumeIsolated {
                 guard let self = self else { return }
                 let currentTime = time.seconds
                 let progress = MagicPlayManPlaybackTimePolicy.normalizedProgress(

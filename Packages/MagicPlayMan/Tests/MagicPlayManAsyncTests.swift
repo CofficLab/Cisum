@@ -169,6 +169,23 @@ final class MagicPlayManAsyncTests: XCTestCase {
         XCTAssertEqual(man.currentTime, 0)
     }
 
+    /// 时间未变化时不得广播 objectWillChange。
+    ///
+    /// `currentTime` 是 @Published，先赋值再判断会让暂停期间的周期回调
+    /// 每次都让所有观察者无谓失效。
+    func testSetCurrentTimeDoesNotBroadcastWhenValueIsUnchanged() {
+        let man = MagicPlayMan()
+        man.setCurrentTime(30, reason: "seed")
+
+        var changeCount = 0
+        let cancellable = man.objectWillChange.sink { _ in changeCount += 1 }
+        defer { cancellable.cancel() }
+
+        man.setCurrentTime(30, reason: "same")
+
+        XCTAssertEqual(changeCount, 0)
+    }
+
     func testSetCurrentTimeClampsToKnownDuration() {
         let man = MagicPlayMan()
         man.setDuration(100)
