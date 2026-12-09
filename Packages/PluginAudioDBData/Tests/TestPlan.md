@@ -112,14 +112,15 @@
 | 68 | 回归 | 免费额度挡下的文件留在磁盘但未入索引；升级订阅后立即重扫收编，并派发 `capacityLimited` 事件告知被挡数量（#123） | P1 | ✅ 已覆盖 | `AudioLibraryProviderTests.swift` | `capacityRelaxedRescanIndexesBlockedFiles` |
 | 69 | 行为 | 权益 Provider 迟到或实例更换时补发一次档位修正，避免一直按「未就绪 = 受限」行事（#123） | P1 | ✅ 已覆盖 | `AudioDataEntitlementCapabilityAdapterTests.swift` | `lateProviderCorrectsLimitation`、`resubscribesWhenProviderInstanceChanges` |
 | 70 | 行为 | 标题搜索大小写不敏感、按播放顺序分页；空查询不是整库（#132） | P0 | ✅ 已覆盖 | `AudioDBPluginTests.swift` | `audioDBSearchMatchesTitlesCaseInsensitivelyAndPaginates` |
+| 71 | 行为 | 相同内容（`fileHash` 相同）的不同标题在列表/搜索中聚合为一项，分页偏移不错位；无哈希不聚合，总库存量仍按真实条目计（#4） | P1 | ✅ 已覆盖 | `AudioDBPluginTests.swift` | `audioDBListAggregatesIdenticalContentByHash` |
 
 ## 覆盖率统计
 
 - P0: 37 / 37 ✅
-- P1: 33 / 33 ✅
+- P1: 34 / 34 ✅
 - P2: 0 / 0
 
-**总计: 70 / 70**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
+**总计: 71 / 71**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
 
 ## 测试文件
 
