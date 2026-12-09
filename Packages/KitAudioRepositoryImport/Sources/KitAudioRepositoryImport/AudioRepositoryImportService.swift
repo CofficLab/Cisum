@@ -58,7 +58,12 @@ public enum AudioRepositoryImportService {
 
     /// 判定一批输入里哪些可导入，并单独统计因不受支持被跳过的数量。
     ///
-    /// 去重（同一份文件的别名）与不受支持（文件夹 / 非音频扩展名）分开计数：
+    /// 文件夹按「其中的音频文件」导入：音乐库是扁平列表（索引层不展开
+    /// 子目录），把文件夹原样复制进仓库等于什么也看不到。因此这里递归
+    /// 展开文件夹，收集受支持的音频文件；一个不含受支持音频的文件夹
+    /// 计为一次「不受支持」，以免用户拖了文件夹却得不到任何解释。
+    ///
+    /// 去重（同一份文件的别名）与不受支持（非音频扩展名 / 空文件夹）分开计数：
     /// 前者静默去重，后者才是要提示用户的格式问题。
     public nonisolated static func resolveImportSelection(
         from urls: [URL],
@@ -71,7 +76,22 @@ public enum AudioRepositoryImportService {
         var skippedUnsupported = 0
 
         for url in urls {
-            guard !url.isFolder, supportedExtensions.contains(url.pathExtension.lowercased()) else {
+            if url.isFolder {
+                let contained = audioFiles(in: url, supportedExtensions: supportedExtensions)
+                var appended = 0
+                for file in contained {
+                    let identity = AudioRepositoryFileIdentity.canonicalIdentity(for: file)
+                    guard seenIdentities.insert(identity).inserted else { continue }
+                    importableURLs.append(file)
+                    appended += 1
+                }
+                if appended == 0 {
+                    skippedUnsupported += 1
+                }
+                continue
+            }
+
+            guard supportedExtensions.contains(url.pathExtension.lowercased()) else {
                 skippedUnsupported += 1
                 continue
             }
@@ -88,6 +108,52 @@ public enum AudioRepositoryImportService {
             importableURLs: importableURLs,
             skippedUnsupported: skippedUnsupported
         )
+    }
+
+    /// 递归收集文件夹内受支持的音频文件（按名称排序，输出稳定）。
+    ///
+    /// 文件夹来自文件选择器 / 拖放，受安全作用域保护：枚举前先申请访问，
+    /// 否则在沙盒里读不到目录内容。
+    private nonisolated static func audioFiles(
+        in folder: URL,
+        supportedExtensions: Set<String>
+    ) -> [URL] {
+        let hasAccess = folder.startAccessingSecurityScopedResource()
+        defer {
+            if hasAccess {
+                folder.stopAccessingSecurityScopedResource()
+            }
+        }
+
+        var visited = Set<String>()
+        return audioFiles(in: folder, supportedExtensions: supportedExtensions, visited: &visited)
+    }
+
+    private nonisolated static func audioFiles(
+        in folder: URL,
+        supportedExtensions: Set<String>,
+        visited: inout Set<String>
+    ) -> [URL] {
+        let canonicalFolder = folder.resolvingSymlinksInPath().standardizedFileURL.path
+        guard visited.insert(canonicalFolder).inserted else { return [] }
+        guard let entries = try? FileManager.default.contentsOfDirectory(
+            at: folder,
+            includingPropertiesForKeys: [.isDirectoryKey],
+            options: [.skipsHiddenFiles]
+        ) else {
+            return []
+        }
+
+        var files: [URL] = []
+        for entry in entries.sorted(by: { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }) {
+            let isDirectory = (try? entry.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) ?? false
+            if isDirectory {
+                files.append(contentsOf: audioFiles(in: entry, supportedExtensions: supportedExtensions, visited: &visited))
+            } else if supportedExtensions.contains(entry.pathExtension.lowercased()) {
+                files.append(entry)
+            }
+        }
+        return files
     }
 
     /// 过滤出可导入的文件：排除文件夹、不受支持的扩展名与重复项。

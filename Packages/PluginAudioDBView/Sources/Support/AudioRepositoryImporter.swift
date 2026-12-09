@@ -209,7 +209,16 @@ final class AudioRepositoryImporter: ObservableObject, SuperLog {
                 toast.warning(String(localized: "Some files were skipped because they are not supported audio files", bundle: .module))
             }
         case .noImportableFiles:
-            toast.error(String(localized: "No files were added", bundle: .module))
+            // 拖文件夹、拖非音频文件都会走到这里：必须说清「支持什么」，
+            // 否则「No files were added」对用户毫无信息量。
+            let formats = supportedExtensions.joined(separator: ", ")
+            let supportedFormats = String(localized: "Supported formats: %@", bundle: .module)
+                .replacingOccurrences(of: "%@", with: formats)
+            toast.error(
+                String(localized: "No files were added", bundle: .module)
+                    + "\n"
+                    + supportedFormats
+            )
         case .storageUnavailable:
             toast.error(String(localized: "Storage location is unavailable", bundle: .module))
         case .libraryUnavailable:

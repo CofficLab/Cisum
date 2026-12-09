@@ -86,7 +86,7 @@ public struct AudioDBView: View, SuperLog, SuperThread, SuperEvent {
         .audioDBWindowBackground(appTheme.background)
         .fileImporter(
             isPresented: $isPresentingImporter,
-            allowedContentTypes: [.audio],
+            allowedContentTypes: [.folder, .audio],
             allowsMultipleSelection: true,
             onCompletion: importer.handleFileImport
         )
