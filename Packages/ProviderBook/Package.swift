@@ -30,6 +30,7 @@ let package = Package(
                 "Sources/ProviderBook/BookPluginError.swift",
                 "Sources/ProviderBook/BookPluginInfo.swift",
                 "Sources/ProviderBook/BookProviding.swift",
+                "Sources/ProviderBook/CoverImageDecoder.swift",
                 "Sources/ProviderBook/DTO/BookDTO.swift",
             ],
             resources: [

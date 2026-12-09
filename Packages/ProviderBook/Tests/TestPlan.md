@@ -22,6 +22,11 @@ ProviderBook 定义有声书库的跨插件契约,并拆成两个产品:
 | B-06 | 事件 | `BookProvidingEvent` 各 case(librarySyncing/librarySynced/libraryChanged/libraryDeleted/playbackStateChanged/storageLocationChanged)由实现广播 | P1 | ❌ 缺失（依赖插件具体实现，默认 Noop 测试不验证广播） | - |
 | B-07 | DTO | `BookPlaybackStateDTO` 的可选 URL/时间组合、相等性及跨任务传输保持值完整 | P0 | ✅ 已覆盖 | `playbackStateDTOTransportsOptionalFieldsAcrossTasks` |
 | B-08 | 错误 | `BookModelError` 各 case(deleteFailed/dbNotFound)提供非空 `errorDescription` | P1 | ✅ 已覆盖 | `bookModelErrorProvidesDescriptions` |
+| B-09 | 解码 | #114/#118 封面按长边上限降采样(1600×1200 → 200×150) | P0 | ✅ 已覆盖 | `downsamplesLargeCoverToTargetPixelSize` |
+| B-10 | 解码 | 小于上限的封面不放大 | P1 | ✅ 已覆盖 | `smallCoverIsNotUpscaled` |
+| B-11 | 解码 | 无效数据在缩略图/图片两个入口都返回 nil | P0 | ✅ 已覆盖 | `invalidDataYieldsNil` |
+| B-12 | 解码 | nil 与空数据返回 nil | P1 | ✅ 已覆盖 | `emptyDataYieldsNil` |
+| B-13 | 解码 | 合法封面解码为可显示图片,同一数据重复请求仍可用(命中缓存) | P0 | ✅ 已覆盖 | `validCoverDecodesToImage` / `repeatedRequestsStayUsable` |
 
 ### 数据层(ProviderBookData)
 
@@ -58,9 +63,9 @@ ProviderBook 定义有声书库的跨插件契约,并拆成两个产品:
 
 ## 覆盖率统计
 
-- 契约层:7 / 8（缺 B-06）
+- 契约层:12 / 13（缺 B-06）
 - 数据层:28 / 28（仅指本表已列出的场景，不代表整个数据层全覆盖）
-- **合计: 35 / 36**（场景清单统计，不是源码行/分支覆盖率）
+- **合计: 40 / 41**（场景清单统计，不是源码行/分支覆盖率）
 
 ## 优先级说明
 
@@ -81,7 +86,7 @@ ProviderBook 定义有声书库的跨插件契约,并拆成两个产品:
 swift test --package-path Packages/ProviderBook --disable-automatic-resolution
 ```
 
-本轮 macOS Debug 验证：70 个测试通过；iOS 与 Release 配置未运行。构建仍有基线已存在的多 target 未处理源码文件警告。
+本轮 macOS Debug 验证：76 个测试通过；iOS 与 Release 配置未运行。构建仍有基线已存在的多 target 未处理源码文件警告。
 
 偏好读写测试在串行 suite 中执行，备份并恢复本地及 iCloud 键值存储的两个书籍偏好键；这些测试仍调用系统键值存储，不代表验证了真实跨设备同步。新增时间边界测试只调用纯函数。
 
