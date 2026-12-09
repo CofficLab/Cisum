@@ -256,7 +256,11 @@ public final class PlaybackProvider: PlaybackProviding, PlaybackMediaProviding, 
 
     private func send(_ event: PlaybackProvidingEvent) {
         observers.send(event)
-        observers.send(.snapshotChanged(snapshot))
+        // 只有真正改变快照的事件才重发快照；时间 tick 自带负载，播一次就多一份
+        // 全量重建 + 广播。
+        if PlaybackSnapshotBroadcastPolicy.shouldBroadcast(for: event) {
+            observers.send(.snapshotChanged(snapshot))
+        }
     }
 }
 

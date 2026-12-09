@@ -128,6 +128,24 @@ public enum PlaybackProvidingEvent {
     case navigationFailed(PlaybackNavigationFailure)
 }
 
+/// 哪些事件需要伴随一次 `snapshotChanged` 广播。
+///
+/// 时间 / 时长 / 导航请求等事件自带负载，快照并未因它们改变；此前每个事件都
+/// 顺带重发一份完整快照，播放中每秒两次的时间 tick 会把「重建快照 + 两份观察者
+/// 数组拷贝」变成常态开销。
+@MainActor
+public enum PlaybackSnapshotBroadcastPolicy {
+    public static func shouldBroadcast(for event: PlaybackProvidingEvent) -> Bool {
+        switch event {
+        case .stateChanged, .assetChanged, .playModeChanged, .likedAssetsChanged:
+            return true
+        case .snapshotChanged, .timeChanged, .durationChanged, .likeStatusChanged,
+             .previousRequested, .nextRequested, .navigationFailed:
+            return false
+        }
+    }
+}
+
 @MainActor
 public protocol PlaybackProvidingObserverHandle: AnyObject {
     func cancel()
