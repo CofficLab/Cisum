@@ -109,20 +109,24 @@
 | 65 | 行为 | Decodes with a v audio file | P0 | ✅ 已覆盖 | `UITestAudioSeedToneTests.swift` | `decodesWithAVAudioFile` |
 | 66 | 回归 | `AudioConfigRepo.getContainer` 以 `AudioLibrarySchemaV1` + 空阶段迁移计划打开旧版无版本库并保留曲目 | P0 | ✅ 已覆盖 | `AudioSchemaCompatibilityTests.swift` | `unversionedStoreOpensWithVersionedSchemaAndKeepsAudios` |
 | 67 | 回归 | 数据库文件损坏时 Provider 报告打开失败（含原因）而不是把库当成空库 | P1 | ✅ 已覆盖 | `AudioLibraryProviderTests.swift` | `corruptedDatabaseReportsOpenFailureInsteadOfEmptyRepository` |
+| 68 | 回归 | 免费额度挡下的文件留在磁盘但未入索引；升级订阅后立即重扫收编，并派发 `capacityLimited` 事件告知被挡数量（#123） | P1 | ✅ 已覆盖 | `AudioLibraryProviderTests.swift` | `capacityRelaxedRescanIndexesBlockedFiles` |
+| 69 | 行为 | 权益 Provider 迟到或实例更换时补发一次档位修正，避免一直按「未就绪 = 受限」行事（#123） | P1 | ✅ 已覆盖 | `AudioDataEntitlementCapabilityAdapterTests.swift` | `lateProviderCorrectsLimitation`、`resubscribesWhenProviderInstanceChanges` |
 
 ## 覆盖率统计
 
 - P0: 36 / 36 ✅
-- P1: 31 / 31 ✅
+- P1: 33 / 33 ✅
 - P2: 0 / 0
 
-**总计: 67 / 67**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
+**总计: 69 / 69**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
 
 ## 测试文件
 
 - `AudioDBPluginTests.swift` — 35 条用例
 - `AudioFileSystemMonitorTests.swift` — 8 条用例
-- `AudioLibraryProviderTests.swift` — 7 条用例
+- `AudioLibraryProviderTests.swift` — 15 条用例
+- `AudioDataEntitlementCapabilityAdapterTests.swift` — 17 条用例
+- `AudioCapacityProviderTests.swift` — 15 条用例
 - `AudioModelBehaviorTests.swift` — 4 条用例
 - `AudioPluginErrorTests.swift` — 4 条用例
 - `AudioTrackNavigationProviderTests.swift` — 2 条用例

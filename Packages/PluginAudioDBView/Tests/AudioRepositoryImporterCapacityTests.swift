@@ -169,8 +169,10 @@ final class StubImportCapacity: AudioLibraryCapacityCapability {
 final class PurchaseSpy: AudioPurchasePresentingCapability {
     private(set) var presentCount = 0
 
-    func presentPurchase() {
+    @discardableResult
+    func presentPurchase() -> Bool {
         presentCount += 1
+        return true
     }
 }
 

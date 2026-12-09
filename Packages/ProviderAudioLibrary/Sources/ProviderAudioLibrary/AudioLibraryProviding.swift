@@ -20,6 +20,8 @@ public enum AudioLibraryProvidingEvent: Sendable {
     case repositoryAvailabilityChanged
     case sorting
     case sortCompleted
+    /// 目录同步时被免费额度挡下的文件数：文件仍在磁盘上，但没有进入索引。
+    case capacityLimited(dropped: Int, limit: Int)
 }
 
 @MainActor

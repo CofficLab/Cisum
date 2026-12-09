@@ -238,6 +238,8 @@ struct AudioLibraryProviderTests {
             case .repositoryAvailabilityChanged: receivedEvents.append("repositoryAvailabilityChanged")
             case .sorting: receivedEvents.append("sorting")
             case .sortCompleted: receivedEvents.append("sortCompleted")
+            case .capacityLimited(let dropped, let limit):
+                receivedEvents.append("capacityLimited:\(dropped):\(limit)")
             }
         }
 
@@ -643,6 +645,52 @@ struct AudioLibraryProviderTests {
 
         #expect(await provider.totalCount() == 5)
         #expect(await provider.allURLs(reason: "after-full-sync") == tracks)
+    }
+
+    /// 回归 #123：受额度挡下的文件留在磁盘上但没进索引；用户升级订阅后
+    /// 必须立刻重新扫描把它们收进库，而不是等下一次目录变动。
+    @Test
+    func capacityRelaxedRescanIndexesBlockedFiles() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AudioLibraryCapacityRelax-\(UUID().uuidString)", isDirectory: true)
+        let storageRoot = root.appendingPathComponent("Documents", isDirectory: true)
+        try FileManager.default.createDirectory(at: storageRoot, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let entitlement = TestAudioDataEntitlement(isCapacityLimited: true)
+        let provider = AudioLibraryProvider(
+            storage: TestStorageProvider(storageRoot: storageRoot, databaseRoot: root.appendingPathComponent("Database")),
+            entitlement: entitlement,
+            capacityPolicy: .enforced(limit: 2)
+        )
+        defer { provider.shutdown() }
+
+        let disk = try #require(provider.audioDisk)
+        let tracks = (1 ... 4).map { disk.appendingPathComponent("0\($0).mp3") }
+        for track in tracks {
+            try Data([0x01]).write(to: track)
+        }
+
+        var events: [AudioLibraryProvidingEvent] = []
+        let observer = provider.addObserver { events.append($0) }
+
+        await provider.sync(urls: tracks, verbose: false, isFirst: true)
+        await waitForLibraryNotifications()
+        #expect(await provider.totalCount() == 2)
+        let reportedDrop = events.contains {
+            if case let .capacityLimited(dropped, limit) = $0 { return dropped == 2 && limit == 2 }
+            return false
+        }
+        #expect(reportedDrop, "超限文件被挡下时必须通知用户")
+
+        // 用户升级：额度放开后应立即重扫索引全部文件。
+        entitlement.relaxCapacityLimit()
+        for _ in 0 ..< 50 {
+            if await provider.totalCount() == 4 { break }
+            try? await Task.sleep(nanoseconds: 40_000_000)
+        }
+        #expect(await provider.totalCount() == 4)
+        observer.cancel()
     }
 
     /// 回归 #105：目录里的文件夹与非音频文件本来就会被索引层丢弃，

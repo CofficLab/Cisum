@@ -142,7 +142,13 @@ final class AudioRepositoryImporter: ObservableObject, SuperLog {
     /// 否则用户只看到「已达上限」，却不知道去哪付费，这条链路就断在这里。
     /// 这里在容量被挡住时直接请商店呈现购买面板。
     private func presentPurchaseEntry() {
-        purchase.presentPurchase()
+        guard !purchase.presentPurchase() else { return }
+        toast.warning(
+            String(
+                localized: "The store isn't available right now. Enable the Store plugin or use Restore in Settings to unlock more files.",
+                bundle: .module
+            )
+        )
     }
 
     /// 处理文件选择器的结果。

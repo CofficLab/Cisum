@@ -23,6 +23,9 @@ final class AudioDataEntitlementCapabilityAdapter: AudioDataEntitlementCapabilit
     /// 权益变化事件从此静默丢失。
     private var subscribedProvider: (any StoreEntitlementProviding)?
     private var retryTask: Task<Void, Never>?
+    /// 是否有订阅者在 Provider 缺席时登记过：Provider 迟到后必须补发一次
+    /// 「档位修正」，否则调用方一直按「没就绪 = 受限」的错误结论行事。
+    private var observersWaitedForProvider = false
 
     /// 复查 Provider 实例的间隔。
     ///
@@ -55,6 +58,9 @@ final class AudioDataEntitlementCapabilityAdapter: AudioDataEntitlementCapabilit
     ) -> any AudioDataEntitlementObserverHandle {
         let token = UUID()
         observers[token] = callback
+        if resolve() == nil {
+            observersWaitedForProvider = true
+        }
         subscribeIfPossible()
         startWatchingIfNeeded()
         return AudioDataEntitlementHandleBox { [weak self] in
@@ -77,13 +83,22 @@ final class AudioDataEntitlementCapabilityAdapter: AudioDataEntitlementCapabilit
             return
         }
 
-        // Provider 实例已更换：退订旧实例，再绑定新实例。
+        // Provider 实例已更换（或首次就绪）：退订旧实例，再绑定新实例。
+        let isFirstResolution = observersWaitedForProvider
+        let instanceChanged = subscribedProvider != nil
         entitlementHandle?.cancel()
         entitlementHandle = nil
         subscribedProvider = entitlement
+        observersWaitedForProvider = false
 
         entitlementHandle = entitlement.addObserver { [weak self] _ in
             self?.publishChange()
+        }
+
+        // Provider 迟到或被重新启用时，订阅前已登记的消费方从没见过任何
+        // 事件：补发一次，让「受限 → 真实档位」的修正立刻生效。
+        if isFirstResolution || instanceChanged {
+            publishChange()
         }
     }
 

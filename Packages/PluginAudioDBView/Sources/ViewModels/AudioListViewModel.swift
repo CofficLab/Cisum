@@ -261,6 +261,17 @@ final class AudioListViewModel: ObservableObject, SuperLog {
         refreshCurrentPage(reason: "handleDBSynced", phase: .reloadingLibrary)
     }
 
+    /// 目录同步时被免费额度挡下：文件在磁盘上但没进索引，必须说明。
+    func handleCapacityLimited(dropped: Int, limit: Int) {
+        guard dropped > 0 else { return }
+        toast?.warning(
+            String(
+                localized: "\(dropped) files weren't added because the free file limit of \(limit) is full. Remove files or upgrade to add them.",
+                bundle: .module
+            )
+        )
+    }
+
     /// 数据库同步开始。
     func handleDBSyncing() {
         isSyncing = true

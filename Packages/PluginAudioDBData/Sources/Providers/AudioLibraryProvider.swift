@@ -28,6 +28,10 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
     private let capacityPolicy: AudioCapacityPolicy
 
     private var storageObserver: AudioStorageObserver?
+    /// 权益监听：免费额度挡下的文件必须在上限放开后重新索引进库。
+    private var entitlementHandle: (any AudioDataEntitlementObserverHandle)?
+    /// 上一次看到的容量限制结论，用于识别「受限 → 不受限」的升级时刻。
+    private var wasCapacityLimited: Bool
     private var observers: [WeakAudioLibraryObserver] = []
     private var repositoryIsKnownEmpty: Bool?
 
@@ -46,16 +50,22 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
         self.storage = storage
         self.entitlement = entitlement
         self.capacityPolicy = capacityPolicy
+        self.wasCapacityLimited = entitlement.isCapacityLimited
         storageObserver = AudioStorageObserver(
             storage: AudioDataStorageCapabilityAdapter(storage: storage)
         ) { [weak self] _ in
             self?.invalidateRepository()
+        }
+        entitlementHandle = entitlement.addObserver { [weak self] _ in
+            Task { @MainActor in self?.handleEntitlementChange() }
         }
     }
 
     func shutdown() {
         storageObserver?.cancel()
         storageObserver = nil
+        entitlementHandle?.cancel()
+        entitlementHandle = nil
         observers.removeAll()
         cachedRepo = nil
         repositoryIsKnownEmpty = nil
@@ -237,6 +247,41 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
         await repo.sync(admitted, verbose: verbose, isFirst: isFirst)
     }
 
+    // MARK: - Entitlement changes
+
+    /// 权益变化：只有「从受限变为不受限」需要动作。
+    ///
+    /// 免费额度挡下的文件仍留在磁盘上（见 `AudioSyncCapacityGuard`），
+    /// 但没有任何东西会主动重新扫描——用户付了钱，库还是那 100 首。
+    /// 这里在升级时刻立刻做一次全量同步，把被挡住的文件索引进库。
+    private func handleEntitlementChange() {
+        let limitedNow = entitlement.isCapacityLimited
+        let wasLimited = wasCapacityLimited
+        wasCapacityLimited = limitedNow
+        guard wasLimited, !limitedNow else { return }
+        Task { await self.rescanAfterCapacityRelaxed() }
+    }
+
+    private func rescanAfterCapacityRelaxed() async {
+        guard let disk = audioDisk else { return }
+        let generation = storageGeneration
+        let urls: [URL]
+        do {
+            urls = try FileManager.default.contentsOfDirectory(
+                at: disk,
+                includingPropertiesForKeys: [.isRegularFileKey],
+                options: [.skipsHiddenFiles]
+            )
+        } catch {
+            Self.logger.error(
+                "\(Self.t)⚠️ Capacity relaxed but listing \(disk.path) failed: \(error.localizedDescription)"
+            )
+            return
+        }
+        guard isCurrent(generation) else { return }
+        await sync(urls: urls, verbose: false, isFirst: true, generation: generation)
+    }
+
     /// 按容量上限筛选本次同步允许进入索引的文件。
     ///
     /// 已经在索引里的文件永远放行：全量同步会删除「不在快照里」的每一行，
@@ -262,6 +307,9 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
             Self.logger.warning(
                 "\(Self.t)⚠️ Sync capacity guard: admitted \(admitted.count)/\(candidates.count) file(s) (limit \(fileLimit ?? -1), existing \(indexed.count))"
             )
+            // 文件被留在磁盘上却进不了索引：必须告诉用户，否则「文件明明在
+            // 却少了几首」看起来就是坏了。
+            notify(.capacityLimited(dropped: candidates.count - admitted.count, limit: fileLimit ?? 0))
         }
         return admitted
     }
@@ -332,7 +380,7 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
         switch event {
         case .synced(let totalCount), .updated(let totalCount), .deleted(_, let totalCount):
             isEmpty = totalCount == 0
-        case .syncing, .repositoryEmpty, .repositoryAvailabilityChanged, .sorting, .sortCompleted:
+        case .syncing, .repositoryEmpty, .repositoryAvailabilityChanged, .sorting, .sortCompleted, .capacityLimited:
             isEmpty = nil
         }
 
