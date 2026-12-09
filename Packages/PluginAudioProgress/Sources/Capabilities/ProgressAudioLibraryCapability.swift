@@ -22,8 +22,19 @@ protocol ProgressAudioLibraryCapability: AnyObject, Sendable {
     /// 判断 URL 是否存在于音频库中。
     func contains(_ url: URL) async -> Bool
 
+    /// 索引是否已完成过至少一次扫描（内核 `repositoryScanState != .unknown`）。
+    ///
+    /// 升级首启时索引可能为空而文件仍在磁盘上；此时「不在索引里」不能当作
+    /// 「文件已被删除」的证据。清理续播点必须等这个值为 `true`。
+    var isIndexAuthoritative: Bool { get }
+
     /// 按稳定播放顺序读取全部音频 URL。
     func allURLs(reason: String) async -> [URL]
+}
+
+extension ProgressAudioLibraryCapability {
+    /// 默认不把索引视为权威：不知道 ≠ 已删除。
+    var isIndexAuthoritative: Bool { false }
 }
 
 /// 将内核 `AudioLibraryProviding` 收窄为进度恢复的音频库能力。
@@ -40,6 +51,11 @@ final class ProgressAudioLibraryCapabilityAdapter: ProgressAudioLibraryCapabilit
 
     func contains(_ url: URL) async -> Bool {
         await resolve()?.contains(url) ?? false
+    }
+
+    var isIndexAuthoritative: Bool {
+        guard let provider = resolve() else { return false }
+        return provider.repositoryScanState != .unknown
     }
 
     func allURLs(reason: String) async -> [URL] {

@@ -67,18 +67,24 @@
 | 32 | 归一化 | Current time round trip and normalization | P0 | ✅ 已覆盖 | `AudioProgressPluginTests.swift` | `currentTimeRoundTripAndNormalization` |
 | 33 | 存储 | Stored u r l parses schemes and paths | P0 | ✅ 已覆盖 | `AudioProgressPluginTests.swift` | `storedURLParsesSchemesAndPaths` |
 | 34 | 行为 | Resolved play mode prefers local over cloud | P0 | ✅ 已覆盖 | `AudioProgressPluginTests.swift` | `resolvedPlayModePrefersLocalOverCloud` |
+| 35 | 回归 | 索引未完成扫描时「不在索引」不得当作删除证据 | P0 | ✅ 已覆盖 | `AudioProgressPluginTests.swift` | `unconfirmedIndexDeletionKeepsRestoreState` |
+| 36 | 能力 | 索引仅在内核扫描完成后才被视作权威 | P1 | ✅ 已覆盖 | `AudioProgressCapabilityTests.swift` | `libraryCapabilityTreatsIndexAsAuthoritativeOnlyAfterScanCompletes` |
+| 37 | 回归 | 索引为空但文件在磁盘时恢复播放且不清续播点 | P0 | ✅ 已覆盖 | `AudioProgressPluginTests.swift` | `emptyIndexRestoresPlayableStoredAudioWithoutClearing` |
+| 38 | 回归 | 文件缺失且扫描未完成时保留续播点 | P0 | ✅ 已覆盖 | `AudioProgressPluginTests.swift` | `missingFileBeforeFirstScanKeepsStoredRestoreState` |
+| 39 | 回归 | 扫描完成确认空库且文件缺失时清理续播点 | P1 | ✅ 已覆盖 | `AudioProgressPluginTests.swift` | `missingFileAfterCompletedScanClearsRestoreState` |
 
 ## 覆盖率统计
 
-- P0: 15 / 15 ✅
-- P1: 18 / 18 ✅
+- P0: 18 / 18 ✅
+- P1: 20 / 20 ✅
 - P2: 1 / 1 ✅
 
-**总计: 34 / 34**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
+**总计: 39 / 39**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
 
 ## 测试文件
 
-- `AudioProgressPluginTests.swift` — 34 条用例
+- `AudioProgressPluginTests.swift` — 41 条用例
+- `AudioProgressCapabilityTests.swift` — 7 条用例
 
 ## 优先级说明
 

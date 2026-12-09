@@ -29,12 +29,28 @@ enum AudioProgressPersistencePolicy {
         !representsSameFile(storedURL, newURL)
     }
 
-    static func shouldClearRestoredCurrentURL(storedURL: URL?, isPlayable: Bool) -> Bool {
-        storedURL != nil && !isPlayable
+    /// 清理续播点必须同时满足：文件不可播（不在索引且不在磁盘）**且**索引已完成扫描。
+    ///
+    /// 升级首启索引为空但文件仍在磁盘的情况由 `isPlayable` 覆盖；索引从未
+    /// 完成扫描时，「文件不在磁盘」也可能只是存储尚未就绪，不能当作删除证据。
+    static func shouldClearRestoredCurrentURL(
+        storedURL: URL?,
+        isPlayable: Bool,
+        isIndexAuthoritative: Bool = true
+    ) -> Bool {
+        storedURL != nil && !isPlayable && isIndexAuthoritative
     }
 
-    static func shouldClearRestoredCurrentTime(storedURL: URL?, isPlayable: Bool) -> Bool {
-        shouldClearRestoredCurrentURL(storedURL: storedURL, isPlayable: isPlayable)
+    static func shouldClearRestoredCurrentTime(
+        storedURL: URL?,
+        isPlayable: Bool,
+        isIndexAuthoritative: Bool = true
+    ) -> Bool {
+        shouldClearRestoredCurrentURL(
+            storedURL: storedURL,
+            isPlayable: isPlayable,
+            isIndexAuthoritative: isIndexAuthoritative
+        )
     }
 
     static func shouldClearStoredCurrentAfterDelete(storedURL: URL?, deletedURLs: [URL]) -> Bool {
