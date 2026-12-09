@@ -41,6 +41,76 @@ import ProviderStorage
 }
 
 @MainActor
+@Test func legacyUserDefaultsLocationSeedsConfigurationOnce() throws {
+    let root = FileManager.default.temporaryDirectory
+        .appendingPathComponent(UUID().uuidString, isDirectory: true)
+    let suiteName = "cisum.legacy.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suiteName))
+    defer {
+        defaults.removePersistentDomain(forName: suiteName)
+        try? FileManager.default.removeItem(at: root)
+    }
+
+    defaults.set(StorageLocation.icloud.rawValue, forKey: StorageLocationStore.legacyUserDefaultsKey)
+    let store = StorageLocationStore(
+        databaseRoot: root,
+        pluginID: StoragePlugin.pluginID,
+        userDefaults: defaults
+    )
+
+    // 3.x 选过的位置必须被接住并落盘，否则升级后引导重来、首页是空库。
+    #expect(store.load() == .icloud)
+    #expect(FileManager.default.fileExists(atPath: store.fileURL.path))
+    #expect(defaults.string(forKey: StorageLocationStore.legacyUserDefaultsKey) == nil)
+    #expect(store.load() == .icloud)
+}
+
+@MainActor
+@Test func persistedConfigurationWinsOverLegacyUserDefaultsKey() throws {
+    let root = FileManager.default.temporaryDirectory
+        .appendingPathComponent(UUID().uuidString, isDirectory: true)
+    let suiteName = "cisum.legacy.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suiteName))
+    defer {
+        defaults.removePersistentDomain(forName: suiteName)
+        try? FileManager.default.removeItem(at: root)
+    }
+
+    let store = StorageLocationStore(
+        databaseRoot: root,
+        pluginID: StoragePlugin.pluginID,
+        userDefaults: defaults
+    )
+    try store.save(.local)
+    defaults.set(StorageLocation.icloud.rawValue, forKey: StorageLocationStore.legacyUserDefaultsKey)
+
+    #expect(store.load() == .local)
+}
+
+@MainActor
+@Test func invalidLegacyLocationIsDiscardedInsteadOfSeeded() throws {
+    let root = FileManager.default.temporaryDirectory
+        .appendingPathComponent(UUID().uuidString, isDirectory: true)
+    let suiteName = "cisum.legacy.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suiteName))
+    defer {
+        defaults.removePersistentDomain(forName: suiteName)
+        try? FileManager.default.removeItem(at: root)
+    }
+
+    defaults.set("somewhere-else", forKey: StorageLocationStore.legacyUserDefaultsKey)
+    let store = StorageLocationStore(
+        databaseRoot: root,
+        pluginID: StoragePlugin.pluginID,
+        userDefaults: defaults
+    )
+
+    #expect(store.load() == nil)
+    #expect(!FileManager.default.fileExists(atPath: store.fileURL.path))
+    #expect(defaults.string(forKey: StorageLocationStore.legacyUserDefaultsKey) == nil)
+}
+
+@MainActor
 @Test func storageLocationSurvivesProviderRecreation() {
     let root = FileManager.default.temporaryDirectory
         .appendingPathComponent(UUID().uuidString, isDirectory: true)
@@ -56,7 +126,7 @@ import ProviderStorage
 
 @MainActor
 @Test func storageProviderExposesLumiContractOverTheSameRoot() {
-    let provider = StorageProvider()
+    let provider = StorageProvider(migratesLegacyRoots: false)
     let shared = provider as any ProviderStorage.StorageProviding
 
     #expect(shared.dataRootDirectory == provider.databaseRoot)
@@ -1129,7 +1199,7 @@ import ProviderStorage
 
 @MainActor
 @Test func storageObserverPerformsInitialSync() {
-    let service = StorageProvider()
+    let service = StorageProvider(migratesLegacyRoots: false)
     let capability = StorageSettingsCapabilityAdapter(storage: service)
     let viewModel = StorageSettingsViewModel(storage: capability)
     let observer = StorageProvidingObserver(storage: capability, viewModel: viewModel)
@@ -1143,7 +1213,7 @@ import ProviderStorage
 
 @MainActor
 @Test func storageObserverForwardsLocationChangeToViewModel() {
-    let service = StorageProvider()
+    let service = StorageProvider(migratesLegacyRoots: false)
     let capability = StorageSettingsCapabilityAdapter(storage: service)
     let viewModel = StorageSettingsViewModel(storage: capability)
     let observer = StorageProvidingObserver(storage: capability, viewModel: viewModel)
@@ -1173,7 +1243,7 @@ import ProviderStorage
 
 @MainActor
 @Test func pluginDataDirectoryResolvesUnderDatabaseRootAndCreates() {
-    let service = StorageProvider()
+    let service = StorageProvider(migratesLegacyRoots: false)
     let dir = service.pluginDataDirectory(for: "PluginManager")
 
     // 路径为 <databaseRoot>/PluginManager/
@@ -1188,7 +1258,7 @@ import ProviderStorage
 
 @MainActor
 @Test func pluginDataDirectoryKeepsPerPluginSubdirectories() {
-    let service = StorageProvider()
+    let service = StorageProvider(migratesLegacyRoots: false)
     let first = service.pluginDataDirectory(for: "PluginAlpha")
     let second = service.pluginDataDirectory(for: "PluginBeta")
 
@@ -1204,7 +1274,7 @@ import ProviderStorage
 /// 新目录变成空壳，App 读到的是空数据。
 @MainActor
 @Test func pluginDataDirectoryPathResolvesWithoutCreatingDirectory() {
-    let service = StorageProvider()
+    let service = StorageProvider(migratesLegacyRoots: false)
     let path = service.pluginDataDirectoryPath(for: "PluginNotCreated")
 
     #expect(path.lastPathComponent == "PluginNotCreated")

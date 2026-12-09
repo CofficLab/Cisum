@@ -41,6 +41,9 @@
 | 2 | 行为 | Committing unavailable iCloud keeps onboarding gate closed | P1 | ✅ 已覆盖 | `OnboardingStorageGateTests.swift` | `committingUnavailableICloudKeepsOnboardingGateClosed` |
 | 3 | 插件 | Storage plugin info is exposed | P0 | ✅ 已覆盖 | `StoragePluginTests.swift` | `storagePluginInfoIsExposed` |
 | 4 | 持久化 | Storage provider persists location to its own data directory | P0 | ✅ 已覆盖 | `StoragePluginTests.swift` | `storageProviderPersistsLocationToItsOwnDataDirectory` |
+| 4a | 迁移 | #137 3.x 偏好键一次性落盘为新配置 | P0 | ✅ 已覆盖 | `StoragePluginTests.swift` | `legacyUserDefaultsLocationSeedsConfigurationOnce` |
+| 4b | 迁移 | #137 已有 JSON 配置优先于旧偏好键 | P1 | ✅ 已覆盖 | `StoragePluginTests.swift` | `persistedConfigurationWinsOverLegacyUserDefaultsKey` |
+| 4c | 迁移 | #137 非法旧值丢弃而非落盘 | P1 | ✅ 已覆盖 | `StoragePluginTests.swift` | `invalidLegacyLocationIsDiscardedInsteadOfSeeded` |
 | 5 | 持久化 | Storage location survives provider recreation | P0 | ✅ 已覆盖 | `StoragePluginTests.swift` | `storageLocationSurvivesProviderRecreation` |
 | 6 | 行为 | Storage provider exposes Lumi contract over the same root | P0 | ✅ 已覆盖 | `StoragePluginTests.swift` | `storageProviderExposesLumiContractOverTheSameRoot` |
 | 7 | 插件 | Storage plugin registers one instance under both contracts | P0 | ✅ 已覆盖 | `StoragePluginTests.swift` | `storagePluginRegistersOneInstanceUnderBothContracts` |
@@ -148,7 +151,7 @@
 - P1: 39 / 39 ✅
 - P2: 5 / 5 ✅
 
-**总计: 104 / 104**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
+**总计: 107 / 107**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
 
 ## 测试文件
 

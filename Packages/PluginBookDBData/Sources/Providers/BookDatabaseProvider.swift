@@ -92,11 +92,13 @@ final class BookDatabaseProvider: BookDatabaseProviding, SuperLog {
     }
 
     private func constructRepository() async -> BookRepo? {
-        guard let disk = bookDisk else { return nil }
         let pluginID = "com.coffic.cisum.plugin.book-db-data"
         // 迁移旧目录（books_db/books_cover → BookDBDataPlugin → 当前 id）。
         // 必须在目标目录被创建之前迁移，否则迁移永远不执行。
+        // 迁移只依赖 databaseRoot，不能放在 storageRoot 的 guard 之后：
+        // 升级后首次启动存储位置尚未确定时也会走到这里。
         migrateLegacyDirectoryIfNeeded(pluginID: pluginID)
+        guard let disk = bookDisk else { return nil }
         let pluginDir = storage.pluginDataDirectory(for: pluginID)
         let container: ModelContainer
         do {

@@ -29,6 +29,10 @@ final class StorageLocationStore {
     /// 配置文件名。
     static let fileName = "storage-location.json"
 
+    /// 3.x 写过的偏好键。仅在 JSON 配置缺失时读取一次，用来接住升级用户
+    /// 已选好的存储位置；随后删除，避免旧值反复干扰。
+    static let legacyUserDefaultsKey = "StorageLocation"
+
     /// 配置文件所在目录：`<databaseRoot>/<pluginID>/`。
     let directory: URL
 
@@ -37,14 +41,25 @@ final class StorageLocationStore {
         directory.appendingPathComponent(Self.fileName, isDirectory: false)
     }
 
-    init(databaseRoot: URL, pluginID: String) {
+    private let userDefaults: UserDefaults
+
+    init(
+        databaseRoot: URL,
+        pluginID: String,
+        userDefaults: UserDefaults = .standard
+    ) {
         self.directory = databaseRoot.appendingPathComponent(pluginID, isDirectory: true)
+        self.userDefaults = userDefaults
     }
 
     /// 读取已保存的存储位置。
     ///
     /// - Returns: 文件不存在、内容损坏或位置取值非法时返回 `nil`。
     func load() -> StorageLocation? {
+        let fileURL = fileURL
+        guard FileManager.default.fileExists(atPath: fileURL.path) else {
+            return migrateLegacyUserDefaultsLocation()
+        }
         guard let data = try? Data(contentsOf: fileURL) else { return nil }
         guard let decoded = try? JSONDecoder().decode(StoredLocation.self, from: data) else {
             // 文件损坏时按「未配置」处理：引导会重新出现，用户可重新选择。
@@ -69,10 +84,29 @@ final class StorageLocationStore {
         try data.write(to: fileURL, options: .atomic)
     }
 
+    /// 3.x 偏好键衔接：JSON 配置不存在时，把旧值落盘为新配置并清掉旧键。
+    ///
+    /// 旧键只在 3.x 用户已选定位置后才存在；升级后若不接住它，引导会
+    /// 重新出现，用户随手选一个位置就打开了一个空库。落盘失败时保留旧键，
+    /// 下次启动再试。取值非法（例如保留的 `custom`）则丢弃，让引导重来。
+    private func migrateLegacyUserDefaultsLocation() -> StorageLocation? {
+        guard let raw = userDefaults.string(forKey: Self.legacyUserDefaultsKey) else {
+            return nil
+        }
+        guard let location = StorageLocation(rawValue: raw) else {
+            userDefaults.removeObject(forKey: Self.legacyUserDefaultsKey)
+            return nil
+        }
+        guard (try? save(location)) != nil else { return location }
+        userDefaults.removeObject(forKey: Self.legacyUserDefaultsKey)
+        return location
+    }
+
     /// 清除存储位置配置。
     ///
     /// 配置文件本就不存在时视为成功——重置的目标是「磁盘上没有配置」。
     func reset() throws {
+        userDefaults.removeObject(forKey: Self.legacyUserDefaultsKey)
         try removeConfigurationFile()
     }
 
