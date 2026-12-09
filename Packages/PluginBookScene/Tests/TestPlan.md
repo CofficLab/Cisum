@@ -44,19 +44,27 @@
 | 5 | 行为 | On shutdown clears scene action | P0 | ✅ 已覆盖 | `BookScenePluginCoverageTests.swift` | `onShutdownClearsSceneAction` |
 | 6 | 元数据 | Metadata exports registration info | P0 | ✅ 已覆盖 | `BookScenePluginCoverageTests.swift` | `metadataExportsRegistrationInfo` |
 | 7 | 插件 | Plugin info exports registration metadata | P0 | ✅ 已覆盖 | `BookScenePluginTests.swift` | `pluginInfoExportsRegistrationMetadata` |
+| 8 | 封面区 | 单文件书籍自身即为章节归属 | P0 | ✅ 已覆盖 | `BookHeroSubjectTests.swift` | `singleFileBookMatchesItself` |
+| 9 | 封面区 | 合集内的章节解析出书名与章节名 | P0 | ✅ 已覆盖 | `BookHeroSubjectTests.swift` | `chapterInsideCollectionResolvesBookAndChapter` |
+| 10 | 封面区 | 书库外的音频回退为文件名,不误认书籍 | P0 | ✅ 已覆盖 | `BookHeroSubjectTests.swift` | `chapterOutsideLibraryFallsBackToFileName` |
+| 11 | 封面区 | 嵌套合集取最深一层匹配 | P1 | ✅ 已覆盖 | `BookHeroSubjectTests.swift` | `deepestCollectionWins` |
+| 12 | 封面区 | #118 同书切章:封面不闪白、不重复取封面解码 | P0 | ✅ 已覆盖 | `BookHeroCoverLoadingTests.swift` | `chapterChangeKeepsCoverAndSkipsRefetch` |
+| 13 | 封面区 | #118 换书:旧封面保持可见直到新封面就绪 | P1 | ✅ 已覆盖 | `BookHeroCoverLoadingTests.swift` | `bookChangeKeepsOldCoverWhileNewOneLoads` |
 
 ## 覆盖率统计
 
-- P0: 6 / 6 ✅
-- P1: 1 / 1 ✅
+- P0: 10 / 10 ✅
+- P1: 3 / 3 ✅
 - P2: 0 / 0
 
-**总计: 7 / 7**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
+**总计: 13 / 13**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
 
 ## 测试文件
 
 - `BookScenePluginCoverageTests.swift` — 6 条用例
 - `BookScenePluginTests.swift` — 1 条用例
+- `BookHeroSubjectTests.swift` — 4 条用例
+- `BookHeroCoverLoadingTests.swift` — 2 条用例
 
 ## 优先级说明
 

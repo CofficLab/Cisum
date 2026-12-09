@@ -1,11 +1,6 @@
 import Foundation
 import ProviderBook
 import SwiftUI
-#if os(macOS)
-import AppKit
-#elseif os(iOS) || os(visionOS)
-import UIKit
-#endif
 
 /// 有声书封面区的状态容器。
 ///
@@ -23,6 +18,8 @@ final class BookHeroViewModel: ObservableObject {
     private var books: [BookDTO] = []
     private var booksLoaded = false
     private var generation = 0
+    /// 当前封面属于哪本书；同书切章时封面不变，无需重新解码。
+    private var coverBookURL: URL?
 
     init(
         playback: (any BookHeroPlaybackCapability)?,
@@ -70,6 +67,7 @@ final class BookHeroViewModel: ObservableObject {
         guard let url = currentURL, isBookAsset(url) else {
             subject = nil
             cover = nil
+            coverBookURL = nil
             return
         }
 
@@ -82,29 +80,32 @@ final class BookHeroViewModel: ObservableObject {
                 bookURL: nil
             )
         subject = resolved
-        cover = nil
 
-        guard let bookURL = resolved.bookURL else { return }
+        guard let bookURL = resolved.bookURL else {
+            cover = nil
+            coverBookURL = nil
+            return
+        }
+
+        // 同一本书内切章：封面不变。保留已有封面并跳过重新解码，
+        // 否则每次切章都会闪一下并白跑一次解码。
+        guard bookURL != coverBookURL else { return }
+
         Task { [weak self] in
             guard let self, let library = self.library else { return }
             let data = await library.coverData(for: bookURL)
-            guard let image = Self.image(from: data), generation == self.generation else { return }
+            // 解码在后台线程按封面区尺寸降采样完成，主 actor 只接收结果。
+            guard let image = await CoverImageDecoder.image(
+                from: data,
+                maxPixelSize: Self.coverMaxPixelSize
+            ), generation == self.generation else { return }
             self.cover = image
+            self.coverBookURL = bookURL
         }
     }
 
-    private static func image(from data: Data?) -> Image? {
-        guard let data else { return nil }
-#if os(macOS)
-        guard let image = NSImage(data: data) else { return nil }
-        return Image(nsImage: image)
-#elseif os(iOS) || os(visionOS)
-        guard let image = UIImage(data: data) else { return nil }
-        return Image(uiImage: image)
-#else
-        return nil
-#endif
-    }
+    /// 封面区展示尺寸有限，按长边上限降采样即可。
+    private nonisolated static let coverMaxPixelSize = 1024
 
     /// 当前播放文件是否属于有声书库。
     ///
