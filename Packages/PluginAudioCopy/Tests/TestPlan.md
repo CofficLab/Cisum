@@ -60,14 +60,15 @@ macOS 音乐文件操作：复制路径、复制文件等 Finder 相关动作。
 | 28 | 行为 | Copy worker source access honors scope and readability | P0 | ✅ 已覆盖 | `AudioCopyPluginTests.swift` | `copyWorkerSourceAccessHonorsScopeAndReadability` |
 | 29 | 行为 | Copy worker reserves unique names across same folder tasks | P0 | ✅ 已覆盖 | `AudioCopyPluginTests.swift` | `copyWorkerReservesUniqueNamesAcrossSameFolderTasks` |
 | 30 | 回归 | 旧版无版本库以 `CopyTaskSchemaV1` + 空阶段迁移计划打开并保留复制任务 | P0 | ✅ 已覆盖 | `CopyTaskSchemaCompatibilityTests.swift` | `unversionedStoreOpensWithVersionedSchemaAndKeepsTasks` |
+| 31 | 回归 | 完成事件作废在途计数读取，旧读取不得写回（#119） | P0 | ✅ 已覆盖 | `CopyTaskCountRefreshGuardTests.swift` | `latestReadWins` / `completionInvalidatesEveryInFlightRead` / `aReadStartedAfterCompletionIsAccepted` |
 
 ## 覆盖率统计
 
-- P0: 18 / 18 ✅
+- P0: 19 / 19 ✅
 - P1: 12 / 12 ✅
 - P2: 0 / 0
 
-**总计: 30 / 30**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
+**总计: 31 / 31**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
 
 ## 测试文件
 
