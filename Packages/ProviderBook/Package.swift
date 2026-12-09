@@ -47,6 +47,7 @@ let package = Package(
             exclude: ["README.md", "Tests", "Resources"],
             sources: [
                 "Sources/ProviderBook/BookConfig.swift",
+                "Sources/ProviderBook/BookSchema.swift",
                 "Sources/ProviderBook/DB/BookRead.swift",
                 "Sources/ProviderBook/DB/BookUpdate.swift",
                 "Sources/ProviderBook/DB/BookWorker.swift",

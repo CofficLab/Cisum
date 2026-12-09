@@ -19,11 +19,12 @@ Audio favorites/likes plugin for Cisum. It persists like/unlike state for tracks
   2. Symlinked tracks resolve to the same like record; distinct dangling symlinks are treated separately. Duplicate likes from a symlinked source are replaced.
   3. Toggling like only persists when the music scene is active; leaving the scene gates further saves. Liked list reloads apply only the latest generation (stale loads discarded).
   4. Like-status changes post a notification delivered on the main thread.
+  5. The store is versioned via `AudioLikeSchemaV1` / `AudioLikeMigrationPlan`, so future `@Model` changes require an explicit migration stage; pre-versioning stores adopt v1 in place.
 - **Dependencies** (from `Package.swift`): `ProviderAudioLike`, `ProviderStorage`, `MagicKit`, `CisumUIComponents`, `KernelCore (LumiKernel), ProviderPlugin, KitAppEvents`, `ProviderDocsView`, `ProviderScene`, `ProviderPlayback`. Resources: `Localizable.xcstrings`.
 
 ## Testing Logic
 
-- **Test files**: `Tests/AudioLikePluginTests.swift`.
+- **Test files**: `Tests/AudioLikePluginTests.swift`, `Tests/AudioLikeSchemaCompatibilityTests.swift` (legacy unversioned store reopens through `AudioLikeSchemaV1` with likes intact).
 - **Key scenarios tested**:
   - Metadata: `iconName == "heart"`, `emoji == "❤️"`, `order == 3`; the settings navigation item exposes id `"liked-audio"` and title "Liked audio" (while `addSettingView()` returns nil).
   - Main-thread delivery: like-status notification is delivered on the main thread.

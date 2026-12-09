@@ -54,12 +54,13 @@ ProviderBook 定义有声书库的跨插件契约,并拆成两个产品:
 | D-25 | 封面 | 图片文件优先于内嵌封面 | P1 | ✅ 已覆盖 | `coverImageFileWinsOverEmbeddedArtwork` |
 | D-26 | 封面 | 封面数据缓存命中(含未命中),`clearCache(for:)` 后重新读取磁盘 | P1 | ✅ 已覆盖 | `coverDataCachesMissesUntilInvalidated` |
 | D-27 | 封面 | 章节选择:路径排序最早的可播放音频,跳过图片与非音频文件 | P1 | ✅ 已覆盖 | `firstPlayableAudioFilePrefersEarliestChapterAndSkipsImages` |
+| D-28 | 配置 | `BookConfig.getContainer` 以 `BookSchemaV1` + 空阶段迁移计划打开旧版无版本库并保留书籍 | P0 | ✅ 已覆盖 | `unversionedStoreOpensWithVersionedSchemaAndKeepsBooks` |
 
 ## 覆盖率统计
 
 - 契约层:7 / 8（缺 B-06）
-- 数据层:27 / 27（仅指本表已列出的场景，不代表整个数据层全覆盖）
-- **合计: 34 / 35**（场景清单统计，不是源码行/分支覆盖率）
+- 数据层:28 / 28（仅指本表已列出的场景，不代表整个数据层全覆盖）
+- **合计: 35 / 36**（场景清单统计，不是源码行/分支覆盖率）
 
 ## 优先级说明
 
@@ -80,7 +81,7 @@ ProviderBook 定义有声书库的跨插件契约,并拆成两个产品:
 swift test --package-path Packages/ProviderBook --disable-automatic-resolution
 ```
 
-本轮 macOS Debug 验证：69 个测试通过；iOS 与 Release 配置未运行。构建仍有基线已存在的多 target 未处理源码文件警告。
+本轮 macOS Debug 验证：70 个测试通过；iOS 与 Release 配置未运行。构建仍有基线已存在的多 target 未处理源码文件警告。
 
 偏好读写测试在串行 suite 中执行，备份并恢复本地及 iCloud 键值存储的两个书籍偏好键；这些测试仍调用系统键值存储，不代表验证了真实跨设备同步。新增时间边界测试只调用纯函数。
 

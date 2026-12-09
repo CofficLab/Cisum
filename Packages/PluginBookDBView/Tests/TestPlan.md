@@ -134,7 +134,7 @@
 - P1: 24 / 24 ✅
 - P2: 2 / 2 ✅
 
-**总计: 70 条已登记**（全包共 106 条 `@Test`；其余 36 条分布在
+**总计: 70 条已登记**（全包共 116 条 `@Test`；其余 46 条分布在
 `BookGridLoadingOrderTests`、`BookGridLoadingStateTests`、
 `BookListViewModelTests`、`BookTreeViewModelTests` 等套件中）
 
@@ -143,7 +143,7 @@
 - `BookDBViewCoverageTests.swift` — 28 条用例
 - `BookDBViewPluginTests.swift` — 41 条用例
 - `BookGridLoadingOrderTests.swift` — 2 条用例
-- `BookGridLoadingStateTests.swift` — 5 条用例
+- `BookGridLoadingStateTests.swift` — 6 条用例
 - `BookListViewModelTests.swift` — 9 条用例
 - `BookTreeViewModelTests.swift` — 21 条用例
 

@@ -52,6 +52,12 @@ public protocol AudioLibraryCapability: AnyObject, Sendable {
     /// 当前存储根的世代令牌；存储位置切换后会变化。
     var storageGeneration: AudioStorageGeneration { get }
 
+    /// 数据库容器打开失败的原因；`nil` 表示可以打开或尚未尝试。
+    ///
+    /// 与 `isAvailable` 不同：存储位置已配置、文件目录也在，但数据库文件
+    /// 打不开（损坏或版本不兼容）时，只有这个属性会给出原因。
+    var repositoryOpenErrorDescription: String? { get }
+
     /// 当前音频库中的项目数量。
     func totalCount() async -> Int
 
@@ -77,6 +83,9 @@ public protocol AudioLibraryCapability: AnyObject, Sendable {
 /// 世代令牌对测试替身没有意义：默认给一个恒定值，替身不需要感知存储根切换。
 public extension AudioLibraryCapability {
     var storageGeneration: AudioStorageGeneration { AudioStorageGeneration(rawValue: 0) }
+
+    /// 默认不报告容器打开失败：不知道 ≠ 打不开。
+    var repositoryOpenErrorDescription: String? { nil }
 }
 
 /// 将内核 `AudioLibraryProviding` 收窄为音乐库的音频库能力。
@@ -111,6 +120,10 @@ public final class AudioLibraryCapabilityAdapter: AudioLibraryCapability {
     public var isAvailable: Bool { library?.isAvailable ?? false }
     public var storageGeneration: AudioStorageGeneration {
         library?.storageGeneration ?? AudioStorageGeneration(rawValue: 0)
+    }
+
+    public var repositoryOpenErrorDescription: String? {
+        library?.repositoryOpenErrorDescription
     }
 
     public func totalCount() async -> Int {

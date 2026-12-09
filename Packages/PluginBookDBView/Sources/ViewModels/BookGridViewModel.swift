@@ -58,6 +58,9 @@ final class BookGridViewModel: ObservableObject, SuperLog {
     @Published private(set) var bookURLIndex: [URL: BookDTO] = [:]
     @Published private(set) var isLoading = true
     @Published private(set) var isSyncing = false
+    /// 数据库容器打不开：此时读取退回空列表，但不是「书库是空的」。
+    @Published private(set) var isRepositoryUnavailable = false
+    @Published private(set) var repositoryOpenErrorDescription: String?
     @Published var selectedBookURL: URL?
     @Published var syncingTotal = 0
     @Published var syncingCurrent = 0
@@ -101,6 +104,12 @@ final class BookGridViewModel: ObservableObject, SuperLog {
         if let currentAsset {
             updateSelectedBook(for: currentAsset)
         }
+    }
+
+    /// 「书库无法打开」状态下的重试：立即重新读取，不等防抖。
+    func retryLoading() {
+        isLoading = true
+        scheduleUpdateBooksDebounced(delay: 0)
     }
 
     /// 场景离开时作废在途的**播放**请求。
@@ -207,7 +216,11 @@ final class BookGridViewModel: ObservableObject, SuperLog {
         if Self.verbose { os_log("\(Self.t)🔄 updateBooks gen=\(generation)") }
         Task { @MainActor [weak self] in
             let books = await bookLibrary.books(reason: "BookGridViewModel")
-            self?.setBooks(books, generation: generation)
+            self?.setBooks(
+                books,
+                generation: generation,
+                openError: bookLibrary.repositoryOpenErrorDescription
+            )
         }
     }
 
@@ -223,7 +236,7 @@ final class BookGridViewModel: ObservableObject, SuperLog {
         }
     }
 
-    private func setBooks(_ newValue: [BookDTO], generation: Int) {
+    private func setBooks(_ newValue: [BookDTO], generation: Int, openError: String?) {
         guard BookGridUpdatePolicy.shouldApplyResult(
             currentGeneration: updateBooksGeneration,
             resultGeneration: generation
@@ -233,6 +246,8 @@ final class BookGridViewModel: ObservableObject, SuperLog {
         }
 
         if Self.verbose { os_log("\(Self.t)✅ setBooks: \(newValue.count) books loaded") }
+        repositoryOpenErrorDescription = openError
+        isRepositoryUnavailable = openError != nil
         books = newValue
 
         var index: [URL: BookDTO] = [:]

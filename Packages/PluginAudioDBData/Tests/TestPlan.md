@@ -107,14 +107,16 @@
 | 63 | 行为 | Duration scales payload | P0 | ✅ 已覆盖 | `UITestAudioSeedToneTests.swift` | `durationScalesPayload` |
 | 64 | 行为 | Invalid duration falls back to default | P1 | ✅ 已覆盖 | `UITestAudioSeedToneTests.swift` | `invalidDurationFallsBackToDefault` |
 | 65 | 行为 | Decodes with a v audio file | P0 | ✅ 已覆盖 | `UITestAudioSeedToneTests.swift` | `decodesWithAVAudioFile` |
+| 66 | 回归 | `AudioConfigRepo.getContainer` 以 `AudioLibrarySchemaV1` + 空阶段迁移计划打开旧版无版本库并保留曲目 | P0 | ✅ 已覆盖 | `AudioSchemaCompatibilityTests.swift` | `unversionedStoreOpensWithVersionedSchemaAndKeepsAudios` |
+| 67 | 回归 | 数据库文件损坏时 Provider 报告打开失败（含原因）而不是把库当成空库 | P1 | ✅ 已覆盖 | `AudioLibraryProviderTests.swift` | `corruptedDatabaseReportsOpenFailureInsteadOfEmptyRepository` |
 
 ## 覆盖率统计
 
-- P0: 35 / 35 ✅
-- P1: 30 / 30 ✅
+- P0: 36 / 36 ✅
+- P1: 31 / 31 ✅
 - P2: 0 / 0
 
-**总计: 65 / 65**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
+**总计: 67 / 67**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
 
 ## 测试文件
 
@@ -124,6 +126,7 @@
 - `AudioModelBehaviorTests.swift` — 4 条用例
 - `AudioPluginErrorTests.swift` — 4 条用例
 - `AudioTrackNavigationProviderTests.swift` — 2 条用例
+- `AudioSchemaCompatibilityTests.swift` — 1 条用例（旧版无版本库就地升级到 `AudioLibrarySchemaV1`）
 - `UITestAudioSeedToneTests.swift` — 5 条用例
 
 ## 优先级说明

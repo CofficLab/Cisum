@@ -86,6 +86,7 @@ private final class AudioLibraryProbe: AudioLibraryCapability {
     var audioDisk: URL?
     var supportedExtensions: [String] = ["mp3"]
     var isAvailable: Bool = true
+    var repositoryOpenErrorDescription: String?
     var totalCountValue = 0
     /// 仓库中的文件列表（按稳定顺序）。
     var urlsValue: [URL] = []
@@ -430,6 +431,22 @@ struct AudioListRepositoryPresentationTests {
         try await waitForInitialListLoad(emptyList)
 
         #expect(emptyList.isConfirmedRepositoryEmpty)
+    }
+
+    /// 回归 #143：库文件打不开时，列表必须报告失败状态，
+    /// 而不是确认「仓库是空的」。
+    @Test
+    func openFailureIsNotReportedAsConfirmedEmptyRepository() async throws {
+        let library = AudioLibraryProbe()
+        library.repositoryOpenErrorDescription = "database is corrupt"
+        let viewModel = AudioListViewModel(library: library)
+        viewModel.handleOnAppear()
+        try await waitForInitialListLoad(viewModel)
+
+        #expect(viewModel.isRepositoryOpenFailed)
+        #expect(viewModel.repositoryOpenErrorDescription == "database is corrupt")
+        #expect(!viewModel.isConfirmedRepositoryEmpty)
+        #expect(viewModel.urls.isEmpty)
     }
 
     private func waitForInitialListLoad(_ viewModel: AudioListViewModel) async throws {

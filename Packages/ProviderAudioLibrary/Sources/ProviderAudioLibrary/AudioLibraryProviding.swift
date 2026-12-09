@@ -79,6 +79,12 @@ public protocol AudioLibraryProviding: AnyObject, Sendable {
     /// 读这个属性。
     var repositoryScanState: AudioRepositoryScanState { get }
 
+    /// 数据库容器打开失败的原因；`nil` 表示容器可以打开，或尚未尝试。
+    ///
+    /// 容器打不开时仓库读取会退回空结果，但那不是「仓库是空的」——
+    /// 消费方据此展示「资料库无法打开」，而不是空库引导。
+    var repositoryOpenErrorDescription: String? { get }
+
     /// 当前音频库中的项目数量。
     func totalCount() async -> Int
 
@@ -125,6 +131,9 @@ public extension AudioLibraryProviding {
     /// 不跟踪扫描状态的实现方拿不出「确认非空」这个结论，
     /// 于是依赖它的 UI 不会抢跑（播放器的 idle 占位要等明确的非空信号）。
     var repositoryScanState: AudioRepositoryScanState { .unknown }
+
+    /// 默认不报告容器打开失败：不知道 ≠ 打不开。
+    var repositoryOpenErrorDescription: String? { nil }
 
     @discardableResult
     func addObserver(_ callback: @escaping (AudioLibraryProvidingEvent) -> Void) -> any AudioLibraryProvidingObserverHandle {

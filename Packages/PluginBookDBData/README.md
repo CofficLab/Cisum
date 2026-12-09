@@ -59,6 +59,9 @@ and no settings contributions.
     re-registered on enable, and removed on shutdown.
   - Failure isolation: a duplicate-registration failure leaves the pre-existing
     provider in place and does not leak observers.
+  - Corrupt database: opening a non-SQLite `books.db` yields empty reads plus a
+    non-nil `repositoryOpenErrorDescription`, so consumers distinguish "cannot
+    open" from "empty library".
   - Metadata: `order == 11`, `category == .feature`,
     `iconName == "externaldrive.badge.timemachine"`.
 - **Running tests:**

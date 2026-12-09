@@ -245,7 +245,14 @@ struct AudioList: View, SuperLog {
 
     var body: some View {
         ZStack {
-            if viewModel.isConfirmedRepositoryEmpty {
+            if viewModel.isRepositoryOpenFailed {
+                AudioDBTips(
+                    dependencies: dependencies,
+                    variant: .unavailable(detail: viewModel.repositoryOpenErrorDescription ?? ""),
+                    isDropping: isDropping,
+                    onRetry: { viewModel.retryLoading() }
+                )
+            } else if viewModel.isConfirmedRepositoryEmpty {
                 AudioDBTips(dependencies: dependencies, variant: .empty, isDropping: isDropping)
             } else {
                 audioListView

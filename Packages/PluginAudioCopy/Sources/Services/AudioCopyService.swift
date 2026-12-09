@@ -2,6 +2,7 @@
 import Foundation
 import MagicKit
 import LumiUI
+import OSLog
 import ProviderAudioLibrary
 import ProviderToast
 import SwiftData
@@ -76,13 +77,15 @@ public enum AudioCopyService {
             return db
         }
 
-        if let container = try? getContainer() {
+        do {
+            let container = try getContainer()
             let db = CopyDB(container, reason: "AudioCopyService", verbose: false)
             Self.db = db
             return db
+        } catch {
+            os_log(.error, "🍁 AudioCopyService: 复制数据库打开失败: \(error.localizedDescription)")
+            return nil
         }
-
-        return nil
     }
 
     static func getContainer() throws -> ModelContainer {
@@ -91,9 +94,7 @@ public enum AudioCopyService {
         }
 
         let url = try createDatabaseFile(name: "copy_db")
-        let schema = Schema([
-            CopyTask.self,
-        ])
+        let schema = Schema(versionedSchema: CopyTaskSchemaV1.self)
 
         let modelConfiguration = ModelConfiguration(
             schema: schema,
@@ -102,7 +103,11 @@ public enum AudioCopyService {
             cloudKitDatabase: .none
         )
 
-        let container = try ModelContainer(for: schema, configurations: [modelConfiguration])
+        let container = try ModelContainer(
+            for: schema,
+            migrationPlan: CopyTaskMigrationPlan.self,
+            configurations: [modelConfiguration]
+        )
         Self.container = container
         return container
     }

@@ -3,6 +3,7 @@ import CisumProviderStorage
 import Foundation
 import MagicKit
 import OSLog
+import SwiftData
 
 /// 音频数据库 Provider：负责构造 `AudioRepo` 并暴露给视图层。
 ///
@@ -30,6 +31,9 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
     private var observers: [WeakAudioLibraryObserver] = []
     private var repositoryIsKnownEmpty: Bool?
 
+    /// 最近一次容器打开失败的原因；成功打开后清空。
+    private(set) var repositoryOpenErrorDescription: String?
+
     /// 上一次读到的存储根；用于惰性推进世代。
     private var lastKnownStorageRoot: URL?
     private var generationValue: UInt64 = 0
@@ -55,6 +59,7 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
         observers.removeAll()
         cachedRepo = nil
         repositoryIsKnownEmpty = nil
+        repositoryOpenErrorDescription = nil
     }
 
     // MARK: - Storage generation
@@ -93,7 +98,18 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
             migrateLegacyDirectoryIfNeeded(pluginID: pluginID)
             let pluginDir = storage.pluginDataDirectory(for: pluginID)
             let databaseURL = pluginDir.appendingPathComponent("audio.db", isDirectory: false)
-            guard let container = try? AudioConfigRepo.getContainer(databaseURL: databaseURL) else { return nil }
+            let container: ModelContainer
+            do {
+                container = try AudioConfigRepo.getContainer(databaseURL: databaseURL)
+            } catch {
+                os_log(
+                    .error,
+                    "💾 音频数据库打开失败 \(databaseURL.path): \(error.localizedDescription)"
+                )
+                repositoryOpenErrorDescription = error.localizedDescription
+                return nil
+            }
+            repositoryOpenErrorDescription = nil
             // 事件必须带着创建它的那一代仓库身份回来：旧仓库的延迟事件
             // 不允许改写新根的扫描结论。
             let generation = storageGeneration
@@ -275,6 +291,7 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
     func invalidateRepository() {
         cachedRepo = nil
         repositoryIsKnownEmpty = nil
+        repositoryOpenErrorDescription = nil
         // 世代本身按存储根惰性推进；这里只是立刻丢弃缓存，让下一次读取
         // 重新解析到新根的仓库。
         _ = storageGeneration

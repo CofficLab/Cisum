@@ -141,7 +141,13 @@ struct BookGrid: View, SuperLog, SuperThread, SuperEvent {
 
     var body: some View {
         Group {
-            if viewModel.isLoading {
+            if viewModel.isRepositoryUnavailable {
+                BookDBUnavailableView(
+                    errorDescription: viewModel.repositoryOpenErrorDescription
+                        ?? String(localized: "Unavailable", bundle: .module),
+                    onRetry: { viewModel.retryLoading() }
+                )
+            } else if viewModel.isLoading {
                 BookDBTips(dependencies: dependencies, requestImport: requestImport, variant: .loading)
             } else if total == 0 {
                 BookDBTips(

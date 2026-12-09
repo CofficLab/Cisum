@@ -151,14 +151,15 @@
 | 108 | 行为 | 已有选中项时不覆盖为第一项 | P0 | ✅ 已覆盖 | `AudioDBViewCoverageTests.swift` | `keepsExistingSelectionInsteadOfOverwritingItWithFirstFile` |
 | 109 | 行为 | 自动选中时把首曲加载进播放器，使封面区有当前曲目 | P0 | ✅ 已覆盖 | `AudioDBViewCoverageTests.swift` | `loadsFirstFileIntoPlayerSoHeroHasACurrentTrack` |
 | 110 | 行为 | 播放器已有当前曲目时不兜底加载 | P0 | ✅ 已覆盖 | `AudioDBViewCoverageTests.swift` | `doesNotLoadAnythingWhenPlayerAlreadyHasACurrentTrack` |
+| 111 | 状态 | 数据库打开失败标记为不可用，不当作「已确认空库」 | P1 | ✅ 已覆盖 | `AudioDBViewCoverageTests.swift` | `openFailureIsNotReportedAsConfirmedEmptyRepository` |
 
 ## 覆盖率统计
 
 - P0: 61 / 61 ✅
-- P1: 46 / 46 ✅
+- P1: 47 / 47 ✅
 - P2: 3 / 3 ✅
 
-**总计: 110 / 110**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
+**总计: 111 / 111**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
 
 ## 测试文件
 

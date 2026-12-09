@@ -30,10 +30,7 @@ public struct BookConfig {
         let url = getDBUrl(pluginDirectory: pluginDirectory)
         try url.deletingLastPathComponent().ensureDirectory()
 
-        let schema = Schema([
-            BookModel.self,
-            BookState.self,
-        ])
+        let schema = Schema(versionedSchema: BookSchemaV1.self)
         
         let modelConfiguration = ModelConfiguration(
             schema: schema,
@@ -42,7 +39,11 @@ public struct BookConfig {
             cloudKitDatabase: .none
         )
 
-        return try ModelContainer(for: schema, configurations: [modelConfiguration])
+        return try ModelContainer(
+            for: schema,
+            migrationPlan: BookMigrationPlan.self,
+            configurations: [modelConfiguration]
+        )
     }
     
     /// 旧版 API：从 databaseRoot 创建容器（已废弃，用于迁移）
@@ -50,10 +51,7 @@ public struct BookConfig {
         let url = getDBUrl(dbRootURL: dbRootURL)
         try url.deletingLastPathComponent().ensureDirectory()
 
-        let schema = Schema([
-            BookModel.self,
-            BookState.self,
-        ])
+        let schema = Schema(versionedSchema: BookSchemaV1.self)
         
         let modelConfiguration = ModelConfiguration(
             schema: schema,
@@ -62,7 +60,11 @@ public struct BookConfig {
             cloudKitDatabase: .none
         )
 
-        return try ModelContainer(for: schema, configurations: [modelConfiguration])
+        return try ModelContainer(
+            for: schema,
+            migrationPlan: BookMigrationPlan.self,
+            configurations: [modelConfiguration]
+        )
     }
 }
 

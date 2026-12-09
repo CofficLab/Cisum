@@ -31,6 +31,9 @@ final class AudioListViewModel: ObservableObject, SuperLog {
     @Published private(set) var isSyncing = false
     @Published private(set) var totalCount = 0
     @Published private(set) var hasSuccessfullyLoadedRepository = false
+    /// 数据库容器打不开：此时读取退回空结果，但不是「仓库是空的」。
+    @Published private(set) var isRepositoryOpenFailed = false
+    @Published private(set) var repositoryOpenErrorDescription: String?
 
     /// 当前骨架屏对应的真实加载阶段；没有加载时为 `nil`。
     @Published private(set) var loadingPhase: AudioLibraryLoadingPhase?
@@ -60,7 +63,8 @@ final class AudioListViewModel: ObservableObject, SuperLog {
     }
 
     var isConfirmedRepositoryEmpty: Bool {
-        hasSuccessfullyLoadedRepository && !isLoading && totalCount == 0 && urls.isEmpty
+        hasSuccessfullyLoadedRepository && !isLoading && !isRepositoryOpenFailed
+            && totalCount == 0 && urls.isEmpty
     }
 
     private var loadGeneration = 0
@@ -318,6 +322,17 @@ final class AudioListViewModel: ObservableObject, SuperLog {
     /// 更不会自动选中首曲。因此首页加载不得低于 `.userInitiated`。
     nonisolated static let initialLoadPriority: TaskPriority = .userInitiated
 
+    /// 读取一次容器打开状态；失败时清空列表，避免把「打不开」展示成空库。
+    private func applyRepositoryOpenState() {
+        let description = library.repositoryOpenErrorDescription
+        repositoryOpenErrorDescription = description
+        isRepositoryOpenFailed = description != nil
+        guard isRepositoryOpenFailed else { return }
+        urls = []
+        totalCount = 0
+        hasSuccessfullyLoadedRepository = false
+    }
+
     /// 加载首页。
     private func loadInitial(phase: AudioLibraryLoadingPhase) {
         guard !isLoading else { return }
@@ -337,6 +352,7 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                 // storage location actually exists.
                 isLoading = false
                 hasSuccessfullyLoadedRepository = false
+                applyRepositoryOpenState()
                 endLoadingPhaseIfIdle()
                 presentLoadFailureIfNeeded()
                 return
@@ -365,7 +381,8 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                     }
                     self.urls = urls
                     self.totalCount = count
-                    self.hasSuccessfullyLoadedRepository = true
+                    self.applyRepositoryOpenState()
+                    self.hasSuccessfullyLoadedRepository = !self.isRepositoryOpenFailed
                     self.currentPage = 1
                     self.hasMore = urls.count == pageSize
                     self.isLoading = false
@@ -386,6 +403,7 @@ final class AudioListViewModel: ObservableObject, SuperLog {
         Task { @MainActor in
             guard library.isAvailable else {
                 isLoadingMore = false
+                applyRepositoryOpenState()
                 presentLoadFailureIfNeeded()
                 return
             }
@@ -429,6 +447,7 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                         currentPage: self.currentPage,
                         fetchedCount: newUrls.count
                     )
+                    self.applyRepositoryOpenState()
                     self.isLoadingMore = false
                 }
             }
@@ -499,6 +518,7 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                 isLoading = false
                 isLoadingMore = false
                 hasSuccessfullyLoadedRepository = false
+                applyRepositoryOpenState()
                 endLoadingPhaseIfIdle()
                 presentRefreshFailureIfNeeded()
                 return
@@ -514,6 +534,14 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                         currentGeneration: self.loadGeneration,
                         resultGeneration: generation
                     ) else { return }
+
+                    self.applyRepositoryOpenState()
+                    if self.isRepositoryOpenFailed {
+                        self.isLoading = false
+                        self.isLoadingMore = false
+                        self.endLoadingPhaseIfIdle()
+                        return
+                    }
 
                     if newTotalCount > currentTotalCount {
                         self.refresh(reason: "New files - \(reason)")

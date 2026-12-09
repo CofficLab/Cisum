@@ -7,6 +7,8 @@ struct AudioDBTips: View {
         case empty
         case loading
         case sorting
+        /// 数据库容器打不开；`detail` 是底层错误描述。
+        case unavailable(detail: String)
     }
 
     @LumiTheme private var appTheme
@@ -15,17 +17,21 @@ struct AudioDBTips: View {
     var sortingMessage: String?
     /// 是否正有文件被拖到本区域上方：用于高亮拖放目标。
     var isDropping: Bool = false
+    /// 「资料库无法打开」时的重试动作。
+    var onRetry: (() -> Void)?
 
     init(
         dependencies: AudioDBDependencies,
         variant: Variant = .empty,
         sortingMessage: String? = nil,
-        isDropping: Bool = false
+        isDropping: Bool = false,
+        onRetry: (() -> Void)? = nil
     ) {
         self.dependencies = dependencies
         self.variant = variant
         self.sortingMessage = sortingMessage
         self.isDropping = isDropping
+        self.onRetry = onRetry
     }
 
     var supportedFormats: String {
@@ -73,6 +79,23 @@ struct AudioDBTips: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 Spacer()
+
+            case .unavailable(let detail):
+                AppEmptyState(
+                    icon: "exclamationmark.triangle",
+                    title: String(localized: "Audio repository is unavailable", bundle: .module),
+                    description: String(localized: "Database location could not be opened: \(detail)", bundle: .module)
+                )
+                .frame(minHeight: 160)
+
+                AppButton(
+                    String(localized: "Reload", bundle: .module),
+                    systemImage: "arrow.clockwise",
+                    style: .secondary,
+                    size: .small
+                ) {
+                    onRetry?()
+                }
 
             case .sorting:
                 Spacer()

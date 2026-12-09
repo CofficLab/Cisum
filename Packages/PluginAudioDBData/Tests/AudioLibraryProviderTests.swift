@@ -708,4 +708,34 @@ struct AudioLibraryProviderTests {
 
         #expect(await provider.totalCount() == 120)
     }
+
+    /// 回归 #143：库文件损坏时读取退回空结果，但必须报告「打不开」，
+    /// 不能被当成「仓库是空的」。
+    @Test
+    func corruptedDatabaseReportsOpenFailureInsteadOfEmptyRepository() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AudioLibraryCorruptDB-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let databaseRoot = root.appendingPathComponent("Database", isDirectory: true)
+        let storage = TestStorageProvider(storageRoot: root, databaseRoot: databaseRoot)
+        let pluginDirectory = storage.pluginDataDirectory(for: "com.coffic.cisum.plugin.audio-db-data")
+        try Data("not a sqlite database".utf8)
+            .write(to: pluginDirectory.appendingPathComponent("audio.db"))
+
+        let provider = AudioLibraryProvider(storage: storage, entitlement: TestAudioDataEntitlement())
+        defer { provider.shutdown() }
+
+        #expect(provider.isAvailable)
+        #expect(await provider.currentRepository() == nil)
+        #expect(provider.repositoryOpenErrorDescription != nil)
+        #expect(!provider.isRepositoryEmpty)
+        #expect(provider.repositoryScanState == .unknown)
+
+        var events: [AudioLibraryProvidingEvent] = []
+        let observer = provider.addObserver { events.append($0) }
+        #expect(await provider.totalCount() == 0)
+        #expect(events.isEmpty, "打开失败不能被广播成空仓库")
+        observer.cancel()
+    }
 }

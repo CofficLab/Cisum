@@ -10,6 +10,7 @@ The audio database data layer plugin. It is the single assembly and registration
   - `AudioLibraryProvider` — concrete implementation of `AudioLibraryProviding` (queries, navigation, sort/random sort, delete, sync) backed by `AudioRepo`.
   - `AudioTrackNavigationProvider` — concrete implementation of `AudioTrackNavigationProviding` (next/previous/first/last URL) built on closures over the library provider.
   - `AudioModel` — the SwiftData audio record (title, path, order, folder flag, etc.).
+  - `AudioLibrarySchemaV1` / `AudioLibraryMigrationPlan` — versioned schema for `audio.db`; future `@Model` changes must add an explicit migration stage, and pre-versioning stores adopt v1 in place.
   - `AudioDB` — the SwiftData container; `AudioRepo` — the repository over the database + filesystem; `AudioConfigRepo` — config persistence.
   - `AudioFileSystemMonitor` — observes the audio directory and reconciles filesystem changes with the data layer.
   - `AudioStorageObserver` — watches `StorageProviding` and triggers a monitor rebuild on location changes.
@@ -28,14 +29,16 @@ The audio database data layer plugin. It is the single assembly and registration
 - **Test files**:
   - `Tests/AudioDBPluginTests.swift` — repository/database behavior.
   - `Tests/AudioFileSystemMonitorTests.swift` — synchronization lifecycle.
-  - `Tests/AudioLibraryProviderTests.swift` — provider contract and lifecycle.
+  - `Tests/AudioLibraryProviderTests.swift` — provider contract and lifecycle, including corrupt-database open-failure reporting.
   - `Tests/AudioModelBehaviorTests.swift` — model derivation.
   - `Tests/AudioPluginErrorTests.swift` — user-facing error descriptions.
+  - `Tests/AudioSchemaCompatibilityTests.swift` — legacy unversioned store opens through `AudioLibrarySchemaV1` with tracks intact.
   - `Tests/AudioTrackNavigationProviderTests.swift` — navigation provider forwarding.
 - **Key scenarios tested**:
   - Repository/DB: supported player extensions; dangling symlink replacement on disk creation; DB-update notification on the main thread; unique file dedup by resolved identity (keeping distinct dangling symlinks); next/previous ordered navigation with wrap-around at boundaries; skipping symlinked duplicate tracks; delete-by-URL removing files/models and rejecting out-of-library paths, the library root, and mixed batches; stable path-ordered sync; ignoring folders/unsupported files; clamping pagination bounds and random counts; batch download plan stopping at queue end.
   - Filesystem monitor: plugin is always-on; local file changes trigger a full sync; empty full-sync rules; stale monitor runs/events stop after restart; scan errors do not sync empty results; cancellation of a stale run does not stop the replacement.
   - Library provider: unavailable storage returns empty results and rejects required operations; synced library supports queries/navigation/sorting/deletion; storage-availability changes invalidate the repository; plugin lifecycle indexes existing audio; navigation provider reports unavailable when storage was not injected.
+  - Schema: `AudioLibrarySchemaV1` / `AudioLibraryMigrationPlan` version the store; an unversioned pre-versioning store reopens with data intact. A corrupt `audio.db` surfaces as `repositoryOpenErrorDescription` (and no scan-state event) instead of an empty repository.
   - Model: uses provided metadata and folder flag; derives title/size from file when metadata is missing; falls back to filename for blank titles; fetch descriptors preserve ordering and folder filters.
   - Errors: each error type surfaces user-facing recovery details.
   - Navigation provider: forwards arguments and returns resolved URLs, propagating resolver errors unchanged.

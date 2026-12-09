@@ -10,7 +10,8 @@ Defines the audiobook-library contracts and data layer. The package ships **two 
 - **Core responsibility**: abstract cross-plugin access to the audiobook library (read books, sync imported files, persist playback position, fetch covers) and house the SwiftData persistence layer.
 - **Key protocols / types**:
   - `BookProviding` (`@MainActor`, `AnyObject`): `bookDisk: URL?`, `isAvailable: Bool`, `totalCount() async -> Int`, `addObserver(_:)` returning `BookProvidingObserverHandle`.
-  - `BookDatabaseProviding: BookProviding`: adds `databaseRoot: URL`, `books(reason:) async -> [BookDTO]`, `syncImportedItems(_:)`, `coverData(for:) async -> Data?`, `playbackState(for:) async -> BookPlaybackStateDTO?`, `savePlaybackState(for:currentURL:time:)`, `currentBookURL()`, `currentBookTime()`, `storeCurrentBookURL(_:)`, `storeCurrentBookTime(_:)`.
+  - `BookDatabaseProviding: BookProviding`: adds `databaseRoot: URL`, `repositoryOpenErrorDescription: String?` (non-nil when the SwiftData container failed to open, so callers show "library cannot be opened" instead of empty-library guidance), `books(reason:) async -> [BookDTO]`, `syncImportedItems(_:)`, `coverData(for:) async -> Data?`, `playbackState(for:) async -> BookPlaybackStateDTO?`, `savePlaybackState(for:currentURL:time:)`, `currentBookURL()`, `currentBookTime()`, `storeCurrentBookURL(_:)`, `storeCurrentBookTime(_:)`.
+  - `BookSchemaV1` / `BookMigrationPlan`: version the `books.db` schema via `Schema(versionedSchema:)` so a future `@Model` change goes through an explicit migration stage instead of silently failing to open; legacy unversioned stores adopt v1 as-is (covered by `BookSchemaCompatibilityTests`).
   - Events (`BookProvidingEvent`): `.librarySyncing`, `.librarySynced`, `.libraryChanged(totalCount:)`, `.libraryDeleted(urls:)`, `.playbackStateChanged(url:)`, `.storageLocationChanged`.
   - `BookDTO`: `Sendable`/`Equatable` value type (`url`, `bookTitle`, `childCount`, `isCollection`, `order`; equality by URL).
   - `BookModel` (`@Model`) / `BookState` (`@Model`): SwiftData records with parent/child relationships, cover data, and per-book playback position; several `FetchDescriptor` helpers.
@@ -29,6 +30,7 @@ Defines the audiobook-library contracts and data layer. The package ships **two 
   - `Tests/BookModelTests.swift` — `BookState` defaults and `currentTitle`; in-memory SwiftData fetch descriptors; URL identity across symlinks; `BookDTO` equality/collection helpers; filesystem sibling/child resolution; `BookPluginInfo.dirName`/extensions; `BookPluginError` localized descriptions.
   - `Tests/BookCoverageTests.swift` — `BookSettingRepo` URL/time parsing and UserDefaults/NSUbiquitousKeyValueStore round-trips (serialized suite).
   - `Tests/BookPathContainmentTests.swift` — containment for root/descendants vs. sibling prefixes; canonical identity for missing files and remote URLs; symlinked libraries resolving to the same book.
+  - `Tests/BookSchemaCompatibilityTests.swift` — a store created by the legacy unversioned `Schema([BookModel.self, BookState.self])` reopens through `BookConfig.getContainer` (versioned schema + empty migration plan) with its books intact.
 - **Running tests**:
   ```bash
   cd /Users/angel/Code/Coffic/Cisum/Packages/ProviderBook

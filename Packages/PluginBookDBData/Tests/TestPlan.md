@@ -47,19 +47,20 @@
 | 5 | 插件 | Plugin lifecycle skips registration until storage is available | P0 | ✅ 已覆盖 | `BookDatabaseProviderTests.swift` | `pluginLifecycleSkipsRegistrationUntilStorageIsAvailable` |
 | 6 | 插件 | Plugin lifecycle registers and removes provider when storage is available | P0 | ✅ 已覆盖 | `BookDatabaseProviderTests.swift` | `pluginLifecycleRegistersAndRemovesProviderWhenStorageIsAvailable` |
 | 7 | 行为 | Failed provider registration does not steal or leak existing provider | P1 | ✅ 已覆盖 | `BookDatabaseProviderTests.swift` | `failedProviderRegistrationDoesNotStealOrLeakExistingProvider` |
+| 8 | 回归 | 数据库文件损坏时 Provider 报告打开失败（含原因）而不是把书库当成空库 | P1 | ✅ 已覆盖 | `BookDatabaseProviderTests.swift` | `corruptedDatabaseReportsOpenFailureInsteadOfEmptyLibrary` |
 
 ## 覆盖率统计
 
 - P0: 4 / 4 ✅
-- P1: 3 / 3 ✅
+- P1: 4 / 4 ✅
 - P2: 0 / 0
 
-**总计: 7 / 7**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
+**总计: 8 / 8**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
 
 ## 测试文件
 
 - `BookDBDataPluginTests.swift` — 1 条用例
-- `BookDatabaseProviderTests.swift` — 6 条用例
+- `BookDatabaseProviderTests.swift` — 7 条用例
 
 ## 优先级说明
 
