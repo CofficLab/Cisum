@@ -90,11 +90,14 @@ private final class AudioLibraryProbe: AudioLibraryCapability {
     var totalCountValue = 0
     /// 仓库中的文件列表（按稳定顺序）。
     var urlsValue: [URL] = []
+    /// 非 nil 时 `urls(...)` 会在此闸门前等待，用来制造「加载在途」的时序。
+    var urlsGate: AsyncGate?
     private var observers: [UUID: (AudioLibraryEvent) -> Void] = [:]
 
     func totalCount() async -> Int { totalCountValue }
     func allURLs(reason: String) async -> [URL] { urlsValue }
     func urls(offset: Int, limit: Int, reason: String) async -> [URL] {
+        if let urlsGate { await urlsGate.wait() }
         guard offset < urlsValue.count else { return [] }
         let upper = min(offset + limit, urlsValue.count)
         return Array(urlsValue[offset ..< upper])
@@ -487,6 +490,106 @@ struct AudioListInitialLoadPriorityTests {
         #expect(!list.isLoading)
         #expect(list.urls == [first])
         #expect(list.totalCount == 1)
+    }
+}
+
+/// 一次性放行的异步闸门：让测试精确制造「加载仍在途」的时序。
+private actor AsyncGate {
+    private var isOpen = false
+    private var waiters: [CheckedContinuation<Void, Never>] = []
+
+    func wait() async {
+        if isOpen { return }
+        await withCheckedContinuation { waiters.append($0) }
+    }
+
+    func open() {
+        isOpen = true
+        for waiter in waiters { waiter.resume() }
+        waiters.removeAll()
+    }
+}
+
+// MARK: - 重载期间的点击与分页状态
+
+/// 回归 #111：重载期间行仍然可见可点，点击不能被静默丢弃。
+@MainActor
+struct AudioListSelectionDuringReloadTests {
+    @Test
+    func tapIsHonouredWhileTheListIsReloading() async throws {
+        let library = AudioLibraryProbe()
+        let first = URL(fileURLWithPath: "/tmp/cisum-reload/first.mp3")
+        let second = URL(fileURLWithPath: "/tmp/cisum-reload/second.mp3")
+        library.urlsValue = [first, second]
+        library.totalCountValue = 2
+
+        let playback = PlaybackProbe()
+        let list = AudioListViewModel(library: library, playback: playback)
+        list.handleOnAppear()
+        try await waitUntilSettled(list)
+
+        let gate = AsyncGate()
+        library.urlsGate = gate
+        defer { Task { await gate.open() } }
+        list.handleOnAppear()
+
+        #expect(list.isLoading)
+        #expect(list.urls == [first, second])
+
+        list.userSelected(second)
+
+        #expect(list.selection == second)
+    }
+
+    private func waitUntilSettled(_ list: AudioListViewModel) async throws {
+        for _ in 0 ..< 200 where list.isLoading {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+    }
+}
+
+/// 回归 #112：在途的 loadMore 被新一轮加载作废后，`isLoadingMore` 必须复位，
+/// 否则分页会永久卡死。
+@MainActor
+struct AudioListLoadMoreLatchTests {
+    @Test
+    func staleLoadMoreDoesNotLatchLoadingMore() async throws {
+        let library = AudioLibraryProbe()
+        library.urlsValue = (0 ..< 120).map {
+            URL(fileURLWithPath: "/tmp/cisum-latch/\($0).mp3")
+        }
+        library.totalCountValue = 120
+
+        let list = AudioListViewModel(library: library)
+        list.handleOnAppear()
+        try await waitUntilSettled(list)
+        #expect(list.urls.count == 50)
+
+        let gate = AsyncGate()
+        library.urlsGate = gate
+        list.checkLoadMore(at: 45)
+        #expect(list.isLoadingMore)
+
+        // 重载作废在途 loadMore，同时把加载态一并清掉。
+        list.handleOnAppear()
+        await gate.open()
+        try await waitUntilSettled(list)
+
+        #expect(!list.isLoadingMore)
+        #expect(list.urls.count == 50)
+
+        // 分页必须还能继续：下一次触发应真的拉回第二页。
+        list.checkLoadMore(at: 45)
+        try await waitUntilSettled(list)
+        #expect(list.urls.count == 100)
+    }
+
+    private func waitUntilSettled(_ list: AudioListViewModel) async throws {
+        for _ in 0 ..< 400 {
+            guard list.isLoading || list.isLoadingMore else { return }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        Issue.record("Audio list did not settle in time")
     }
 }
 

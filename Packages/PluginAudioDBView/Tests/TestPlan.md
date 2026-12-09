@@ -152,18 +152,20 @@
 | 109 | 行为 | 自动选中时把首曲加载进播放器，使封面区有当前曲目 | P0 | ✅ 已覆盖 | `AudioDBViewCoverageTests.swift` | `loadsFirstFileIntoPlayerSoHeroHasACurrentTrack` |
 | 110 | 行为 | 播放器已有当前曲目时不兜底加载 | P0 | ✅ 已覆盖 | `AudioDBViewCoverageTests.swift` | `doesNotLoadAnythingWhenPlayerAlreadyHasACurrentTrack` |
 | 111 | 状态 | 数据库打开失败标记为不可用，不当作「已确认空库」 | P1 | ✅ 已覆盖 | `AudioDBViewCoverageTests.swift` | `openFailureIsNotReportedAsConfirmedEmptyRepository` |
+| 112 | 回归 | 重载期间点击可见行仍会生效（#111） | P0 | ✅ 已覆盖 | `AudioDBViewCoverageTests.swift` | `tapIsHonouredWhileTheListIsReloading` |
+| 113 | 回归 | 在途 loadMore 被作废后 isLoadingMore 会复位且分页可继续（#112） | P0 | ✅ 已覆盖 | `AudioDBViewCoverageTests.swift` | `staleLoadMoreDoesNotLatchLoadingMore` |
 
 ## 覆盖率统计
 
-- P0: 61 / 61 ✅
+- P0: 63 / 63 ✅
 - P1: 47 / 47 ✅
 - P2: 3 / 3 ✅
 
-**总计: 111 / 111**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
+**总计: 113 / 113**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
 
 ## 测试文件
 
-- `AudioDBViewCoverageTests.swift` — 27 条用例
+- `AudioDBViewCoverageTests.swift` — 29 条用例
 - `AudioDBViewPluginSceneTests.swift` — 2 条用例
 - `AudioDBViewPluginTests.swift` — 56 条用例
 - `AudioItemAvatarPolicyTests.swift` — 4 条用例

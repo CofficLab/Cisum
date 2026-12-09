@@ -68,6 +68,10 @@ final class AudioListViewModel: ObservableObject, SuperLog {
     }
 
     private var loadGeneration = 0
+    /// 只标识「哪一次 loadMore 正在跑」。与 `loadGeneration` 分开：重置列表时
+    /// 两者都会前进，但只有本次 loadMore 自己的 token 仍有效时才允许它复位
+    /// `isLoadingMore`，否则会踩掉后一次 loadMore 的加载态。
+    private var loadMoreGeneration = 0
     private var selectionGeneration = 0
 
     /// 音频库能力（Capabilities 目录收窄），内部惰性解析 Provider。
@@ -135,8 +139,11 @@ final class AudioListViewModel: ObservableObject, SuperLog {
             )
         }
 
-        guard let url, !isLoading else {
-            os_log(.error, "\(Self.t)2/5 Selection rejected: URL is nil or list is loading")
+        // 重载期间 `urls` 仍是上一页的完整内容，行也照常可点：此时把点击
+        // 丢掉等于让用户的意图凭空消失。列表里是否真有这一项才是真正要
+        // 守住的安全条件（下一处检查），是否正在重载与它无关。
+        guard let url else {
+            os_log(.error, "\(Self.t)2/5 Selection rejected: URL is nil")
             selectionGeneration += 1
             return
         }
@@ -338,6 +345,10 @@ final class AudioListViewModel: ObservableObject, SuperLog {
         guard !isLoading else { return }
 
         loadGeneration += 1
+        // 首页加载会作废在途的 loadMore：连同它的加载态一起清掉，否则被作废的
+        // loadMore 提前返回后 `isLoadingMore` 会永久卡在 true。
+        loadMoreGeneration += 1
+        isLoadingMore = false
         let generation = loadGeneration
         isLoading = true
         loadingPhase = phase
@@ -398,6 +409,8 @@ final class AudioListViewModel: ObservableObject, SuperLog {
         guard !isLoadingMore, hasMore else { return }
 
         isLoadingMore = true
+        loadMoreGeneration += 1
+        let moreGeneration = loadMoreGeneration
         let generation = loadGeneration
 
         Task { @MainActor in
@@ -430,10 +443,17 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                 )
 
                 await MainActor.run {
+                    guard moreGeneration == self.loadMoreGeneration else {
+                        // 更晚的加载已经接管了加载态，这里什么都不碰。
+                        return
+                    }
                     guard !AudioListLoadPolicy.shouldKeepLoadingStateWhenDiscardingStaleResult(
                         currentGeneration: self.loadGeneration,
                         resultGeneration: generation
                     ) else {
+                        // 结果已过期但加载态仍归本次所有：必须复位，
+                        // 否则分页会永久卡死。
+                        self.isLoadingMore = false
                         return
                     }
                     if !uniqueNewUrls.isEmpty {
@@ -502,6 +522,7 @@ final class AudioListViewModel: ObservableObject, SuperLog {
         AudioItemFileSizeCache.removeAll()
 
         loadGeneration += 1
+        loadMoreGeneration += 1
         let generation = loadGeneration
         let loadingState = AudioListLoadPolicy.loadingStateWhenStartingCurrentPageRefresh(displayedCount: urls.count)
         isLoading = loadingState.isLoading
