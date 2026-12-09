@@ -35,6 +35,8 @@ public struct CisumStoreCatalog: StoreProductCatalog {
     /// StoreKit 不保证给出非续期交易的 `expirationDate`，而期限是商品语义
     /// （7 天 / 1 个月 / 1 年各不相同）。不按商品登记，7 天的通行证就会按
     /// 默认期限放行成接近一年的 Pro。
+    ///
+    /// 目前为空：Cisum 在 App Store Connect 上没有任何非续期商品，#146。
     public let nonRenewingDurations: [String: TimeInterval]
 
     public init(
@@ -74,26 +76,18 @@ public struct CisumStoreCatalog: StoreProductCatalog {
             "com.yueyi.cisum.monthly": .pro,
             "com.yueyi.cisum.yearly": .pro,
 
-            // Non-renewing subscriptions — Cisum
-            "com.yueyi.cisum.pro.month.1": .pro,
-            "com.yueyi.cisum.pro.year.1": .pro,
-            "com.yueyi.cisum.pro.day.7": .pro,
-
-            // Non-renewing subscriptions — 快易知（同一订阅体系的历史商品 ID）
+            // 非续期通行证（.pro.day.7 / .pro.month.1 / .pro.year.1）已移除。
             //
-            // 这些 ID 必须在映射里：`.storekit` 配置里存在它们，若缺少映射则
-            // `tier(for:)` 返回 `.none`，用户购买后权益不会授予。
-            "com.yueyi.kuaiyizhi.pro.month.1": .pro,
-            "com.yueyi.kuaiyizhi.pro.year.1": .pro,
-            "com.yueyi.kuaiyizhi.pro.day.7": .pro,
-        ],
-        nonRenewingDurations: [
-            "com.yueyi.cisum.pro.day.7": 7 * 24 * 60 * 60,
-            "com.yueyi.cisum.pro.month.1": 30 * 24 * 60 * 60,
-            "com.yueyi.cisum.pro.year.1": 365 * 24 * 60 * 60,
-            "com.yueyi.kuaiyizhi.pro.day.7": 7 * 24 * 60 * 60,
-            "com.yueyi.kuaiyizhi.pro.month.1": 30 * 24 * 60 * 60,
-            "com.yueyi.kuaiyizhi.pro.year.1": 365 * 24 * 60 * 60,
+            // 它们从未在 Cisum 的 App Store Connect 上创建过（2026-12-09
+            // 实测只有两个自动续期订阅在售），购买面板的入口也只渲染自动
+            // 续期订阅组，因此声明这些 ID 只会请求一批永远拿不到的商品。
+            //
+            // 快易知的同名商品属于另一个 App（bundle id 不同），Cisum 的
+            // `currentEntitlements` 看不到跨 App 的交易；映射它们同样不会
+            // 授予任何权益，故一并移除。
+            //
+            // 若将来确实要卖通行证：先在 App Store Connect 创建商品并上架，
+            // 再恢复这里的映射、nonRenewingDurations 与购买面板的通行证区块。
         ]
     )
 }

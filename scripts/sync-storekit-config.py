@@ -39,11 +39,9 @@ PRO_SUBSCRIPTION_IDS = [
     "com.yueyi.cisum.yearly",
 ]
 
-PRO_NON_RENEWING_IDS = [
-    "com.yueyi.cisum.pro.month.1",
-    "com.yueyi.cisum.pro.year.1",
-    "com.yueyi.cisum.pro.day.7",
-]
+# 非续期通行证不再补全：Cisum 的 App Store Connect 上从未创建过这些商品，
+# 购买面板也只渲染自动续期订阅组（#146）。本地 mock 若凭空补出通行证，
+# 只会让调试环境出现生产永远拿不到的行。
 
 
 def make_subscription(product_id, group_id, internal_id, period, group_number, price):
@@ -69,22 +67,6 @@ def make_subscription(product_id, group_id, internal_id, period, group_number, p
     }
 
 
-def make_non_renewing(product_id, internal_id, price):
-    """构造一条非续期订阅条目。"""
-    return {
-        "displayPrice": price,
-        "familyShareable": False,
-        "internalID": internal_id,
-        "localizations": [
-            {"description": "", "displayName": "Pro", "locale": "en_US"},
-            {"description": "", "displayName": "专业版", "locale": "zh_Hans"},
-        ],
-        "productID": product_id,
-        "referenceName": product_id,
-        "type": "NonRenewingSubscription",
-    }
-
-
 def collect_ids(config):
     """收集配置里的全部商品 ID。"""
     ids = set()
@@ -101,6 +83,10 @@ def collect_ids(config):
 def build_unified():
     """以 CisumApp 下的配置为基准，补全 Cisum 订阅商品。"""
     config = json.loads(SOURCE.read_text())
+
+    # 非续期通行证不再声明（#146）：Cisum 从未在 App Store Connect 创建过
+    # 这些商品，购买面板也不渲染它们。基准里若残留，会因缺少 tier 映射而报错。
+    config.pop("nonRenewingSubscriptions", None)
 
     existing = collect_ids(config)
 
@@ -129,17 +115,6 @@ def build_unified():
             )
             internal_counter += 1
             next_number += 1
-
-    # 补全非续期订阅。
-    internal_counter = 0x20000001
-    for product_id in PRO_NON_RENEWING_IDS:
-        if product_id in existing:
-            continue
-        price = "1" if "day" in product_id else ("79" if "year" in product_id else "1.99")
-        config.setdefault("nonRenewingSubscriptions", []).append(
-            make_non_renewing(product_id, f"{internal_counter:08X}", price)
-        )
-        internal_counter += 1
 
     return config
 
@@ -198,9 +173,11 @@ def main():
     TARGET.write_text(json.dumps(unified, indent=2, ensure_ascii=False) + "\n")
     print(f"✅ 已同步 {TARGET.relative_to(ROOT)}")
 
-    # App 侧配置也写回，保证两份完全一致。
-    SOURCE.write_text(json.dumps(unified, indent=2, ensure_ascii=False) + "\n")
-    print(f"✅ 已同步 {SOURCE.relative_to(ROOT)}")
+    # App 侧配置也写回，保证两份语义一致。Xcode 以自己的格式维护该文件，
+    # 内容未变时不重写，避免每次同步都产生整文件格式化噪音。
+    if json.loads(SOURCE.read_text()) != unified:
+        SOURCE.write_text(json.dumps(unified, indent=2, ensure_ascii=False) + "\n")
+        print(f"✅ 已同步 {SOURCE.relative_to(ROOT)}")
 
     return 0
 
