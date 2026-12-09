@@ -30,8 +30,12 @@ Cisum 的商店适配层：把共享的商店契约与 StoreKit 机制，接到 
 - **DTO**（`DTO/`）：`ProductDTO`、`ProductGroupsDTO`、`SubscriptionInfoDTO`、`SubscriptionGroupDTO`、`StoreSubscriptionStatusDTO`、`IntroductoryOfferDTO`、`StoreSubscriptionPeriodDTO` —— StoreKit 类型的值化镜像，供 Cisum 的商店 UI 使用。
 - **商品表**（`Models/StoreConfig.swift`）：`CisumStoreCatalog`，实现共享契约 `StoreProductCatalog`。
 - **权益缓存**（`Models/StoreState.swift`）：权益快照的 `UserDefaults` 持久化与档位显示文案。
-- **服务**（`Services/StoreService.swift`）：把共享机制层的结论翻译成 Cisum 的档位语义；保留 Cisum 独有的订阅组状态查询。
+- **服务**（`Services/StoreService.swift`）：把共享机制层的结论翻译成 Cisum 的档位语义；保留 Cisum 独有的订阅组状态查询；`calibrateIfNeeded()` 供回前台时补做启动时失败的权益校准。
 - **事件**（`Models/StoreEvents.swift`）：`.storeTransactionUpdated` / `.Restored` 通知与 SwiftUI 辅助修饰符。
+
+### 权益校准的降级边界
+
+`Transaction.currentEntitlements` 读不到权益时（未登录、离线、商店未就绪或沙盒配置不匹配）只会返回空序列，与「确实没有权益」不可区分。共享机制层因此**不把空读当降级证据**：缓存到期时间仍在未来时保留既有结论、不落盘、不广播；只有到期时间已过，或交易流送来过期/撤销的交易，才真正降到免费。付费用户不会因为一次失败的启动被显示成免费版（#147）。
 
 ## 测试
 

@@ -6,7 +6,7 @@ The in-app purchase / subscription settings plugin. It contributes a "Store" set
 
 - **Core responsibility:** Surface subscription status, drive StoreKit product loading/purchase/restore, and present the purchase and restore sheets. It relies on `ProviderStore` for the actual StoreKit service layer (`StoreService`, `StoreConfig`, DTOs).
 - **Key types:**
-  - `StorePlugin` — `@MainActor final class` conforming to `AsyncSuperPlugin, SuperLog`. `id = "StorePlugin"`, `order = 80`, category `.system`, policy `.alwaysOn`.
+  - `StorePlugin` — `@MainActor final class` conforming to `AsyncSuperPlugin, SuperLog`. `id = "StorePlugin"`, `order = 80`, category `.system`, policy `.alwaysOn`. Observes app activation and calls `StoreService.calibrateIfNeeded()` so a launch that could not read entitlements is retried on the next foreground.
   - `StoreObserver` — observes `.storeTransactionUpdated` and `.Restored` notifications and triggers `StoreViewModel.updatePurchaseInfo()`.
   - `StoreViewModel` — `ObservableObject` publishing sheet visibility (`showBuySheet`, `showRestoreSheet`), `purchaseInfo`, `tierDisplayName`, and `statusDescription`; uses a generation counter to ignore stale async purchase-info loads.
   - `StoreSetting` — public settings view showing current version, subscription status/expiration, and buttons to open the buy/restore sheets.
@@ -18,7 +18,7 @@ The in-app purchase / subscription settings plugin. It contributes a "Store" set
   - Views: `StorePluginAboutView`, `StorePluginManualView`.
 - **Plugin registration:** Registers as `StorePlugin`. `onRegister` contributes About/Manual docs. `onBootAsync` contributes the "store" settings navigation item and assembles the view model + observer. `onShutdownAsync` removes the contribution and cancels observer tokens.
 - **Workflow/data flow:**
-  1. On appear/transaction/restore events, `StoreViewModel.updatePurchaseInfo()` calls `StoreService.getPurchaseInfo()` and updates tier/status text (Pro active/expired/free).
+  1. On appear/transaction/restore events, `StoreViewModel.updatePurchaseInfo()` calls `StoreService.getPurchaseInfo()` and updates tier/status text (Pro active/expired/free). If the launch calibration could not read StoreKit, the cached paid snapshot is kept (an empty read is not a downgrade) and re-checked on the next app activation.
   2. Tapping buy opens `PurchaseView`, which loads products via `StoreService` and triggers purchases; transactions post `.storeTransactionUpdated`.
   3. Tapping restore runs `AppStore.sync()` and posts `.Restored` on success.
 - **Dependencies:** `MagicKit`, `CisumUIComponents`, `ProviderStore`, `ProviderAudioLibrary`, `KernelCore (LumiKernel), ProviderPlugin, KitAppEvents`, `ProviderDocsView`. Provider APIs are imported directly from their owning packages, not re-exported through this plugin. Platforms: macOS 14+, iOS 17+. Resources: `Resources/Localizable.xcstrings`, `Resources/Products.storekit`.

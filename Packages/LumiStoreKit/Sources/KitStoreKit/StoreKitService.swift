@@ -131,6 +131,13 @@ public actor StoreKitService {
     /// 当前订阅持有情况（内存态）。
     private var cachedHolding: StoreKitSubscriptionHolding
 
+    /// 上一次校准是否因商店不可读而保留了缓存结论。
+    ///
+    /// `Transaction.currentEntitlements` 无法报告读取失败：未登录、离线、
+    /// 商店未就绪或沙盒配置不匹配都只会得到一个空序列。空读时不提交
+    /// （见 `refreshHolding`），此标记让 App 能在回到前台时补做校准。
+    private var lastCalibrationWasUnavailable = false
+
     /// 交易监听任务。
     private var transactionListenerTask: Task<Void, Never>?
 
@@ -198,6 +205,11 @@ public actor StoreKitService {
         cachedHolding.latestExpiration
     }
 
+    /// 是否需要重新校准：上次校准没能从商店读到权益。
+    public var needsCalibration: Bool {
+        lastCalibrationWasUnavailable
+    }
+
     /// 启动交易监听与初始权益校准。
     ///
     /// 重复调用不会启动第二个监听任务。
@@ -228,8 +240,21 @@ public actor StoreKitService {
     ///
     /// 校准是「以商店为准」的权威同步：本地缓存可能因设备迁移、缓存过期
     /// 或退款而不准，启动时必须对齐。
+    ///
+    /// - Important: 商店读不到权益（空序列）不算降级证据。缓存的到期时间
+    ///   仍在未来时保留既有结论、不落盘也不广播，避免一次失败的启动把
+    ///   付费用户降级为免费。
     public func calibrateFromCurrentEntitlements() async {
         await refreshHolding(including: nil)
+    }
+
+    /// 上次校准没读到商店权益时，再校准一次。
+    ///
+    /// 供 App 回到前台时补做启动时失败的校准：读不到不降级，但也不能
+    /// 永远停在缓存结论上。
+    public func calibrateIfNeeded() async {
+        guard needsCalibration else { return }
+        await calibrateFromCurrentEntitlements()
     }
 
     /// 拉取全部商品（按配置中的 ID 清单）。
@@ -399,6 +424,14 @@ public actor StoreKitService {
     /// `currentEntitlements` 并整体聚合。
     ///
     /// 读取期间若又有新交易落地，本次读取的快照已经过时，重读直到稳定。
+    ///
+    /// ## 空读不是降级证据
+    ///
+    /// `Transaction.currentEntitlements` 在未登录、离线、商店未就绪或
+    /// 沙盒配置不匹配时都会静默返回空序列，与「确实没有权益」不可区分。
+    /// 因此空读时若缓存的到期时间仍在未来，保留既有结论：不写持久化、
+    /// 不盖校验时间、不广播。真正的降级必须带正面证据——到期时间已过，
+    /// 或交易流里出现了过期/撤销的交易。
     private func refreshHolding(including incoming: StoreKitTransactionSummary?) async {
         while true {
             let generation = appliedTransactionGeneration
@@ -410,6 +443,14 @@ public actor StoreKitService {
                 transactions.append(incoming)
             }
 
+            if transactions.isEmpty,
+               let expiration = cachedHolding.latestExpiration,
+               expiration > Date() {
+                lastCalibrationWasUnavailable = true
+                Self.logger.warning("\(Self.t)商店权益读取为空，保留缓存中的有效订阅（到期 \(expiration)）")
+                return
+            }
+
             let configuration = self.configuration
             let holding = StoreKitSubscriptionAggregator.aggregate(
                 transactions: transactions,
@@ -418,6 +459,7 @@ public actor StoreKitService {
 
             // 「推导结论」到「写入」之间不能挂起：一旦挂起，更新的结论可能
             // 先落盘，随后被这份旧结论覆盖。
+            lastCalibrationWasUnavailable = false
             await commit(holding).value
             return
         }
