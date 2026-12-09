@@ -5,6 +5,7 @@ public struct StorageView: View {
     private let isICloudAvailable: Bool
     private let currentStorageSelection: WelcomeStorageSelection?
     private let updateStorageSelection: @MainActor (WelcomeStorageSelection) throws -> Void
+    private let onRefreshAvailability: @MainActor () -> Void
 
     @State private var tempStorageSelection: WelcomeStorageSelection?
     /// 持久化失败的说明；非空时在 Continue 下方展示并允许重试。
@@ -13,11 +14,13 @@ public struct StorageView: View {
     public init(
         isICloudAvailable: Bool,
         currentStorageSelection: WelcomeStorageSelection?,
-        updateStorageSelection: @escaping @MainActor (WelcomeStorageSelection) throws -> Void
+        updateStorageSelection: @escaping @MainActor (WelcomeStorageSelection) throws -> Void,
+        onRefreshAvailability: @escaping @MainActor () -> Void = {}
     ) {
         self.isICloudAvailable = isICloudAvailable
         self.currentStorageSelection = currentStorageSelection
         self.updateStorageSelection = updateStorageSelection
+        self.onRefreshAvailability = onRefreshAvailability
         _tempStorageSelection = State(initialValue: WelcomeStorageSelectionPolicy.displayedSelection(
             currentStorageSelection: currentStorageSelection,
             isICloudAvailable: isICloudAvailable
@@ -62,9 +65,16 @@ public struct StorageView: View {
                         Image(systemName: "exclamationmark.triangle.fill")
                             .foregroundColor(.orange)
                             .imageScale(.small)
-                        Text("Sign in to iCloud in System Settings to use this option", bundle: .module)
+                        Text("iCloud Drive isn't available right now. Check your iCloud settings, then try again.", bundle: .module)
                             .font(.caption)
                             .foregroundColor(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Button(String(localized: "Check Again", bundle: .module)) {
+                            onRefreshAvailability()
+                        }
+                        .buttonStyle(.link)
+                        .font(.caption)
+                        .accessibilityIdentifier("cisum.welcome.storage.recheck")
                     }
                     .padding(.leading, 32)
                     .padding(.bottom, 8)
@@ -125,6 +135,15 @@ public struct StorageView: View {
             }
             .onAppear(perform: onAppear)
             .onDisappear(perform: onDisappear)
+            .onChange(of: isICloudAvailable) { _, available in
+                // 可用性从不可用变为可用时，尚未落盘的选择回到新的默认值；
+                // 已保存的选择（currentStorageSelection 非空）保持不动。
+                guard currentStorageSelection == nil else { return }
+                tempStorageSelection = WelcomeStorageSelectionPolicy.displayedSelection(
+                    currentStorageSelection: nil,
+                    isICloudAvailable: available
+                )
+            }
         }
     }
 
