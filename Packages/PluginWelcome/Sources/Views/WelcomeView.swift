@@ -5,12 +5,12 @@ public struct WelcomeView: View {
     @LumiTheme private var appTheme
     private let isICloudAvailable: Bool
     private let currentStorageSelection: WelcomeStorageSelection?
-    private let updateStorageSelection: @MainActor (WelcomeStorageSelection) -> Void
+    private let updateStorageSelection: @MainActor (WelcomeStorageSelection) throws -> Void
 
     public init(
         isICloudAvailable: Bool,
         currentStorageSelection: WelcomeStorageSelection?,
-        updateStorageSelection: @escaping @MainActor (WelcomeStorageSelection) -> Void
+        updateStorageSelection: @escaping @MainActor (WelcomeStorageSelection) throws -> Void
     ) {
         self.isICloudAvailable = isICloudAvailable
         self.currentStorageSelection = currentStorageSelection

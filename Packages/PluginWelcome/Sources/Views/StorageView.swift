@@ -4,14 +4,16 @@ import SwiftUI
 public struct StorageView: View {
     private let isICloudAvailable: Bool
     private let currentStorageSelection: WelcomeStorageSelection?
-    private let updateStorageSelection: @MainActor (WelcomeStorageSelection) -> Void
+    private let updateStorageSelection: @MainActor (WelcomeStorageSelection) throws -> Void
 
     @State private var tempStorageSelection: WelcomeStorageSelection?
+    /// 持久化失败的说明；非空时在 Continue 下方展示并允许重试。
+    @State private var commitError: String?
 
     public init(
         isICloudAvailable: Bool,
         currentStorageSelection: WelcomeStorageSelection?,
-        updateStorageSelection: @escaping @MainActor (WelcomeStorageSelection) -> Void
+        updateStorageSelection: @escaping @MainActor (WelcomeStorageSelection) throws -> Void
     ) {
         self.isICloudAvailable = isICloudAvailable
         self.currentStorageSelection = currentStorageSelection
@@ -104,6 +106,22 @@ public struct StorageView: View {
                 .keyboardShortcut(.defaultAction)
                 .accessibilityIdentifier("cisum.welcome.storage.continue")
                 .padding(.top, 4)
+
+                // 写入失败必须让用户看到原因并可重试；此前错误只进日志，
+                // Continue 看起来「点了没反应」。
+                if let commitError {
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundColor(.orange)
+                            .imageScale(.small)
+                        Text(String(localized: "Couldn't save storage location: \(commitError)", bundle: .module))
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityIdentifier("cisum.welcome.storage.error")
+                }
             }
             .onAppear(perform: onAppear)
             .onDisappear(perform: onDisappear)
@@ -121,7 +139,8 @@ public struct StorageView: View {
             currentStorageSelection: currentStorageSelection,
             displayedSelection: displayedSelection
         ) {
-            updateSelection(displayedSelection)
+            // 预选值顺带落盘只是便利路径；失败留给 Continue 显式提交时报出。
+            try? updateSelection(displayedSelection)
         }
     }
 
@@ -132,7 +151,7 @@ public struct StorageView: View {
             displayedSelection: tempStorageSelection
         ) else { return }
 
-        updateSelection(tempStorageSelection)
+        try? updateSelection(tempStorageSelection)
     }
 
     /// Updates the draft only. Rows are selectable without committing, so the
@@ -146,18 +165,25 @@ public struct StorageView: View {
 
     /// Explicit confirmation: commits the draft, which opens the storage gate
     /// and dismisses the first-run overlay.
+    ///
+    /// 写入失败时保留引导层并在按钮下方显示原因；用户可再次点击重试。
     private func confirmSelection() {
         guard let tempStorageSelection else { return }
-        updateSelection(tempStorageSelection)
+        commitError = nil
+        do {
+            try updateSelection(tempStorageSelection)
+        } catch {
+            commitError = error.localizedDescription
+        }
     }
 
-    private func updateSelection(_ selection: WelcomeStorageSelection) {
+    private func updateSelection(_ selection: WelcomeStorageSelection) throws {
         let validatedSelection = WelcomeStorageSelectionPolicy.validatedSelection(
             selection,
             isICloudAvailable: isICloudAvailable
         )
         tempStorageSelection = validatedSelection
-        updateStorageSelection(validatedSelection)
+        try updateStorageSelection(validatedSelection)
     }
 }
 

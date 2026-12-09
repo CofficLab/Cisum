@@ -7,7 +7,7 @@ struct WelcomePluginGuideView: View {
             isICloudAvailable: WelcomePluginHost.isICloudAvailable,
             currentStorageSelection: WelcomePluginHost.currentStorageSelection,
             updateStorageSelection: { selection in
-                WelcomePluginHost.updateStorageSelection(selection)
+                try WelcomePluginHost.updateStorageSelection(selection)
             }
         )
     }
