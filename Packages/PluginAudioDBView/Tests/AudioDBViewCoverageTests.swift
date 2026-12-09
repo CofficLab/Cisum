@@ -936,8 +936,9 @@ struct CloudDownloadProgressSurvivesDatabaseRefreshTests {
     }
 
     /// 删除事件仍然必须清理进度——所有权约定要双向成立，不能矫枉过正。
+    /// 删除应用是异步的（批量路径归一不占主线程），因此等待清理完成。
     @Test
-    func deletionStillClearsProgress() {
+    func deletionStillClearsProgress() async throws {
         let library = AudioLibraryProbe()
         let list = AudioListViewModel(library: library)
         let observer = AudioDatabaseObserver(list: list, root: nil, db: nil, library: library)
@@ -948,6 +949,11 @@ struct CloudDownloadProgressSurvivesDatabaseRefreshTests {
         #expect(list.downloadStore.hasActiveDownloads)
 
         library.emit(.deleted(urls: [deleted]))
+
+        let deadline = ContinuousClock.now + .seconds(2)
+        while list.downloadStore.hasActiveDownloads, ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(10))
+        }
 
         #expect(list.downloadStore.progress(for: deleted) { 0 } == 0)
         #expect(!list.downloadStore.hasActiveDownloads)

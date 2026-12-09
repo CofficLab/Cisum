@@ -157,9 +157,13 @@ final class CloudDownloadProgressStore {
     /// 这是**唯一**的单条清理入口：删除事件由 `AudioDatabaseObserver` 转发而来，
     /// 是外部世界明确告知「这个文件不复存在」的信号。
     func remove(_ urls: [URL]) {
-        guard !urls.isEmpty else { return }
-        for url in urls {
-            let key = AudioListFileIdentity.canonicalIdentity(for: url)
+        remove(keys: Set(urls.map { AudioListFileIdentity.canonicalIdentity(for: $0) }))
+    }
+
+    /// 按文件身份键清理（键由后台预计算，避免主线程批量做路径归一）。
+    func remove(keys: Set<String>) {
+        guard !keys.isEmpty else { return }
+        for key in keys {
             latest.removeValue(forKey: key)
             completionTokens.removeValue(forKey: key)
             models.removeValue(forKey: key)

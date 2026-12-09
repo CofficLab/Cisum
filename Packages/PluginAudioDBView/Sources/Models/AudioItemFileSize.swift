@@ -12,7 +12,7 @@ enum AudioItemFileSizeLoadPolicy {
     }
 
     private static func representsSameFile(_ lhs: URL, _ rhs: URL) -> Bool {
-        lhs.isSameFileLocation(as: rhs)
+        AudioListFileIdentity.canonicalIdentity(for: lhs) == AudioListFileIdentity.canonicalIdentity(for: rhs)
     }
 }
 
@@ -116,7 +116,11 @@ enum AudioItemFileSizeCache {
     }
 
     static func remove(_ urls: [URL]) {
-        let keys = urls.map(cacheKey(for:))
+        remove(keys: Set(urls.map(cacheKey(for:))))
+    }
+
+    /// 按文件身份键清理（键由后台预计算，避免主线程批量做路径归一）。
+    static func remove(keys: Set<String>) {
         for key in keys {
             entries.removeValue(forKey: key)
         }

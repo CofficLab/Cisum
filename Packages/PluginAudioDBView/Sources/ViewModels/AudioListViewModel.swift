@@ -151,6 +151,9 @@ final class AudioListViewModel: ObservableObject, SuperLog {
     }
 
     private var loadGeneration = 0
+    /// 标识最近一次删除任务：批量删除的身份解析在后台完成，晚到的旧任务
+    /// 不允许改写已被更新删除 / 刷新覆盖的列表。
+    private var deletionGeneration = 0
     /// 只标识「哪一次 loadMore 正在跑」。与 `loadGeneration` 分开：重置列表时
     /// 两者都会前进，但只有本次 loadMore 自己的 token 仍有效时才允许它复位
     /// `isLoadingMore`，否则会踩掉后一次 loadMore 的加载态。
@@ -368,36 +371,57 @@ final class AudioListViewModel: ObservableObject, SuperLog {
     }
 
     /// 数据库删除。
+    ///
+    /// 批量删除（例如在 iCloud 里一次移走上千个文件）不能在主线程上逐行
+    /// 解析路径身份：那是 O(行数 × 删除数) 次文件系统调用，会卡住滚动与
+    /// 交互动画。身份解析、保留列表的计算全部放到后台，主线程只做一次
+    /// 列表赋值。
     func handleDBDeleted(urlsToDelete: [URL]) {
         guard !urlsToDelete.isEmpty else { return }
 
-        withAnimation(.easeInOut(duration: 0.3)) {
-            loadGeneration = AudioListLoadPolicy.generationAfterDeletingDisplayedItems(loadGeneration)
-            isLoading = false
-            isLoadingMore = false
-            AudioItemFileSizeCache.remove(urlsToDelete)
-            downloadStore.remove(urlsToDelete)
+        deletionGeneration += 1
+        let deletionToken = deletionGeneration
+        let generation = loadGeneration
+        let displayedURLs = urls
+        let selectedURL = selection
 
-            urls.removeAll { url in
-                AudioListDeletionPolicy.shouldRemove(url, deletedURLs: urlsToDelete)
+        Task.detached(priority: .userInitiated) {
+            let deletedIdentities = AudioListDeletionPolicy.deletedIdentities(urlsToDelete)
+            let deleteKeys = deletedIdentities
+            let keptURLs = displayedURLs.filter {
+                !deletedIdentities.contains(AudioListFileIdentity.canonicalIdentity(for: $0))
             }
+            let selectedRemoved = selectedURL.map {
+                deletedIdentities.contains(AudioListFileIdentity.canonicalIdentity(for: $0))
+            } ?? false
 
-            totalCount = AudioListDeletionPolicy.totalCountAfterDeletion(
-                currentTotal: totalCount,
-                deletedURLs: urlsToDelete
-            )
-            currentPage = AudioListLoadPolicy.currentPageAfterDeletingDisplayedItems(
-                remainingDisplayedCount: urls.count,
-                pageSize: pageSize
-            )
-            hasMore = totalCount > urls.count
+            await MainActor.run {
+                // 期间又发生了删除或整表刷新：以更晚的那次为准。
+                guard deletionToken == self.deletionGeneration else { return }
+                guard generation == self.loadGeneration else { return }
 
-            if let selected = selection,
-               AudioListDeletionPolicy.shouldRemove(selected, deletedURLs: urlsToDelete) {
-                selection = nil
+                withAnimation(.easeInOut(duration: 0.3)) {
+                    self.loadGeneration = AudioListLoadPolicy.generationAfterDeletingDisplayedItems(self.loadGeneration)
+                    self.isLoading = false
+                    self.isLoadingMore = false
+                    AudioItemFileSizeCache.remove(keys: deleteKeys)
+                    self.downloadStore.remove(keys: deleteKeys)
+
+                    self.urls = keptURLs
+                    self.totalCount = max(0, self.totalCount - deleteKeys.count)
+                    self.currentPage = AudioListLoadPolicy.currentPageAfterDeletingDisplayedItems(
+                        remainingDisplayedCount: keptURLs.count,
+                        pageSize: self.pageSize
+                    )
+                    self.hasMore = self.totalCount > keptURLs.count
+
+                    if selectedRemoved {
+                        self.selection = nil
+                    }
+                }
+                self.endLoadingPhaseIfIdle()
             }
         }
-        endLoadingPhaseIfIdle()
     }
 
     /// 数据库排序完成：全量刷新。

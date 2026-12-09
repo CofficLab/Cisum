@@ -157,14 +157,15 @@
 | 112 | 回归 | 重载期间点击可见行仍会生效（#111） | P0 | ✅ 已覆盖 | `AudioDBViewCoverageTests.swift` | `tapIsHonouredWhileTheListIsReloading` |
 | 113 | 回归 | 在途 loadMore 被作废后 isLoadingMore 会复位且分页可继续（#112） | P0 | ✅ 已覆盖 | `AudioDBViewCoverageTests.swift` | `staleLoadMoreDoesNotLatchLoadingMore` |
 | 114 | 回归 | 搜索走数据层并独立统计命中数；无命中不再当作「空仓库」（#132） | P0 | ✅ 已覆盖 | `AudioDBViewCoverageTests.swift` | `searchFiltersTheOrderedLibraryAndEmptyResultsAreNotAnEmptyRepository` |
+| 115 | 性能 | 归一身份记忆化后仍解析符号链接，且多次查询一致（#13） | P1 | ✅ 已覆盖 | `AudioItemFileSizeAndLoadDelayTests.swift` | `memoizedIdentityStaysSymlinkAware` |
 
 ## 覆盖率统计
 
 - P0: 66 / 66 ✅
-- P1: 48 / 48 ✅
+- P1: 49 / 49 ✅
 - P2: 3 / 3 ✅
 
-**总计: 116 / 116**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
+**总计: 117 / 117**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
 
 ## 测试文件
 
