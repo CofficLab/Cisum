@@ -64,11 +64,31 @@ ProviderStorage 定义应用持久化存储位置能力,统一描述数据可落
 
 > 用例 6-10 涉及具体存储实现，仍标为本包缺失；协议替身不用于证明持久化或事件广播。6 个测试方法已在 macOS 运行，iOS 未实跑。以下仅统计清单场景，不是源码覆盖率。
 
+### 插件数据目录迁移（来源 `PluginDataDirectoryMigrationTests.swift`）
+
+| ID | 类别 | 描述 | 前置条件 | 操作步骤 | 预期结果 | 优先级 | 状态 | 测试方法 |
+|----|------|------|----------|----------|----------|------|------|----------|
+| 13 | 迁移 | 新目录缺失时搬入旧目录 | 旧目录存在且有文件 | 调 `migrate(from:to:)` | 旧目录消失、新目录含旧文件 | P0 | ✅ 已覆盖 | `migratesLegacyDirectoryWhenCurrentIsMissing` |
+| 14 | 迁移 | 新目录已有内容时不迁移 | 新目录有文件 | 调 `migrate(from:to:)` | 返回 false，新目录内容不变 | P0 | ✅ 已覆盖 | `skipsWhenCurrentDirectoryAlreadyExists` |
+| 15 | 迁移 | 旧目录不存在时安全返回 | 旧目录缺失 | 调 `migrate(from:to:)` | 返回 false，不创建新目录 | P1 | ✅ 已覆盖 | `skipsWhenLegacyDirectoryIsMissing` |
+| 16 | 链式 | 只存在最早旧目录时完成迁移 | 仅 `audio` 存在 | 链式 `migrate` | 搬到当前目录 | P0 | ✅ 已覆盖 | `migratesFromEarliestLegacyDirectoryInChain` |
+| 17 | 链式 | 只存在中间旧目录时完成迁移 | 仅 `AudioDBDataPlugin` 存在 | 链式 `migrate` | 搬到当前目录 | P0 | ✅ 已覆盖 | `migratesFromIntermediateLegacyDirectoryInChain` |
+| 18 | 链式 | 所有旧目录都不存在时为空操作 | 无旧目录 | 链式 `migrate` | 返回 false，不创建新目录 | P1 | ✅ 已覆盖 | `chainMigrationIsNoOpWhenNoLegacyDirectoryExists` |
+| 19 | 链式 | 新目录有内容时不动任何旧目录 | 新目录有文件 | 链式 `migrate` | 返回 false，旧目录与新数据保持原样 | P0 | ✅ 已覆盖 | `chainMigrationSkipsWhenCurrentDirectoryHasContent` |
+| 20 | 边界 | 旧路径是文件时不迁移 | 旧路径为普通文件 | 调 `migrate(from:to:)` | 返回 false，文件保留 | P2 | ✅ 已覆盖 | `skipsWhenLegacyPathIsAFile` |
+| 21 | 回归 | 目标目录枚举失败时视为未知，绝不删除 | 目标目录 `chmod 000`（root 跳过） | 调 `migrate(from:to:)` | 返回 false，旧目录与目标内容都在 | P0 | ✅ 已覆盖 | `destinationListingFailureNeverDeletesPopulatedDirectory` |
+| 22 | 回归 | 最新的旧目录为空壳时继续迁移更旧的一份 | 新壳空、旧目录有文件 | 链式 `migrate` | 旧目录数据搬到当前目录 | P0 | ✅ 已覆盖 | `chainSkipsEmptyNewestLegacyDirectoryAndMigratesOlder` |
+| 23 | 回归 | 多个旧目录同时存在时迁移最新的一份 | 新旧目录都有文件 | 链式 `migrate` | 搬最新目录，更旧目录保留原样 | P0 | ✅ 已覆盖 | `chainMigratesNewestLegacyDirectoryWhenSeveralExist` |
+| 24 | 迁移 | 已证明为空的目标目录可被替换 | 目标为空壳目录 | 调 `migrate(from:to:)` | 空壳被移除并搬入旧目录 | P0 | ✅ 已覆盖 | `migratesIntoProvablyEmptyDestination` |
+
+> 用例 21 在 root 下自动跳过（root 绕过目录读权限）。
+
 ## 覆盖率统计
 
-- P0: 已覆盖 6 / 6
-- P1: 已覆盖 1 / 6
-- **合计: 7 / 12**
+- P0: 15 / 15 ✅
+- P1: 3 / 8（用例 6-10 仍为缺失）
+- P2: 1 / 1 ✅
+- **合计: 19 / 24**
 
 ## 优先级说明
 
