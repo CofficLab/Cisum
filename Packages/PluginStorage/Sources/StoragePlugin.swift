@@ -71,6 +71,10 @@ public final class StoragePlugin: AsyncSuperPlugin, SuperLog {
         // 配置已改为落盘，因此这里直接写磁盘文件，而不是操纵偏好域。
         Self.applyUITestStorageOverridesIfNeeded(provider: provider)
 
+        // 上次迁移可能在搬完一部分文件后中断（崩溃 / 断电）。位置还没提交，
+        // 此时 App 会指向缺文件的源位置——必须在 UI 出现前恢复一致状态。
+        await recoverInterruptedMigration(provider: provider)
+
         // 插件启用状态的持久化存储在此注入（对齐 Lumi `FactoryLumi`）。
         //
         // 为什么放在这里而不是 PluginPluginManager：那个插件自身的策略是
@@ -82,6 +86,37 @@ public final class StoragePlugin: AsyncSuperPlugin, SuperLog {
         installEnabledStateStore(kernel: kernel, storage: provider)
 
         installSettingsState(kernel: kernel)
+    }
+
+    /// 启动时恢复被中断的迁移。
+    ///
+    /// 崩溃 / 断电可能留下「文件搬了一半、存储位置尚未切换」的状态：
+    /// App 仍指向源位置，但一部分文件已经在新位置。这里在 UI 出现之前处理：
+    ///
+    /// - 未提交：按日志把已搬走的文件全部搬回源位置，库恢复完整；
+    /// - 已校验且目标就是当前存储位置：迁移实际已经生效，删除日志收尾即可。
+    @MainActor
+    private func recoverInterruptedMigration(provider: StorageProvider) async {
+        let journalDirectory = MigrationManager.defaultJournalDirectory
+        let activeRootPath = provider.storageRoot.map { MigrationManager.resolvedStandardizedPath(for: $0) }
+
+        let outcome = await Task.detached(priority: .utility) {
+            MigrationRecovery.recoverIfNeeded(journalDirectory: journalDirectory) { targetPath in
+                guard let activeRootPath else { return false }
+                return MigrationManager.resolvedStandardizedPath(
+                    for: URL(fileURLWithPath: targetPath, isDirectory: true)
+                ) == activeRootPath
+            }
+        }.value
+
+        switch outcome {
+        case .nothingToDo, .finalizedCommittedMigration:
+            break
+        case .rolledBack(let restoredFiles):
+            os_log(.info, "\(Self.t)Rolled back an interrupted storage migration, restored \(restoredFiles) file(s)")
+        case .failed(let message):
+            os_log(.error, "\(Self.t)Failed to recover interrupted storage migration: \(message)")
+        }
     }
 
     /// 准备插件启用状态的持久化存储。

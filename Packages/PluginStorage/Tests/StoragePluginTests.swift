@@ -383,7 +383,7 @@ import ProviderStorage
         migrationCancelled: true
     )
 
-    #expect(message.contains("Some files may already have been migrated to the new location."))
+    #expect(message.contains("Any files that were moved have been returned to the original location."))
 }
 
 @Test func migrationErrorAlertFallsBackForBlankErrors() {
@@ -676,7 +676,7 @@ import ProviderStorage
     try FileManager.default.createDirectory(at: source, withIntermediateDirectories: true)
     try Data("audio".utf8).write(to: source.appendingPathComponent("track.mp3"))
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -702,7 +702,7 @@ import ProviderStorage
     try FileManager.default.createDirectory(at: source, withIntermediateDirectories: true)
     try Data("audio".utf8).write(to: source.appendingPathComponent("track.mp3"))
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
 
     #expect(MigrationManager.isTargetNestedInSource(sourceRoot: source, targetRoot: target))
     #expect(!MigrationManager.isTargetNestedInSource(sourceRoot: source, targetRoot: source))
@@ -743,7 +743,7 @@ import ProviderStorage
     try FileManager.default.createSymbolicLink(at: target, withDestinationURL: source)
 
     var reportedProgress: Double?
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -775,7 +775,7 @@ import ProviderStorage
 
     #expect(MigrationManager.isTargetNestedInSource(sourceRoot: source, targetRoot: target))
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     #expect(throws: MigrationError.self) {
         try manager.migrate(
             from: source,
@@ -803,7 +803,7 @@ import ProviderStorage
     try Data("audio".utf8).write(to: source.appendingPathComponent("track.mp3"))
 
     var statuses: [FileStatus.DownloadStatus] = []
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -835,7 +835,7 @@ import ProviderStorage
     try Data("hidden".utf8).write(to: disc.appendingPathComponent(".hidden.mp3"))
 
     var statuses: [FileStatus.DownloadStatus] = []
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -866,7 +866,7 @@ import ProviderStorage
     try Data("new".utf8).write(to: source.appendingPathComponent("track.mp3"))
     try Data("existing".utf8).write(to: target.appendingPathComponent("track.mp3"))
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -898,7 +898,7 @@ import ProviderStorage
         withDestinationURL: target.appendingPathComponent("missing.mp3")
     )
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -929,7 +929,7 @@ import ProviderStorage
     try Data("audio".utf8).write(to: realFile)
     try FileManager.default.createSymbolicLink(at: linkedFile, withDestinationURL: realFile)
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -965,7 +965,7 @@ import ProviderStorage
     try Data("existing".utf8).write(to: target.appendingPathComponent("track.mp3"))
 
     var observations: [(progress: Double, sourceExists: Bool, renamedTargetExists: Bool)] = []
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -1001,7 +1001,7 @@ import ProviderStorage
     try FileManager.default.createDirectory(at: source, withIntermediateDirectories: true)
 
     var reportedProgress: Double?
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -1028,7 +1028,7 @@ import ProviderStorage
     try FileManager.default.createDirectory(at: source, withIntermediateDirectories: true)
     try Data("audio".utf8).write(to: source.appendingPathComponent("track.mp3"))
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     manager.cancelMigration()
 
     #expect(throws: MigrationError.self) {
@@ -1059,7 +1059,7 @@ import ProviderStorage
     try FileManager.default.createDirectory(at: target, withIntermediateDirectories: true)
     try Data("audio".utf8).write(to: source.appendingPathComponent("track.mp3"))
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     manager.cancelMigration()
 
     #expect(throws: MigrationError.self) {
@@ -1089,7 +1089,7 @@ import ProviderStorage
     try FileManager.default.createDirectory(at: source, withIntermediateDirectories: true)
     try Data("audio".utf8).write(to: source.appendingPathComponent("track.mp3"))
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
 
     #expect(throws: MigrationError.self) {
         try manager.migrate(
@@ -1351,7 +1351,7 @@ private final class TestStorageObserverHandle: CisumProviderStorage.StorageProvi
     try Data("migrated".utf8).write(to: sourceAudios.appendingPathComponent("song.mp3"))
     try Data("existing".utf8).write(to: targetAudios.appendingPathComponent("other.mp3"))
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -1383,7 +1383,7 @@ private final class TestStorageObserverHandle: CisumProviderStorage.StorageProvi
     try Data("migrated".utf8).write(to: sourceBooks.appendingPathComponent("chapter.mp3"))
     try Data("existing".utf8).write(to: targetBooks.appendingPathComponent("chapter.mp3"))
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,

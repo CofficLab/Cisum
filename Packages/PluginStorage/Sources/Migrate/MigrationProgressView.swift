@@ -20,7 +20,7 @@ enum MigrationProgressErrorMessagePolicy {
     static func alertMessage(errorMessage: String?, migrationCancelled: Bool) -> String {
         let details = errorMessage?.trimmingCharacters(in: .whitespacesAndNewlines)
         let resolvedDetails = details?.isEmpty == false ? details! : "Unknown error"
-        let partialMigrationNote = migrationCancelled ? "\n\nSome files may already have been migrated to the new location." : ""
+        let partialMigrationNote = migrationCancelled ? "\n\nAny files that were moved have been returned to the original location." : ""
 
         return """
         \(resolvedDetails)
@@ -89,7 +89,7 @@ struct MigrationProgressView: View {
         "• If source data is in iCloud and has files that are not downloaded, migration may take longer while downloads finish"
     }
     nonisolated static var migrationWarningDoNotCloseKey: String {
-        "• Do not close the app during migration. Cancelling may leave data incomplete"
+        "• Do not close the app during migration. If it closes unexpectedly, moved files are restored on next launch"
     }
     nonisolated static var migrationWarningMigrateKey: String {
         "• Migrate Data: Move existing data to the new location"
@@ -319,20 +319,51 @@ struct MigrationProgressView: View {
             }
 
             // 更新存储位置：只有配置真的落盘之后才能报完成。
+            let commitErrorMessage: String? = await MainActor.run {
+                do {
+                    try storage.setStorageLocation(targetLocation)
+                    return nil
+                } catch {
+                    return error.localizedDescription
+                }
+            }
+
+            if let commitErrorMessage {
+                // 写入失败：媒体已搬到目标，但位置没保存。必须按日志把文件
+                // 全部搬回原位置，否则 App 仍指向源位置，用户会看到「文件少了」。
+                // 回滚可能涉及整个库，放到后台线程，避免卡住界面。
+                let manager = migrationManager
+                let rollbackMessage: String? = await Task.detached(priority: .userInitiated) {
+                    do {
+                        try manager.rollbackMigration()
+                        return nil
+                    } catch {
+                        return error.localizedDescription
+                    }
+                }.value
+
+                await MainActor.run {
+                    guard Self.shouldApplyMigrationUpdate(
+                        currentGeneration: self.migrationGeneration,
+                        updateGeneration: generation
+                    ) else { return }
+
+                    let message = [commitErrorMessage, rollbackMessage]
+                        .compactMap { $0 }
+                        .joined(separator: "\n")
+                    self.errorMessage = message
+                    self.updateFileStatus(self.currentMigratingFile, error: message)
+                }
+                return
+            }
+
             await MainActor.run {
                 guard Self.shouldApplyMigrationUpdate(
                     currentGeneration: self.migrationGeneration,
                     updateGeneration: generation
                 ) else { return }
 
-                do {
-                    try storage.setStorageLocation(targetLocation)
-                } catch {
-                    // 写入失败：媒体已搬走但位置没保存，必须让用户看到失败并可重试。
-                    self.errorMessage = error.localizedDescription
-                    self.updateFileStatus(self.currentMigratingFile, error: error.localizedDescription)
-                    return
-                }
+                self.migrationManager.completeMigration()
 
                 let completionMessage = Self.completionMessage(shouldMigrate: migrationRoots != nil)
                 self.migrationCompleted = true
@@ -554,7 +585,7 @@ struct MigrationProgressView: View {
                             Text("Confirm Cancel", bundle: .module)
                         }
                     } message: {
-                        Text("Cancelling migration may leave data incomplete. Waiting for migration to finish is recommended.", bundle: .module)
+                        Text("Cancelling stops the migration and returns all moved files to the original location.", bundle: .module)
                     }
                 }
             } else {

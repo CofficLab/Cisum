@@ -745,130 +745,6 @@
         }
       }
     },
-    "• Do not close the app during migration. Cancelling may leave data incomplete": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Do not close the app during migration. Cancelling may leave data incomplete"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• 迁移过程中请勿关闭应用，取消迁移可能导致数据不完整"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• 遷移過程中請勿關閉應用，取消遷移可能導致數據不完整"
-          }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• 遷移過程中請勿關閉應用，取消遷移可能導致數據不完整"
-          }
-        },
-        "zh-TW": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• 遷移過程中請勿關閉應用，取消遷移可能導致資料不完整"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• 移行中にアプリを閉じないでください。キャンセルするとデータが不完全になる可能性があります"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• 마이그레이션 중에 앱을 닫지 마십시오. 취소하면 데이터가 불완전하게 남을 수 있습니다."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Ne fermez pas l'application pendant la migration. L'annulation peut laisser les données incomplètes"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Schließen Sie die App während der Migration nicht. Beim Stornieren sind die Daten möglicherweise unvollständig"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• No cierre la aplicación durante la migración. Cancelar puede dejar los datos incompletos"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Non chiudere l'app durante la migrazione. L'annullamento potrebbe lasciare i dati incompleti"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Não feche o aplicativo durante a migração. O cancelamento pode deixar os dados incompletos"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Не закрывайте приложение во время миграции. Отмена может привести к тому, что данные будут неполными."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• لا تغلق التطبيق أثناء الترحيل. قد يؤدي الإلغاء إلى ترك البيانات غير مكتملة"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Taşıma sırasında uygulamayı kapatmayın. İptal etmek verilerin eksik kalmasına neden olabilir"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Sluit de app niet tijdens de migratie. Als u annuleert, kunnen de gegevens onvolledig zijn"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Nie zamykaj aplikacji podczas migracji. Anulowanie może spowodować, że dane będą niekompletne"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Không đóng ứng dụng trong quá trình di chuyển. Việc hủy có thể khiến dữ liệu không đầy đủ"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• อย่าปิดแอปในระหว่างการโยกย้าย การยกเลิกอาจทำให้ข้อมูลไม่สมบูรณ์"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "• Jangan menutup aplikasi selama migrasi. Membatalkan mungkin membuat data tidak lengkap"
-          }
-        }
-      }
-    },
     "• If source data is in iCloud and has files that are not downloaded, migration may take longer while downloads finish": {
       "localizations": {
         "en": {
@@ -2105,130 +1981,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Batalkan migrasi?"
-          }
-        }
-      }
-    },
-    "Cancelling migration may leave data incomplete. Waiting for migration to finish is recommended.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancelling migration may leave data incomplete. Waiting for migration to finish is recommended."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "取消迁移可能会导致数据不完整，建议等待迁移完成。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "取消遷移可能會導致數據不完整，建議等待遷移完成。"
-          }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "取消遷移可能會導致數據不完整，建議等待遷移完成。"
-          }
-        },
-        "zh-TW": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "取消遷移可能會導致資料不完整，建議等待遷移完成。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "移行をキャンセルするとデータが不完全になる可能性があります。移行が完了するまでお待ちいただくことをお勧めします。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "이전을 취소하면 데이터가 불완전하게 남을 수 있습니다. 마이그레이션이 완료될 때까지 기다리는 것이 좋습니다."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'annulation de la migration peut laisser les données incomplètes. Il est recommandé d'attendre la fin de la migration."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wenn Sie die Migration abbrechen, bleiben die Daten möglicherweise unvollständig. Es wird empfohlen, auf den Abschluss der Migration zu warten."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancelar la migración puede dejar los datos incompletos. Se recomienda esperar a que finalice la migración."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'annullamento della migrazione potrebbe lasciare i dati incompleti. Si consiglia di attendere il completamento della migrazione."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O cancelamento da migração pode deixar os dados incompletos. É recomendável aguardar a conclusão da migração."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Отмена миграции может привести к тому, что данные будут неполными. Рекомендуется дождаться завершения миграции."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قد يؤدي إلغاء الترحيل إلى ترك البيانات غير مكتملة. يوصى بانتظار انتهاء عملية الترحيل."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Taşımanın iptal edilmesi verilerin eksik kalmasına neden olabilir. Taşıma işleminin tamamlanmasının beklenmesi önerilir."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Als u de migratie annuleert, kunnen de gegevens onvolledig blijven. Het wordt aanbevolen om te wachten tot de migratie is voltooid."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anulowanie migracji może spowodować, że dane będą niekompletne. Zalecane jest zaczekanie na zakończenie migracji."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Việc hủy di chuyển có thể khiến dữ liệu không đầy đủ. Bạn nên đợi quá trình di chuyển hoàn tất."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "การยกเลิกการย้ายข้อมูลอาจทำให้ข้อมูลไม่สมบูรณ์ แนะนำให้รอให้การย้ายข้อมูลเสร็จสิ้น"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Membatalkan migrasi mungkin menyebabkan data tidak lengkap. Disarankan menunggu hingga migrasi selesai."
           }
         }
       }
@@ -6698,130 +6450,6 @@
         }
       }
     },
-    "Migration was cancelled. Some files may have already been migrated.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Migration was cancelled. Some files may have already been migrated."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "迁移已取消，部分文件可能已经迁移"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "遷移已取消，部分文件可能已經遷移"
-          }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "遷移已取消，部分文件可能已經遷移"
-          }
-        },
-        "zh-TW": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "遷移已取消，部分檔案可能已經遷移"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "移行がキャンセルされました。一部のファイルはすでに移行されている可能性があります。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "마이그레이션이 취소되었습니다. 일부 파일은 이미 마이그레이션되었을 수 있습니다."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La migration a été annulée. Certains fichiers peuvent avoir déjà été migrés."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Migration wurde abgebrochen. Einige Dateien wurden möglicherweise bereits migriert."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La migración fue cancelada. Es posible que algunos archivos ya se hayan migrado."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La migrazione è stata annullata. Alcuni file potrebbero essere già stati migrati."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A migração foi cancelada. Alguns arquivos podem já ter sido migrados."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Миграцию отменили. Некоторые файлы, возможно, уже были перенесены."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم إلغاء الهجرة. ربما تم بالفعل ترحيل بعض الملفات."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Taşıma iptal edildi. Bazı dosyalar zaten taşınmış olabilir."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De migratie is geannuleerd. Sommige bestanden zijn mogelijk al gemigreerd."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Migracja została anulowana. Niektóre pliki mogły już zostać przeniesione."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quá trình di chuyển đã bị hủy. Một số tệp có thể đã được di chuyển."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "การย้ายข้อมูลถูกยกเลิก ไฟล์บางไฟล์อาจถูกย้ายแล้ว"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Migrasi dibatalkan. Beberapa file mungkin sudah dimigrasi."
-          }
-        }
-      }
-    },
     "Missing": {
       "localizations": {
         "en": {
@@ -11035,6 +10663,210 @@
           "stringUnit": {
             "state": "translated",
             "value": "Versi"
+          }
+        }
+      }
+    },
+    "• Do not close the app during migration. If it closes unexpectedly, moved files are restored on next launch": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Do not close the app during migration. If it closes unexpectedly, moved files are restored on next launch"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 迁移过程中请勿关闭应用。若应用意外退出，下次启动时会自动恢复已迁移的文件"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 遷移過程中請勿關閉應用。若應用意外退出，下次啟動時會自動恢復已遷移的檔案"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 遷移過程中請勿關閉應用。若應用意外退出，下次啟動時會自動恢復已遷移的檔案"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• 遷移過程中請勿關閉應用程式。若應用程式意外結束，下次啟動時會自動還原已遷移的檔案"
+          }
+        }
+      }
+    },
+    "Cancelling stops the migration and returns all moved files to the original location.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelling stops the migration and returns all moved files to the original location."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消会停止迁移，并把所有已迁移的文件退回原位置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消會停止遷移，並把所有已遷移的檔案退回原位置"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消會停止遷移，並把所有已遷移的檔案退回原位置"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消會停止遷移，並把所有已遷移的檔案還原至原來的位置"
+          }
+        }
+      }
+    },
+    "Migration was cancelled. All moved files were returned to the original location.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Migration was cancelled. All moved files were returned to the original location."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "迁移已取消，所有已迁移的文件已退回原位置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移已取消，所有已遷移的檔案已退回原位置"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移已取消，所有已遷移的檔案已退回原位置"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移已取消，所有已遷移的檔案已還原至原來的位置"
+          }
+        }
+      }
+    },
+    "Source folder still contains %lld item(s) after migration": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source folder still contains %lld item(s) after migration"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "迁移后源文件夹仍包含 %lld 个项目"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移後源資料夾仍包含 %lld 個項目"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移後源資料夾仍包含 %lld 個項目"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移後來源資料夾仍包含 %lld 個項目"
+          }
+        }
+      }
+    },
+    "Migration verification failed: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Migration verification failed: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "迁移校验失败：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移校驗失敗：%@"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移校驗失敗：%@"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遷移校驗失敗：%@"
+          }
+        }
+      }
+    },
+    "Rolling back the migration failed: %@. Files that were moved remain in the new location and will be restored automatically on next launch.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rolling back the migration failed: %@. Files that were moved remain in the new location and will be restored automatically on next launch."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回滚迁移失败：%@。已迁移的文件仍留在新位置，将在下次启动时自动恢复"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回滾遷移失敗：%@。已遷移的檔案仍留在新位置，將在下次啟動時自動恢復"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回滾遷移失敗：%@。已遷移的檔案仍留在新位置，將在下次啟動時自動恢復"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回復遷移失敗：%@。已遷移的檔案仍留在新位置，將於下次啟動時自動還原"
           }
         }
       }
