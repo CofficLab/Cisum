@@ -16,7 +16,7 @@ Defines the audiobook-library contracts and data layer. The package ships **two 
   - `BookModel` (`@Model`) / `BookState` (`@Model`): SwiftData records with parent/child relationships, cover data, and per-book playback position; several `FetchDescriptor` helpers.
   - `BookDB`: `ModelActor` serializing SwiftData reads/writes — full/incremental disk sync, deletes, next/previous navigation, playback-state persistence.
   - `BookRepo`: `@MainActor` repository that monitors the library directory (with debounce + initial-sync waiters), filters displayable items off the main actor, and exposes `getAll(reason:)`, `find(_:)`, `getCover(for:thumbnailSize:)`.
-  - `BookCoverRepo`: recursive cover search with a lock-protected in-flight cache; prefers `cover/folder/front/poster/thumbnail` names and skips non-downloaded iCloud files.
+  - `BookCoverRepo`: recursive cover search with a lock-protected in-flight cache; prefers `cover/folder/front/poster/thumbnail` names, skips non-downloaded iCloud files, and falls back to embedded artwork (ID3/APIC, iTunes cover art) from the first playable chapter when the book has no cover image file. Raw-data lookups are cached, including misses, until `clearCache()` / `clearCache(for:)`.
   - `BookSettingRepo`: persists current book URL/time to both `UserDefaults` and `NSUbiquitousKeyValueStore`.
   - `BookPluginError`: localized errors (`.configurationMissing`, `.NoNextAsset`, `.NoPrevAsset`, `.NoDisk`, `.DiskNotFound`, `.initialization(reason:)`).
 - **Dependencies**: `MagicKit`, `CisumUIComponents` (localized strings, `SuperLog`, URL helpers).
@@ -25,6 +25,7 @@ Defines the audiobook-library contracts and data layer. The package ships **two 
 
 - **Test files**:
   - `Tests/BookLibraryPolicyTests.swift` — `BookDB.downloadProgressPercentText` clamping; `BookLibraryItemSupport` distinguishing playable files vs. collections; symlink/alias dedup via `uniqueSupportedBookLibraryItems`; stable insertion sort and duplicate-order detection; path containment; `BookModel` metadata derivation; `BookCoverRepo.getCoverData`; `BookRepo.shutdown` releasing initial-sync waiters.
+  - `Tests/BookCoverArtworkTests.swift` — cover resolution order (image file before embedded artwork), embedded-artwork fallback for folders and single-file books, first-chapter selection, and cache invalidation. Fixtures are real m4a files synthesized at runtime with `AVAssetWriter`, so no binary test assets are committed.
   - `Tests/BookModelTests.swift` — `BookState` defaults and `currentTitle`; in-memory SwiftData fetch descriptors; URL identity across symlinks; `BookDTO` equality/collection helpers; filesystem sibling/child resolution; `BookPluginInfo.dirName`/extensions; `BookPluginError` localized descriptions.
   - `Tests/BookCoverageTests.swift` — `BookSettingRepo` URL/time parsing and UserDefaults/NSUbiquitousKeyValueStore round-trips (serialized suite).
   - `Tests/BookPathContainmentTests.swift` — containment for root/descendants vs. sibling prefixes; canonical identity for missing files and remote URLs; symlinked libraries resolving to the same book.

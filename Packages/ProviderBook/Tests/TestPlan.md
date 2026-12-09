@@ -40,7 +40,7 @@ ProviderBook 定义有声书库的跨插件契约,并拆成两个产品:
 | D-11 | 库策略 | 稳定插入排序与重复 order 检测(`sortedForStableInsertion`/`needsStableOrderRepair`) | P1 | ✅ 已覆盖 | `insertionOrderIsStableAndDuplicateOrdersAreDetected` |
 | D-12 | 库策略 | 包含性同时校验存储书籍与当前章节路径 | P1 | ✅ 已覆盖 | `bookContainmentChecksBothStoredBookAndCurrentChapterPaths` |
 | D-13 | 模型 | `BookModel` 派生文件/文件夹元数据(标题/order/isCollection/childCount/parent) | P1 | ✅ 已覆盖 | `bookModelDerivesFileAndFolderMetadata` |
-| D-14 | 封面 | `BookCoverRepo.getCoverData(for:)` 仅对目录返回图片数据,单文件返回 nil | P1 | ✅ 已覆盖 | `coverDataReturnsOnlyImageFiles` |
+| D-14 | 封面 | `BookCoverRepo.getCoverData(for:)` 对含图片文件的目录返回图片数据,无封面且无可读内嵌封面时返回 nil | P1 | ✅ 已覆盖 | `coverDataReturnsImageFileForFolderAndNilForUnreadableFile` |
 | D-15 | 仓库 | `BookRepo.shutdown()` 释放初始同步等待者,关停后读取为空且可重复 | P0 | ✅ 已覆盖 | `bookRepositoryShutdownReleasesInitialSyncWaiters` |
 | D-16 | 偏好 | `BookSettingRepo.storedURL` 解析绝对 URL/本地路径,拒绝 nil/空白/非路径,并 trim | P0 | ✅ 已覆盖 | `storedURLParsesAbsoluteURLStrings` / `storedURLParsesLocalPaths` / `storedURLRejectsNilEmptyAndNonPathInputs` / `storedURLTrimsWhitespace` |
 | D-17 | 偏好 | `storedTime` 优先本地合法值,非法回落云端,拒绝本地/云端非法值 | P0 | ✅ 已覆盖 | `storedTimePrefersValidLocalValue` / `storedTimeFallsBackToCloudWhenLocalInvalid` / `storedTimeRejectsInvalidLocalAndCloud` |
@@ -50,12 +50,16 @@ ProviderBook 定义有声书库的跨插件契约,并拆成两个产品:
 | D-21 | 偏好 | 本地负值/NaN/正负无穷回落合法云端；云端缺失、空字符串、非数字、负值和非有限值均拒绝 | P0 | ✅ 已覆盖 | `storedTimeValidatesNonFiniteLocalValuesAndCloudBoundaries` |
 | D-22 | 配置 | `BookConfig.getDBUrl`/`getCoverFolderUrl` 构建正确的子目录路径 | P1 | ✅ 已覆盖 | `bookConfigBuildsCorrectPaths` |
 | D-23 | 工具 | `URL.ensureDirectory()` 创建不存在的目录、替换同名文件、保留已存在的目录 | P0 | ✅ 已覆盖 | `ensureDirectoryCreatesDirectoryAndReplacesFile` |
+| D-24 | 封面 | 目录/单文件书籍没有图片文件时回退到首个章节的内嵌封面(ID3/iTunes cover art) | P1 | ✅ 已覆盖 | `coverDataFallsBackToEmbeddedArtworkFromFirstChapter` / `coverDataUsesEmbeddedArtworkForSingleFileBook` |
+| D-25 | 封面 | 图片文件优先于内嵌封面 | P1 | ✅ 已覆盖 | `coverImageFileWinsOverEmbeddedArtwork` |
+| D-26 | 封面 | 封面数据缓存命中(含未命中),`clearCache(for:)` 后重新读取磁盘 | P1 | ✅ 已覆盖 | `coverDataCachesMissesUntilInvalidated` |
+| D-27 | 封面 | 章节选择:路径排序最早的可播放音频,跳过图片与非音频文件 | P1 | ✅ 已覆盖 | `firstPlayableAudioFilePrefersEarliestChapterAndSkipsImages` |
 
 ## 覆盖率统计
 
 - 契约层:7 / 8（缺 B-06）
-- 数据层:23 / 23（仅指本表已列出的场景，不代表整个数据层全覆盖）
-- **合计: 30 / 31**（场景清单统计，不是源码行/分支覆盖率）
+- 数据层:27 / 27（仅指本表已列出的场景，不代表整个数据层全覆盖）
+- **合计: 34 / 35**（场景清单统计，不是源码行/分支覆盖率）
 
 ## 优先级说明
 
@@ -76,7 +80,7 @@ ProviderBook 定义有声书库的跨插件契约,并拆成两个产品:
 swift test --package-path Packages/ProviderBook --disable-automatic-resolution
 ```
 
-本轮 macOS Debug 验证：39 个测试通过；iOS 与 Release 配置未运行。构建仍有基线已存在的多 target 未处理源码文件警告。
+本轮 macOS Debug 验证：69 个测试通过；iOS 与 Release 配置未运行。构建仍有基线已存在的多 target 未处理源码文件警告。
 
 偏好读写测试在串行 suite 中执行，备份并恢复本地及 iCloud 键值存储的两个书籍偏好键；这些测试仍调用系统键值存储，不代表验证了真实跨设备同步。新增时间边界测试只调用纯函数。
 
