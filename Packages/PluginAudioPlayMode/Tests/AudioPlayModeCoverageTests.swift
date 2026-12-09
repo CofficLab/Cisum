@@ -210,6 +210,76 @@ struct AudioPlayModeStoreTests {
         #expect(await store.isModeAvailable(.shuffle))
         #expect(await store.isModeAvailable(.repeatAll))
     }
+
+    // MARK: - 旧键迁移（#144）
+
+    private static let legacyKey = "AudioPluginCurrentPlayMode"
+
+    private func makePreferences(
+        localValues: [String: Any] = [:],
+        cloudValues: [String: String] = [:]
+    ) -> (preferences: PreferenceStore, cloud: InMemoryCloudKeyValueStore) {
+        let suiteName = "AudioPlayModeStoreTests-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defaults.removePersistentDomain(forName: suiteName)
+        for (key, value) in localValues {
+            defaults.set(value, forKey: key)
+        }
+
+        let cloud = InMemoryCloudKeyValueStore(initialValues: cloudValues)
+        return (PreferenceStore(defaults: defaults, cloud: cloud), cloud)
+    }
+
+    @Test
+    func legacyPlayModeMigratesFromLocalDefaults() async {
+        let (preferences, cloud) = makePreferences(
+            localValues: [Self.legacyKey: PlaybackMode.shuffle.rawValue]
+        )
+        let store = AudioPlayModeStore(preferences: preferences)
+
+        #expect(await store.getPlayMode() == .shuffle)
+        #expect(preferences.defaults.string(forKey: "audioPlayMode") == PlaybackMode.shuffle.rawValue)
+        #expect(cloud.string(forKey: "audioPlayMode") == PlaybackMode.shuffle.rawValue)
+        #expect(preferences.defaults.string(forKey: Self.legacyKey) == nil)
+        #expect(cloud.string(forKey: Self.legacyKey) == nil)
+    }
+
+    @Test
+    func legacyPlayModeMigratesFromCloudWhenLocalIsEmpty() async {
+        let (preferences, _) = makePreferences(
+            cloudValues: [Self.legacyKey: PlaybackMode.loop.rawValue]
+        )
+        let store = AudioPlayModeStore(preferences: preferences)
+
+        #expect(await store.getPlayMode() == .loop)
+        #expect(preferences.defaults.string(forKey: "audioPlayMode") == PlaybackMode.loop.rawValue)
+        #expect(preferences.defaults.string(forKey: Self.legacyKey) == nil)
+    }
+
+    @Test
+    func currentPlayModeIsNotOverwrittenByLegacyValue() async {
+        let (preferences, _) = makePreferences(
+            localValues: [Self.legacyKey: PlaybackMode.shuffle.rawValue],
+            cloudValues: ["audioPlayMode": PlaybackMode.repeatAll.rawValue]
+        )
+        let store = AudioPlayModeStore(preferences: preferences)
+
+        #expect(await store.getPlayMode() == .repeatAll)
+        #expect(preferences.defaults.string(forKey: "audioPlayMode") == nil)
+    }
+
+    @Test
+    func unparsableLegacyPlayModeIsClearedWithoutWritingNewKey() async {
+        let (preferences, cloud) = makePreferences(
+            localValues: [Self.legacyKey: "bogus"]
+        )
+        let store = AudioPlayModeStore(preferences: preferences)
+
+        #expect(await store.getPlayMode() == .sequence)
+        #expect(preferences.defaults.string(forKey: "audioPlayMode") == nil)
+        #expect(preferences.defaults.string(forKey: Self.legacyKey) == nil)
+        #expect(cloud.string(forKey: Self.legacyKey) == nil)
+    }
 }
 
 // MARK: - AudioPlayModeViewModel

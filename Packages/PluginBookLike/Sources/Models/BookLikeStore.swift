@@ -11,7 +11,13 @@ public struct BookLikeItem: Hashable, Identifiable {
 public enum BookLikeStore {
     private static let likedBooksKey = "BookLikePlugin.likedBooks"
 
+    /// 包改名前的键（`PluginBookLike.likedBooks`）。改名时没有迁移，
+    /// 老用户的收藏留在旧键下，新代码读不到就会被当成空列表。
+    private static let legacyLikedBooksKey = "PluginBookLike.likedBooks"
+
     public static func likedBooks(defaults: UserDefaults = .standard) -> [BookLikeItem] {
+        migrateLegacyLikedBooksIfNeeded(defaults: defaults)
+
         let storedBooks = defaults.dictionary(forKey: likedBooksKey) as? [String: String] ?? [:]
 
         return storedBooks.compactMap { rawURL, title in
@@ -24,6 +30,9 @@ public enum BookLikeStore {
     }
 
     public static func setLiked(_ liked: Bool, url: URL, defaults: UserDefaults = .standard) {
+        // 写前也迁移：用户先点收藏时，旧收藏不能被这次写入覆盖掉。
+        migrateLegacyLikedBooksIfNeeded(defaults: defaults)
+
         var storedBooks = defaults.dictionary(forKey: likedBooksKey) as? [String: String] ?? [:]
         let key = url.absoluteString
         removeEntriesRepresenting(url, from: &storedBooks)
@@ -37,6 +46,21 @@ public enum BookLikeStore {
 
     public static func removeAll(defaults: UserDefaults = .standard) {
         defaults.removeObject(forKey: likedBooksKey)
+        defaults.removeObject(forKey: legacyLikedBooksKey)
+    }
+
+    /// 把旧键的收藏搬到新键并删除旧键。
+    ///
+    /// 新键存在时不迁移：空字典也是用户「清空过收藏」的结果，
+    /// 不应被旧数据复活。
+    private static func migrateLegacyLikedBooksIfNeeded(defaults: UserDefaults) {
+        guard defaults.dictionary(forKey: likedBooksKey) == nil,
+              let legacyBooks = defaults.dictionary(forKey: legacyLikedBooksKey) as? [String: String] else {
+            return
+        }
+
+        defaults.set(legacyBooks, forKey: likedBooksKey)
+        defaults.removeObject(forKey: legacyLikedBooksKey)
     }
 
     private static func displayTitle(for url: URL) -> String {

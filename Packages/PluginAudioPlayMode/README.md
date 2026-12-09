@@ -28,9 +28,10 @@ Audio play-mode plugin for Cisum. It manages playback modes (sequence, repeat-al
   - Metadata: `iconName == "repeat"`, `emoji == "🔄"`, `order == 0`.
   - `AudioPlayModeStore.resolvedPlayMode`: prefers the local value, falls back to cloud, defaults to sequence when both are missing; falls back to cloud when the local value is invalid.
   - Store round-trip: store/get a mode, invalid stored raw value falls back to sequence, reset restores default, available modes are exactly `[.sequence, .repeatAll, .loop, .shuffle]`.
+  - Legacy key migration (#144): a value under `AudioPluginCurrentPlayMode` (local or iCloud) is copied to `audioPlayMode`, written to both channels, and the legacy key removed; an existing `audioPlayMode` is never overwritten.
   - `AudioPlayModeViewModel`: entering the target scene activates and restores the stored mode; leaving deactivates and returning reactivates; skips pushing when the stored mode already matches; switching to sequence sorts the queue and stores; switching to shuffle shuffles; loop only stores; inactive mode changes are ignored; sort errors are handled gracefully.
 - **Running tests**:
   ```bash
-  cd /Users/angel/Code/Coffic/Cisum/Packages/PluginAudioPlayMode
+  cd Packages/PluginAudioPlayMode
   swift test
   ```

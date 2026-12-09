@@ -54,6 +54,9 @@ exposes a "Liked Books" settings pane listing all favorites.
     collapsing to one entry (and unliking via the real path clearing it), distinct
     dangling symlink books staying separate, and tolerance of empty/legacy/whitespace/
     invalid stored URL strings.
+  - Legacy key migration (#144): favourites stored under `PluginBookLike.likedBooks`
+    are moved to `BookLikePlugin.likedBooks` on read and before writes; an existing
+    current key wins, and `removeAll` clears both keys.
   - ViewModel integration via a `PlaybackProviding` probe: `handleAppear` loads items,
     like saves are gated by scene activation and provider availability, and like-status
     changes reload the list.
