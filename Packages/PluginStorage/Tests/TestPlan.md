@@ -65,9 +65,10 @@
 | 26 | 行为 | Direct storage switch says where old files remain | P0 | ✅ 已覆盖 | `StoragePluginTests.swift` | `directStorageSwitchUsesAccurateCompletionMessage` |
 | 26b | 行为 | #136 有可迁移数据时保数据的动作做主按钮 | P0 | ✅ 已覆盖 | `StoragePluginTests.swift` | `dataPreservingActionIsPrimaryWhenExistingDataCanMigrate` |
 | 27 | 迁移 | #136 警告文案如实说明 Use Directly 的后果 | P0 | ✅ 已覆盖 | `StoragePluginTests.swift` | `migrationWarningTextUsesEnglishResourceKeys` | P0 | ✅ 已覆盖 | `StoragePluginTests.swift` | `migrationWarningTextUsesEnglishResourceKeys` |
-| 28 | 迁移 | Migration error alert uses English recovery guidance | P1 | ✅ 已覆盖 | `StoragePluginTests.swift` | `migrationErrorAlertUsesEnglishRecoveryGuidance` |
+| 28 | 迁移 | #134 失败弹层渲染恢复指引（已接入状态页） | P1 | ✅ 已覆盖 | `StoragePluginTests.swift` | `migrationErrorAlertUsesEnglishRecoveryGuidance` |
 | 29 | 迁移 | Migration error alert includes cancellation recovery note | P1 | ✅ 已覆盖 | `StoragePluginTests.swift` | `migrationErrorAlertIncludesCancellationRecoveryNote` |
 | 30 | 迁移 | Migration error alert falls back for blank errors | P1 | ✅ 已覆盖 | `StoragePluginTests.swift` | `migrationErrorAlertFallsBackForBlankErrors` |
+| 30b | 迁移 | #134 失败时确认设置未被改动 | P1 | ✅ 已覆盖 | `StoragePluginTests.swift` | `failedMigrationGuidanceConfirmsSettingWasNotChanged` |
 | 31 | 行为 | Storage settings clears displayed selection after reset | P1 | ✅ 已覆盖 | `StoragePluginTests.swift` | `storageSettingsClearsDisplayedSelectionAfterReset` |
 | 32 | 行为 | Storage settings syncs target after external location change | P0 | ✅ 已覆盖 | `StoragePluginTests.swift` | `storageSettingsSyncsTargetAfterExternalLocationChange` |
 | 33 | 迁移 | Migration progress only applies current generation updates | P0 | ✅ 已覆盖 | `StoragePluginTests.swift` | `migrationProgressOnlyAppliesCurrentGenerationUpdates` |
@@ -147,7 +148,7 @@
 - P1: 39 / 39 ✅
 - P2: 5 / 5 ✅
 
-**总计: 103 / 103**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
+**总计: 104 / 104**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
 
 ## 测试文件
 

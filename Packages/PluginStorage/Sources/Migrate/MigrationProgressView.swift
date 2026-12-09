@@ -19,19 +19,25 @@ enum MigrationProgressUpdatePolicy {
 enum MigrationProgressErrorMessagePolicy {
     static func alertMessage(errorMessage: String?, migrationCancelled: Bool) -> String {
         let details = errorMessage?.trimmingCharacters(in: .whitespacesAndNewlines)
-        let resolvedDetails = details?.isEmpty == false ? details! : "Unknown error"
-        let partialMigrationNote = migrationCancelled ? "\n\nAny files that were moved have been returned to the original location." : ""
+        let resolvedDetails = details?.isEmpty == false
+            ? details!
+            : String(localized: "Unknown error", bundle: .module)
+        let rollbackNote = migrationCancelled
+            ? "\n\n" + String(localized: "Any files that were moved have been returned to the original location.", bundle: .module)
+            : ""
 
-        return """
-        \(resolvedDetails)
+        let steps = [
+            String(localized: "1. Check permissions and available space for both storage locations.", bundle: .module),
+            String(localized: "2. Review the data in both storage locations if any files were moved.", bundle: .module),
+            String(localized: "3. Retry the migration after resolving the issue.", bundle: .module),
+        ]
 
-        The storage location has been reset to the original location. No setting changes were saved.\(partialMigrationNote)
-
-        Recommended next steps:
-        1. Check permissions and available space for both storage locations.
-        2. Review the data in both storage locations if any files were moved.
-        3. Retry the migration after resolving the issue.
-        """
+        return [
+            resolvedDetails,
+            String(localized: "No setting changes were saved: the app still uses the original storage location.", bundle: .module)
+                + rollbackNote,
+            String(localized: "Recommended next steps:", bundle: .module) + "\n" + steps.joined(separator: "\n"),
+        ].joined(separator: "\n\n")
     }
 }
 
@@ -673,10 +679,21 @@ struct MigrationProgressView: View {
                             showConfirmation = true
                         }
                     }
-                } else if let errorMessage = errorMessage {
-                    Text(String(localized: String.LocalizationValue("Migration failed: \(errorMessage)"), bundle: .module))
-                        .font(DesignTokens.Typography.body)
-                        .foregroundStyle(appTheme.error)
+                } else if errorMessage != nil {
+                    // 失败时给出完整恢复指引：确认位置未被改动、说明文件在哪儿、
+                    // 再列下一步；只甩一行原始错误用户无从判断该做什么。
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Migration failed", bundle: .module)
+                            .font(DesignTokens.Typography.bodyEmphasized)
+                            .foregroundStyle(appTheme.error)
+
+                        Text(errorAlertMessage)
+                            .font(DesignTokens.Typography.caption1)
+                            .foregroundStyle(appTheme.textSecondary)
+                            .textSelection(.enabled)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
                     Text(cancellationRequested ? "Cancelling..." : "Migrating...", bundle: .module)
                         .font(DesignTokens.Typography.body)

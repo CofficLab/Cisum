@@ -377,10 +377,22 @@ import ProviderStorage
     )
 
     #expect(message.contains("Permission denied"))
-    #expect(message.contains("The storage location has been reset to the original location"))
+    #expect(message.contains("No setting changes were saved: the app still uses the original storage location."))
     #expect(message.contains("Recommended next steps:"))
     #expect(message.contains("Retry the migration"))
     #expect(!message.contains("Some files may already have been migrated"))
+}
+
+@Test func failedMigrationGuidanceConfirmsSettingWasNotChanged() {
+    let message = MigrationProgressView.errorAlertMessage(
+        errorMessage: "Disk is full",
+        migrationCancelled: false
+    )
+
+    #expect(message.hasPrefix("Disk is full"))
+    #expect(message.contains("1. Check permissions and available space"))
+    #expect(message.contains("3. Retry the migration after resolving the issue."))
+    #expect(!message.contains("returned to the original location."))
 }
 
 @Test func migrationErrorAlertIncludesCancellationRecoveryNote() {
