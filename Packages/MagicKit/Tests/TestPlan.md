@@ -81,6 +81,8 @@ MagicKit 是 Cisum 的通用工具层，包含两大块：
 | 45 | 头像 | 本地不存在的文件不得被初判成错误 | 占位文件（iCloud 未下载）本地不存在 | 构造头像视图 | 不预判错误，红色感叹号不出现 | P0 | ✅ 已覆盖 | `missingLocalFileIsNotPresumedToBeAnError` |
 | 46 | 头像 | 错误态在得出结论前不渲染 | - | 置入错误状态 | 未出结论时给加载态 | P0 | ✅ 已覆盖 | `errorStateIsHiddenUntilResolved` / `resetClearsResolutionAndError` / `markingNeedsReloadClearsResolution` |
 | 47 | 头像 | 非文件非网络 URL 仍判为无效 URL | - | 构造头像视图 | 初判为 `invalidURL` | P1 | ✅ 已覆盖 | `nonFileNonNetworkURLIsStillAnInvalidURL` / `fileURLHasNoPresumedError` |
+| 48 | iCloud 错误 | #129 localizedDescription 使用编写文案而非 Swift 类型名 | - | 四种 case | 文案一致且不含类型名 | P0 | ✅ 已覆盖 | `ICloudDownloadErrorLocalizationTests.testLocalizedDescriptionUsesAuthoredText` |
+| 49 | iCloud 错误 | #129 插值细节（消息、文件名）保留 | - | requestFailed/timedOut | 细节不丢失 | P1 | ✅ 已覆盖 | `ICloudDownloadErrorLocalizationTests.testInterpolatedDetailsArePreserved` |
 
 ## 覆盖率统计
 
