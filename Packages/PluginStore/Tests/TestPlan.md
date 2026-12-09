@@ -45,19 +45,26 @@
 | 28 | 权益 Provider | 交易更新且等级变化时派发一次，等级未变不重复派发 | P0 | ✅ 已覆盖 | `StoreEntitlementProviderTests.swift` | `entitlementProviderPublishesTierChangeOnTransactionUpdate` |
 | 29 | 权益 Provider | 取消观察后不再收到事件 | P1 | ✅ 已覆盖 | `StoreEntitlementProviderTests.swift` | `entitlementProviderStopsPublishingAfterCancel` |
 | 30 | 权益 Provider | 构造时已是 Pro 不把初始等级当作变化派发 | P1 | ✅ 已覆盖 | `StoreEntitlementProviderTests.swift` | `entitlementProviderDoesNotPublishInitialTierAsChange` |
+| 31 | 恢复购买 | #124 没有任何权益时不报恢复成功（sync 不抛错 ≠ 成功） | P0 | ✅ 已覆盖 | `RestoreEntitlementPolicyTests.swift` | `emptyEntitlementsAreNotASuccess` |
+| 32 | 恢复购买 | 已验证且未撤销的权益视为恢复成功 | P0 | ✅ 已覆盖 | `RestoreEntitlementPolicyTests.swift` | `verifiedActiveEntitlementIsRestored` |
+| 33 | 恢复购买 | 被撤销的权益不算恢复成功 | P0 | ✅ 已覆盖 | `RestoreEntitlementPolicyTests.swift` | `revokedEntitlementIsNotRestored` |
+| 34 | 恢复购买 | 未通过验证的交易不算恢复成功 | P1 | ✅ 已覆盖 | `RestoreEntitlementPolicyTests.swift` | `unverifiedEntitlementIsNotRestored` |
+| 35 | 恢复购买 | 多笔权益中只要有一笔有效就算恢复成功 | P1 | ✅ 已覆盖 | `RestoreEntitlementPolicyTests.swift` | `anyActiveEntitlementIsEnough` |
+| 36 | 恢复购买 | 全部撤销或全部未验证时仍不报成功 | P1 | ✅ 已覆盖 | `RestoreEntitlementPolicyTests.swift` | `allInactiveEntitlementsAreNotRestored` |
 
 ## 覆盖率统计
 
-- P0: 18 / 18 ✅
-- P1: 11 / 11 ✅
+- P0: 21 / 21 ✅
+- P1: 14 / 14 ✅
 - P2: 1 / 1 ✅
 
-**总计: 30 / 30**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
+**总计: 36 / 36**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
 
 ## 测试文件
 
 - `StorePluginTests.swift` — 25 条用例
 - `StoreEntitlementProviderTests.swift` — 5 条用例
+- `RestoreEntitlementPolicyTests.swift` — 6 条用例
 
 ## 优先级说明
 

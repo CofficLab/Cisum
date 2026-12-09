@@ -6823,6 +6823,28 @@
         }
       }
     },
+    "No Purchases Found" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "No Purchases Found"
+          }
+        }
+      }
+    },
+    "No previous purchases were found for this Apple ID." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "No previous purchases were found for this Apple ID."
+          }
+        }
+      }
+    },
     "No subscription options available" : {
       "localizations" : {
         "ar" : {
