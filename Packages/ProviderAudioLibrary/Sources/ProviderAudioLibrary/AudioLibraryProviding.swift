@@ -96,6 +96,14 @@ public protocol AudioLibraryProviding: AnyObject, Sendable {
     /// 分页读取音频 URL。
     func urls(offset: Int, limit: Int, reason: String) async -> [URL]
 
+    /// 按标题搜索音频（大小写与变音符号不敏感），按播放顺序分页返回。
+    ///
+    /// 空查询没有意义：调用方应改走 `urls(offset:limit:reason:)`。
+    func searchURLs(matching query: String, offset: Int, limit: Int, reason: String) async -> [URL]
+
+    /// 匹配搜索条件的音频数量。
+    func searchCount(matching query: String) async -> Int
+
     /// 判断 URL 是否存在于音频库中。
     func contains(_ url: URL) async -> Bool
 
@@ -136,6 +144,14 @@ public extension AudioLibraryProviding {
 
     /// 默认不报告容器打开失败：不知道 ≠ 打不开。
     var repositoryOpenErrorDescription: String? { nil }
+
+    /// 默认不支持搜索：返回空结果而不是未过滤的整库。
+    ///
+    /// 把「不支持」伪装成「全都匹配」会让搜索框看起来能用，却把所有
+    /// 结果原样列出来——那是比没有搜索更糟的误导。
+    func searchURLs(matching query: String, offset: Int, limit: Int, reason: String) async -> [URL] { [] }
+
+    func searchCount(matching query: String) async -> Int { 0 }
 
     @discardableResult
     func addObserver(_ callback: @escaping (AudioLibraryProvidingEvent) -> Void) -> any AudioLibraryProvidingObserverHandle {

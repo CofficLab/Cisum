@@ -263,7 +263,16 @@ struct AudioList: View, SuperLog {
                         onRetry: { viewModel.retryLoading() }
                     )
                 } else if viewModel.urls.isEmpty && !viewModel.isLoading {
-                    AudioDBTips(dependencies: dependencies, variant: .empty, isDropping: isDropping)
+                    if viewModel.isSearching {
+                        // 搜索无命中不是「空仓库」：不能引导用户去导入文件。
+                        Text("No results", bundle: .module)
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .accessibilityIdentifier("cisum.audio-library.no-results")
+                    } else {
+                        AudioDBTips(dependencies: dependencies, variant: .empty, isDropping: isDropping)
+                    }
                 }
             }
         }
@@ -277,6 +286,13 @@ struct AudioList: View, SuperLog {
     /// Audio list view.
     private var audioListView: some View {
         List {
+            if viewModel.showsSearchField {
+                AudioListSearchBar(viewModel: viewModel)
+                    .listRowInsets(EdgeInsets())
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+            }
+
             Section(header: HStack {
                 if viewModel.totalCount > 0 {
                     Text(String(localized: String.LocalizationValue("Total \(viewModel.totalCount.description)"), bundle: .module))
@@ -361,5 +377,45 @@ struct AudioList: View, SuperLog {
         .contentMargins(.horizontal, 0, for: .scrollContent)
         .scrollContentBackground(.hidden)
         .audioDBWindowBackground(appTheme.background)
+    }
+}
+
+/// 音乐库搜索栏。
+///
+/// 音乐库是扁平列表，超过一两屏后只能靠滚动找歌；搜索按标题匹配
+/// （大小写与变音符号不敏感），输入防抖，清空立即恢复完整列表。
+private struct AudioListSearchBar: View {
+    @ObservedObject var viewModel: AudioListViewModel
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .foregroundStyle(.secondary)
+
+            TextField(String(localized: "Search", bundle: .module), text: viewModel.searchTextBinding)
+                .textFieldStyle(.plain)
+                .autocorrectionDisabled()
+                .accessibilityIdentifier("cisum.audio-library.search")
+
+            if viewModel.isSearching {
+                Button {
+                    viewModel.clearSearch()
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Cancel", bundle: .module))
+                .accessibilityIdentifier("cisum.audio-library.search-clear")
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .fill(Color.primary.opacity(0.06))
+        )
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
     }
 }

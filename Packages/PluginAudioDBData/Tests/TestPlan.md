@@ -111,18 +111,19 @@
 | 67 | 回归 | 数据库文件损坏时 Provider 报告打开失败（含原因）而不是把库当成空库 | P1 | ✅ 已覆盖 | `AudioLibraryProviderTests.swift` | `corruptedDatabaseReportsOpenFailureInsteadOfEmptyRepository` |
 | 68 | 回归 | 免费额度挡下的文件留在磁盘但未入索引；升级订阅后立即重扫收编，并派发 `capacityLimited` 事件告知被挡数量（#123） | P1 | ✅ 已覆盖 | `AudioLibraryProviderTests.swift` | `capacityRelaxedRescanIndexesBlockedFiles` |
 | 69 | 行为 | 权益 Provider 迟到或实例更换时补发一次档位修正，避免一直按「未就绪 = 受限」行事（#123） | P1 | ✅ 已覆盖 | `AudioDataEntitlementCapabilityAdapterTests.swift` | `lateProviderCorrectsLimitation`、`resubscribesWhenProviderInstanceChanges` |
+| 70 | 行为 | 标题搜索大小写不敏感、按播放顺序分页；空查询不是整库（#132） | P0 | ✅ 已覆盖 | `AudioDBPluginTests.swift` | `audioDBSearchMatchesTitlesCaseInsensitivelyAndPaginates` |
 
 ## 覆盖率统计
 
-- P0: 36 / 36 ✅
+- P0: 37 / 37 ✅
 - P1: 33 / 33 ✅
 - P2: 0 / 0
 
-**总计: 69 / 69**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
+**总计: 70 / 70**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
 
 ## 测试文件
 
-- `AudioDBPluginTests.swift` — 35 条用例
+- `AudioDBPluginTests.swift` — 36 条用例
 - `AudioFileSystemMonitorTests.swift` — 8 条用例
 - `AudioLibraryProviderTests.swift` — 15 条用例
 - `AudioDataEntitlementCapabilityAdapterTests.swift` — 17 条用例

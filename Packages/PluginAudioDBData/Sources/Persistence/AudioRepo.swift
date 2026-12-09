@@ -44,6 +44,16 @@ public class AudioRepo: ObservableObject, SuperLog, @unchecked Sendable {
         await self.db.paginateAudioURLs(offset: offset, limit: limit, reason: reason)
     }
 
+    /// 按标题搜索并分页读取 URL（大小写 / 变音符号不敏感）。
+    public func searchURLs(matching query: String, offset: Int, limit: Int, reason: String) async -> [URL] {
+        await db.searchAudioURLs(matching: query, offset: offset, limit: limit, reason: reason)
+    }
+
+    /// 搜索命中的数量。
+    public func searchCount(matching query: String) async -> Int {
+        await db.countAudios(matching: query)
+    }
+
     public func changeRoot(url: URL) {
         if Self.verbose {
             os_log("\(Self.t)🍋 Change disk to \(url.title)")

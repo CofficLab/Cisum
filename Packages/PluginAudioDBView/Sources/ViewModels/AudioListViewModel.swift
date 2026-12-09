@@ -31,6 +31,22 @@ final class AudioListViewModel: ObservableObject, SuperLog {
     @Published private(set) var isSyncing = false
     @Published private(set) var totalCount = 0
     @Published private(set) var hasSuccessfullyLoadedRepository = false
+
+    /// 当前生效的搜索词（已去除首尾空白）；空字符串表示未搜索。
+    @Published private(set) var searchQuery = ""
+    /// 搜索输入框的即时文本：先回显用户输入，防抖后才真正查询。
+    @Published private(set) var searchText = ""
+
+    /// 搜索防抖任务：连续输入只查询最后一次。
+    private var searchTask: Task<Void, Never>?
+    private static let searchDebounceNanoseconds: UInt64 = 200_000_000
+
+    var isSearching: Bool { !searchQuery.isEmpty }
+
+    /// 列表是否有内容（搜索框是否值得出现）。
+    var showsSearchField: Bool {
+        totalCount > 0 || !urls.isEmpty || isSearching
+    }
     /// 数据库容器打不开：此时读取退回空结果，但不是「仓库是空的」。
     @Published private(set) var isRepositoryOpenFailed = false
     @Published private(set) var repositoryOpenErrorDescription: String?
@@ -63,8 +79,75 @@ final class AudioListViewModel: ObservableObject, SuperLog {
     }
 
     var isConfirmedRepositoryEmpty: Bool {
-        hasSuccessfullyLoadedRepository && !isLoading && !isRepositoryOpenFailed
+        searchQuery.isEmpty
+            && hasSuccessfullyLoadedRepository && !isLoading && !isRepositoryOpenFailed
             && totalCount == 0 && urls.isEmpty
+    }
+
+    // MARK: - Search
+
+    /// 输入框绑定：每次输入立即回显，查询本身走防抖。
+    var searchTextBinding: Binding<String> {
+        Binding(
+            get: { [weak self] in self?.searchText ?? "" },
+            set: { [weak self] in self?.setSearchText($0) }
+        )
+    }
+
+    /// 用户输入搜索词。
+    ///
+    /// 清空（含点「×」）立即生效：恢复完整列表不该有延迟；非空输入按
+    /// 防抖执行，避免每个按键都重置一次列表。
+    func setSearchText(_ text: String) {
+        searchText = text
+        searchTask?.cancel()
+        let normalized = Self.normalizedSearchQuery(text)
+        guard !normalized.isEmpty else {
+            applySearchQuery("")
+            return
+        }
+        searchTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(nanoseconds: Self.searchDebounceNanoseconds)
+            guard !Task.isCancelled, let self else { return }
+            self.applySearchQuery(normalized)
+        }
+    }
+
+    /// 立即应用搜索词（去空白后与当前值相同则忽略）。
+    func applySearchQuery(_ query: String) {
+        let normalized = Self.normalizedSearchQuery(query)
+        guard normalized != searchQuery else { return }
+        searchQuery = normalized
+        resetListState(reason: "Search", phase: .reloadingLibrary)
+    }
+
+    /// 清空搜索并恢复完整列表。
+    func clearSearch() {
+        searchTask?.cancel()
+        searchTask = nil
+        searchText = ""
+        applySearchQuery("")
+    }
+
+    /// 统一搜索词规范化：只去掉首尾空白，不做大小写折叠（匹配在数据层完成）。
+    nonisolated static func normalizedSearchQuery(_ query: String) -> String {
+        query.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// 读取一页 URL：搜索中走搜索接口，否则走全量分页。
+    private func fetchURLs(offset: Int, limit: Int) async -> [URL] {
+        let query = searchQuery
+        guard !query.isEmpty else {
+            return await library.urls(offset: offset, limit: limit, reason: reasonTag)
+        }
+        return await library.searchURLs(matching: query, offset: offset, limit: limit, reason: reasonTag)
+    }
+
+    /// 读取当前列表规模：搜索中读取命中数。
+    private func fetchCount() async -> Int {
+        let query = searchQuery
+        guard !query.isEmpty else { return await library.totalCount() }
+        return await library.searchCount(matching: query)
     }
 
     private var loadGeneration = 0
@@ -387,11 +470,10 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                     try? await Task.sleep(for: .seconds(delay))
                 }
 
-                let count = await self.library.totalCount()
-                let urls = await self.library.urls(
+                let count = await self.fetchCount()
+                let urls = await self.fetchURLs(
                     offset: 0,
-                    limit: pageSize,
-                    reason: self.reasonTag
+                    limit: pageSize
                 )
 
                 await MainActor.run {
@@ -442,10 +524,9 @@ final class AudioListViewModel: ObservableObject, SuperLog {
             )
 
             Task.detached(priority: .background) {
-                let newUrls = await self.library.urls(
+                let newUrls = await self.fetchURLs(
                     offset: offset,
-                    limit: pageSize,
-                    reason: self.reasonTag
+                    limit: pageSize
                 )
 
                 let uniqueNewUrls = AudioListLoadPolicy.uniqueAdditionalURLs(
@@ -557,6 +638,19 @@ final class AudioListViewModel: ObservableObject, SuperLog {
             }
 
             Task.detached(priority: .background) {
+                // 搜索中的列表规模来自命中数，与整库总数的比较没有意义；
+                // 数据库一旦变化就重跑一次搜索首页即可。
+                if await self.searchQuery.isEmpty == false {
+                    await MainActor.run {
+                        guard AudioListLoadPolicy.shouldApplyResult(
+                            currentGeneration: self.loadGeneration,
+                            resultGeneration: generation
+                        ) else { return }
+                        self.resetListState(reason: "Search refresh - \(reason)", phase: phase)
+                    }
+                    return
+                }
+
                 let currentCount = await self.urls.count
                 let currentTotalCount = await self.totalCount
                 let newTotalCount = await self.library.totalCount()
@@ -589,10 +683,9 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                         let currentCount = currentCount
                         let newTotalCount = newTotalCount
                         Task.detached(priority: .background) {
-                            let refreshedUrls = await self.library.urls(
+                            let refreshedUrls = await self.fetchURLs(
                                 offset: 0,
-                                limit: currentCount,
-                                reason: self.reasonTag
+                                limit: currentCount
                             )
 
                             await MainActor.run {

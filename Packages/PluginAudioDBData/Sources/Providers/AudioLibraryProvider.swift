@@ -206,6 +206,16 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
         return await repo.get(offset: offset, limit: limit, reason: reason)
     }
 
+    func searchURLs(matching query: String, offset: Int, limit: Int, reason: String) async -> [URL] {
+        guard let repo = await repository else { return [] }
+        return await repo.searchURLs(matching: query, offset: offset, limit: limit, reason: reason)
+    }
+
+    func searchCount(matching query: String) async -> Int {
+        guard let repo = await repository else { return 0 }
+        return await repo.searchCount(matching: query)
+    }
+
     func contains(_ url: URL) async -> Bool {
         guard let repo = await repository else { return false }
         return await repo.find(url) != nil

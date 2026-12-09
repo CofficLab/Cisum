@@ -102,6 +102,15 @@ private final class AudioLibraryProbe: AudioLibraryCapability {
         let upper = min(offset + limit, urlsValue.count)
         return Array(urlsValue[offset ..< upper])
     }
+    func searchURLs(matching query: String, offset: Int, limit: Int, reason: String) async -> [URL] {
+        let matches = urlsValue.filter { $0.lastPathComponent.localizedCaseInsensitiveContains(query) }
+        guard offset < matches.count else { return [] }
+        let upper = min(offset + limit, matches.count)
+        return Array(matches[offset ..< upper])
+    }
+    func searchCount(matching query: String) async -> Int {
+        urlsValue.filter { $0.lastPathComponent.localizedCaseInsensitiveContains(query) }.count
+    }
     func delete(urls: [URL], verbose: Bool) async throws {}
     func sync(urls: [URL], verbose: Bool, isFirst: Bool) async {}
 
@@ -450,6 +459,39 @@ struct AudioListRepositoryPresentationTests {
         #expect(viewModel.repositoryOpenErrorDescription == "database is corrupt")
         #expect(!viewModel.isConfirmedRepositoryEmpty)
         #expect(viewModel.urls.isEmpty)
+    }
+
+    /// #132：搜索走数据层，命中数独立于整库总数；无命中不是「空仓库」。
+    @Test
+    func searchFiltersTheOrderedLibraryAndEmptyResultsAreNotAnEmptyRepository() async throws {
+        let library = AudioLibraryProbe()
+        let alpha = URL(fileURLWithPath: "/tmp/alpha.mp3")
+        let beta = URL(fileURLWithPath: "/tmp/beta.mp3")
+        library.urlsValue = [alpha, beta]
+        library.totalCountValue = 2
+
+        let list = AudioListViewModel(library: library)
+        list.handleOnAppear()
+        try await waitForInitialListLoad(list)
+        #expect(list.urls == [alpha, beta])
+        #expect(!list.isSearching)
+        #expect(list.showsSearchField)
+
+        list.applySearchQuery("ALP")
+        try await waitForInitialListLoad(list)
+        #expect(list.isSearching)
+        #expect(list.urls == [alpha])
+        #expect(list.totalCount == 1)
+
+        list.applySearchQuery("zzz")
+        try await waitForInitialListLoad(list)
+        #expect(list.urls.isEmpty)
+        #expect(!list.isConfirmedRepositoryEmpty)
+
+        list.clearSearch()
+        try await waitForInitialListLoad(list)
+        #expect(!list.isSearching)
+        #expect(list.urls == [alpha, beta])
     }
 
     private func waitForInitialListLoad(_ viewModel: AudioListViewModel) async throws {

@@ -527,8 +527,37 @@ func audioRepoSingleDeleteRejectsFilesOutsideLibrary() async throws {
     #expect(await db.allAudioURLs(reason: "test") == [existing, first, second])
 }
 
-@Test func audioDBSyncMatchesExistingTrackThroughSymlink() async throws {
+/// #132：标题搜索大小写不敏感、按播放顺序分页；空查询不等于整库。
+@Test func audioDBSearchMatchesTitlesCaseInsensitivelyAndPaginates() async throws {
     let root = FileManager.default.temporaryDirectory
+        .appendingPathComponent(UUID().uuidString, isDirectory: true)
+    defer { try? FileManager.default.removeItem(at: root) }
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+
+    let schema = Schema([AudioModel.self])
+    let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+    let container = try ModelContainer(for: schema, configurations: [configuration])
+    let db = AudioDB(container, reason: "audioDBSearchMatchesTitlesCaseInsensitivelyAndPaginates")
+
+    let blueMoon = root.appendingPathComponent("blue-moon.mp3")
+    let blueSky = root.appendingPathComponent("Blue-Sky.mp3")
+    let blues = root.appendingPathComponent("blues.mp3")
+    let green = root.appendingPathComponent("green.mp3")
+    for (index, file) in [blueMoon, blueSky, blues, green].enumerated() {
+        try Data("audio".utf8).write(to: file)
+        await db.insertAudio(url: file, order: index)
+    }
+
+    #expect(await db.countAudios(matching: "BLUE") == 3)
+    #expect(await db.searchAudioURLs(matching: "blue", offset: 0, limit: 2, reason: "test") == [blueMoon, blueSky])
+    #expect(await db.searchAudioURLs(matching: "blue", offset: 2, limit: 2, reason: "test") == [blues])
+    #expect(await db.searchAudioURLs(matching: "green", offset: 0, limit: 10, reason: "test") == [green])
+    #expect(await db.searchAudioURLs(matching: "  blue  ", offset: 0, limit: 1, reason: "test") == [blueMoon])
+    #expect(await db.countAudios(matching: "   ") == 0)
+    #expect(await db.searchAudioURLs(matching: "", offset: 0, limit: 10, reason: "test").isEmpty)
+}
+
+@Test func audioDBSyncMatchesExistingTrackThroughSymlink() async throws {    let root = FileManager.default.temporaryDirectory
         .appendingPathComponent(UUID().uuidString, isDirectory: true)
     let realRoot = root.appendingPathComponent("real-audio", isDirectory: true)
     let linkedRoot = root.appendingPathComponent("audio-link", isDirectory: true)

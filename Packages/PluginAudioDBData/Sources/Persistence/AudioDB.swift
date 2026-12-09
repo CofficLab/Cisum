@@ -214,6 +214,49 @@ actor AudioDB: ModelActor, ObservableObject, SuperLog, SuperThread {
         }
     }
 
+    /// 按标题搜索音频的 URL，按播放顺序分页返回。
+    ///
+    /// 音乐库是扁平列表，用户能看到的「名字」就是 `title`（缺省为文件名），
+    /// 因此搜索只匹配标题：大小写与变音符号不敏感，空查询直接返回空结果
+    /// （搜索语义下「空」不该等于「整库」）。
+    func searchAudioURLs(matching query: String, offset: Int, limit: Int, reason: String) -> [URL] {
+        let normalized = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !normalized.isEmpty else { return [] }
+
+        let pagination = Self.normalizedPagination(offset: offset, limit: limit)
+        if Self.verbose {
+            os_log("\(self.t)🔍 SearchAudioURLs \(normalized) offset: \(pagination.offset), limit: \(pagination.limit) 🐛 \(reason)")
+        }
+
+        do {
+            var descriptor = FetchDescriptor<AudioModel>(
+                predicate: #Predicate<AudioModel> { audio in
+                    audio.title.localizedStandardContains(normalized)
+                }
+            )
+            descriptor.fetchOffset = pagination.offset
+            descriptor.fetchLimit = pagination.limit
+            descriptor.sortBy.append(.init(\.order, order: .forward))
+
+            let audios: [AudioModel] = try context.fetch(descriptor)
+            return audios.map { $0.url }
+        } catch let error {
+            os_log(.error, "\(error.localizedDescription)")
+            return []
+        }
+    }
+
+    /// 匹配标题搜索条件的音频数量。
+    func countAudios(matching query: String) -> Int {
+        let normalized = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !normalized.isEmpty else { return 0 }
+
+        let predicate = #Predicate<AudioModel> { audio in
+            audio.title.localizedStandardContains(normalized)
+        }
+        return (try? self.getCount(for: predicate)) ?? 0
+    }
+
     /// 获取随机音频模型
     /// - Parameters:
     ///   - count: 要获取的音频数量，默认为 100

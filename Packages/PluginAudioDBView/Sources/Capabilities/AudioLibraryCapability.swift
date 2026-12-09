@@ -69,6 +69,12 @@ public protocol AudioLibraryCapability: AnyObject, Sendable {
     /// 分页读取音频 URL。
     func urls(offset: Int, limit: Int, reason: String) async -> [URL]
 
+    /// 按标题搜索并分页读取音频 URL（大小写 / 变音符号不敏感）。
+    func searchURLs(matching query: String, offset: Int, limit: Int, reason: String) async -> [URL]
+
+    /// 搜索命中的数量。
+    func searchCount(matching query: String) async -> Int
+
     /// 删除音频文件及其索引记录。
     func delete(urls: [URL], verbose: Bool) async throws
 
@@ -88,6 +94,11 @@ public extension AudioLibraryCapability {
 
     /// 默认不报告容器打开失败：不知道 ≠ 打不开。
     var repositoryOpenErrorDescription: String? { nil }
+
+    /// 默认不支持搜索：返回空结果，不把未过滤的整库伪装成搜索结果。
+    func searchURLs(matching query: String, offset: Int, limit: Int, reason: String) async -> [URL] { [] }
+
+    func searchCount(matching query: String) async -> Int { 0 }
 }
 
 /// 将内核 `AudioLibraryProviding` 收窄为音乐库的音频库能力。
@@ -138,6 +149,14 @@ public final class AudioLibraryCapabilityAdapter: AudioLibraryCapability {
 
     public func urls(offset: Int, limit: Int, reason: String) async -> [URL] {
         await library?.urls(offset: offset, limit: limit, reason: reason) ?? []
+    }
+
+    public func searchURLs(matching query: String, offset: Int, limit: Int, reason: String) async -> [URL] {
+        await library?.searchURLs(matching: query, offset: offset, limit: limit, reason: reason) ?? []
+    }
+
+    public func searchCount(matching query: String) async -> Int {
+        await library?.searchCount(matching: query) ?? 0
     }
 
     public func delete(urls: [URL], verbose: Bool) async throws {
