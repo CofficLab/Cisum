@@ -70,9 +70,16 @@ final class BookGridViewModel: ObservableObject, SuperLog {
     @Published private(set) var loadingBookURL: URL?
     /// 载入进度；`nil` 表示进度未知（0% 或非下载阶段）。
     @Published private(set) var downloadProgress: Double?
+    /// 「继续收听」摘要：当前偏好书籍的上次播放位置；无在听书时为 `nil`。
+    @Published private(set) var continueSummary: BookContinueSummary?
+    /// 章节扫描器。生产路径用缓存加载器；测试可注入假实现。
+    var playableChildrenLoader: @Sendable (URL) async -> [URL] = {
+        await BookGridPlayableChildrenLoader.load(for: $0)
+    }
 
     private var currentAsset: URL?
     private var lastPlaybackState: PlaybackStatus = .idle
+    private var continueSummaryGeneration = 0
     /// 播放与提示能力（Capabilities 目录收窄），`weak` 持有。
     private weak var playback: (any BookLibraryPlaybackCapability)?
     private weak var toast: (any BookLibraryToastCapability)?
@@ -153,6 +160,7 @@ final class BookGridViewModel: ObservableObject, SuperLog {
             playBookGeneration = BookGridPlaybackRequestPolicy.generationAfterInvalidatingPendingPlayback(playBookGeneration)
         }
         refreshLoadingBadge()
+        reloadContinueSummary()
     }
 
     /// 播放状态变化：只有「下载中」才在对应书块上标注进度，
@@ -160,6 +168,15 @@ final class BookGridViewModel: ObservableObject, SuperLog {
     func handlePlaybackStateChanged(_ state: PlaybackStatus) {
         lastPlaybackState = state
         refreshLoadingBadge()
+    }
+
+    /// 点按「继续收听」卡：定位偏好书籍并按存档位置续播。
+    func handleContinueTap() {
+        guard let summary = continueSummary,
+              let book = BookContinuePolicy.matchedBook(for: summary.bookURL, in: books) else {
+            return
+        }
+        handleBookTap(book: book)
     }
 
     /// 是否为正在载入的书。
@@ -204,6 +221,7 @@ final class BookGridViewModel: ObservableObject, SuperLog {
 
     func handleBookStateUpdated(_ url: URL?) {
         lastStateUpdatedURL = url
+        reloadContinueSummary()
     }
 
     // MARK: - Data loading
@@ -266,6 +284,7 @@ final class BookGridViewModel: ObservableObject, SuperLog {
         }
 
         refreshLoadingBadge()
+        reloadContinueSummary()
     }
 
     private func refreshLoadingBadge() {
@@ -280,6 +299,52 @@ final class BookGridViewModel: ObservableObject, SuperLog {
         if loadingBookURL != bookURL { loadingBookURL = bookURL }
         let badgeProgress = BookGridLoadingPolicy.badgeProgress(progress)
         if downloadProgress != badgeProgress { downloadProgress = badgeProgress }
+    }
+
+    // MARK: - Continue listening
+
+    /// 重新拉取「继续收听」摘要。
+    ///
+    /// 以跨设备偏好 `currentBookURL` 定位在听书籍，再读该书播放状态与
+    /// 章节列表（缓存扫描）拼装摘要；无偏好或书已不在库内时清空。
+    /// 生成号防止并发乱序：后发起的拉取优先于先发起的结果。
+    func reloadContinueSummary() {
+        continueSummaryGeneration += 1
+        let generation = continueSummaryGeneration
+        Task { @MainActor [weak self] in
+            await self?.updateContinueSummary(generation: generation)
+        }
+    }
+
+    private func updateContinueSummary(generation: Int) async {
+        guard let bookLibrary else {
+            applyContinueSummary(nil, generation: generation)
+            return
+        }
+
+        let books = self.books
+        guard let preferredURL = bookLibrary.currentBookURL(),
+              let book = BookContinuePolicy.matchedBook(for: preferredURL, in: books) else {
+            applyContinueSummary(nil, generation: generation)
+            return
+        }
+
+        let state = await bookLibrary.playbackState(for: book.url)
+        let children = await playableChildrenLoader(book.url)
+        let preferredTime = bookLibrary.currentBookTime()
+
+        guard generation == continueSummaryGeneration else { return }
+        continueSummary = BookContinuePolicy.makeSummary(
+            book: book,
+            state: state,
+            preferredTime: preferredTime,
+            children: children
+        )
+    }
+
+    private func applyContinueSummary(_ summary: BookContinueSummary?, generation: Int) {
+        guard generation == continueSummaryGeneration else { return }
+        continueSummary = summary
     }
 
     private func updateSelectedBook(for url: URL) {
