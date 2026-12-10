@@ -475,11 +475,13 @@ struct AudioListRepositoryPresentationTests {
         try await waitForInitialListLoad(list)
         #expect(list.urls == [alpha, beta])
         #expect(!list.isSearching)
-        #expect(list.showsSearchField)
+        // 数据量小于阈值时搜索框不显示；搜索进行中则必须始终显示。
+        #expect(!list.showsSearchField)
 
         list.applySearchQuery("ALP")
         try await waitForInitialListLoad(list)
         #expect(list.isSearching)
+        #expect(list.showsSearchField)
         #expect(list.urls == [alpha])
         #expect(list.totalCount == 1)
 
@@ -491,6 +493,7 @@ struct AudioListRepositoryPresentationTests {
         list.clearSearch()
         try await waitForInitialListLoad(list)
         #expect(!list.isSearching)
+        #expect(!list.showsSearchField)
         #expect(list.urls == [alpha, beta])
     }
 

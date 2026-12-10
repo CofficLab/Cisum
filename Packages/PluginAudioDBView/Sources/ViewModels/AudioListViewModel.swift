@@ -43,9 +43,13 @@ final class AudioListViewModel: ObservableObject, SuperLog {
 
     var isSearching: Bool { !searchQuery.isEmpty }
 
-    /// 列表是否有内容（搜索框是否值得出现）。
+    /// 搜索框是否值得出现：仓库数据量大时才显示；搜索进行中始终显示。
     var showsSearchField: Bool {
-        totalCount > 0 || !urls.isEmpty || isSearching
+        AudioListSearchPolicy.shouldShowSearchField(
+            totalCount: totalCount,
+            displayedCount: urls.count,
+            isSearching: isSearching
+        )
     }
     /// 数据库容器打不开：此时读取退回空结果，但不是「仓库是空的」。
     @Published private(set) var isRepositoryOpenFailed = false
