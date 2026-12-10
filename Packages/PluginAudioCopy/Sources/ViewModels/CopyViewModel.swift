@@ -27,6 +27,9 @@ final class CopyViewModel: ObservableObject, SuperLog {
     private static let verbose = false
     /// 提示能力（Capabilities 目录收窄），`weak` 持有。
     private weak var toast: (any AudioCopyToastCapability)?
+    /// 作废「读取在途期间已被更新的结论」。任务计数只能由最新一次读取或
+    /// 完成事件写入，旧读取恢复后不得把过期计数写回来。
+    private var taskCountRefresh = CopyTaskCountRefreshGuard()
 
     init(toast: (any AudioCopyToastCapability)? = nil) {
         self.toast = toast
@@ -41,7 +44,7 @@ final class CopyViewModel: ObservableObject, SuperLog {
 
     func handleAppear() {
         Task { @MainActor in
-            let tasks = await refreshTaskCounts()
+            guard let tasks = await refreshTaskCounts() else { return }
 
             guard tasks.contains(where: { $0.error.isEmpty }),
                   let worker = AudioCopyService.getWorker() else {
@@ -54,7 +57,7 @@ final class CopyViewModel: ObservableObject, SuperLog {
 
     func handleCopyTaskCountChanged(_ count: Int) {
         Task { @MainActor in
-            let tasks = await refreshTaskCounts()
+            guard let tasks = await refreshTaskCounts() else { return }
             if tasks.isEmpty, count > 0 {
                 taskCount = count
                 pendingCount = count
@@ -64,15 +67,22 @@ final class CopyViewModel: ObservableObject, SuperLog {
     }
 
     func handleCopyTaskFinished(_ lastCount: Int) {
+        // 先作废在途读取，再归零：否则旧读取恢复后会把完成前的计数写回来。
+        taskCountRefresh.invalidate()
         taskCount = 0
         pendingCount = 0
         failedCount = 0
         toast?.info(String(localized: "Copy completed", bundle: .module))
     }
 
-    @discardableResult
-    private func refreshTaskCounts() async -> [CopyTaskDTO] {
+    /// 读取任务计数；结果是否仍是最新结论由代际守卫决定。
+    ///
+    /// - Returns: 最新读取的任务列表；本次读取已被作废时返回 `nil`。
+    private func refreshTaskCounts() async -> [CopyTaskDTO]? {
+        let token = taskCountRefresh.begin()
+
         guard let db = AudioCopyService.getDB() else {
+            guard taskCountRefresh.accepts(token) else { return nil }
             taskCount = 0
             pendingCount = 0
             failedCount = 0
@@ -80,6 +90,7 @@ final class CopyViewModel: ObservableObject, SuperLog {
         }
 
         let tasks = await db.allCopyTaskDTOs()
+        guard taskCountRefresh.accepts(token) else { return nil }
         taskCount = tasks.count
         pendingCount = tasks.filter { $0.error.isEmpty }.count
         failedCount = tasks.filter { !$0.error.isEmpty }.count

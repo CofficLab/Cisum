@@ -8,7 +8,12 @@ import ProviderStore
 @MainActor
 public protocol AudioPurchasePresentingCapability: AnyObject, Sendable {
     /// 呈现购买面板。
-    func presentPurchase()
+    ///
+    /// - Returns: 是否真的呈现了。商店 Provider 缺席时返回 `false`——
+    ///   调用方必须据此给出「商店暂不可用」的说明，而不是让撞限提示
+    ///   成为一个没有任何出口的死胡同。
+    @discardableResult
+    func presentPurchase() -> Bool
 }
 
 /// 将内核 `StorePurchasePresenting` 收窄为插件的购买呈现能力。
@@ -26,7 +31,9 @@ final class AudioPurchasePresentingCapabilityAdapter: AudioPurchasePresentingCap
         self.resolve = resolve
     }
 
-    func presentPurchase() {
-        resolve()?.presentPurchase()
+    func presentPurchase() -> Bool {
+        guard let store = resolve() else { return false }
+        store.presentPurchase()
+        return true
     }
 }

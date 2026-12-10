@@ -96,6 +96,15 @@ public enum StoreService: SuperLog {
         return StoreState.cachedPurchaseInfo()
     }
 
+    /// 上次校准没读到商店权益时，补做一次校准。
+    ///
+    /// 启动时可能因未登录、离线或商店未就绪读不到权益；那时缓存会被原样
+    /// 保留（见 `StoreKitService.refreshHolding`），App 回到前台时用本方法
+    /// 重试，避免用户必须手动打开商店设置页才能恢复。
+    public static func calibrateIfNeeded() async {
+        await sharedService.calibrateIfNeeded()
+    }
+
     /// 当前生效档位（过期即免费）。
     public static func tierCached() -> StoreTier {
         StoreState.cachedPurchaseInfo().effectiveTier

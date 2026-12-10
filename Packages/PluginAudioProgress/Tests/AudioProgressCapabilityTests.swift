@@ -38,6 +38,23 @@ import Testing
     #expect(await capability.allURLs(reason: "test").count == 1)
 }
 
+/// 索引只有在完成过一次扫描后才算权威：首启/同步前不能据此清理续播点。
+@Test @MainActor func libraryCapabilityTreatsIndexAsAuthoritativeOnlyAfterScanCompletes() {
+    let box = LibraryBox(provider: nil)
+    let capability = ProgressAudioLibraryCapabilityAdapter { box.provider }
+
+    // Provider 缺席：不知道，不可信
+    #expect(capability.isIndexAuthoritative == false)
+
+    let stub = LibraryStub(urls: [])
+    box.provider = stub
+    // 已注册但尚未完成扫描：`.unknown` 仍不可信
+    #expect(capability.isIndexAuthoritative == false)
+
+    stub.scanState = .empty
+    #expect(capability.isIndexAuthoritative == true)
+}
+
 // MARK: - 播放能力：Provider 未就绪时的降级
 
 /// 播放 Provider 缺席时应返回「空闲」默认态，而不是崩溃 ——
@@ -90,6 +107,7 @@ private final class LibraryBox {
 @MainActor
 private final class LibraryStub: AudioLibraryProviding {
     let urls: [URL]
+    var scanState: AudioRepositoryScanState = .unknown
 
     init(urls: [URL]) {
         self.urls = urls
@@ -98,6 +116,7 @@ private final class LibraryStub: AudioLibraryProviding {
     var audioDisk: URL? { nil }
     var supportedExtensions: [String] { ["mp3"] }
     var isAvailable: Bool { true }
+    var repositoryScanState: AudioRepositoryScanState { scanState }
 
     func totalCount() async -> Int { urls.count }
 

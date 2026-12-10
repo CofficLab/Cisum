@@ -80,7 +80,8 @@ public final class WelcomePlugin: AsyncSuperPlugin, SuperLog {
                 return WelcomeStorageSelection(rawValue: location.rawValue)
             },
             updateStorageSelection: { selection in
-                Self.storage?.setStorageLocation(StorageLocation(rawValue: selection.rawValue))
+                // 持久化失败必须抛回欢迎页：吞掉错误会让 Continue 永远没反应。
+                try Self.storage?.persistStorageLocation(StorageLocation(rawValue: selection.rawValue))
             }
         )
 
@@ -137,7 +138,11 @@ public final class WelcomePlugin: AsyncSuperPlugin, SuperLog {
             currentStorageSelection: WelcomePluginHost.currentStorageSelection,
             isICloudAvailable: WelcomePluginHost.isICloudAvailable
         )
-        WelcomePluginHost.updateStorageSelection(selection)
-        return true
+        do {
+            try WelcomePluginHost.updateStorageSelection(selection)
+            return true
+        } catch {
+            return false
+        }
     }
 }

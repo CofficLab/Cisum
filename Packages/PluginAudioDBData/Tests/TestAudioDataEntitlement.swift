@@ -11,16 +11,27 @@ final class TestAudioDataEntitlement: AudioDataEntitlementCapability {
     var isCapacityLimited: Bool
     var tierDisplayName: String
 
+    private var observers: [(AudioDataEntitlementEvent) -> Void] = []
+
     init(isCapacityLimited: Bool = true, tierDisplayName: String = "Free version") {
         self.isCapacityLimited = isCapacityLimited
         self.tierDisplayName = tierDisplayName
+    }
+
+    /// 模拟用户在撞限后完成购买：解除容量限制并派发权益变化。
+    func relaxCapacityLimit() {
+        isCapacityLimited = false
+        for observer in observers {
+            observer(.changed)
+        }
     }
 
     @discardableResult
     func addObserver(
         _ callback: @escaping (AudioDataEntitlementEvent) -> Void
     ) -> any AudioDataEntitlementObserverHandle {
-        TestAudioDataEntitlementHandle()
+        observers.append(callback)
+        return TestAudioDataEntitlementHandle()
     }
 }
 

@@ -2,7 +2,7 @@ public enum WelcomePluginHost {
     public typealias HasStorageLocation = @MainActor @Sendable () -> Bool
     public typealias IsICloudAvailable = @MainActor @Sendable () -> Bool
     public typealias CurrentStorageSelection = @MainActor @Sendable () -> WelcomeStorageSelection?
-    public typealias UpdateStorageSelection = @MainActor @Sendable (WelcomeStorageSelection) -> Void
+    public typealias UpdateStorageSelection = @MainActor @Sendable (WelcomeStorageSelection) throws -> Void
 
     private nonisolated(unsafe) static var hasStorageLocationHandler: HasStorageLocation = { false }
     private nonisolated(unsafe) static var isICloudAvailableHandler: IsICloudAvailable = { false }
@@ -37,7 +37,7 @@ public enum WelcomePluginHost {
     }
 
     @MainActor
-    static func updateStorageSelection(_ selection: WelcomeStorageSelection) {
-        updateStorageSelectionHandler(selection)
+    static func updateStorageSelection(_ selection: WelcomeStorageSelection) throws {
+        try updateStorageSelectionHandler(selection)
     }
 }

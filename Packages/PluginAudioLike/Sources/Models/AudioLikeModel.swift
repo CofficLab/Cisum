@@ -3,7 +3,7 @@ import SwiftData
 
 @Model
 public final class AudioLikeModel {
-    public var audioId: String
+    public var audioId: String = ""
     public var url: URL?
     public var liked: Bool = false
     public var createdAt: Date = Date()

@@ -19,19 +19,25 @@ enum MigrationProgressUpdatePolicy {
 enum MigrationProgressErrorMessagePolicy {
     static func alertMessage(errorMessage: String?, migrationCancelled: Bool) -> String {
         let details = errorMessage?.trimmingCharacters(in: .whitespacesAndNewlines)
-        let resolvedDetails = details?.isEmpty == false ? details! : "Unknown error"
-        let partialMigrationNote = migrationCancelled ? "\n\nSome files may already have been migrated to the new location." : ""
+        let resolvedDetails = details?.isEmpty == false
+            ? details!
+            : String(localized: "Unknown error", bundle: .module)
+        let rollbackNote = migrationCancelled
+            ? "\n\n" + String(localized: "Any files that were moved have been returned to the original location.", bundle: .module)
+            : ""
 
-        return """
-        \(resolvedDetails)
+        let steps = [
+            String(localized: "1. Check permissions and available space for both storage locations.", bundle: .module),
+            String(localized: "2. Review the data in both storage locations if any files were moved.", bundle: .module),
+            String(localized: "3. Retry the migration after resolving the issue.", bundle: .module),
+        ]
 
-        The storage location has been reset to the original location. No setting changes were saved.\(partialMigrationNote)
-
-        Recommended next steps:
-        1. Check permissions and available space for both storage locations.
-        2. Review the data in both storage locations if any files were moved.
-        3. Retry the migration after resolving the issue.
-        """
+        return [
+            resolvedDetails,
+            String(localized: "No setting changes were saved: the app still uses the original storage location.", bundle: .module)
+                + rollbackNote,
+            String(localized: "Recommended next steps:", bundle: .module) + "\n" + steps.joined(separator: "\n"),
+        ].joined(separator: "\n\n")
     }
 }
 
@@ -77,7 +83,13 @@ struct MigrationProgressView: View {
     }
 
     nonisolated static func completionMessageKey(shouldMigrate: Bool) -> String {
-        shouldMigrate ? "Migration completed" : "Switched to new location"
+        shouldMigrate
+            ? "Migration completed"
+            : "Switched to new location. Your existing files are still stored in the previous location."
+    }
+
+    nonisolated static var useDirectlyConsequenceKey: String {
+        "Your existing files will stay at the current location and won't appear in the library if you use the new location directly."
     }
 
     private nonisolated static func localizedCompletionMessage(for key: String) -> String {
@@ -89,13 +101,19 @@ struct MigrationProgressView: View {
         "• If source data is in iCloud and has files that are not downloaded, migration may take longer while downloads finish"
     }
     nonisolated static var migrationWarningDoNotCloseKey: String {
-        "• Do not close the app during migration. Cancelling may leave data incomplete"
+        "• Do not close the app during migration. If it closes unexpectedly, moved files are restored on next launch"
     }
     nonisolated static var migrationWarningMigrateKey: String {
         "• Migrate Data: Move existing data to the new location"
     }
     nonisolated static var migrationWarningUseDirectlyKey: String {
-        "• Use Directly: Use the new location and keep existing data unchanged"
+        "• Use Directly: Use the new location and leave existing data at the current location"
+    }
+
+    /// 有可迁移数据时，保住数据的「Migrate Data」才是主按钮；否则「Use
+    /// Directly」没有可丢的东西，可以作为主按钮。
+    nonisolated static func usesDataPreservingPrimary(canMigrateExistingData: Bool) -> Bool {
+        canMigrateExistingData
     }
     nonisolated static var migrationWarningCancelKey: String {
         "• Cancel: Keep the original location unchanged"
@@ -173,7 +191,7 @@ struct MigrationProgressView: View {
                 location: sourceLocation,
                 url: sourceURL
             )
-            .frame(height: 200)
+            .frame(minHeight: 160, maxHeight: 220)
 
             HStack {
                 Spacer()
@@ -190,7 +208,7 @@ struct MigrationProgressView: View {
                 location: targetLocation,
                 url: targetURL
             )
-            .frame(height: 200)
+            .frame(minHeight: 160, maxHeight: 220)
 
             AppCard(
                 style: .subtle,
@@ -240,9 +258,8 @@ struct MigrationProgressView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                // Give the text a finite proposal so long localized strings wrap
-                // instead of being measured at their intrinsic one-line width.
-                .frame(width: 400, alignment: .leading)
+                // 让长文案在可用宽度内换行，不锁死 400 点（iPhone 上会被裁切）。
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             .frame(maxWidth: .infinity)
 
@@ -319,20 +336,51 @@ struct MigrationProgressView: View {
             }
 
             // 更新存储位置：只有配置真的落盘之后才能报完成。
+            let commitErrorMessage: String? = await MainActor.run {
+                do {
+                    try storage.setStorageLocation(targetLocation)
+                    return nil
+                } catch {
+                    return error.localizedDescription
+                }
+            }
+
+            if let commitErrorMessage {
+                // 写入失败：媒体已搬到目标，但位置没保存。必须按日志把文件
+                // 全部搬回原位置，否则 App 仍指向源位置，用户会看到「文件少了」。
+                // 回滚可能涉及整个库，放到后台线程，避免卡住界面。
+                let manager = migrationManager
+                let rollbackMessage: String? = await Task.detached(priority: .userInitiated) {
+                    do {
+                        try manager.rollbackMigration()
+                        return nil
+                    } catch {
+                        return error.localizedDescription
+                    }
+                }.value
+
+                await MainActor.run {
+                    guard Self.shouldApplyMigrationUpdate(
+                        currentGeneration: self.migrationGeneration,
+                        updateGeneration: generation
+                    ) else { return }
+
+                    let message = [commitErrorMessage, rollbackMessage]
+                        .compactMap { $0 }
+                        .joined(separator: "\n")
+                    self.errorMessage = message
+                    self.updateFileStatus(self.currentMigratingFile, error: message)
+                }
+                return
+            }
+
             await MainActor.run {
                 guard Self.shouldApplyMigrationUpdate(
                     currentGeneration: self.migrationGeneration,
                     updateGeneration: generation
                 ) else { return }
 
-                do {
-                    try storage.setStorageLocation(targetLocation)
-                } catch {
-                    // 写入失败：媒体已搬走但位置没保存，必须让用户看到失败并可重试。
-                    self.errorMessage = error.localizedDescription
-                    self.updateFileStatus(self.currentMigratingFile, error: error.localizedDescription)
-                    return
-                }
+                self.migrationManager.completeMigration()
 
                 let completionMessage = Self.completionMessage(shouldMigrate: migrationRoots != nil)
                 self.migrationCompleted = true
@@ -481,42 +529,55 @@ struct MigrationProgressView: View {
     }
 
     private var confirmationButtons: some View {
-        HStack(spacing: DesignTokens.Spacing.sm) {
-            AppButton(
-                String(localized: "Cancel", bundle: .module),
-                style: .tonal,
-                size: .small
-            ) {
-                onDismiss()
-            }
-            .help(String(localized: "Keep the original location unchanged", bundle: .module))
+        let canMigrate = Self.canMigrateExistingData(sourceLocation: sourceLocation, sourceURL: sourceURL)
+        let dataPreservingIsPrimary = Self.usesDataPreservingPrimary(canMigrateExistingData: canMigrate)
 
-            AppButton(
-                String(localized: "Use Directly", bundle: .module),
-                style: .primary,
-                size: .small
-            ) {
-                showConfirmation = false
-                
-                Task {
-                    await startMigration(shouldMigrate: false)
-                }
-            }
-            .help(String(localized: "Use the new location directly and keep existing data unchanged", bundle: .module))
-
-            if Self.canMigrateExistingData(sourceLocation: sourceLocation, sourceURL: sourceURL) {
+        return VStack(spacing: DesignTokens.Spacing.xs) {
+            HStack(spacing: DesignTokens.Spacing.sm) {
                 AppButton(
-                    String(localized: "Migrate Data", bundle: .module),
-                    style: .secondary,
+                    String(localized: "Cancel", bundle: .module),
+                    style: .tonal,
+                    size: .small
+                ) {
+                    onDismiss()
+                }
+                .help(String(localized: "Keep the original location unchanged", bundle: .module))
+
+                AppButton(
+                    String(localized: "Use Directly", bundle: .module),
+                    style: dataPreservingIsPrimary ? .secondary : .primary,
                     size: .small
                 ) {
                     showConfirmation = false
 
                     Task {
-                        await startMigration(shouldMigrate: true)
+                        await startMigration(shouldMigrate: false)
                     }
                 }
-                .help(String(localized: "Move existing data to the new location", bundle: .module))
+                .help(String(localized: "Use the new location directly and leave existing data at the current location", bundle: .module))
+
+                if canMigrate {
+                    AppButton(
+                        String(localized: "Migrate Data", bundle: .module),
+                        style: dataPreservingIsPrimary ? .primary : .secondary,
+                        size: .small
+                    ) {
+                        showConfirmation = false
+
+                        Task {
+                            await startMigration(shouldMigrate: true)
+                        }
+                    }
+                    .help(String(localized: "Move existing data to the new location", bundle: .module))
+                }
+            }
+
+            if canMigrate {
+                Text(Self.localizedStorageText(Self.useDirectlyConsequenceKey))
+                    .font(DesignTokens.Typography.caption1)
+                    .foregroundStyle(appTheme.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(.top, DesignTokens.Spacing.xs)
@@ -554,7 +615,7 @@ struct MigrationProgressView: View {
                             Text("Confirm Cancel", bundle: .module)
                         }
                     } message: {
-                        Text("Cancelling migration may leave data incomplete. Waiting for migration to finish is recommended.", bundle: .module)
+                        Text("Cancelling stops the migration and returns all moved files to the original location.", bundle: .module)
                     }
                 }
             } else {
@@ -618,10 +679,21 @@ struct MigrationProgressView: View {
                             showConfirmation = true
                         }
                     }
-                } else if let errorMessage = errorMessage {
-                    Text(String(localized: String.LocalizationValue("Migration failed: \(errorMessage)"), bundle: .module))
-                        .font(DesignTokens.Typography.body)
-                        .foregroundStyle(appTheme.error)
+                } else if errorMessage != nil {
+                    // 失败时给出完整恢复指引：确认位置未被改动、说明文件在哪儿、
+                    // 再列下一步；只甩一行原始错误用户无从判断该做什么。
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Migration failed", bundle: .module)
+                            .font(DesignTokens.Typography.bodyEmphasized)
+                            .foregroundStyle(appTheme.error)
+
+                        Text(errorAlertMessage)
+                            .font(DesignTokens.Typography.caption1)
+                            .foregroundStyle(appTheme.textSecondary)
+                            .textSelection(.enabled)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
                     Text(cancellationRequested ? "Cancelling..." : "Migrating...", bundle: .module)
                         .font(DesignTokens.Typography.body)

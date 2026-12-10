@@ -19,17 +19,11 @@ public struct ResetConfirm: View {
         self.resetSettings = resetSettings
     }
 
-    nonisolated static func shouldDisableInteractiveDismiss(isResetting: Bool) -> Bool {
-        isResetting
-    }
-
     public var body: some View {
         VStack(spacing: 40) {
             HStack {
                 Spacer()
-                if !isResetting {
-                    closeButton
-                }
+                closeButton
             }
             .padding(.top, 8)
             .padding(.trailing, 8)
@@ -66,9 +60,9 @@ public struct ResetConfirm: View {
                                 )
 
                                 AppInfoRow(
-                                    icon: "exclamationmark.triangle.fill",
-                                    title: String(localized: "Irreversible", bundle: .module),
-                                    description: String(localized: "This action cannot be undone, proceed with caution", bundle: .module),
+                                    icon: "folder.badge.questionmark",
+                                    title: String(localized: "Files Stay in Place", bundle: .module),
+                                    description: String(localized: "Your media files are not moved or deleted. Choose the same location next time to keep using them.", bundle: .module),
                                     tint: .orange
                                 )
                             }
@@ -94,6 +88,17 @@ public struct ResetConfirm: View {
                     performReset()
                 }
                 .appIf(!isResetting)
+
+                // 重置只是删掉一份配置，随时可以安全退出；不给取消出口
+                // 会让一次误触把用户锁在弹层里。
+                AppButton(
+                    String(localized: "Cancel", bundle: .module),
+                    style: .secondary,
+                    fillsWidth: true
+                ) {
+                    dismiss()
+                }
+                .appIf(isResetting)
             }
             .appVStackCenter()
         }
@@ -101,7 +106,6 @@ public struct ResetConfirm: View {
         .padding(.bottom, 24)
         .background(Self.backgroundColor)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .interactiveDismissDisabled(Self.shouldDisableInteractiveDismiss(isResetting: isResetting))
     }
 
     private static var backgroundColor: Color {
@@ -119,8 +123,6 @@ public struct ResetConfirm: View {
         resetError = nil
 
         Task {
-            try? await Task.sleep(nanoseconds: 2_000_000_000)
-
             do {
                 try await resetSettings()
                 await MainActor.run {

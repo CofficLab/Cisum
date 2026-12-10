@@ -172,6 +172,63 @@ struct AudioRepositoryImportServiceTests {
         #expect(synced.count == 1)
     }
 
+    /// #127：文件夹按「其中的音频文件」导入。
+    ///
+    /// 音乐库是扁平列表，索引层不展开子目录：把文件夹原样复制进去等于
+    /// 什么也看不到。因此选择/拖入文件夹时必须递归收集其中的音频文件。
+    @Test
+    func foldersAreExpandedIntoContainedSupportedAudioFiles() throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("cisum-import-folder-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let album = root.appendingPathComponent("Album", isDirectory: true)
+        let disc = album.appendingPathComponent("Disc 2", isDirectory: true)
+        try FileManager.default.createDirectory(at: disc, withIntermediateDirectories: true)
+        let first = try makeAudioFile(named: "01.mp3", in: album)
+        let second = try makeAudioFile(named: "02.flac", in: album)
+        let third = try makeAudioFile(named: "01.mp3", in: disc)
+        _ = try makeAudioFile(named: "notes.txt", in: album)
+        _ = try makeAudioFile(named: ".hidden.mp3", in: album)
+
+        let selection = AudioRepositoryImportService.resolveImportSelection(
+            from: [album],
+            supportedExtensions: ["mp3", "flac"]
+        )
+
+        let expected = [first, second, third]
+        #expect(selection.importableURLs.count == expected.count)
+        for url in expected {
+            #expect(
+                selection.importableURLs.contains { AudioRepositoryFileIdentity.representsSameFile($0, url) },
+                "文件夹里的音频应被收集：\(url.lastPathComponent)"
+            )
+        }
+        #expect(selection.skippedUnsupported == 0)
+    }
+
+    /// #127：无可用音频的文件夹只算一次「不受支持」，不能静默吞掉。
+    @Test
+    func folderWithoutSupportedAudioCountsAsOneSkippedInput() throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("cisum-import-empty-folder-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let folder = root.appendingPathComponent("Photos", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        _ = try makeAudioFile(named: "cover.jpg", in: folder)
+
+        let selection = AudioRepositoryImportService.resolveImportSelection(
+            from: [folder],
+            supportedExtensions: ["mp3"]
+        )
+
+        #expect(selection.importableURLs.isEmpty)
+        #expect(selection.skippedUnsupported == 1)
+    }
+
     /// 判定结果把「重复」与「不受支持」分开统计：只有后者进 `skippedUnsupported`。
     @Test
     func resolveImportSelectionSeparatesDuplicatesFromUnsupportedInputs() throws {

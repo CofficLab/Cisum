@@ -93,6 +93,9 @@ container itself.
     on appear, asset changes select/clear the matching book, taps play with and
     without saved resume state, sync flags toggle, disappear invalidates pending
     updates, and generation/selection guards block stale playback results.
+  - Repository open failure: a corrupt database reported by the capability
+    (`repositoryOpenErrorDescription`) surfaces as the grid's unavailable state
+    with a reload entry, instead of an empty library.
   - Policies and tile color/reload identity determinism; settings navigation item
     metadata (`id == "bookdb"`).
 - **Running tests:**

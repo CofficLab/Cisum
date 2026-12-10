@@ -3,16 +3,17 @@ import LumiUI
 import OSLog
 import ProviderBook
 import SwiftUI
-#if os(macOS)
-import AppKit
-#elseif os(iOS) || os(visionOS)
-import UIKit
-#endif
 
 struct BookTileLoadIdentity: Equatable {
     let bookURL: URL
     let dbRoot: URL
     let stateRevision: Int
+}
+
+/// 书块封面所代表的（书, 库根目录）组合；决定何时才该丢弃当前封面。
+struct BookTileCoverIdentity: Equatable {
+    let bookURL: URL
+    let dbRoot: URL
 }
 
 enum BookTileColorPolicy {
@@ -69,6 +70,11 @@ struct BookTile: View, SuperThread, SuperLog, Equatable {
     @State private var cover: Image? = nil
     @State private var tileSize: CGSize = .init(width: 150, height: 200)
     @State private var stateRevision: Int = 0
+    /// 当前 `cover` 属于哪个（书, 库根目录）组合。
+    ///
+    /// 只有这个组合变了才清空封面；播放状态变化（`stateRevision`）不能
+    /// 动已解码的封面，否则每次播放进度刷新都会闪一下并重新解码。
+    @State private var coverIdentity: BookTileCoverIdentity? = nil
 
     nonisolated static let emoji = "🖥️"
     private let verbose = false
@@ -184,14 +190,21 @@ struct BookTile: View, SuperThread, SuperLog, Equatable {
 // MARK: - Action
 
 extension BookTile {
+    /// 书块封面长边像素上限：150×200pt 在 3x 屏上约 450px，留一点余量。
+    private nonisolated static let coverMaxPixelSize = 600
+
     @MainActor
     func loadTileData() async {
-        cover = nil
+        let bookURL = url
+        let identity = BookTileCoverIdentity(bookURL: bookURL, dbRoot: dependencies.dbRoot)
+        if identity != coverIdentity {
+            cover = nil
+            coverIdentity = identity
+        }
         lastPlayedTitle = nil
 
         guard let bookLibrary = dependencies.bookLibrary else { return }
 
-        let bookURL = url
         let bookTitle = title
         let logPrefix = t
 
@@ -206,21 +219,18 @@ extension BookTile {
             return
         }
 
-        cover = Self.image(from: coverData)
-        lastPlayedTitle = playbackState?.currentURL?.lastPathComponent
-    }
+        // 解码在后台线程按格子尺寸降采样完成，主 actor 只接收结果。
+        let image = await CoverImageDecoder.image(
+            from: coverData,
+            maxPixelSize: Self.coverMaxPixelSize
+        )
 
-    private static func image(from data: Data?) -> Image? {
-        guard let data else { return nil }
-#if os(macOS)
-        guard let image = NSImage(data: data) else { return nil }
-        return Image(nsImage: image)
-#elseif os(iOS) || os(visionOS)
-        guard let image = UIImage(data: data) else { return nil }
-        return Image(uiImage: image)
-#else
-        return nil
-#endif
+        guard !Task.isCancelled else {
+            return
+        }
+
+        cover = image
+        lastPlayedTitle = playbackState?.currentURL?.lastPathComponent
     }
 }
 

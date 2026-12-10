@@ -24,7 +24,7 @@ public final class AudioModel: SuperLog {
 
     @Attribute(.unique)
     public var url: URL
-    public var order: Int
+    public var order: Int = 0
     public var isPlaceholder: Bool = false
     public var title: String = ""
     public var playCount: Int = 0

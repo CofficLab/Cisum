@@ -295,3 +295,32 @@ final class ICloudDownloadingTests: XCTestCase {
         XCTAssertTrue(stub.hasLocalContent(URL(fileURLWithPath: "/tmp/a.mp3")))
     }
 }
+
+/// #129：`ICloudDownloadError` 必须走 LocalizedError，而不是让用户看到
+/// `(MagicKit.ICloudDownloadError error 2.)` 这类原始类型名。
+final class ICloudDownloadErrorLocalizationTests: XCTestCase {
+    func testLocalizedDescriptionUsesAuthoredText() {
+        let errors: [ICloudDownloadError] = [
+            .unavailable,
+            .requestFailed("boom"),
+            .timedOut(fileName: "a.mp3"),
+            .cancelled,
+        ]
+
+        for error in errors {
+            let description = error.localizedDescription
+            XCTAssertEqual(description, error.errorDescription)
+            XCTAssertFalse(description.contains("ICloudDownloadError"), description)
+            XCTAssertFalse(description.contains("error 2"), description)
+        }
+    }
+
+    func testInterpolatedDetailsArePreserved() {
+        XCTAssertTrue(
+            ICloudDownloadError.requestFailed("boom").localizedDescription.contains("boom")
+        )
+        XCTAssertTrue(
+            ICloudDownloadError.timedOut(fileName: "a.mp3").localizedDescription.contains("a.mp3")
+        )
+    }
+}

@@ -1,85 +1,90 @@
-# TestPlan — ProviderStore
+# TestPlan — ProviderStoreKit
 
 ## 包概述
 
-ProviderStore 封装 StoreKit 2 内购与订阅能力:商品抓取与分组、交易校验、订阅状态检查、权益(Entitlement)探测与本地缓存,并广播交易更新通知。测试重点覆盖**纯逻辑**(权益判定、tier 归并、分组、过期回退),网络/真实交易路径依赖 StoreKit 运行环境。
+ProviderStoreKit 是 Cisum 的商店语义层：把共享的 `KitStoreKit` 机制（交易监听、权益校准、商品拉取、购买、恢复、验证）适配成 Cisum 的商品表与档位语义，并提供权益缓存（`UserDefaults`）与已购清单筛选。
 
-核心组件:
-- `PurchaseInfo` / `SubscriptionTier` - 权益快照与订阅等级
-- `StoreConfig` - productID → tier 映射与全量 productID 列表
-- `StoreService` - 交易监听、商品抓取、订阅状态检查、校验与过期回退
-- `StoreState` - 权益缓存读写、`detectedPurchaseInfo`、非续订权益判定
-- `ProductGroupsDTO` / `SubscriptionGroupDTO` / `ProductDTO` / `SubscriptionInfoDTO` / `StoreSubscriptionPeriodDTO` / `StoreSubscriptionStatusDTO`
-- `StoreError` / `StorePluginInfo` / `Notification.Name` 扩展
+本包不重复覆盖机制层——`KitStoreKit` 有独立单测；这里覆盖 **Cisum 侧** 的语义：商品表映射、权益推导、展示模型、持久化格式与订阅组状态查询。
+
+核心组件：
+- `CisumStoreCatalog` / `StoreConfig` — productID → tier 映射、全量 ID 与通行证期限
+- `StoreService` — Cisum 适配（商品抓取、已购清单、订阅状态、校验）
+- `StoreState` — 权益快照持久化与展示文案
+- `StoreTier` / `StoreEntitlementSnapshot` — 档位与权益快照
+- `ProductGroupsDTO` / `SubscriptionGroupDTO` / `ProductDTO` — 展示模型
 
 ## 测试用例清单
 
+下表由 `Tests/` 下的真实 `@Test` 声明生成，方法名与代码一一对应（参数化用例按 1 条计）。
+
 | ID | 类别 | 描述 | 优先级 | 状态 | 测试方法 |
-|----|------|------|------|------|----------|
-| 1 | 权益 | `PurchaseInfo` 依 tier 与到期时间解析 `isProOrHigher`/`isExpired`/`effectiveTier`/`expiresAtString` | P0 | ✅ 已覆盖 | `purchaseInfoResolvesEntitlementAndExpiry` |
-| 2 | 等级 | `SubscriptionTier` 排序、`isFreeVersion`/`isProOrHigher`/`isUltimateOrHigher`、`displayName`、Codable 稳定 | P0 | ✅ 已覆盖 | `subscriptionTierOrderingDisplayAndCodableAreStable` |
-| 3 | 配置 | `StoreConfig.allProductIds` 完整;`tier(for:)` 与 `StoreService.tier(for:)` 映射正确,未知→`.none` | P0 | ✅ 已覆盖 | `productConfigurationContainsMappedProductIDs` |
-| 4 | DTO | `ProductGroupsDTO` 展平订阅、按 id 查找分组、空分组返回空 | P1 | ✅ 已覆盖 | `productGroupsFlattenSubscriptionsAndFindGroups` |
-| 5 | DTO | 分类商品拆入 cars/subscriptions/nonRenewables/fuel | P1 | ✅ 已覆盖 | `classifiedProductsAreSeparatedIntoStoreCategories` |
-| 6 | DTO | 按订阅组元数据分组并按价格排序,无组归入 unknown | P1 | ✅ 已覆盖 | `subscriptionGroupingUsesGroupMetadataAndSortsPrices` |
-| 7 | DTO | `StoreSubscriptionPeriodDTO` Codable 稳定;`Unit.description` 固定 | P2 | ✅ 已覆盖 | `subscriptionPeriodDTOEncodesStableValues` |
-| 8 | 服务 | `highestActiveSubscriptionStatusIndex` 跳过 expired/revoked/nil/未知产品,取最高 tier 索引 | P0 | ✅ 已覆盖 | `highestActiveSubscriptionSkipsExpiredRevokedAndUnknownProducts` |
-| 9 | 状态 | `StoreState` 权益读写/清除持久化到 UserDefaults,非法数据回落 `.none` | P0 | ✅ 已覆盖 | `storeStatePersistsAndClearsPurchaseInfo` / `storeStateClearResetsToNone` |
-| 10 | 状态 | 过期/无到期时间的非续订权益不授予 tier;有效则授予 | P0 | ✅ 已覆盖 | `expiredNonRenewableEntitlementsDoNotGrantSubscriptionTier` / `nonRenewableEntitlementRequiresFutureExpiration` |
-| 11 | 状态 | `detectedPurchaseInfo` 归并最高 tier 与最晚有效到期;忽略过期非续订;空输入→`.none` | P0 | ✅ 已覆盖 | `entitlementCalibrationKeepsHighestTierAndLatestValidExpiration` / `entitlementDetectionMergesTiersAndMaxExpiration` / `entitlementDetectionIgnoresExpiredNonRenewable` / `entitlementDetectionCountsActiveNonRenewable` |
-| 12 | 服务 | `checkVerified` 校验通过/抛出;`computeExpirationDate(nil)`→distantPast;监听启动条件 | P0 | ✅ 已覆盖 | `storeServiceHelpersHandleVerificationAndExpirationFallback` |
-| 13 | 元信息 | `StorePluginInfo` 常量、`StoreError` 本地化描述、`Notification.Name` 原始值稳定;`onRestored`/`onStoreTransactionUpdated` 可编译 | P1 | ✅ 已覆盖 | `storeMetadataErrorsAndNotificationNamesRemainStable` |
-| 14 | 通知 | `postTransactionUpdated` 广播携带 productID | P1 | ✅ 已覆盖 | `transactionNotificationIncludesProductID` |
-| 15 | 服务 | `fetchAllProducts` / `fetchAllSubscriptionGroups` 真实 StoreKit 抓取与分组 | P2 | ❌ 缺失 | - (依赖 StoreKit 运行环境/测试配额) |
-| 16 | 服务 | `purchase(_:)` 购买流程、`inspectSubscriptionStatus`、`bootstrap` 交易监听 | P2 | ❌ 缺失 | - (依赖真实交易/沙盒环境) |
+|----|------|------|--------|------|----------|
+| 1 | 商品表 | 商品表包含全部登记的商品 ID（6 个占位商品 + 2 个订阅） | P0 | ✅ 已覆盖 | `productConfigurationContainsMappedProductIDs` |
+| 2 | 商品表 | 六个卖不出去的非续期通行证不再声明，期限表为空（#146 回归） | P0 | ✅ 已覆盖 | `unsellableNonRenewingPassesAreNotDeclared` |
+| 3 | 商品表 | 订阅商品映射到 Pro，占位商品不授予任何等级 | P0 | ✅ 已覆盖 | `catalogMapsSubscriptionProductsToProTier` |
+| 4 | 商品表 | 未经上架的历史订阅别名不授予权益（回归） | P1 | ✅ 已覆盖 | `unshippedSubscriptionAliasesGrantNoTier` |
+| 5 | 商品表 | 未登记商品默认拒绝，而非默认放行 | P0 | ✅ 已覆盖 | `unknownProductGrantsNoTier` |
+| 6 | 商品表 | 付费商品列表排除占位商品 | P1 | ✅ 已覆盖 | `subscriptionProductIdsExcludePlaceholders` |
+| 7 | 权益推导 | 有 tier 映射的商品授予对应权益 | P0 | ✅ 已覆盖 | `mappedProductGrantsTier` |
+| 8 | 权益推导 | 未映射商品不能延长付费权益，且与输入顺序无关（回归） | P0 | ✅ 已覆盖 | `unknownProductsCannotExtendPaidEntitlements` |
+| 9 | 权益推导 | 过期订阅等价于免费档 | P0 | ✅ 已覆盖 | `expiredEntitlementIsTreatedAsFree` |
+| 10 | 档位 | 档位有序；`isFree`/`isProOrHigher`/`isUltimateOrHigher` 判定稳定 | P0 | ✅ 已覆盖 | `tierOrderingAndFlagsAreStable` |
+| 11 | 档位 | 档位按原始值 Codable 往返 | P1 | ✅ 已覆盖 | `tierRoundTripsThroughCodable` |
+| 12 | 权益快照 | 三种档位的可选到期时间 Codable 往返；nil 到期不授予权益 | P0 | ✅ 已覆盖 | `entitlementSnapshotCodablePreservesOptionalExpiration` |
+| 13 | 展示模型 | `ProductGroupsDTO` 展平订阅、按 id 查找分组、空分组返回空 | P1 | ✅ 已覆盖 | `productGroupsFlattenSubscriptionsAndFindGroups` |
+| 14 | 展示模型 | 分类商品拆入 cars/subscriptions/nonRenewables/fuel，unknown 被丢弃 | P1 | ✅ 已覆盖 | `classifiedProductsAreSeparatedIntoStoreCategories` |
+| 15 | 展示模型 | 订阅组按组 ID 聚合，组内按价格从低到高排序 | P1 | ✅ 已覆盖 | `subscriptionGroupsAggregateByGroupIDAndSortByPrice` |
+| 16 | 持久化 | 权益缓存写入可读回、清除回免费档、损坏数据不当有效权益 | P0 | ✅ 已覆盖 | `storeStatePersistsAndClearsEntitlement` |
+| 17 | 持久化 | 缓存访问器反映更新与过期，非法缓存一律回落 `.none` | P0 | ✅ 已覆盖 | `cachedAccessorsRejectInvalidCache` |
+| 18 | 已购清单 | 有效期内的非续期商品算「已购」（以商店给出的到期时间为准） | P1 | ✅ 已覆盖 | `purchasedNonRenewableWithinValidityIsListed` |
+| 19 | 已购清单 | 商店报告已过期的非续期商品不算「已购」 | P1 | ✅ 已覆盖 | `expiredNonRenewableIsNotListed` |
+| 20 | 已购清单 | 已撤销（退款）的非续期商品不算「已购」 | P1 | ✅ 已覆盖 | `revokedNonRenewableIsNotListed` |
+| 21 | 已购清单 | 商店里不存在的商品不进入已购清单 | P1 | ✅ 已覆盖 | `unknownNonRenewableProductIsNotListed` |
+| 22 | 订阅状态 | 跳过 expired/revoked，处理重复商品、宽限期与扣款重试 | P0 | ✅ 已覆盖 | `subscriptionSelectionHandlesDuplicateProductsGraceAndBillingRetry` |
+| 23 | 订阅状态 | 无状态时回退 `distantPast` 而非 `now`，避免误判为付费 | P1 | ✅ 已覆盖 | `computeExpirationDateFallsBackToDistantPastWithoutStatus` |
+| 24 | 交易校验 | verified 结果原样返回，不篡改载荷 | P0 | ✅ 已覆盖 | `checkVerifiedUnwrapsVerifiedPayload` |
+| 25 | 交易校验 | `checkVerified` 对任意可验签类型可用，唯一可构造分支必须成功解包 | P1 | ✅ 已覆盖 | `checkVerifiedOnlyExposesVerifiedBranchInUnitTests` |
+| 26 | 元信息 | `StoreError` 文案保持用户可读 | P1 | ✅ 已覆盖 | `storeErrorMessagesRemainUserReadable` |
+| 27 | 元信息 | `StorePluginInfo` 常量与通知名保持稳定 | P2 | ✅ 已覆盖 | `storeMetadataAndNotificationNamesRemainStable` |
+| 28 | 元信息 | SwiftUI 辅助修饰符可用 | P2 | ✅ 已覆盖 | `storeViewHelpersRemainUsable` |
+| 29 | 通知 | `postTransactionUpdated` 广播携带 productID | P1 | ✅ 已覆盖 | `transactionNotificationIncludesProductID` |
+| 30 | 服务 | 交易监听只启动一次 | P0 | ✅ 已覆盖 | `storeTransactionListenerStartsOnlyOnce` |
 
-### 回归用例
+### 未覆盖场景（依赖 StoreKit 运行环境）
 
-| ID | 描述 | 优先级 | 状态 | 测试方法 |
-|----|------|------|------|----------|
-| 17 | 未映射商品不能延长付费权益；覆盖自动/非自动续订及输入顺序 | P0 | ✅ 已覆盖 | `unknownProductsCannotExtendPaidEntitlements` |
-
-> 用例 17 修复前会把已知商品 100 秒的期限扩展为未知商品的 10000 秒；修复后忽略不授予付费等级的商品。
-
-### 新增边界用例
-
-| ID | 描述 | 优先级 | 状态 | 测试方法 |
-|----|------|------|------|----------|
-| 18 | 三种权益等级的可选到期时间 Codable 往返，nil 不授予权益 | P0 | ✅ 已覆盖 | `purchaseInfoCodablePreservesOptionalExpiration` |
-| 19 | 非续订到期时间严格大于 now，覆盖前/等于/后三个边界 | P0 | ✅ 已覆盖 | `nonRenewableExpirationBoundaryIsStrict` |
-| 20 | 重复商品 ID、宽限期、重试期与同级首项选择 | P1 | ✅ 已覆盖 | `subscriptionSelectionHandlesDuplicateProductsGraceAndBillingRetry` |
-| 21 | 公开缓存读取反映更新和过期，错误类型/缺字段/未知等级回落 | P0 | ✅ 已覆盖 | `cachedAccessorsReflectCurrentDataAndRejectInvalidCache` |
-
-> 24 个测试方法已在 macOS 运行，iOS 未实跑。缓存测试串行运行并恢复原始 UserDefaults 两个键；不调用 StoreKit 购买或联网抓取。统计仅表示清单场景，不是源码覆盖率。
+- `fetchAllProducts` / `fetchAllSubscriptionGroups` 的真实抓取与分组（StoreKit Testing 或沙盒）
+- `purchase(_:)` 购买流程、`inspectSubscriptionStatus`、`bootstrap` 交易监听（真实交易/沙盒）
 
 ## 覆盖率统计
 
-- P0: 已覆盖 12 / 12
-- P1: 已覆盖 6 / 6
-- P2: 已覆盖 1 / 3
-- **合计: 19 / 21**（15-16 尚未覆盖，可使用 StoreKit Testing / 沙盒验证，无需真实付费）
+- P0: 14 / 14 ✅
+- P1: 14 / 14 ✅
+- P2: 2 / 2 ✅
+
+**总计: 30 / 30**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
 
 ## 优先级说明
 
-- **P0**: 权益判定、tier 归并、校验与过期回退、最高订阅索引
-- **P1**: DTO 拆分/分组、元信息/通知稳定性
-- **P2**: 网络抓取与真实购买流程(需 StoreKit 沙盒/测试配额)
+- **P0**: 商品表映射、权益推导、档位判定、持久化、校验与监听守卫
+- **P1**: 展示模型、已购清单、订阅状态边界、元信息文案
+- **P2**: 视图辅助、通知名稳定性
 
 ## 跨平台说明
 
-- StoreKit 2 在 iOS 17+ / macOS 14+ 可用;visionOS 下 `purchase` 直接返回 nil
-- 权益缓存依赖 `UserDefaults`,纯逻辑跨平台一致
+- StoreKit 2 在 iOS 17+ / macOS 14+ 可用；visionOS 的购买需场景承载
+- 权益缓存与档位判定为纯逻辑，跨平台一致
+- 持久化测试使用独立 `UserDefaults` suite，不触碰开发者真实购买缓存
 
 ## 测试执行
 
 ```bash
-cd Packages/ProviderStore
+cd Packages/ProviderStoreKit
 swift test
 ```
 
 ## 维护规则
 
-1. **新增公开 API** → 先在 TestPlan 登记测试用例,再写实现
-2. **Bug 修复** → 追加回归用例,标注触发条件
+1. **新增公开 API** → 先在 TestPlan 登记测试用例，再写实现
+2. **Bug 修复** → 追加回归用例，标注触发条件
 3. **删除用例** → 在 commit message 说明理由
-4. **状态同步** → 实现后更新 TestPlan,标记 ✅ 并填写测试方法名
+4. **状态同步** → 实现后更新 TestPlan，标记 ✅ 并填写测试方法名

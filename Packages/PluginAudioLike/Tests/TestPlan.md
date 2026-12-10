@@ -53,18 +53,20 @@
 | 17 | 错误 | AudioLikeRepoError 每个 case 的 localizedDescription 非空 | P1 | ✅ 已覆盖 | `AudioLikePluginTests.swift` | `everyCaseHasNonEmptyLocalizedDescription` |
 | 18 | 视图模型 | 场景激活后 unlike 路径同样被持久化 | P0 | ✅ 已覆盖 | `AudioLikePluginTests.swift` | `unlikePathIsPersistedWhenActive` |
 | 19 | 视图模型 | 切到非目标场景后后续的喜欢变化被停用 | P0 | ✅ 已覆盖 | `AudioLikePluginTests.swift` | `deactivationStopsSubsequentLikeChanges` |
+| 20 | 回归 | 旧版无版本库以 `AudioLikeSchemaV1` + 空阶段迁移计划打开并保留喜欢记录 | P0 | ✅ 已覆盖 | `AudioLikeSchemaCompatibilityTests.swift` | `unversionedStoreOpensWithVersionedSchemaAndKeepsLikes` |
 
 ## 覆盖率统计
 
-- P0: 14 / 14 ✅
+- P0: 15 / 15 ✅
 - P1: 4 / 4 ✅
 - P2: 1 / 1 ✅
 
-**总计: 19 / 19**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
+**总计: 20 / 20**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
 
 ## 测试文件
 
 - `AudioLikePluginTests.swift` — 19 条用例
+- `AudioLikeSchemaCompatibilityTests.swift` — 1 条用例（旧版无版本库就地升级到 `AudioLikeSchemaV1`）
 
 ## 优先级说明
 

@@ -37,6 +37,7 @@ struct StoreKitServiceTests {
             count += 1
             return count
         }
+        func value() -> Int { count }
     }
 
     private func summary(
@@ -159,6 +160,121 @@ struct StoreKitServiceTests {
 
         #expect(storage.expiration == now.addingTimeInterval(3600))
         #expect(storage.lastCheckedAt != nil)
+    }
+
+    // MARK: - 空读不得降级（#147）
+
+    /// 商店读不到权益时，未过期的缓存结论必须原样保留：不落盘、不盖时间戳、不广播。
+    @Test func unavailableCalibrationKeepsUnexpiredCachedEntitlement() async {
+        let storage = InMemoryStorage()
+        let expiration = now.addingTimeInterval(3600)
+        storage.saveExpiration(expiration)
+        let recorder = HoldingRecorder()
+        let service = makeService(storage: storage, recorder: recorder)
+        await service.setCurrentEntitlementReader { [] }
+
+        await service.calibrateFromCurrentEntitlements()
+
+        let holding = await service.holding
+        #expect(holding.latestExpiration == expiration)
+        #expect(storage.expiration == expiration)
+        #expect(storage.lastCheckedAt == nil)
+
+        let delivered = await recorder.holdings
+        #expect(delivered.isEmpty)
+
+        let needsCalibration = await service.needsCalibration
+        #expect(needsCalibration)
+    }
+
+    /// 缓存已经过期时，空读就是一次正常的降级。
+    @Test func unavailableCalibrationClearsExpiredCachedEntitlement() async {
+        let storage = InMemoryStorage()
+        storage.saveExpiration(now.addingTimeInterval(-60))
+        let recorder = HoldingRecorder()
+        let service = makeService(storage: storage, recorder: recorder)
+        await service.setCurrentEntitlementReader { [] }
+
+        await service.calibrateFromCurrentEntitlements()
+
+        let holding = await service.holding
+        #expect(!holding.hasActiveSubscription)
+        #expect(holding.latestExpiration == nil)
+        #expect(storage.expiration == nil)
+        #expect(storage.lastCheckedAt != nil)
+
+        let delivered = await recorder.holdings
+        #expect(delivered.count == 1)
+        #expect(!(delivered[0].hasActiveSubscription))
+
+        let needsCalibration = await service.needsCalibration
+        #expect(!needsCalibration)
+    }
+
+    /// 没有缓存结论时，空读照常落盘为免费。
+    @Test func unavailableCalibrationCommitsFreeWithoutCachedEntitlement() async {
+        let storage = InMemoryStorage()
+        let recorder = HoldingRecorder()
+        let service = makeService(storage: storage, recorder: recorder)
+        await service.setCurrentEntitlementReader { [] }
+
+        await service.calibrateFromCurrentEntitlements()
+
+        #expect(storage.lastCheckedAt != nil)
+        let delivered = await recorder.holdings
+        #expect(delivered.count == 1)
+        #expect(!(delivered[0].hasActiveSubscription))
+
+        let needsCalibration = await service.needsCalibration
+        #expect(!needsCalibration)
+    }
+
+    /// 撤销是正面证据：即使缓存未过期，也要立即收回权益。
+    @Test func revokedTransactionStillDowngradesWithUnexpiredCachedEntitlement() async {
+        let storage = InMemoryStorage()
+        storage.saveExpiration(now.addingTimeInterval(3600))
+        let service = makeService(storage: storage)
+        await service.setCurrentEntitlementReader { [] }
+
+        await service.applyTransaction(
+            summary("com.example.pro.yearly", revocationDate: now.addingTimeInterval(-60))
+        )
+
+        let holding = await service.holding
+        #expect(!holding.hasActiveSubscription)
+        #expect(storage.expiration == nil)
+    }
+
+    /// 读不到时标记重试；补校准成功后清掉标记，之后的补校准不再读商店。
+    @Test func calibrateIfNeededRetriesOnlyUnavailableCalibration() async {
+        let storage = InMemoryStorage()
+        storage.saveExpiration(now.addingTimeInterval(3600))
+        let service = makeService(storage: storage)
+        let counter = CallCounter()
+        await service.setCurrentEntitlementReader {
+            _ = await counter.next()
+            return []
+        }
+
+        await service.calibrateFromCurrentEntitlements()
+        let neededAfterFailure = await service.needsCalibration
+        #expect(neededAfterFailure)
+
+        let active = summary("com.example.pro.yearly", expiration: now.addingTimeInterval(7200))
+        await service.setCurrentEntitlementReader {
+            _ = await counter.next()
+            return [active]
+        }
+        await service.calibrateIfNeeded()
+
+        let neededAfterSuccess = await service.needsCalibration
+        #expect(!neededAfterSuccess)
+        let holding = await service.holding
+        #expect(holding.activeSubscriptionProductIDs == ["com.example.pro.yearly"])
+
+        await service.calibrateIfNeeded()
+        let reads = await counter.value()
+        #expect(reads == 2)
     }
 
     /// 非续订订阅按配置的商品期限推导到期时间。

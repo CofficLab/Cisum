@@ -223,6 +223,43 @@ struct RepositoryStateCapabilityTests {
         #expect(events.isEmpty)
         handle.cancel()
     }
+
+    /// 回归 #120：所有订阅者离开后重试任务必须复位，
+    /// 之后新增订阅者仍能等到 Provider 并就位订阅。
+    @Test
+    func retryRestartsForNewObserversAfterEveryoneLeft() async throws {
+        var provider: AudioLibraryProviderStub?
+        let capability = RepositoryStateCapabilityAdapter { provider }
+
+        let first = capability.addObserver { _ in }
+        first.cancel()
+        // 让重试循环观察到「没有订阅者」并退出。
+        try await Task.sleep(nanoseconds: 400_000_000)
+
+        let late = AudioLibraryProviderStub()
+        late.isRepositoryEmpty = true
+        provider = late
+
+        var events: [RepositoryStateEvent] = []
+        let second = capability.addObserver { events.append($0) }
+
+        try await waitUntil { capability.isEmpty }
+        #expect(capability.isEmpty)
+        #expect(events.count == 1)
+        second.cancel()
+    }
+
+    private func waitUntil(
+        timeout: TimeInterval = 2,
+        _ condition: @escaping () -> Bool
+    ) async throws {
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if condition() { return }
+            try await Task.sleep(nanoseconds: 20_000_000)
+        }
+        Issue.record("等待条件在 \(timeout)s 内未成立")
+    }
 }
 
 // MARK: - 内容区显隐能力

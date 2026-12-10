@@ -209,6 +209,26 @@ struct AudioListFileIdentityTests {
         let second = URL(fileURLWithPath: "/tmp/music/b.mp3")
         #expect(AudioListFileIdentity.canonicalIdentity(for: first) != AudioListFileIdentity.canonicalIdentity(for: second))
     }
+
+    @Test("记忆化后仍解析符号链接且多次查询一致")
+    func memoizedIdentityStaysSymlinkAware() throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let target = root.appendingPathComponent("real.mp3")
+        try Data(repeating: 0, count: 8).write(to: target)
+        let link = root.appendingPathComponent("alias.mp3")
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: target)
+
+        let first = AudioListFileIdentity.canonicalIdentity(for: link)
+        let second = AudioListFileIdentity.canonicalIdentity(for: link)
+
+        #expect(first == second)
+        #expect(first == AudioListFileIdentity.canonicalIdentity(for: target))
+        #expect(first == target.resolvingSymlinksInPath().path)
+    }
 }
 
 // MARK: - 加载延迟开关（UI 测试启动参数）

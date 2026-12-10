@@ -32,6 +32,25 @@ final class AudioListViewModel: ObservableObject, SuperLog {
     @Published private(set) var totalCount = 0
     @Published private(set) var hasSuccessfullyLoadedRepository = false
 
+    /// 当前生效的搜索词（已去除首尾空白）；空字符串表示未搜索。
+    @Published private(set) var searchQuery = ""
+    /// 搜索输入框的即时文本：先回显用户输入，防抖后才真正查询。
+    @Published private(set) var searchText = ""
+
+    /// 搜索防抖任务：连续输入只查询最后一次。
+    private var searchTask: Task<Void, Never>?
+    private static let searchDebounceNanoseconds: UInt64 = 200_000_000
+
+    var isSearching: Bool { !searchQuery.isEmpty }
+
+    /// 列表是否有内容（搜索框是否值得出现）。
+    var showsSearchField: Bool {
+        totalCount > 0 || !urls.isEmpty || isSearching
+    }
+    /// 数据库容器打不开：此时读取退回空结果，但不是「仓库是空的」。
+    @Published private(set) var isRepositoryOpenFailed = false
+    @Published private(set) var repositoryOpenErrorDescription: String?
+
     /// 当前骨架屏对应的真实加载阶段；没有加载时为 `nil`。
     @Published private(set) var loadingPhase: AudioLibraryLoadingPhase?
 
@@ -60,10 +79,85 @@ final class AudioListViewModel: ObservableObject, SuperLog {
     }
 
     var isConfirmedRepositoryEmpty: Bool {
-        hasSuccessfullyLoadedRepository && !isLoading && totalCount == 0 && urls.isEmpty
+        searchQuery.isEmpty
+            && hasSuccessfullyLoadedRepository && !isLoading && !isRepositoryOpenFailed
+            && totalCount == 0 && urls.isEmpty
+    }
+
+    // MARK: - Search
+
+    /// 输入框绑定：每次输入立即回显，查询本身走防抖。
+    var searchTextBinding: Binding<String> {
+        Binding(
+            get: { [weak self] in self?.searchText ?? "" },
+            set: { [weak self] in self?.setSearchText($0) }
+        )
+    }
+
+    /// 用户输入搜索词。
+    ///
+    /// 清空（含点「×」）立即生效：恢复完整列表不该有延迟；非空输入按
+    /// 防抖执行，避免每个按键都重置一次列表。
+    func setSearchText(_ text: String) {
+        searchText = text
+        searchTask?.cancel()
+        let normalized = Self.normalizedSearchQuery(text)
+        guard !normalized.isEmpty else {
+            applySearchQuery("")
+            return
+        }
+        searchTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(nanoseconds: Self.searchDebounceNanoseconds)
+            guard !Task.isCancelled, let self else { return }
+            self.applySearchQuery(normalized)
+        }
+    }
+
+    /// 立即应用搜索词（去空白后与当前值相同则忽略）。
+    func applySearchQuery(_ query: String) {
+        let normalized = Self.normalizedSearchQuery(query)
+        guard normalized != searchQuery else { return }
+        searchQuery = normalized
+        resetListState(reason: "Search", phase: .reloadingLibrary)
+    }
+
+    /// 清空搜索并恢复完整列表。
+    func clearSearch() {
+        searchTask?.cancel()
+        searchTask = nil
+        searchText = ""
+        applySearchQuery("")
+    }
+
+    /// 统一搜索词规范化：只去掉首尾空白，不做大小写折叠（匹配在数据层完成）。
+    nonisolated static func normalizedSearchQuery(_ query: String) -> String {
+        query.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// 读取一页 URL：搜索中走搜索接口，否则走全量分页。
+    private func fetchURLs(offset: Int, limit: Int) async -> [URL] {
+        let query = searchQuery
+        guard !query.isEmpty else {
+            return await library.urls(offset: offset, limit: limit, reason: reasonTag)
+        }
+        return await library.searchURLs(matching: query, offset: offset, limit: limit, reason: reasonTag)
+    }
+
+    /// 读取当前列表规模：搜索中读取命中数。
+    private func fetchCount() async -> Int {
+        let query = searchQuery
+        guard !query.isEmpty else { return await library.totalCount() }
+        return await library.searchCount(matching: query)
     }
 
     private var loadGeneration = 0
+    /// 标识最近一次删除任务：批量删除的身份解析在后台完成，晚到的旧任务
+    /// 不允许改写已被更新删除 / 刷新覆盖的列表。
+    private var deletionGeneration = 0
+    /// 只标识「哪一次 loadMore 正在跑」。与 `loadGeneration` 分开：重置列表时
+    /// 两者都会前进，但只有本次 loadMore 自己的 token 仍有效时才允许它复位
+    /// `isLoadingMore`，否则会踩掉后一次 loadMore 的加载态。
+    private var loadMoreGeneration = 0
     private var selectionGeneration = 0
 
     /// 音频库能力（Capabilities 目录收窄），内部惰性解析 Provider。
@@ -131,8 +225,11 @@ final class AudioListViewModel: ObservableObject, SuperLog {
             )
         }
 
-        guard let url, !isLoading else {
-            os_log(.error, "\(Self.t)2/5 Selection rejected: URL is nil or list is loading")
+        // 重载期间 `urls` 仍是上一页的完整内容，行也照常可点：此时把点击
+        // 丢掉等于让用户的意图凭空消失。列表里是否真有这一项才是真正要
+        // 守住的安全条件（下一处检查），是否正在重载与它无关。
+        guard let url else {
+            os_log(.error, "\(Self.t)2/5 Selection rejected: URL is nil")
             selectionGeneration += 1
             return
         }
@@ -250,6 +347,17 @@ final class AudioListViewModel: ObservableObject, SuperLog {
         refreshCurrentPage(reason: "handleDBSynced", phase: .reloadingLibrary)
     }
 
+    /// 目录同步时被免费额度挡下：文件在磁盘上但没进索引，必须说明。
+    func handleCapacityLimited(dropped: Int, limit: Int) {
+        guard dropped > 0 else { return }
+        toast?.warning(
+            String(
+                localized: "\(dropped) files weren't added because the free file limit of \(limit) is full. Remove files or upgrade to add them.",
+                bundle: .module
+            )
+        )
+    }
+
     /// 数据库同步开始。
     func handleDBSyncing() {
         isSyncing = true
@@ -263,36 +371,57 @@ final class AudioListViewModel: ObservableObject, SuperLog {
     }
 
     /// 数据库删除。
+    ///
+    /// 批量删除（例如在 iCloud 里一次移走上千个文件）不能在主线程上逐行
+    /// 解析路径身份：那是 O(行数 × 删除数) 次文件系统调用，会卡住滚动与
+    /// 交互动画。身份解析、保留列表的计算全部放到后台，主线程只做一次
+    /// 列表赋值。
     func handleDBDeleted(urlsToDelete: [URL]) {
         guard !urlsToDelete.isEmpty else { return }
 
-        withAnimation(.easeInOut(duration: 0.3)) {
-            loadGeneration = AudioListLoadPolicy.generationAfterDeletingDisplayedItems(loadGeneration)
-            isLoading = false
-            isLoadingMore = false
-            AudioItemFileSizeCache.remove(urlsToDelete)
-            downloadStore.remove(urlsToDelete)
+        deletionGeneration += 1
+        let deletionToken = deletionGeneration
+        let generation = loadGeneration
+        let displayedURLs = urls
+        let selectedURL = selection
 
-            urls.removeAll { url in
-                AudioListDeletionPolicy.shouldRemove(url, deletedURLs: urlsToDelete)
+        Task.detached(priority: .userInitiated) {
+            let deletedIdentities = AudioListDeletionPolicy.deletedIdentities(urlsToDelete)
+            let deleteKeys = deletedIdentities
+            let keptURLs = displayedURLs.filter {
+                !deletedIdentities.contains(AudioListFileIdentity.canonicalIdentity(for: $0))
             }
+            let selectedRemoved = selectedURL.map {
+                deletedIdentities.contains(AudioListFileIdentity.canonicalIdentity(for: $0))
+            } ?? false
 
-            totalCount = AudioListDeletionPolicy.totalCountAfterDeletion(
-                currentTotal: totalCount,
-                deletedURLs: urlsToDelete
-            )
-            currentPage = AudioListLoadPolicy.currentPageAfterDeletingDisplayedItems(
-                remainingDisplayedCount: urls.count,
-                pageSize: pageSize
-            )
-            hasMore = totalCount > urls.count
+            await MainActor.run {
+                // 期间又发生了删除或整表刷新：以更晚的那次为准。
+                guard deletionToken == self.deletionGeneration else { return }
+                guard generation == self.loadGeneration else { return }
 
-            if let selected = selection,
-               AudioListDeletionPolicy.shouldRemove(selected, deletedURLs: urlsToDelete) {
-                selection = nil
+                withAnimation(.easeInOut(duration: 0.3)) {
+                    self.loadGeneration = AudioListLoadPolicy.generationAfterDeletingDisplayedItems(self.loadGeneration)
+                    self.isLoading = false
+                    self.isLoadingMore = false
+                    AudioItemFileSizeCache.remove(keys: deleteKeys)
+                    self.downloadStore.remove(keys: deleteKeys)
+
+                    self.urls = keptURLs
+                    self.totalCount = max(0, self.totalCount - deleteKeys.count)
+                    self.currentPage = AudioListLoadPolicy.currentPageAfterDeletingDisplayedItems(
+                        remainingDisplayedCount: keptURLs.count,
+                        pageSize: self.pageSize
+                    )
+                    self.hasMore = self.totalCount > keptURLs.count
+
+                    if selectedRemoved {
+                        self.selection = nil
+                    }
+                }
+                self.endLoadingPhaseIfIdle()
             }
         }
-        endLoadingPhaseIfIdle()
     }
 
     /// 数据库排序完成：全量刷新。
@@ -318,11 +447,26 @@ final class AudioListViewModel: ObservableObject, SuperLog {
     /// 更不会自动选中首曲。因此首页加载不得低于 `.userInitiated`。
     nonisolated static let initialLoadPriority: TaskPriority = .userInitiated
 
+    /// 读取一次容器打开状态；失败时清空列表，避免把「打不开」展示成空库。
+    private func applyRepositoryOpenState() {
+        let description = library.repositoryOpenErrorDescription
+        repositoryOpenErrorDescription = description
+        isRepositoryOpenFailed = description != nil
+        guard isRepositoryOpenFailed else { return }
+        urls = []
+        totalCount = 0
+        hasSuccessfullyLoadedRepository = false
+    }
+
     /// 加载首页。
     private func loadInitial(phase: AudioLibraryLoadingPhase) {
         guard !isLoading else { return }
 
         loadGeneration += 1
+        // 首页加载会作废在途的 loadMore：连同它的加载态一起清掉，否则被作废的
+        // loadMore 提前返回后 `isLoadingMore` 会永久卡在 true。
+        loadMoreGeneration += 1
+        isLoadingMore = false
         let generation = loadGeneration
         isLoading = true
         loadingPhase = phase
@@ -337,6 +481,7 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                 // storage location actually exists.
                 isLoading = false
                 hasSuccessfullyLoadedRepository = false
+                applyRepositoryOpenState()
                 endLoadingPhaseIfIdle()
                 presentLoadFailureIfNeeded()
                 return
@@ -349,11 +494,10 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                     try? await Task.sleep(for: .seconds(delay))
                 }
 
-                let count = await self.library.totalCount()
-                let urls = await self.library.urls(
+                let count = await self.fetchCount()
+                let urls = await self.fetchURLs(
                     offset: 0,
-                    limit: pageSize,
-                    reason: self.reasonTag
+                    limit: pageSize
                 )
 
                 await MainActor.run {
@@ -365,7 +509,8 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                     }
                     self.urls = urls
                     self.totalCount = count
-                    self.hasSuccessfullyLoadedRepository = true
+                    self.applyRepositoryOpenState()
+                    self.hasSuccessfullyLoadedRepository = !self.isRepositoryOpenFailed
                     self.currentPage = 1
                     self.hasMore = urls.count == pageSize
                     self.isLoading = false
@@ -381,11 +526,14 @@ final class AudioListViewModel: ObservableObject, SuperLog {
         guard !isLoadingMore, hasMore else { return }
 
         isLoadingMore = true
+        loadMoreGeneration += 1
+        let moreGeneration = loadMoreGeneration
         let generation = loadGeneration
 
         Task { @MainActor in
             guard library.isAvailable else {
                 isLoadingMore = false
+                applyRepositoryOpenState()
                 presentLoadFailureIfNeeded()
                 return
             }
@@ -400,10 +548,9 @@ final class AudioListViewModel: ObservableObject, SuperLog {
             )
 
             Task.detached(priority: .background) {
-                let newUrls = await self.library.urls(
+                let newUrls = await self.fetchURLs(
                     offset: offset,
-                    limit: pageSize,
-                    reason: self.reasonTag
+                    limit: pageSize
                 )
 
                 let uniqueNewUrls = AudioListLoadPolicy.uniqueAdditionalURLs(
@@ -412,10 +559,17 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                 )
 
                 await MainActor.run {
+                    guard moreGeneration == self.loadMoreGeneration else {
+                        // 更晚的加载已经接管了加载态，这里什么都不碰。
+                        return
+                    }
                     guard !AudioListLoadPolicy.shouldKeepLoadingStateWhenDiscardingStaleResult(
                         currentGeneration: self.loadGeneration,
                         resultGeneration: generation
                     ) else {
+                        // 结果已过期但加载态仍归本次所有：必须复位，
+                        // 否则分页会永久卡死。
+                        self.isLoadingMore = false
                         return
                     }
                     if !uniqueNewUrls.isEmpty {
@@ -429,6 +583,7 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                         currentPage: self.currentPage,
                         fetchedCount: newUrls.count
                     )
+                    self.applyRepositoryOpenState()
                     self.isLoadingMore = false
                 }
             }
@@ -483,6 +638,7 @@ final class AudioListViewModel: ObservableObject, SuperLog {
         AudioItemFileSizeCache.removeAll()
 
         loadGeneration += 1
+        loadMoreGeneration += 1
         let generation = loadGeneration
         let loadingState = AudioListLoadPolicy.loadingStateWhenStartingCurrentPageRefresh(displayedCount: urls.count)
         isLoading = loadingState.isLoading
@@ -499,12 +655,26 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                 isLoading = false
                 isLoadingMore = false
                 hasSuccessfullyLoadedRepository = false
+                applyRepositoryOpenState()
                 endLoadingPhaseIfIdle()
                 presentRefreshFailureIfNeeded()
                 return
             }
 
             Task.detached(priority: .background) {
+                // 搜索中的列表规模来自命中数，与整库总数的比较没有意义；
+                // 数据库一旦变化就重跑一次搜索首页即可。
+                if await self.searchQuery.isEmpty == false {
+                    await MainActor.run {
+                        guard AudioListLoadPolicy.shouldApplyResult(
+                            currentGeneration: self.loadGeneration,
+                            resultGeneration: generation
+                        ) else { return }
+                        self.resetListState(reason: "Search refresh - \(reason)", phase: phase)
+                    }
+                    return
+                }
+
                 let currentCount = await self.urls.count
                 let currentTotalCount = await self.totalCount
                 let newTotalCount = await self.library.totalCount()
@@ -514,6 +684,14 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                         currentGeneration: self.loadGeneration,
                         resultGeneration: generation
                     ) else { return }
+
+                    self.applyRepositoryOpenState()
+                    if self.isRepositoryOpenFailed {
+                        self.isLoading = false
+                        self.isLoadingMore = false
+                        self.endLoadingPhaseIfIdle()
+                        return
+                    }
 
                     if newTotalCount > currentTotalCount {
                         self.refresh(reason: "New files - \(reason)")
@@ -529,10 +707,9 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                         let currentCount = currentCount
                         let newTotalCount = newTotalCount
                         Task.detached(priority: .background) {
-                            let refreshedUrls = await self.library.urls(
+                            let refreshedUrls = await self.fetchURLs(
                                 offset: 0,
-                                limit: currentCount,
-                                reason: self.reasonTag
+                                limit: currentCount
                             )
 
                             await MainActor.run {

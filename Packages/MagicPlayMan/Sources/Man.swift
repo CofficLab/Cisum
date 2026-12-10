@@ -156,16 +156,17 @@ extension MagicPlayMan {
         }
 
         let oldTime = currentTime
+        // `currentTime` 是 @Published：即使值不变，赋值也会广播 objectWillChange，
+        // 让所有观察者无谓失效。暂停时周期观察者仍会以相同时间回调。
+        guard oldTime != time else { return }
         currentTime = time
 
         // 发送时间更新通知
-        if oldTime != time {
-            let progress = MagicPlayManPlaybackTimePolicy.normalizedProgress(
-                currentTime: time,
-                duration: duration
-            )
-            sendTimeUpdate(currentTime: time, progress: progress)
-        }
+        let progress = MagicPlayManPlaybackTimePolicy.normalizedProgress(
+            currentTime: time,
+            duration: duration
+        )
+        sendTimeUpdate(currentTime: time, progress: progress)
     }
 
     /// 设置媒体总时长

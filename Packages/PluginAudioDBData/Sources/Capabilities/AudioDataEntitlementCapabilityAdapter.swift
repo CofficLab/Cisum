@@ -23,6 +23,9 @@ final class AudioDataEntitlementCapabilityAdapter: AudioDataEntitlementCapabilit
     /// 权益变化事件从此静默丢失。
     private var subscribedProvider: (any StoreEntitlementProviding)?
     private var retryTask: Task<Void, Never>?
+    /// 是否有订阅者在 Provider 缺席时登记过：Provider 迟到后必须补发一次
+    /// 「档位修正」，否则调用方一直按「没就绪 = 受限」的错误结论行事。
+    private var observersWaitedForProvider = false
 
     /// 复查 Provider 实例的间隔。
     ///
@@ -55,10 +58,14 @@ final class AudioDataEntitlementCapabilityAdapter: AudioDataEntitlementCapabilit
     ) -> any AudioDataEntitlementObserverHandle {
         let token = UUID()
         observers[token] = callback
+        if resolve() == nil {
+            observersWaitedForProvider = true
+        }
         subscribeIfPossible()
         startWatchingIfNeeded()
         return AudioDataEntitlementHandleBox { [weak self] in
             self?.observers[token] = nil
+            self?.stopWatchingIfUnused()
         }
     }
 
@@ -76,13 +83,22 @@ final class AudioDataEntitlementCapabilityAdapter: AudioDataEntitlementCapabilit
             return
         }
 
-        // Provider 实例已更换：退订旧实例，再绑定新实例。
+        // Provider 实例已更换（或首次就绪）：退订旧实例，再绑定新实例。
+        let isFirstResolution = observersWaitedForProvider
+        let instanceChanged = subscribedProvider != nil
         entitlementHandle?.cancel()
         entitlementHandle = nil
         subscribedProvider = entitlement
+        observersWaitedForProvider = false
 
         entitlementHandle = entitlement.addObserver { [weak self] _ in
             self?.publishChange()
+        }
+
+        // Provider 迟到或被重新启用时，订阅前已登记的消费方从没见过任何
+        // 事件：补发一次，让「受限 → 真实档位」的修正立刻生效。
+        if isFirstResolution || instanceChanged {
+            publishChange()
         }
     }
 
@@ -92,19 +108,30 @@ final class AudioDataEntitlementCapabilityAdapter: AudioDataEntitlementCapabilit
     /// 用户在插件管理页停用后重新启用（此时注册的是**新实例**）。
     /// 因此这里持续复查 Provider 实例，发生变化就重新订阅——
     /// 否则用户升级订阅后，容量上限会一直按免费档计算。
+    ///
+    /// 循环在取消或没有订阅者时退出，退出时一定清空 `retryTask`：
+    /// 否则之后新增订阅者会被 `retryTask == nil` 检查永久挡在监听之外。
     private func startWatchingIfNeeded() {
         guard retryTask == nil else { return }
         guard observers.isEmpty == false else { return }
 
         retryTask = Task { @MainActor [weak self] in
+            defer { self?.retryTask = nil }
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: Self.retryInterval)
-                guard let self else { return }
+                guard let self, !Task.isCancelled else { return }
                 // 没有订阅者时停止监听，避免无谓的轮询。
                 guard self.observers.isEmpty == false else { return }
                 self.subscribeIfPossible()
             }
         }
+    }
+
+    /// 没有订阅者时停止轮询；下次新增订阅者会重新启动监听。
+    private func stopWatchingIfUnused() {
+        guard observers.isEmpty else { return }
+        retryTask?.cancel()
+        retryTask = nil
     }
 
     /// 派发权益变化。

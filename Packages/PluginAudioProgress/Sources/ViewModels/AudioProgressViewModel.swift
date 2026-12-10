@@ -122,7 +122,11 @@ final class AudioProgressViewModel: ObservableObject, SuperLog {
             }
 
             if let url = audioState.getCurrent() {
-                let isPlayable = await library.contains(url) && isPlayableAudioURL(url)
+                let existsOnDisk = isPlayableAudioURL(url)
+                // `contains` 查的是索引：升级首启索引尚未重建时为空，但文件
+                // 仍在磁盘上。两者取并集，避免把「索引未就绪」当成「已删除」。
+                let indexed = await library.contains(url)
+                let isPlayable = indexed || existsOnDisk
 
                 if isPlayable {
                     assetTarget = url
@@ -136,10 +140,19 @@ final class AudioProgressViewModel: ObservableObject, SuperLog {
                         Self.log.debug("\(Self.tag)✅ Restored playback: \(url.lastPathComponent) @ \(timeTarget)s")
                     }
                 } else {
-                    if AudioProgressPersistencePolicy.shouldClearRestoredCurrentURL(storedURL: url, isPlayable: isPlayable) {
+                    let isIndexAuthoritative = library.isIndexAuthoritative
+                    if AudioProgressPersistencePolicy.shouldClearRestoredCurrentURL(
+                        storedURL: url,
+                        isPlayable: isPlayable,
+                        isIndexAuthoritative: isIndexAuthoritative
+                    ) {
                         audioState.storeCurrent(nil)
                     }
-                    if AudioProgressPersistencePolicy.shouldClearRestoredCurrentTime(storedURL: url, isPlayable: isPlayable) {
+                    if AudioProgressPersistencePolicy.shouldClearRestoredCurrentTime(
+                        storedURL: url,
+                        isPlayable: isPlayable,
+                        isIndexAuthoritative: isIndexAuthoritative
+                    ) {
                         audioState.storeCurrentTime(0)
                     }
 

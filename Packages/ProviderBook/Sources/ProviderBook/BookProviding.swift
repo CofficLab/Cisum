@@ -58,6 +58,12 @@ public protocol BookDatabaseProviding: BookProviding {
     /// 当前数据库根目录。即使书库磁盘尚未配置，数据库根目录也可用。
     var databaseRoot: URL { get }
 
+    /// 数据库容器打开失败的原因；`nil` 表示容器可以打开，或尚未尝试。
+    ///
+    /// 容器打不开时 `books()` 会退回空数组，但那不是「书库是空的」——
+    /// 消费方据此展示「书库无法打开」，而不是空库引导。
+    var repositoryOpenErrorDescription: String? { get }
+
     /// 返回当前书库中可展示的书籍 DTO。
     func books(reason: String) async -> [BookDTO]
 
@@ -98,4 +104,9 @@ public extension BookProviding {
     ) -> any BookProvidingObserverHandle {
         NoopBookProvidingObserverHandle()
     }
+}
+
+public extension BookDatabaseProviding {
+    /// 默认不报告容器打开失败：不知道 ≠ 打不开。
+    var repositoryOpenErrorDescription: String? { nil }
 }

@@ -20,6 +20,8 @@ public enum AudioLibraryProvidingEvent: Sendable {
     case repositoryAvailabilityChanged
     case sorting
     case sortCompleted
+    /// 目录同步时被免费额度挡下的文件数：文件仍在磁盘上，但没有进入索引。
+    case capacityLimited(dropped: Int, limit: Int)
 }
 
 @MainActor
@@ -79,6 +81,12 @@ public protocol AudioLibraryProviding: AnyObject, Sendable {
     /// 读这个属性。
     var repositoryScanState: AudioRepositoryScanState { get }
 
+    /// 数据库容器打开失败的原因；`nil` 表示容器可以打开，或尚未尝试。
+    ///
+    /// 容器打不开时仓库读取会退回空结果，但那不是「仓库是空的」——
+    /// 消费方据此展示「资料库无法打开」，而不是空库引导。
+    var repositoryOpenErrorDescription: String? { get }
+
     /// 当前音频库中的项目数量。
     func totalCount() async -> Int
 
@@ -87,6 +95,14 @@ public protocol AudioLibraryProviding: AnyObject, Sendable {
 
     /// 分页读取音频 URL。
     func urls(offset: Int, limit: Int, reason: String) async -> [URL]
+
+    /// 按标题搜索音频（大小写与变音符号不敏感），按播放顺序分页返回。
+    ///
+    /// 空查询没有意义：调用方应改走 `urls(offset:limit:reason:)`。
+    func searchURLs(matching query: String, offset: Int, limit: Int, reason: String) async -> [URL]
+
+    /// 匹配搜索条件的音频数量。
+    func searchCount(matching query: String) async -> Int
 
     /// 判断 URL 是否存在于音频库中。
     func contains(_ url: URL) async -> Bool
@@ -125,6 +141,17 @@ public extension AudioLibraryProviding {
     /// 不跟踪扫描状态的实现方拿不出「确认非空」这个结论，
     /// 于是依赖它的 UI 不会抢跑（播放器的 idle 占位要等明确的非空信号）。
     var repositoryScanState: AudioRepositoryScanState { .unknown }
+
+    /// 默认不报告容器打开失败：不知道 ≠ 打不开。
+    var repositoryOpenErrorDescription: String? { nil }
+
+    /// 默认不支持搜索：返回空结果而不是未过滤的整库。
+    ///
+    /// 把「不支持」伪装成「全都匹配」会让搜索框看起来能用，却把所有
+    /// 结果原样列出来——那是比没有搜索更糟的误导。
+    func searchURLs(matching query: String, offset: Int, limit: Int, reason: String) async -> [URL] { [] }
+
+    func searchCount(matching query: String) async -> Int { 0 }
 
     @discardableResult
     func addObserver(_ callback: @escaping (AudioLibraryProvidingEvent) -> Void) -> any AudioLibraryProvidingObserverHandle {

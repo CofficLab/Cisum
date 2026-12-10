@@ -107,23 +107,32 @@
 | 63 | 行为 | Duration scales payload | P0 | ✅ 已覆盖 | `UITestAudioSeedToneTests.swift` | `durationScalesPayload` |
 | 64 | 行为 | Invalid duration falls back to default | P1 | ✅ 已覆盖 | `UITestAudioSeedToneTests.swift` | `invalidDurationFallsBackToDefault` |
 | 65 | 行为 | Decodes with a v audio file | P0 | ✅ 已覆盖 | `UITestAudioSeedToneTests.swift` | `decodesWithAVAudioFile` |
+| 66 | 回归 | `AudioConfigRepo.getContainer` 以 `AudioLibrarySchemaV1` + 空阶段迁移计划打开旧版无版本库并保留曲目 | P0 | ✅ 已覆盖 | `AudioSchemaCompatibilityTests.swift` | `unversionedStoreOpensWithVersionedSchemaAndKeepsAudios` |
+| 67 | 回归 | 数据库文件损坏时 Provider 报告打开失败（含原因）而不是把库当成空库 | P1 | ✅ 已覆盖 | `AudioLibraryProviderTests.swift` | `corruptedDatabaseReportsOpenFailureInsteadOfEmptyRepository` |
+| 68 | 回归 | 免费额度挡下的文件留在磁盘但未入索引；升级订阅后立即重扫收编，并派发 `capacityLimited` 事件告知被挡数量（#123） | P1 | ✅ 已覆盖 | `AudioLibraryProviderTests.swift` | `capacityRelaxedRescanIndexesBlockedFiles` |
+| 69 | 行为 | 权益 Provider 迟到或实例更换时补发一次档位修正，避免一直按「未就绪 = 受限」行事（#123） | P1 | ✅ 已覆盖 | `AudioDataEntitlementCapabilityAdapterTests.swift` | `lateProviderCorrectsLimitation`、`resubscribesWhenProviderInstanceChanges` |
+| 70 | 行为 | 标题搜索大小写不敏感、按播放顺序分页；空查询不是整库（#132） | P0 | ✅ 已覆盖 | `AudioDBPluginTests.swift` | `audioDBSearchMatchesTitlesCaseInsensitivelyAndPaginates` |
+| 71 | 行为 | 相同内容（`fileHash` 相同）的不同标题在列表/搜索中聚合为一项，分页偏移不错位；无哈希不聚合，总库存量仍按真实条目计（#4） | P1 | ✅ 已覆盖 | `AudioDBPluginTests.swift` | `audioDBListAggregatesIdenticalContentByHash` |
 
 ## 覆盖率统计
 
-- P0: 35 / 35 ✅
-- P1: 30 / 30 ✅
+- P0: 37 / 37 ✅
+- P1: 34 / 34 ✅
 - P2: 0 / 0
 
-**总计: 65 / 65**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
+**总计: 71 / 71**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
 
 ## 测试文件
 
-- `AudioDBPluginTests.swift` — 35 条用例
+- `AudioDBPluginTests.swift` — 36 条用例
 - `AudioFileSystemMonitorTests.swift` — 8 条用例
-- `AudioLibraryProviderTests.swift` — 7 条用例
+- `AudioLibraryProviderTests.swift` — 15 条用例
+- `AudioDataEntitlementCapabilityAdapterTests.swift` — 17 条用例
+- `AudioCapacityProviderTests.swift` — 15 条用例
 - `AudioModelBehaviorTests.swift` — 4 条用例
 - `AudioPluginErrorTests.swift` — 4 条用例
 - `AudioTrackNavigationProviderTests.swift` — 2 条用例
+- `AudioSchemaCompatibilityTests.swift` — 1 条用例（旧版无版本库就地升级到 `AudioLibrarySchemaV1`）
 - `UITestAudioSeedToneTests.swift` — 5 条用例
 
 ## 优先级说明

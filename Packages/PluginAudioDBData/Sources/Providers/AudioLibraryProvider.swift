@@ -3,6 +3,7 @@ import CisumProviderStorage
 import Foundation
 import MagicKit
 import OSLog
+import SwiftData
 
 /// 音频数据库 Provider：负责构造 `AudioRepo` 并暴露给视图层。
 ///
@@ -27,8 +28,15 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
     private let capacityPolicy: AudioCapacityPolicy
 
     private var storageObserver: AudioStorageObserver?
+    /// 权益监听：免费额度挡下的文件必须在上限放开后重新索引进库。
+    private var entitlementHandle: (any AudioDataEntitlementObserverHandle)?
+    /// 上一次看到的容量限制结论，用于识别「受限 → 不受限」的升级时刻。
+    private var wasCapacityLimited: Bool
     private var observers: [WeakAudioLibraryObserver] = []
     private var repositoryIsKnownEmpty: Bool?
+
+    /// 最近一次容器打开失败的原因；成功打开后清空。
+    private(set) var repositoryOpenErrorDescription: String?
 
     /// 上一次读到的存储根；用于惰性推进世代。
     private var lastKnownStorageRoot: URL?
@@ -42,19 +50,26 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
         self.storage = storage
         self.entitlement = entitlement
         self.capacityPolicy = capacityPolicy
+        self.wasCapacityLimited = entitlement.isCapacityLimited
         storageObserver = AudioStorageObserver(
             storage: AudioDataStorageCapabilityAdapter(storage: storage)
         ) { [weak self] _ in
             self?.invalidateRepository()
+        }
+        entitlementHandle = entitlement.addObserver { [weak self] _ in
+            Task { @MainActor in self?.handleEntitlementChange() }
         }
     }
 
     func shutdown() {
         storageObserver?.cancel()
         storageObserver = nil
+        entitlementHandle?.cancel()
+        entitlementHandle = nil
         observers.removeAll()
         cachedRepo = nil
         repositoryIsKnownEmpty = nil
+        repositoryOpenErrorDescription = nil
     }
 
     // MARK: - Storage generation
@@ -86,14 +101,27 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
             if let cachedRepo {
                 return cachedRepo
             }
-            guard let disk = audioDisk else { return nil }
             let pluginID = "com.coffic.cisum.plugin.audio-db-data"
             // 迁移旧目录（audio → AudioDBDataPlugin → 当前 id）。
             // 必须在目标目录被创建之前迁移，否则迁移永远不执行。
+            // 迁移只依赖 databaseRoot，不能放在 storageRoot 的 guard 之后：
+            // 升级后首次启动存储位置尚未确定时也会走到这里。
             migrateLegacyDirectoryIfNeeded(pluginID: pluginID)
+            guard let disk = audioDisk else { return nil }
             let pluginDir = storage.pluginDataDirectory(for: pluginID)
             let databaseURL = pluginDir.appendingPathComponent("audio.db", isDirectory: false)
-            guard let container = try? AudioConfigRepo.getContainer(databaseURL: databaseURL) else { return nil }
+            let container: ModelContainer
+            do {
+                container = try AudioConfigRepo.getContainer(databaseURL: databaseURL)
+            } catch {
+                os_log(
+                    .error,
+                    "💾 音频数据库打开失败 \(databaseURL.path): \(error.localizedDescription)"
+                )
+                repositoryOpenErrorDescription = error.localizedDescription
+                return nil
+            }
+            repositoryOpenErrorDescription = nil
             // 事件必须带着创建它的那一代仓库身份回来：旧仓库的延迟事件
             // 不允许改写新根的扫描结论。
             let generation = storageGeneration
@@ -178,6 +206,16 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
         return await repo.get(offset: offset, limit: limit, reason: reason)
     }
 
+    func searchURLs(matching query: String, offset: Int, limit: Int, reason: String) async -> [URL] {
+        guard let repo = await repository else { return [] }
+        return await repo.searchURLs(matching: query, offset: offset, limit: limit, reason: reason)
+    }
+
+    func searchCount(matching query: String) async -> Int {
+        guard let repo = await repository else { return 0 }
+        return await repo.searchCount(matching: query)
+    }
+
     func contains(_ url: URL) async -> Bool {
         guard let repo = await repository else { return false }
         return await repo.find(url) != nil
@@ -219,6 +257,41 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
         await repo.sync(admitted, verbose: verbose, isFirst: isFirst)
     }
 
+    // MARK: - Entitlement changes
+
+    /// 权益变化：只有「从受限变为不受限」需要动作。
+    ///
+    /// 免费额度挡下的文件仍留在磁盘上（见 `AudioSyncCapacityGuard`），
+    /// 但没有任何东西会主动重新扫描——用户付了钱，库还是那 100 首。
+    /// 这里在升级时刻立刻做一次全量同步，把被挡住的文件索引进库。
+    private func handleEntitlementChange() {
+        let limitedNow = entitlement.isCapacityLimited
+        let wasLimited = wasCapacityLimited
+        wasCapacityLimited = limitedNow
+        guard wasLimited, !limitedNow else { return }
+        Task { await self.rescanAfterCapacityRelaxed() }
+    }
+
+    private func rescanAfterCapacityRelaxed() async {
+        guard let disk = audioDisk else { return }
+        let generation = storageGeneration
+        let urls: [URL]
+        do {
+            urls = try FileManager.default.contentsOfDirectory(
+                at: disk,
+                includingPropertiesForKeys: [.isRegularFileKey],
+                options: [.skipsHiddenFiles]
+            )
+        } catch {
+            Self.logger.error(
+                "\(Self.t)⚠️ Capacity relaxed but listing \(disk.path) failed: \(error.localizedDescription)"
+            )
+            return
+        }
+        guard isCurrent(generation) else { return }
+        await sync(urls: urls, verbose: false, isFirst: true, generation: generation)
+    }
+
     /// 按容量上限筛选本次同步允许进入索引的文件。
     ///
     /// 已经在索引里的文件永远放行：全量同步会删除「不在快照里」的每一行，
@@ -244,6 +317,9 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
             Self.logger.warning(
                 "\(Self.t)⚠️ Sync capacity guard: admitted \(admitted.count)/\(candidates.count) file(s) (limit \(fileLimit ?? -1), existing \(indexed.count))"
             )
+            // 文件被留在磁盘上却进不了索引：必须告诉用户，否则「文件明明在
+            // 却少了几首」看起来就是坏了。
+            notify(.capacityLimited(dropped: candidates.count - admitted.count, limit: fileLimit ?? 0))
         }
         return admitted
     }
@@ -275,6 +351,7 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
     func invalidateRepository() {
         cachedRepo = nil
         repositoryIsKnownEmpty = nil
+        repositoryOpenErrorDescription = nil
         // 世代本身按存储根惰性推进；这里只是立刻丢弃缓存，让下一次读取
         // 重新解析到新根的仓库。
         _ = storageGeneration
@@ -313,7 +390,7 @@ final class AudioLibraryProvider: AudioLibraryProviding, AudioLibraryOrderingPro
         switch event {
         case .synced(let totalCount), .updated(let totalCount), .deleted(_, let totalCount):
             isEmpty = totalCount == 0
-        case .syncing, .repositoryEmpty, .repositoryAvailabilityChanged, .sorting, .sortCompleted:
+        case .syncing, .repositoryEmpty, .repositoryAvailabilityChanged, .sorting, .sortCompleted, .capacityLimited:
             isEmpty = nil
         }
 

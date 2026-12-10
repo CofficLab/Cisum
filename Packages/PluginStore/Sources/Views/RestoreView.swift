@@ -62,7 +62,7 @@ struct RestoreView: View, SuperEvent, SuperLog, SuperThread {
                     .appIf(self.restoreState == .success)
 
                 restoreButton
-                    .appIf(self.restoreState == .failed || self.restoreState == .idle)
+                    .appIf(self.restoreState == .failed || self.restoreState == .idle || self.restoreState == .nothingToRestore)
             }.appVStackCenter()
         }
     }
@@ -80,6 +80,8 @@ struct RestoreView: View, SuperEvent, SuperLog, SuperThread {
             AppStatusBanner(kind: .success, title: localized("Restore Successful"), message: localized("Successfully restored your purchase records, all features unlocked"))
         case .failed:
             AppStatusBanner(kind: .error, title: localized("Restore Failed"), message: error?.localizedDescription ?? localized("An error occurred while restoring, please try again later"))
+        case .nothingToRestore:
+            AppStatusBanner(kind: .info, title: localized("No Purchases Found"), message: localized("No previous purchases were found for this Apple ID."))
         }
     }
 
@@ -121,13 +123,21 @@ struct RestoreView: View, SuperEvent, SuperLog, SuperThread {
                     os_log("\(self.t)🚀 Starting purchase restore")
                 }
                 try await AppStore.sync()
+                // Sync 成功只代表回执刷新完成：真的持有有效权益才算恢复成功，
+                // 否则「没买过任何东西」也会被报成「全部功能已解锁」。
+                let restored = await Self.hasActiveEntitlement()
                 if Self.verbose {
-                    os_log("\(self.t)✅ Purchase restore completed")
+                    os_log("\(self.t)✅ Purchase restore completed, entitlement restored: \(restored)")
                 }
                 await MainActor.run {
-                    restoreState = .success
-                    error = nil // Clear error information.
-                    postRestore()
+                    if restored {
+                        restoreState = .success
+                        error = nil // Clear error information.
+                        postRestore()
+                    } else {
+                        restoreState = .nothingToRestore
+                        error = nil
+                    }
                 }
             } catch {
                 await MainActor.run {
@@ -146,6 +156,39 @@ private extension RestoreView {
     func localized(_ key: String.LocalizationValue) -> String {
         String(localized: key, bundle: .module)
     }
+
+    /// 当前 Apple ID 是否真的持有有效权益。
+    ///
+    /// `Transaction.currentEntitlements` 只包含仍然有效的权益，被撤销或过期的
+    /// 不会出现；未验证的交易一律不认，避免伪造回执骗过恢复流程。
+    nonisolated static func hasActiveEntitlement() async -> Bool {
+        for await result in Transaction.currentEntitlements {
+            guard case .verified(let transaction) = result else { continue }
+            guard RestoreEntitlementPolicy.isRestored([
+                RestoreEntitlementPolicy.Entitlement(
+                    isVerified: true,
+                    revocationDate: transaction.revocationDate
+                )
+            ]) else { continue }
+            return true
+        }
+        return false
+    }
+}
+
+/// 恢复成功的唯一判据：同步完成后确实存在「已验证且未撤销」的权益。
+///
+/// `AppStore.sync()` 在用户什么都没买过时同样正常返回——把「没抛错」当作成功
+/// 就是 #124 的假成功来源。
+enum RestoreEntitlementPolicy {
+    struct Entitlement {
+        let isVerified: Bool
+        let revocationDate: Date?
+    }
+
+    static func isRestored(_ entitlements: [Entitlement]) -> Bool {
+        entitlements.contains { $0.isVerified && $0.revocationDate == nil }
+    }
 }
 
 // MARK: - Types
@@ -154,7 +197,9 @@ private extension RestoreView {
 private enum RestoreState {
     case idle // Before restore.
     case restoring // Restore in progress.
-    case success // Restore succeeded.
+    case success // A real entitlement was restored.
+    /// Sync 完成但该 Apple ID 没有任何有效权益：不是失败，也不该报成功。
+    case nothingToRestore
     case failed // Restore failed.
 }
 

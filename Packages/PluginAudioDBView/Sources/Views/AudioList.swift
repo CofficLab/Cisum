@@ -7,8 +7,43 @@ import SwiftUI
 import ProviderAudioLibrary
 
 enum AudioListFileIdentity {
+    /// 精确身份：解析符号链接后的路径，带进程内记忆化。
+    ///
+    /// 行内视图滚动时会反复查询进度 / 大小 / 重载标记，每次都 `realpath`
+    /// 在 iCloud 目录上可能慢到毫秒级。同一路径的身份在一段时间内不会变，
+    /// 记忆化后只有每个新路径的首次查询付出文件系统开销。
     static func canonicalIdentity(for url: URL) -> String {
-        AudioRepositoryFileIdentity.canonicalIdentity(for: url)
+        let key = url.standardizedFileURL.path
+
+        if let cached = memo.value(for: key) {
+            return cached
+        }
+
+        let identity = AudioRepositoryFileIdentity.canonicalIdentity(for: url)
+        memo.store(identity, for: key)
+        return identity
+    }
+
+    private static let memo = CanonicalIdentityMemo()
+
+    private final class CanonicalIdentityMemo: @unchecked Sendable {
+        private let lock = NSLock()
+        private var map: [String: String] = [:]
+
+        func value(for key: String) -> String? {
+            lock.lock()
+            defer { lock.unlock() }
+            return map[key]
+        }
+
+        func store(_ value: String, for key: String) {
+            lock.lock()
+            defer { lock.unlock() }
+            if map.count >= 10_000 {
+                map.removeAll(keepingCapacity: true)
+            }
+            map[key] = value
+        }
     }
 }
 
@@ -94,15 +129,26 @@ enum AudioListLoadPolicy {
 }
 
 enum AudioListDeletionPolicy {
+    /// 一次性构建删除集合的身份索引。
+    ///
+    /// 批量删除（iCloud 里一次移走上千个文件）如果对每个显示行重新解析整批
+    /// URL 的路径身份，就是 O(行数 × 删除数) 次文件系统调用；在删除循环开始
+    /// 前先把这批 URL 的身份解析成集合，逐行判断退化为集合查询。
+    static func deletedIdentities(_ urls: [URL]) -> Set<String> {
+        Set(urls.map(canonicalIdentity(for:)))
+    }
+
+    static func shouldRemove(_ url: URL, deletedIdentities: Set<String>) -> Bool {
+        deletedIdentities.contains(canonicalIdentity(for: url))
+    }
+
     static func shouldRemove(_ url: URL, deletedURLs: [URL]) -> Bool {
-        AudioDeletePlaybackPolicy.deletedURLsContainCurrentAudio(
-            currentURL: url,
-            deletedURLs: deletedURLs
-        )
+        shouldRemove(url, deletedIdentities: deletedIdentities(deletedURLs))
     }
 
     static func removedDisplayedCount(from displayedURLs: [URL], deletedURLs: [URL]) -> Int {
-        displayedURLs.filter { shouldRemove($0, deletedURLs: deletedURLs) }.count
+        let identities = deletedIdentities(deletedURLs)
+        return displayedURLs.filter { identities.contains(canonicalIdentity(for: $0)) }.count
     }
 
     static func totalCountAfterDeletion(currentTotal: Int, deletedURLs: [URL]) -> Int {
@@ -245,7 +291,14 @@ struct AudioList: View, SuperLog {
 
     var body: some View {
         ZStack {
-            if viewModel.isConfirmedRepositoryEmpty {
+            if viewModel.isRepositoryOpenFailed {
+                AudioDBTips(
+                    dependencies: dependencies,
+                    variant: .unavailable(detail: viewModel.repositoryOpenErrorDescription ?? ""),
+                    isDropping: isDropping,
+                    onRetry: { viewModel.retryLoading() }
+                )
+            } else if viewModel.isConfirmedRepositoryEmpty {
                 AudioDBTips(dependencies: dependencies, variant: .empty, isDropping: isDropping)
             } else {
                 audioListView
@@ -256,7 +309,16 @@ struct AudioList: View, SuperLog {
                         onRetry: { viewModel.retryLoading() }
                     )
                 } else if viewModel.urls.isEmpty && !viewModel.isLoading {
-                    AudioDBTips(dependencies: dependencies, variant: .empty, isDropping: isDropping)
+                    if viewModel.isSearching {
+                        // 搜索无命中不是「空仓库」：不能引导用户去导入文件。
+                        Text("No results", bundle: .module)
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .accessibilityIdentifier("cisum.audio-library.no-results")
+                    } else {
+                        AudioDBTips(dependencies: dependencies, variant: .empty, isDropping: isDropping)
+                    }
                 }
             }
         }
@@ -270,6 +332,13 @@ struct AudioList: View, SuperLog {
     /// Audio list view.
     private var audioListView: some View {
         List {
+            if viewModel.showsSearchField {
+                AudioListSearchBar(viewModel: viewModel)
+                    .listRowInsets(EdgeInsets())
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+            }
+
             Section(header: HStack {
                 if viewModel.totalCount > 0 {
                     Text(String(localized: String.LocalizationValue("Total \(viewModel.totalCount.description)"), bundle: .module))
@@ -354,5 +423,45 @@ struct AudioList: View, SuperLog {
         .contentMargins(.horizontal, 0, for: .scrollContent)
         .scrollContentBackground(.hidden)
         .audioDBWindowBackground(appTheme.background)
+    }
+}
+
+/// 音乐库搜索栏。
+///
+/// 音乐库是扁平列表，超过一两屏后只能靠滚动找歌；搜索按标题匹配
+/// （大小写与变音符号不敏感），输入防抖，清空立即恢复完整列表。
+private struct AudioListSearchBar: View {
+    @ObservedObject var viewModel: AudioListViewModel
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .foregroundStyle(.secondary)
+
+            TextField(String(localized: "Search", bundle: .module), text: viewModel.searchTextBinding)
+                .textFieldStyle(.plain)
+                .autocorrectionDisabled()
+                .accessibilityIdentifier("cisum.audio-library.search")
+
+            if viewModel.isSearching {
+                Button {
+                    viewModel.clearSearch()
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Cancel", bundle: .module))
+                .accessibilityIdentifier("cisum.audio-library.search-clear")
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .fill(Color.primary.opacity(0.06))
+        )
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
     }
 }

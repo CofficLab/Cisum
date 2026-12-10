@@ -118,7 +118,8 @@ final class RootEnvironmentCapabilityAdapter: RootEnvironmentCapability {
                     // 计数为 0 时不改变可见性，等待 `repositoryEmpty` 权威信号
                     // （保持原根布局行为：仅正数计数确认「已恢复非空」）。
                     if totalCount > 0 { callback(.repositoryNonEmpty) }
-                case .syncing, .repositoryAvailabilityChanged, .sorting, .sortCompleted:
+                case .syncing, .repositoryAvailabilityChanged, .sorting, .sortCompleted,
+                     .capacityLimited:
                     break
                 }
             }

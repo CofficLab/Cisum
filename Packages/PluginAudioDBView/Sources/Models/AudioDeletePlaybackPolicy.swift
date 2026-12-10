@@ -2,11 +2,20 @@ import Foundation
 import LumiUI
 
 enum AudioDeletePlaybackPolicy {
-    static func deletedURLsContainCurrentAudio(currentURL: URL?, deletedURLs: [URL]) -> Bool {
+    static func deletedIdentities(_ urls: [URL]) -> Set<String> {
+        Set(urls.map { AudioListFileIdentity.canonicalIdentity(for: $0) })
+    }
+
+    static func deletedURLsContainCurrentAudio(currentURL: URL?, deletedIdentities: Set<String>) -> Bool {
         guard let currentURL else { return false }
-        return deletedURLs.contains { deletedURL in
-            currentURL.isSameFileLocation(as: deletedURL)
-        }
+        return deletedIdentities.contains(AudioListFileIdentity.canonicalIdentity(for: currentURL))
+    }
+
+    static func deletedURLsContainCurrentAudio(currentURL: URL?, deletedURLs: [URL]) -> Bool {
+        deletedURLsContainCurrentAudio(
+            currentURL: currentURL,
+            deletedIdentities: deletedIdentities(deletedURLs)
+        )
     }
 
     static func shouldResetDirectlyAfterDelete(

@@ -25,12 +25,15 @@
     collapsing to one entry (and unliking via the real path clearing it), distinct
     dangling symlink books staying separate, and tolerance of empty/legacy/whitespace/
     invalid stored URL strings.
+  - Legacy key migration (#144): favourites stored under `PluginBookLike.likedBooks`
+    are moved to `BookLikePlugin.likedBooks` on read and before writes; an existing
+    current key wins, and `removeAll` clears both keys.
   - ViewModel integration via a `PlaybackProviding` probe: `handleAppear` loads items,
     like saves are gated by scene activation and provider availability, and like-status
     changes reload the list.
 - **Running tests:**
   ```bash
-  cd /Users/angel/Code/Coffic/Cisum/Packages/PluginBookLike
+  cd Packages/PluginBookLike
   swift test
   ```
 
@@ -51,18 +54,21 @@
 | 9 | 行为 | Like save requires active scene | P0 | ✅ 已覆盖 | `BookLikePluginTests.swift` | `likeSaveRequiresActiveScene` |
 | 10 | 行为 | Activation requires playback provider | P0 | ✅ 已覆盖 | `BookLikePluginTests.swift` | `activationRequiresPlaybackProvider` |
 | 11 | 行为 | Like status change reloads list | P0 | ✅ 已覆盖 | `BookLikePluginTests.swift` | `likeStatusChangeReloadsList` |
+| 12 | 迁移 | 旧键收藏迁移到新键并删除旧键（#144 回归） | P0 | ✅ 已覆盖 | `BookLikePluginTests.swift` | `bookLikeStoreMigratesLegacyLikedBooks` |
+| 13 | 迁移 | 先点收藏时旧收藏仍保留（写前迁移，#144 回归） | P0 | ✅ 已覆盖 | `BookLikePluginTests.swift` | `bookLikeStoreKeepsLegacyBooksWhenLikingAnotherBookFirst` |
+| 14 | 迁移 | 新旧键并存时新键优先 | P1 | ✅ 已覆盖 | `BookLikePluginTests.swift` | `bookLikeStorePrefersCurrentKeyOverLegacyValue` |
 
 ## 覆盖率统计
 
-- P0: 9 / 9 ✅
-- P1: 2 / 2 ✅
+- P0: 11 / 11 ✅
+- P1: 3 / 3 ✅
 - P2: 0 / 0
 
-**总计: 11 / 11**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
+**总计: 14 / 14**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
 
 ## 测试文件
 
-- `BookLikePluginTests.swift` — 11 条用例
+- `BookLikePluginTests.swift` — 14 条用例
 
 ## 优先级说明
 

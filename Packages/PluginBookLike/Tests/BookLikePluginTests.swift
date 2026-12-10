@@ -124,6 +124,70 @@ func pluginExposesSettingsNavigationItem() {
     #expect(likedBooks.map(\.title) == ["Legacy Book", "Legacy Spaced Book", "Spaced Book", "Valid Book"])
 }
 
+// MARK: - 旧键迁移（#144）
+
+@Test func bookLikeStoreMigratesLegacyLikedBooks() throws {
+    let suiteName = "BookLikePluginTests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suiteName))
+    defer {
+        defaults.removePersistentDomain(forName: suiteName)
+    }
+
+    let legacyKey = "PluginBookLike.likedBooks"
+    defaults.set(
+        ["file:///tmp/Cisum%20Books/Legacy%20Book": "Legacy Book"],
+        forKey: legacyKey
+    )
+
+    let likedBooks = BookLikeStore.likedBooks(defaults: defaults)
+
+    #expect(likedBooks.map(\.title) == ["Legacy Book"])
+    #expect(
+        defaults.dictionary(forKey: "BookLikePlugin.likedBooks") as? [String: String]
+            == ["file:///tmp/Cisum%20Books/Legacy%20Book": "Legacy Book"]
+    )
+    #expect(defaults.dictionary(forKey: legacyKey) == nil)
+}
+
+@Test func bookLikeStoreKeepsLegacyBooksWhenLikingAnotherBookFirst() throws {
+    let suiteName = "BookLikePluginTests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suiteName))
+    defer {
+        defaults.removePersistentDomain(forName: suiteName)
+    }
+
+    defaults.set(
+        ["file:///tmp/Cisum%20Books/Legacy%20Book": "Legacy Book"],
+        forKey: "PluginBookLike.likedBooks"
+    )
+
+    let newBook = URL(fileURLWithPath: "/tmp/Cisum Books/New Book")
+    BookLikeStore.setLiked(true, url: newBook, defaults: defaults)
+
+    #expect(BookLikeStore.likedBooks(defaults: defaults).map(\.title) == ["Legacy Book", "New Book"])
+}
+
+@Test func bookLikeStorePrefersCurrentKeyOverLegacyValue() throws {
+    let suiteName = "BookLikePluginTests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suiteName))
+    defer {
+        defaults.removePersistentDomain(forName: suiteName)
+    }
+
+    defaults.set(
+        ["file:///tmp/Cisum%20Books/Legacy%20Book": "Legacy Book"],
+        forKey: "PluginBookLike.likedBooks"
+    )
+    defaults.set(
+        ["file:///tmp/Cisum%20Books/Current%20Book": "Current Book"],
+        forKey: "BookLikePlugin.likedBooks"
+    )
+
+    let likedBooks = BookLikeStore.likedBooks(defaults: defaults)
+
+    #expect(likedBooks.map(\.title) == ["Current Book"])
+}
+
 // MARK: - ViewModel 集成
 
 @MainActor

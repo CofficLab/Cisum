@@ -31,15 +31,33 @@ struct ProviderStoreKitTests {
             "nonconsumable.racecar",
             "com.yueyi.cisum.monthly",
             "com.yueyi.cisum.yearly",
-            "com.yueyi.cisum.pro.month.1",
-            "com.yueyi.cisum.pro.year.1",
-            "com.yueyi.cisum.pro.day.7",
-            "com.yueyi.kuaiyizhi.pro.month.1",
-            "com.yueyi.kuaiyizhi.pro.year.1",
-            "com.yueyi.kuaiyizhi.pro.day.7",
         ]
 
         #expect(Set(CisumStoreCatalog.shared.allProductIds) == expectedIDs)
+    }
+
+    /// 商品表里不得再声明卖不出去的通行证。
+    ///
+    /// 六个非续期通行证从未在 Cisum 的 App Store Connect 上创建过（快易知的
+    /// 同名商品属于另一个 App，Cisum 看不到跨 App 的交易），购买面板也只
+    /// 渲染自动续期订阅组。声明它们只会请求一批永远拿不到的商品（#146）。
+    @Test
+    func unsellableNonRenewingPassesAreNotDeclared() {
+        let removedPassIDs = [
+            "com.yueyi.cisum.pro.day.7",
+            "com.yueyi.cisum.pro.month.1",
+            "com.yueyi.cisum.pro.year.1",
+            "com.yueyi.kuaiyizhi.pro.day.7",
+            "com.yueyi.kuaiyizhi.pro.month.1",
+            "com.yueyi.kuaiyizhi.pro.year.1",
+        ]
+
+        for productID in removedPassIDs {
+            #expect(CisumStoreCatalog.shared.tier(for: productID) == .none)
+            #expect(!CisumStoreCatalog.shared.allProductIds.contains(productID))
+        }
+
+        #expect(CisumStoreCatalog.shared.nonRenewingDurations.isEmpty)
     }
 
     /// 订阅商品映射到 Pro，占位商品不授予任何等级。
@@ -84,8 +102,7 @@ struct ProviderStoreKitTests {
     func subscriptionProductIdsExcludePlaceholders() {
         let ids = Set(CisumStoreCatalog.shared.subscriptionProductIds)
 
-        #expect(ids.contains("com.yueyi.cisum.monthly"))
-        #expect(ids.contains("com.yueyi.kuaiyizhi.pro.day.7"))
+        #expect(ids == ["com.yueyi.cisum.monthly", "com.yueyi.cisum.yearly"])
         #expect(!ids.contains("nonconsumable.car"))
         #expect(!ids.contains("consumable.fuel.octane87"))
     }
@@ -302,32 +319,9 @@ struct ProviderStoreKitTests {
 
     // MARK: - 已购清单
 
-    /// 每个非续期商品都登记了固定期限。
-    ///
-    /// 缺登记的商品会退回默认的一年期限：7 天的通行证会被白送成接近一年的
-    /// Pro，同时「已购」状态也会按错误期限判定。
-    @Test
-    func everyNonRenewingProductHasConfiguredDuration() {
-        let nonRenewingIDs: Set<String> = [
-            "com.yueyi.cisum.pro.day.7",
-            "com.yueyi.cisum.pro.month.1",
-            "com.yueyi.cisum.pro.year.1",
-            "com.yueyi.kuaiyizhi.pro.day.7",
-            "com.yueyi.kuaiyizhi.pro.month.1",
-            "com.yueyi.kuaiyizhi.pro.year.1",
-        ]
-
-        let day: TimeInterval = 24 * 60 * 60
-
-        #expect(Set(CisumStoreCatalog.shared.nonRenewingDurations.keys) == nonRenewingIDs)
-        #expect(CisumStoreCatalog.shared.nonRenewingDurations["com.yueyi.cisum.pro.day.7"] == 7 * day)
-        #expect(CisumStoreCatalog.shared.nonRenewingDurations["com.yueyi.cisum.pro.month.1"] == 30 * day)
-        #expect(CisumStoreCatalog.shared.nonRenewingDurations["com.yueyi.cisum.pro.year.1"] == 365 * day)
-    }
-
     /// 有效期内、商店里存在的非续期商品算「已购」。
     ///
-    /// 这里的商品 ID 必须来自商品表：写死一个不存在的 ID 会让已购清单永远为空。
+    /// 商品表目前不声明任何通行证（#146），期限因此只看商店给出的到期时间。
     @Test
     func purchasedNonRenewableWithinValidityIsListed() {
         let now = Date()
@@ -335,7 +329,7 @@ struct ProviderStoreKitTests {
         let transaction = StoreKitTransactionSummary(
             productID: pass.id,
             productType: .nonRenewable,
-            expirationDate: nil,
+            expirationDate: now.addingTimeInterval(24 * 60 * 60),
             purchaseDate: now.addingTimeInterval(-24 * 60 * 60)
         )
 
@@ -348,7 +342,7 @@ struct ProviderStoreKitTests {
         #expect(purchased.map(\.id) == [pass.id])
     }
 
-    /// 超过登记期限的非续期通行证不再算「已购」。
+    /// 商店报告已过期的非续期通行证不再算「已购」。
     @Test
     func expiredNonRenewableIsNotListed() {
         let now = Date()
@@ -356,7 +350,7 @@ struct ProviderStoreKitTests {
         let transaction = StoreKitTransactionSummary(
             productID: pass.id,
             productType: .nonRenewable,
-            expirationDate: nil,
+            expirationDate: now.addingTimeInterval(-60),
             purchaseDate: now.addingTimeInterval(-8 * 24 * 60 * 60)
         )
 

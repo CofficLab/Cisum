@@ -49,15 +49,16 @@ ProviderPlayback 定义播放服务能力契约:播放状态、快照、导航�
 | 12 | 分发中新增观察者从下一事件开始接收 | P1 | ✅ 已覆盖 | `observersAddedDuringDeliveryStartWithNextEvent` |
 | 13 | 句柄不保活 store，store 释放后可重复取消 | P1 | ✅ 已覆盖 | `observerHandleDoesNotRetainStore` |
 | 14 | 11 种语义事件经真实 store 投递保持负载和顺序，取消后不投递 | P1 | ✅ 已覆盖 | `semanticEventPayloadsSurviveStoreDelivery` |
+| 15 | 回归：时间/时长 tick 不重发快照，状态/资源/模式/喜欢变化仍重发（#115） | P1 | ✅ 已覆盖 | `timeTicksDoNotRebroadcastTheSnapshot` / `snapshotAffectingEventsStillRebroadcastTheSnapshot` |
 
 > 用例 14 只验证 store 传输，不代替用例 8 的播放器操作触发验证。12 个测试方法已在 macOS 运行，iOS 未实跑。统计仅表示清单场景，不是源码覆盖率。
 
 ## 覆盖率统计
 
 - P0: 已覆盖 8 / 8
-- P1: 已覆盖 4 / 5
+- P1: 已覆盖 5 / 6
 - P2: 已覆盖 0 / 1
-- **合计: 12 / 14**
+- **合计: 13 / 15**
 
 ## 优先级说明
 

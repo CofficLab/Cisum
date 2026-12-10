@@ -41,6 +41,76 @@ import ProviderStorage
 }
 
 @MainActor
+@Test func legacyUserDefaultsLocationSeedsConfigurationOnce() throws {
+    let root = FileManager.default.temporaryDirectory
+        .appendingPathComponent(UUID().uuidString, isDirectory: true)
+    let suiteName = "cisum.legacy.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suiteName))
+    defer {
+        defaults.removePersistentDomain(forName: suiteName)
+        try? FileManager.default.removeItem(at: root)
+    }
+
+    defaults.set(StorageLocation.icloud.rawValue, forKey: StorageLocationStore.legacyUserDefaultsKey)
+    let store = StorageLocationStore(
+        databaseRoot: root,
+        pluginID: StoragePlugin.pluginID,
+        userDefaults: defaults
+    )
+
+    // 3.x 选过的位置必须被接住并落盘，否则升级后引导重来、首页是空库。
+    #expect(store.load() == .icloud)
+    #expect(FileManager.default.fileExists(atPath: store.fileURL.path))
+    #expect(defaults.string(forKey: StorageLocationStore.legacyUserDefaultsKey) == nil)
+    #expect(store.load() == .icloud)
+}
+
+@MainActor
+@Test func persistedConfigurationWinsOverLegacyUserDefaultsKey() throws {
+    let root = FileManager.default.temporaryDirectory
+        .appendingPathComponent(UUID().uuidString, isDirectory: true)
+    let suiteName = "cisum.legacy.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suiteName))
+    defer {
+        defaults.removePersistentDomain(forName: suiteName)
+        try? FileManager.default.removeItem(at: root)
+    }
+
+    let store = StorageLocationStore(
+        databaseRoot: root,
+        pluginID: StoragePlugin.pluginID,
+        userDefaults: defaults
+    )
+    try store.save(.local)
+    defaults.set(StorageLocation.icloud.rawValue, forKey: StorageLocationStore.legacyUserDefaultsKey)
+
+    #expect(store.load() == .local)
+}
+
+@MainActor
+@Test func invalidLegacyLocationIsDiscardedInsteadOfSeeded() throws {
+    let root = FileManager.default.temporaryDirectory
+        .appendingPathComponent(UUID().uuidString, isDirectory: true)
+    let suiteName = "cisum.legacy.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suiteName))
+    defer {
+        defaults.removePersistentDomain(forName: suiteName)
+        try? FileManager.default.removeItem(at: root)
+    }
+
+    defaults.set("somewhere-else", forKey: StorageLocationStore.legacyUserDefaultsKey)
+    let store = StorageLocationStore(
+        databaseRoot: root,
+        pluginID: StoragePlugin.pluginID,
+        userDefaults: defaults
+    )
+
+    #expect(store.load() == nil)
+    #expect(!FileManager.default.fileExists(atPath: store.fileURL.path))
+    #expect(defaults.string(forKey: StorageLocationStore.legacyUserDefaultsKey) == nil)
+}
+
+@MainActor
 @Test func storageLocationSurvivesProviderRecreation() {
     let root = FileManager.default.temporaryDirectory
         .appendingPathComponent(UUID().uuidString, isDirectory: true)
@@ -56,7 +126,7 @@ import ProviderStorage
 
 @MainActor
 @Test func storageProviderExposesLumiContractOverTheSameRoot() {
-    let provider = StorageProvider()
+    let provider = StorageProvider(migratesLegacyRoots: false)
     let shared = provider as any ProviderStorage.StorageProviding
 
     #expect(shared.dataRootDirectory == provider.databaseRoot)
@@ -350,7 +420,7 @@ import ProviderStorage
 
 @Test func directStorageSwitchUsesAccurateCompletionMessage() {
     #expect(MigrationProgressView.completionMessageKey(shouldMigrate: true) == "Migration completed")
-    #expect(MigrationProgressView.completionMessageKey(shouldMigrate: false) == "Switched to new location")
+    #expect(MigrationProgressView.completionMessageKey(shouldMigrate: false) == "Switched to new location. Your existing files are still stored in the previous location.")
     #expect(MigrationProgressView.completionMessage(shouldMigrate: true).isEmpty == false)
     #expect(MigrationProgressView.completionMessage(shouldMigrate: false).isEmpty == false)
 }
@@ -360,8 +430,14 @@ import ProviderStorage
     #expect(MigrationProgressView.migrationWarningICloudKey.hasPrefix("• If source data is in iCloud"))
     #expect(MigrationProgressView.migrationWarningDoNotCloseKey.hasPrefix("• Do not close the app"))
     #expect(MigrationProgressView.migrationWarningMigrateKey == "• Migrate Data: Move existing data to the new location")
-    #expect(MigrationProgressView.migrationWarningUseDirectlyKey == "• Use Directly: Use the new location and keep existing data unchanged")
+    #expect(MigrationProgressView.migrationWarningUseDirectlyKey == "• Use Directly: Use the new location and leave existing data at the current location")
     #expect(MigrationProgressView.migrationWarningCancelKey == "• Cancel: Keep the original location unchanged")
+}
+
+@Test func dataPreservingActionIsPrimaryWhenExistingDataCanMigrate() {
+    #expect(MigrationProgressView.usesDataPreservingPrimary(canMigrateExistingData: true))
+    #expect(!MigrationProgressView.usesDataPreservingPrimary(canMigrateExistingData: false))
+    #expect(MigrationProgressView.useDirectlyConsequenceKey.contains("won't appear in the library"))
 }
 
 @Test func migrationErrorAlertUsesEnglishRecoveryGuidance() {
@@ -371,10 +447,22 @@ import ProviderStorage
     )
 
     #expect(message.contains("Permission denied"))
-    #expect(message.contains("The storage location has been reset to the original location"))
+    #expect(message.contains("No setting changes were saved: the app still uses the original storage location."))
     #expect(message.contains("Recommended next steps:"))
     #expect(message.contains("Retry the migration"))
     #expect(!message.contains("Some files may already have been migrated"))
+}
+
+@Test func failedMigrationGuidanceConfirmsSettingWasNotChanged() {
+    let message = MigrationProgressView.errorAlertMessage(
+        errorMessage: "Disk is full",
+        migrationCancelled: false
+    )
+
+    #expect(message.hasPrefix("Disk is full"))
+    #expect(message.contains("1. Check permissions and available space"))
+    #expect(message.contains("3. Retry the migration after resolving the issue."))
+    #expect(!message.contains("returned to the original location."))
 }
 
 @Test func migrationErrorAlertIncludesCancellationRecoveryNote() {
@@ -383,7 +471,7 @@ import ProviderStorage
         migrationCancelled: true
     )
 
-    #expect(message.contains("Some files may already have been migrated to the new location."))
+    #expect(message.contains("Any files that were moved have been returned to the original location."))
 }
 
 @Test func migrationErrorAlertFallsBackForBlankErrors() {
@@ -676,7 +764,7 @@ import ProviderStorage
     try FileManager.default.createDirectory(at: source, withIntermediateDirectories: true)
     try Data("audio".utf8).write(to: source.appendingPathComponent("track.mp3"))
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -702,7 +790,7 @@ import ProviderStorage
     try FileManager.default.createDirectory(at: source, withIntermediateDirectories: true)
     try Data("audio".utf8).write(to: source.appendingPathComponent("track.mp3"))
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
 
     #expect(MigrationManager.isTargetNestedInSource(sourceRoot: source, targetRoot: target))
     #expect(!MigrationManager.isTargetNestedInSource(sourceRoot: source, targetRoot: source))
@@ -743,7 +831,7 @@ import ProviderStorage
     try FileManager.default.createSymbolicLink(at: target, withDestinationURL: source)
 
     var reportedProgress: Double?
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -775,7 +863,7 @@ import ProviderStorage
 
     #expect(MigrationManager.isTargetNestedInSource(sourceRoot: source, targetRoot: target))
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     #expect(throws: MigrationError.self) {
         try manager.migrate(
             from: source,
@@ -803,7 +891,7 @@ import ProviderStorage
     try Data("audio".utf8).write(to: source.appendingPathComponent("track.mp3"))
 
     var statuses: [FileStatus.DownloadStatus] = []
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -835,7 +923,7 @@ import ProviderStorage
     try Data("hidden".utf8).write(to: disc.appendingPathComponent(".hidden.mp3"))
 
     var statuses: [FileStatus.DownloadStatus] = []
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -866,7 +954,7 @@ import ProviderStorage
     try Data("new".utf8).write(to: source.appendingPathComponent("track.mp3"))
     try Data("existing".utf8).write(to: target.appendingPathComponent("track.mp3"))
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -898,7 +986,7 @@ import ProviderStorage
         withDestinationURL: target.appendingPathComponent("missing.mp3")
     )
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -929,7 +1017,7 @@ import ProviderStorage
     try Data("audio".utf8).write(to: realFile)
     try FileManager.default.createSymbolicLink(at: linkedFile, withDestinationURL: realFile)
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -965,7 +1053,7 @@ import ProviderStorage
     try Data("existing".utf8).write(to: target.appendingPathComponent("track.mp3"))
 
     var observations: [(progress: Double, sourceExists: Bool, renamedTargetExists: Bool)] = []
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -1001,7 +1089,7 @@ import ProviderStorage
     try FileManager.default.createDirectory(at: source, withIntermediateDirectories: true)
 
     var reportedProgress: Double?
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -1028,7 +1116,7 @@ import ProviderStorage
     try FileManager.default.createDirectory(at: source, withIntermediateDirectories: true)
     try Data("audio".utf8).write(to: source.appendingPathComponent("track.mp3"))
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     manager.cancelMigration()
 
     #expect(throws: MigrationError.self) {
@@ -1059,7 +1147,7 @@ import ProviderStorage
     try FileManager.default.createDirectory(at: target, withIntermediateDirectories: true)
     try Data("audio".utf8).write(to: source.appendingPathComponent("track.mp3"))
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     manager.cancelMigration()
 
     #expect(throws: MigrationError.self) {
@@ -1089,7 +1177,7 @@ import ProviderStorage
     try FileManager.default.createDirectory(at: source, withIntermediateDirectories: true)
     try Data("audio".utf8).write(to: source.appendingPathComponent("track.mp3"))
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
 
     #expect(throws: MigrationError.self) {
         try manager.migrate(
@@ -1111,7 +1199,7 @@ import ProviderStorage
 
 @MainActor
 @Test func storageObserverPerformsInitialSync() {
-    let service = StorageProvider()
+    let service = StorageProvider(migratesLegacyRoots: false)
     let capability = StorageSettingsCapabilityAdapter(storage: service)
     let viewModel = StorageSettingsViewModel(storage: capability)
     let observer = StorageProvidingObserver(storage: capability, viewModel: viewModel)
@@ -1125,7 +1213,7 @@ import ProviderStorage
 
 @MainActor
 @Test func storageObserverForwardsLocationChangeToViewModel() {
-    let service = StorageProvider()
+    let service = StorageProvider(migratesLegacyRoots: false)
     let capability = StorageSettingsCapabilityAdapter(storage: service)
     let viewModel = StorageSettingsViewModel(storage: capability)
     let observer = StorageProvidingObserver(storage: capability, viewModel: viewModel)
@@ -1155,7 +1243,7 @@ import ProviderStorage
 
 @MainActor
 @Test func pluginDataDirectoryResolvesUnderDatabaseRootAndCreates() {
-    let service = StorageProvider()
+    let service = StorageProvider(migratesLegacyRoots: false)
     let dir = service.pluginDataDirectory(for: "PluginManager")
 
     // 路径为 <databaseRoot>/PluginManager/
@@ -1170,7 +1258,7 @@ import ProviderStorage
 
 @MainActor
 @Test func pluginDataDirectoryKeepsPerPluginSubdirectories() {
-    let service = StorageProvider()
+    let service = StorageProvider(migratesLegacyRoots: false)
     let first = service.pluginDataDirectory(for: "PluginAlpha")
     let second = service.pluginDataDirectory(for: "PluginBeta")
 
@@ -1186,7 +1274,7 @@ import ProviderStorage
 /// 新目录变成空壳，App 读到的是空数据。
 @MainActor
 @Test func pluginDataDirectoryPathResolvesWithoutCreatingDirectory() {
-    let service = StorageProvider()
+    let service = StorageProvider(migratesLegacyRoots: false)
     let path = service.pluginDataDirectoryPath(for: "PluginNotCreated")
 
     #expect(path.lastPathComponent == "PluginNotCreated")
@@ -1351,7 +1439,7 @@ private final class TestStorageObserverHandle: CisumProviderStorage.StorageProvi
     try Data("migrated".utf8).write(to: sourceAudios.appendingPathComponent("song.mp3"))
     try Data("existing".utf8).write(to: targetAudios.appendingPathComponent("other.mp3"))
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,
@@ -1383,7 +1471,7 @@ private final class TestStorageObserverHandle: CisumProviderStorage.StorageProvi
     try Data("migrated".utf8).write(to: sourceBooks.appendingPathComponent("chapter.mp3"))
     try Data("existing".utf8).write(to: targetBooks.appendingPathComponent("chapter.mp3"))
 
-    let manager = MigrationManager()
+    let manager = MigrationManager(journalDirectory: root.appendingPathComponent("MigrationJournal", isDirectory: true))
     try manager.migrate(
         from: source,
         to: target,

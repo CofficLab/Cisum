@@ -4,18 +4,23 @@ import SwiftUI
 public struct StorageView: View {
     private let isICloudAvailable: Bool
     private let currentStorageSelection: WelcomeStorageSelection?
-    private let updateStorageSelection: @MainActor (WelcomeStorageSelection) -> Void
+    private let updateStorageSelection: @MainActor (WelcomeStorageSelection) throws -> Void
+    private let onRefreshAvailability: @MainActor () -> Void
 
     @State private var tempStorageSelection: WelcomeStorageSelection?
+    /// 持久化失败的说明；非空时在 Continue 下方展示并允许重试。
+    @State private var commitError: String?
 
     public init(
         isICloudAvailable: Bool,
         currentStorageSelection: WelcomeStorageSelection?,
-        updateStorageSelection: @escaping @MainActor (WelcomeStorageSelection) -> Void
+        updateStorageSelection: @escaping @MainActor (WelcomeStorageSelection) throws -> Void,
+        onRefreshAvailability: @escaping @MainActor () -> Void = {}
     ) {
         self.isICloudAvailable = isICloudAvailable
         self.currentStorageSelection = currentStorageSelection
         self.updateStorageSelection = updateStorageSelection
+        self.onRefreshAvailability = onRefreshAvailability
         _tempStorageSelection = State(initialValue: WelcomeStorageSelectionPolicy.displayedSelection(
             currentStorageSelection: currentStorageSelection,
             isICloudAvailable: isICloudAvailable
@@ -60,9 +65,20 @@ public struct StorageView: View {
                         Image(systemName: "exclamationmark.triangle.fill")
                             .foregroundColor(.orange)
                             .imageScale(.small)
-                        Text("Sign in to iCloud in System Settings to use this option", bundle: .module)
+                        Text("iCloud Drive isn't available right now. Check your iCloud settings, then try again.", bundle: .module)
                             .font(.caption)
                             .foregroundColor(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Button(String(localized: "Check Again", bundle: .module)) {
+                            onRefreshAvailability()
+                        }
+                        #if os(macOS)
+                        .buttonStyle(.link)
+                        #else
+                        .buttonStyle(.plain)
+                        #endif
+                        .font(.caption)
+                        .accessibilityIdentifier("cisum.welcome.storage.recheck")
                     }
                     .padding(.leading, 32)
                     .padding(.bottom, 8)
@@ -104,9 +120,34 @@ public struct StorageView: View {
                 .keyboardShortcut(.defaultAction)
                 .accessibilityIdentifier("cisum.welcome.storage.continue")
                 .padding(.top, 4)
+
+                // 写入失败必须让用户看到原因并可重试；此前错误只进日志，
+                // Continue 看起来「点了没反应」。
+                if let commitError {
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundColor(.orange)
+                            .imageScale(.small)
+                        Text(String(localized: "Couldn't save storage location: \(commitError)", bundle: .module))
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityIdentifier("cisum.welcome.storage.error")
+                }
             }
             .onAppear(perform: onAppear)
             .onDisappear(perform: onDisappear)
+            .onChange(of: isICloudAvailable) { _, available in
+                // 可用性从不可用变为可用时，尚未落盘的选择回到新的默认值；
+                // 已保存的选择（currentStorageSelection 非空）保持不动。
+                guard currentStorageSelection == nil else { return }
+                tempStorageSelection = WelcomeStorageSelectionPolicy.displayedSelection(
+                    currentStorageSelection: nil,
+                    isICloudAvailable: available
+                )
+            }
         }
     }
 
@@ -121,7 +162,8 @@ public struct StorageView: View {
             currentStorageSelection: currentStorageSelection,
             displayedSelection: displayedSelection
         ) {
-            updateSelection(displayedSelection)
+            // 预选值顺带落盘只是便利路径；失败留给 Continue 显式提交时报出。
+            try? updateSelection(displayedSelection)
         }
     }
 
@@ -132,7 +174,7 @@ public struct StorageView: View {
             displayedSelection: tempStorageSelection
         ) else { return }
 
-        updateSelection(tempStorageSelection)
+        try? updateSelection(tempStorageSelection)
     }
 
     /// Updates the draft only. Rows are selectable without committing, so the
@@ -146,18 +188,25 @@ public struct StorageView: View {
 
     /// Explicit confirmation: commits the draft, which opens the storage gate
     /// and dismisses the first-run overlay.
+    ///
+    /// 写入失败时保留引导层并在按钮下方显示原因；用户可再次点击重试。
     private func confirmSelection() {
         guard let tempStorageSelection else { return }
-        updateSelection(tempStorageSelection)
+        commitError = nil
+        do {
+            try updateSelection(tempStorageSelection)
+        } catch {
+            commitError = error.localizedDescription
+        }
     }
 
-    private func updateSelection(_ selection: WelcomeStorageSelection) {
+    private func updateSelection(_ selection: WelcomeStorageSelection) throws {
         let validatedSelection = WelcomeStorageSelectionPolicy.validatedSelection(
             selection,
             isICloudAvailable: isICloudAvailable
         )
         tempStorageSelection = validatedSelection
-        updateStorageSelection(validatedSelection)
+        try updateStorageSelection(validatedSelection)
     }
 }
 

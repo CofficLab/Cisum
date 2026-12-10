@@ -35,8 +35,7 @@ struct AudioItemAvatarIdentity: Hashable {
 /// 要等这一行被重建（滚动出视野再回来、列表重载）才会更新。标记挪进本视图后，
 /// 它直接观察进度容器，完成计数一变化就会换新 id。
 struct AudioItemAvatarView: View {
-    /// 进度状态源；直接观察它即可获得更新，无需父视图传值。
-    @ObservedObject private var store: CloudDownloadProgressStore
+    private let store: CloudDownloadProgressStore
 
     let url: URL
     let size: CGSize
@@ -57,14 +56,34 @@ struct AudioItemAvatarView: View {
         self.verbose = verbose
     }
 
+    var body: some View {
+        // 只观察该文件自己的进度模型：别的文件下载不会让这一行失效重绘。
+        AudioItemAvatarContent(
+            progress: store.model(for: url),
+            url: url,
+            size: size,
+            backgroundColor: backgroundColor,
+            verbose: verbose
+        )
+    }
+}
+
+private struct AudioItemAvatarContent: View {
+    @ObservedObject var progress: FileDownloadProgress
+
+    let url: URL
+    let size: CGSize
+    let backgroundColor: Color
+    let verbose: Bool
+
     /// 当前下载进度；`nil` 表示没有进行中的下载（此时显示封面）。
     private var activeProgress: Double? {
-        AudioItemAvatarPolicy.activeProgress(store.progress(for: url) { 1 })
+        AudioItemAvatarPolicy.activeProgress(progress.progress)
     }
 
     /// 缩略图重载次数；下载完成一次即换新 id，强制重建 `AvatarView` 重载封面。
     private var reloadToken: Int {
-        store.reloadToken(for: url)
+        progress.completionToken
     }
 
     var body: some View {

@@ -30,6 +30,11 @@ public actor AudioPlayModeStore: SuperLog {
 
     private static let playModeKey = "audioPlayMode"
 
+    /// 改名前使用的键（`AudioPluginCurrentPlayMode`）。
+    ///
+    /// 改名时没有迁移，老用户的模式留在旧键下，新代码读不到就回退 `.sequence`。
+    private static let legacyPlayModeKey = "AudioPluginCurrentPlayMode"
+
     private let preferences: PreferenceStore
 
     /// - Parameter preferences: 偏好存储。生产传 ``PreferenceStore/shared``。
@@ -38,10 +43,34 @@ public actor AudioPlayModeStore: SuperLog {
     }
 
     public func getPlayMode() -> PlaybackMode {
-        Self.resolvedPlayMode(
+        migrateLegacyPlayModeIfNeeded()
+
+        return Self.resolvedPlayMode(
             localRawValue: preferences.defaults.string(forKey: Self.playModeKey),
             cloudRawValue: preferences.cloud.string(forKey: Self.playModeKey)
         )
+    }
+
+    /// 把旧键的值搬到新键并删除旧键（一次性迁移）。
+    ///
+    /// 只有新键在两个通道都缺失时才迁移：任一通道已有新值，说明用户在
+    /// 改名后设置过模式，旧值不应再覆盖它。
+    private func migrateLegacyPlayModeIfNeeded() {
+        guard preferences.defaults.string(forKey: Self.playModeKey) == nil,
+              preferences.cloud.string(forKey: Self.playModeKey) == nil else { return }
+
+        let localLegacy = preferences.defaults.string(forKey: Self.legacyPlayModeKey)
+        let cloudLegacy = preferences.cloud.string(forKey: Self.legacyPlayModeKey)
+        guard localLegacy != nil || cloudLegacy != nil else { return }
+
+        // 旧值无法解析时只清理，不写新键——否则会落一个读不回的值。
+        if let rawValue = [localLegacy, cloudLegacy]
+            .compactMap({ $0 })
+            .first(where: { PlaybackMode(rawValue: $0) != nil }) {
+            preferences.set(rawValue, forKey: Self.playModeKey)
+        }
+
+        preferences.remove(forKey: Self.legacyPlayModeKey)
     }
 
     static func resolvedPlayMode(localRawValue: String?, cloudRawValue: String?) -> PlaybackMode {

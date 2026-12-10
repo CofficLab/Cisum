@@ -46,6 +46,8 @@ final class AudioDatabaseObserver: SuperLog {
             case .sortCompleted:
                 self?.dbViewModel?.handleSortDone()
                 self?.listViewModel?.handleDBSortDone()
+            case .capacityLimited(let dropped, let limit):
+                self?.listViewModel?.handleCapacityLimited(dropped: dropped, limit: limit)
             }
         }
     }

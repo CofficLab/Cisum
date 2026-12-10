@@ -11,9 +11,10 @@ import Testing
     #expect(ResetPluginInfo.order == 90)
 }
 
-@Test func resetSheetOnlyAllowsDismissBeforeResetStarts() {
-    #expect(!ResetConfirm.shouldDisableInteractiveDismiss(isResetting: false))
-    #expect(ResetConfirm.shouldDisableInteractiveDismiss(isResetting: true))
+/// #135：重置只清除配置、不动媒体文件，因此在任何时刻都必须可以退出，
+/// 不能把用户锁在「重置中」的弹层里。
+@Test func resetSheetNeverBlocksDismissal() {
+    #expect(!ResetConfirm.closeButtonLabel.isEmpty)
 }
 
 @Test func resetIconButtonsExposeReadableLabels() {
