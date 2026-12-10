@@ -3,6 +3,9 @@ import MagicKit
 import SwiftUI
 
 /// 播放器底部控制按钮组：更多 / 上一曲 / 播放暂停 / 下一曲 / 播放模式。
+///
+/// 五键等大等距（直径来自 AppResponsivePlayerLayoutMetrics），分层靠填充
+/// 而非尺寸：播放/暂停是唯一实心主题色按钮，其余保持玻璃圆。
 struct ControlButtonsView: View {
     @ObservedObject private var viewModel: ControlButtonsViewModel
     @Environment(\.toastWindowID) private var windowID
@@ -29,32 +32,39 @@ struct ControlButtonsView: View {
                     showsGuidance: viewModel.shouldShowRepositoryGuidance,
                     action: toggleDBView
                 )
-                AppCircularIconButton(
+                PlayerControlButton(
                     systemImage: "backward.end.fill",
                     accessibilityLabel: "Previous",
                     size: buttonSize,
                     action: viewModel.previous
                 )
                 // 载入期间按钮不置灰：点击含义变为「取消挂起加载」，
-                // 长下载里用户始终有中止的出口。
-                AppCircularIconButton(
-                    systemImage: playPauseIconName,
-                    accessibilityLabel: playPauseAccessibilityLabel,
+                // 长下载里用户始终有中止的出口。实心填充让这个出口更显眼。
+                PlayerControlButton(
+                    systemImage: ControlButtonsAppearancePolicy.playPauseIconName(
+                        isPlaying: viewModel.isPlaying,
+                        isBusy: viewModel.isBusy
+                    ),
+                    accessibilityLabel: ControlButtonsAppearancePolicy.playPauseAccessibilityLabel(
+                        isPlaying: viewModel.isPlaying,
+                        isBusy: viewModel.isBusy
+                    ),
                     size: buttonSize,
-                    isActive: viewModel.isPlaying && !viewModel.isBusy,
+                    fill: .solid,
                     action: viewModel.toggle
                 )
-                AppCircularIconButton(
+                PlayerControlButton(
                     systemImage: "forward.end.fill",
                     accessibilityLabel: "Next",
                     size: buttonSize,
                     action: viewModel.next
                 )
-                AppCircularIconButton(
-                    systemImage: playModeIconName,
+                PlayerControlButton(
+                    systemImage: ControlButtonsAppearancePolicy.playModeIconName(for: viewModel.playMode),
                     accessibilityLabel: "Playback mode",
                     size: buttonSize,
-                    isActive: viewModel.playMode != .sequence,
+                    isActive: ControlButtonsAppearancePolicy.isPlayModeActive(viewModel.playMode),
+                    showsModeDot: true,
                     action: viewModel.togglePlayMode
                 )
             }
@@ -88,23 +98,5 @@ struct ControlButtonsView: View {
         #else
         return size
         #endif
-    }
-
-    private var playPauseIconName: String {
-        if viewModel.isBusy { return "xmark" }
-        return viewModel.isPlaying ? "pause.fill" : "play.fill"
-    }
-
-    private var playPauseAccessibilityLabel: String {
-        if viewModel.isBusy { return "Cancel download" }
-        return viewModel.isPlaying ? "Pause" : "Play"
-    }
-
-    private var playModeIconName: String {        switch viewModel.playMode {
-        case .sequence: "music.note.list"
-        case .loop: "repeat.1"
-        case .shuffle: "shuffle"
-        case .repeatAll: "repeat"
-        }
     }
 }

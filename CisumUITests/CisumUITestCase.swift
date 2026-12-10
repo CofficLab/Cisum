@@ -315,9 +315,14 @@ class CisumUITestBase: XCTestCase {
         return !element.exists
     }
 
+    /// 把场景切到 labels 指定的目标（菜单项标题，中英文任一）。
+    ///
+    /// 场景切换器是系统菜单：点开工具栏按钮 → 点目标场景菜单项，一步切换。
+    /// 整条 UI 测试链路一起跑时，菜单的出现与可点击会比单独跑慢一些；
+    /// 分段等待 + 必要时重开，比一次性等待稳。
     func switchScene(to labels: [String]) {
         #if os(macOS)
-        let sceneID = labels.contains(where: { ["Music Library", "音乐仓库"].contains($0) })
+        let sceneID = labels.contains(where: { ["Music Library", "音乐库", "音乐仓库"].contains($0) })
             ? "music"
             : "audiobooks"
         let targetID = "cisum.scene.\(sceneID)"
@@ -328,29 +333,20 @@ class CisumUITestBase: XCTestCase {
         XCTAssertTrue(switcher.waitForExistence(timeout: 10), "工具栏找不到场景切换器")
         switcher.click()
 
-        // 场景选择器是弹出层：整条 UI 测试链路一起跑时，它的出现与可点击
-        // 会比单独跑慢一些。分段等待 + 必要时重开，比一次性等待稳。
-        let segment = element(identifier: "cisum.scene.option.\(sceneID)")
-        if !segment.waitForExistence(timeout: 10) {
-            // 第一次点击可能没打开弹出层（窗口刚拿到焦点）。重开一次再等。
+        let menuItem = element(anyLabelOf: labels)
+        if !menuItem.waitForExistence(timeout: 10) {
+            // 第一次点击可能没打开菜单（窗口刚拿到焦点）。重开一次再等。
             switcher.click()
-            XCTAssertTrue(segment.waitForExistence(timeout: 10), "场景选择器中找不到目标场景：\(labels)")
+            XCTAssertTrue(menuItem.waitForExistence(timeout: 10), "场景菜单中找不到目标场景：\(labels)")
         }
-        segment.click()
-
-        let enterButton = element(identifier: "cisum.scene.enter.\(sceneID)")
-        if enterButton.waitForExistence(timeout: 10) {
-            enterButton.click()
-            XCTAssertTrue(targetScene.waitForExistence(timeout: 10), "点击「进入场景」后目标场景未出现：\(sceneID)")
-        } else {
-            XCTAssertTrue(targetScene.waitForExistence(timeout: 10), "找不到「进入场景」按钮，且目标场景未直接切换")
-        }
+        menuItem.click()
+        XCTAssertTrue(targetScene.waitForExistence(timeout: 10), "点击目标场景后内容区未出现：\(sceneID)")
         #endif
     }
 
     func ensureMusicScene() throws {
         #if os(macOS)
-        switchScene(to: ["Music Library", "音乐仓库"])
+        switchScene(to: ["Music Library", "音乐库", "音乐仓库"])
         #else
         if !element(identifier: "cisum.scene.music").exists {
             throw XCTSkip("iOS 上无法通过 UI 切换场景，且当前不在音乐场景")

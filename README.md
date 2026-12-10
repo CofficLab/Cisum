@@ -109,6 +109,12 @@ Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the develo
 environment setup, architecture rules, coding conventions, localization and logging
 guidelines, the commit message format, and the pull request workflow.
 
+## License
+
+Cisum is released under the [Apache License 2.0](LICENSE).
+
+Copyright 2024 CofficLab.
+
 ## Our Other Projects
 
 - [macOS Network Control](https://coffic.cn/en/products/travelmode)
