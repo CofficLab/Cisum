@@ -46,7 +46,8 @@ struct SceneSwitcher: View {
     }
 }
 
-/// 场景面板：玻璃底、圆角行；当前场景染主题色并带对勾，点击行立即切换。
+/// 场景面板：玻璃底、两行式圆角行（名称 + 一句话介绍）；当前场景染主题色
+/// 并带对勾，点击行立即切换。
 private struct SceneListPanel: View {
     @ObservedObject var viewModel: SceneSelectionViewModel
     let dismissAction: () -> Void
@@ -58,6 +59,7 @@ private struct SceneListPanel: View {
             ForEach(viewModel.scenes) { scene in
                 SceneRow(
                     scene: scene,
+                    description: Self.sceneDescription(scene),
                     isCurrent: scene == viewModel.currentScene,
                     action: {
                         viewModel.select(scene)
@@ -67,8 +69,17 @@ private struct SceneListPanel: View {
             }
         }
         .padding(6)
-        .frame(width: 216)
+        .frame(width: 250)
         .background(panelBackground)
+    }
+
+    private static func sceneDescription(_ scene: AppScene) -> String {
+        switch scene {
+        case .music:
+            String(localized: "Browse and play the music library", bundle: .module)
+        case .audiobooks:
+            String(localized: "Browse and play the audiobooks", bundle: .module)
+        }
     }
 
     private var panelBackground: some View {
@@ -82,9 +93,10 @@ private struct SceneListPanel: View {
     }
 }
 
-/// 面板里的一行场景：图标 + 名称，悬停亮起、当前项高亮。
+/// 面板里的一行场景：图标 + 名称 + 介绍，悬停亮起、当前项高亮。
 private struct SceneRow: View {
     let scene: AppScene
+    let description: String
     let isCurrent: Bool
     let action: () -> Void
 
@@ -96,12 +108,18 @@ private struct SceneRow: View {
         Button(action: action) {
             HStack(spacing: 10) {
                 Image(systemName: scene.iconName)
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(iconColor)
-                    .frame(width: 18)
-                Text(title)
-                    .font(.system(size: 13, weight: isCurrent ? .semibold : .regular))
-                    .foregroundStyle(textColor)
+                    .frame(width: 20)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title)
+                        .font(.system(size: 13, weight: isCurrent ? .semibold : .regular))
+                        .foregroundStyle(textColor)
+                    Text(description)
+                        .font(.system(size: 11))
+                        .foregroundStyle(theme.textSecondary)
+                        .lineLimit(1)
+                }
                 Spacer(minLength: 8)
                 if isCurrent {
                     Image(systemName: "checkmark")
@@ -110,7 +128,7 @@ private struct SceneRow: View {
                 }
             }
             .padding(.horizontal, 10)
-            .padding(.vertical, 9)
+            .padding(.vertical, 8)
             .background(
                 RoundedRectangle(cornerRadius: 9, style: .continuous)
                     .fill(isHovered ? theme.primary.opacity(0.10) : Color.clear)
@@ -123,6 +141,9 @@ private struct SceneRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("cisum.scene.option.\(scene.accessibilityID)")
+        // 行内加入介绍后，把朗读文案收敛为场景名，避免标签被介绍串接。
+        .accessibilityLabel(title)
+        .accessibilityAddTraits(isCurrent ? .isSelected : [])
         .onHover { hovering in
             LumiMotion.animate(
                 LumiMotion.enabled(LumiMotion.hover, preference: motionPreference)
