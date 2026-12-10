@@ -7,6 +7,8 @@ import SwiftUI
 struct BookList: View, SuperLog, SuperThread {
     nonisolated static let emoji = "📖"
 
+    @LumiTheme private var appTheme
+
     private let dependencies: BookDBViewDependencies
     private let viewModel: BookGridViewModel
 
@@ -30,6 +32,7 @@ struct BookList: View, SuperLog, SuperThread {
                 url: item.url,
                 title: item.bookTitle,
                 childCount: item.childCount,
+                accent: appTheme.primary,
                 viewModel: viewModel,
                 dependencies: dependencies
             )

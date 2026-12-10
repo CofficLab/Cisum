@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cisum · 有声书库卡片重设计提案</title>
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{
+  min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",sans-serif;
+  color:#E7E5E4;
+  background:#0F0F0E;
+  overflow-x:hidden;
+}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+body::before{width:720px;height:720px;left:-260px;top:-260px;
+  background:radial-gradient(circle,rgba(52,211,153,.14) 0%,rgba(56,189,248,.10) 45%,transparent 72%)}
+body::after{width:640px;height:640px;right:-220px;bottom:-220px;
+  background:radial-gradient(circle,rgba(245,158,11,.10) 0%,rgba(52,211,153,.07) 50%,transparent 75%)}
+
+.page{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:44px 32px 72px}
+.head{margin-bottom:34px}
+.kicker{font-size:11px;font-weight:700;letter-spacing:3px;color:#34D399;margin-bottom:10px}
+.head h1{font-size:30px;font-weight:800;letter-spacing:-.4px;color:#FAFAF9}
+.head .sub{margin-top:10px;font-size:13.5px;color:#A8A29E;max-width:640px;line-height:1.6}
+
+.layout{display:flex;gap:56px;align-items:flex-start;justify-content:center}
+.stage-col{display:flex;flex-direction:column;align-items:center;gap:18px}
+.notes{width:330px;flex:0 0 auto;display:flex;flex-direction:column;gap:14px;padding-top:8px}
+
+/* ---------- 现状问题 / 设计说明卡 ---------- */
+.card{border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.08)}
+.card.problems{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.06)}
+.card h3{font-size:12px;font-weight:700;letter-spacing:1px;color:#A8A29E;margin-bottom:10px}
+.card.problems ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.card.problems li{font-size:12.5px;color:#78716C;padding-left:16px;position:relative;line-height:1.5}
+.card.problems li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:2px;border-radius:1px;background:#57534E}
+.note{display:flex;gap:12px}
+.note .num{flex:0 0 26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:11.5px;font-weight:800;color:#0B3A2E;background:#34D399}
+.note h4{font-size:14px;font-weight:700;color:#FAFAF9;margin-bottom:5px}
+.note p{font-size:12.5px;color:#A8A29E;line-height:1.6}
+.note p b{color:#D6D3D1;font-weight:600}
+
+/* ---------- 手机外壳 ---------- */
+.phone{width:393px;height:852px;border-radius:56px;padding:10px;position:relative;
+  background:linear-gradient(160deg,#3A3A38,#141412 40%,#2C2C2A);
+  box-shadow:0 40px 90px rgba(0,0,0,.65),0 8px 24px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.16)}
+.screen{width:100%;height:100%;border-radius:46px;overflow:hidden;position:relative;
+  display:flex;flex-direction:column;
+  background:var(--bg);color:var(--t1);
+  transition:background .3s ease}
+.side-btn{position:absolute;background:#1B1B19;border-radius:3px}
+.side-btn.l1{left:-2px;top:200px;width:3px;height:34px}
+.side-btn.l2{left:-2px;top:250px;width:3px;height:56px}
+.side-btn.r1{right:-2px;top:220px;width:3px;height:84px}
+
+/* ---------- 屏内主题变量 ---------- */
+.screen{--bg:#1C1C1A;--bg2:#262624;--panel:rgba(255,255,255,.065);--panel-2:rgba(255,255,255,.10);
+  --t1:#FAFAF9;--t2:#D6D3D1;--t3:#A8A29E;--line:rgba(255,255,255,.09);
+  --accent:#34D399;--accent-ink:#0B3A2E;--glass:rgba(20,20,18,.5)}
+.screen[data-theme="light"]{--bg:#F7F5F2;--bg2:#FFFFFF;--panel:rgba(0,0,0,.05);--panel-2:rgba(0,0,0,.08);
+  --t1:#1C1917;--t2:#44403C;--t3:#8A8580;--line:rgba(0,0,0,.10);
+  --accent:#0A9E66;--accent-ink:#FFFFFF;--glass:rgba(255,255,255,.6)}
+
+svg{display:block;flex:0 0 auto}
+button{appearance:none;border:none;background:none;padding:0;margin:0;font:inherit;color:inherit;
+  line-height:inherit;cursor:pointer;outline:none}
+
+/* ---------- 状态栏 / 灵动岛 / 导航 ---------- */
+.statusbar{flex:0 0 54px;display:flex;align-items:flex-start;justify-content:space-between;
+  padding:16px 30px 0;font-size:15px;font-weight:600;color:var(--t1)}
+.statusbar .icons{display:flex;gap:7px;align-items:center;color:var(--t1)}
+.island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:124px;height:36px;
+  border-radius:20px;background:#000;z-index:6}
+.navbar{flex:0 0 46px;display:flex;align-items:center;padding:0 14px;gap:8px}
+.navbar .nbtn{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  color:var(--t2);background:var(--panel)}
+.navbar .spacer{flex:1}
+
+/* ---------- 播放控制区 ---------- */
+.control{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;padding:2px 20px 0}
+.p-title{font-size:17px;font-weight:700;letter-spacing:-.2px;text-align:center;color:var(--t1);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.p-sub{margin-top:3px;font-size:11px;color:var(--t3);text-align:center}
+.p-progress{width:100%;margin-top:12px}
+.slider{position:relative;width:100%;height:4px;border-radius:2px;background:var(--panel-2)}
+.slider i{position:absolute;inset:0 auto 0 0;width:38%;border-radius:2px;background:var(--accent)}
+.slider b{position:absolute;top:50%;left:38%;width:11px;height:11px;border-radius:50%;background:#fff;
+  transform:translate(-50%,-50%);box-shadow:0 1px 5px rgba(0,0,0,.35)}
+.p-times{display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:var(--t3);
+  font-variant-numeric:tabular-nums}
+.transport{width:100%;display:flex;align-items:center;justify-content:center;gap:13px;margin-top:12px}
+.cbtn{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--panel);color:var(--t2)}
+.cbtn.main{width:56px;height:56px;background:var(--accent);color:var(--accent-ink);
+  box-shadow:0 8px 20px rgba(52,211,153,.25)}
+.cbtn svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cbtn.fill svg{fill:currentColor;stroke:none}
+
+/* 图标随播放状态切换 */
+.screen:not(.playing) .ic-pause{display:none}
+.screen.playing .ic-play{display:none}
+
+/* ---------- 内容区 ---------- */
+.content{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
+  border-top:1px solid var(--line);background:var(--bg2);transition:background .3s ease}
+.lib-head{flex:0 0 auto;display:flex;align-items:center;padding:12px 16px 6px}
+.lib-head h2{font-size:24px;font-weight:800;letter-spacing:-.4px;color:var(--t1)}
+.lib-head .acts{margin-left:auto;display:flex;gap:8px}
+.lib-head .abtn{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  color:var(--t2);background:var(--panel)}
+.lib-head .abtn.primary{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.scroll{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;padding-bottom:10px}
+.scroll::-webkit-scrollbar{display:none}
+
+/* ---------- 继续收听卡 ---------- */
+.hero-wrap{padding:8px 16px 4px}
+.sec-cap{font-size:10.5px;font-weight:700;letter-spacing:1.5px;color:var(--accent);margin-bottom:8px}
+.hero{display:flex;align-items:center;gap:12px;padding:11px;border-radius:16px;
+  background:var(--panel);border:1px solid var(--line)}
+.hero .thumb{width:58px;height:72px;border-radius:10px;overflow:hidden;position:relative;flex:0 0 auto}
+.hero .tx{flex:1 1 auto;min-width:0}
+.hero .tx h5{font-size:14px;font-weight:700;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero .tx .ep{margin-top:3px;font-size:11.5px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero .prow{margin-top:9px}
+.hero .bar{height:4px;border-radius:2px;background:var(--panel-2);overflow:hidden}
+.hero .bar i{display:block;height:100%;width:42%;border-radius:2px;background:var(--accent)}
+.hero .pmeta{display:flex;justify-content:space-between;margin-top:5px;font-size:10px;color:var(--t3);
+  font-variant-numeric:tabular-nums}
+.hero .pplay{flex:0 0 40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--accent);color:var(--accent-ink);box-shadow:0 6px 14px rgba(52,211,153,.28)}
+.hero .pplay svg{fill:currentColor;stroke:none}
+
+/* ---------- 分区标题 ---------- */
+.sec-row{display:flex;align-items:center;padding:14px 16px 10px}
+.sec-row .st{font-size:14px;font-weight:700;color:var(--t1)}
+.sec-row .cnt{margin-left:7px;font-size:11.5px;color:var(--t3);font-variant-numeric:tabular-nums}
+.sec-row .sort{margin-left:auto;display:flex;align-items:center;gap:5px;height:26px;padding:0 10px;
+  border-radius:999px;font-size:11px;color:var(--t2);background:var(--panel)}
+.sec-row .sort svg{stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- 书块网格 ---------- */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 14px;padding:0 16px}
+.tile{display:flex;flex-direction:column;gap:8px;transition:transform .12s ease}
+.tile:active{transform:scale(.975)}
+.art{position:relative}
+.cover{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;
+  box-shadow:0 10px 24px rgba(0,0,0,.28);transition:box-shadow .2s ease}
+.screen[data-theme="light"] .cover{box-shadow:0 8px 18px rgba(60,50,40,.22)}
+.tile.is-current .cover{box-shadow:0 0 0 2px var(--accent),0 10px 24px rgba(0,0,0,.28)}
+
+/* 生成式封面：底色渐变 + 声波环 + 首字 + 书脊题名 */
+.cover .base{position:absolute;inset:0}
+.cover .rings{position:absolute;inset:-30% -12%;
+  background:repeating-radial-gradient(circle at 50% 60%,
+    rgba(255,255,255,.10) 0 1.2px,transparent 1.2px 24px);
+  -webkit-mask-image:radial-gradient(closest-side at 50% 60%,rgba(0,0,0,.9) 20%,transparent 78%);
+  mask-image:radial-gradient(closest-side at 50% 60%,rgba(0,0,0,.9) 20%,transparent 78%)}
+.cover .mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:56px;font-weight:800;color:rgba(255,255,255,.92);
+  text-shadow:0 2px 14px rgba(0,0,0,.35);letter-spacing:0;padding-bottom:6%}
+.cover .spine{position:absolute;top:10px;right:9px;writing-mode:vertical-rl;
+  font-size:9px;letter-spacing:2.5px;color:rgba(255,255,255,.5)}
+.cover .glyph{position:absolute;top:9px;left:9px;color:rgba(255,255,255,.5)}
+.cover .sheen{position:absolute;inset:0;background:linear-gradient(200deg,rgba(255,255,255,.16),transparent 52%)}
+.cover .vig{position:absolute;inset:0;box-shadow:inset 0 0 34px rgba(0,0,0,.22)}
+
+/* 每本书的封面配色（模拟按书名哈希生成的确定性结果） */
+.cv-a .base{background:linear-gradient(165deg,#111B30 0%,#1E3A5F 52%,#2E5E92 100%)}
+.cv-a .rings{color:transparent}
+.cv-b .base{background:radial-gradient(120% 90% at 85% -8%,rgba(245,158,11,.5),transparent 55%),
+  linear-gradient(165deg,#291B09 0%,#5C3B10 52%,#8A5B1B 100%)}
+.cv-c .base{background:radial-gradient(120% 90% at 12% -8%,rgba(52,211,153,.45),transparent 55%),
+  linear-gradient(165deg,#0A2018 0%,#155040 52%,#1F7A5C 100%)}
+.cv-d .base{background:radial-gradient(120% 90% at 85% -8%,rgba(251,113,133,.45),transparent 55%),
+  linear-gradient(165deg,#26101A 0%,#5E2136 52%,#933354 100%)}
+.cv-e .base{background:radial-gradient(120% 90% at 15% -8%,rgba(56,189,248,.4),transparent 55%),
+  linear-gradient(165deg,#101B1E 0%,#20424B 52%,#2F6470 100%)}
+.cv-f .base{background:radial-gradient(120% 90% at 85% -8%,rgba(167,139,250,.45),transparent 55%),
+  linear-gradient(165deg,#1B112E 0%,#3A2266 52%,#553699 100%)}
+
+/* 封面角标：正在播放 / iCloud 下载 */
+.pill{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:5px;
+  height:22px;padding:0 8px;border-radius:999px;background:var(--glass);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font-size:9.5px;font-weight:600;color:#fff}
+.wv{display:flex;align-items:flex-end;gap:2px;height:10px}
+.wv i{width:2.5px;border-radius:1px;background:var(--accent);height:100%;transform-origin:bottom;
+  animation:wv 1s ease-in-out infinite}
+.wv i:nth-child(2){animation-delay:.18s}
+.wv i:nth-child(3){animation-delay:.36s}
+@keyframes wv{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.screen:not(.playing) .wv i{animation-play-state:paused;transform:scaleY(.3)}
+.dl{position:absolute;top:8px;right:8px;display:flex;align-items:center;gap:4px;height:20px;padding:0 8px;
+  border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font-size:9.5px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.dl svg{stroke:#fff;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dl-strip{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.22)}
+.dl-strip i{display:block;height:100%;width:64%;background:#fff}
+
+/* ---------- 封面下方文字 ---------- */
+.meta{display:flex;flex-direction:column;gap:5px;padding:0 2px}
+.meta .tt{font-size:13px;font-weight:650;color:var(--t1);line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta .tbar{height:3px;border-radius:1.5px;background:var(--panel-2);overflow:hidden}
+.meta .tbar i{display:block;height:100%;border-radius:1.5px;background:var(--accent)}
+.meta .tbar.done i{background:var(--t3)}
+.meta .sub{font-size:11px;color:var(--t3);font-variant-numeric:tabular-nums;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta .sub .done-ic{display:inline-flex;vertical-align:-2px;margin-right:2px;color:var(--accent)}
+
+.show-all{margin:18px 16px 0;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  gap:6px;font-size:12.5px;font-weight:600;color:var(--t2);background:var(--panel);border:1px solid var(--line)}
+.show-all svg{stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+.homebar{flex:0 0 26px;display:flex;align-items:center;justify-content:center}
+.homebar i{width:132px;height:5px;border-radius:3px;background:var(--t3);opacity:.7}
+
+/* ---------- 主题切换 ---------- */
+.theme-switch{display:flex;gap:4px;padding:4px;border-radius:999px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09)}
+.theme-switch button{height:30px;padding:0 16px;border-radius:999px;font-size:12.5px;font-weight:600;color:#A8A29E}
+.theme-switch button.on{background:#34D399;color:#0B3A2E}
+
+@media (max-width:1080px){
+  .layout{flex-direction:column;align-items:center}
+  .notes{width:min(393px,100%)}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="head">
+    <div class="kicker">CISUM · iOS 原型提案</div>
+    <h1>有声书库卡片重设计</h1>
+    <p class="sub">全部基于现有数据字段实现：书名、集数、上次播放位置、播放进度、iCloud 下载状态。有内嵌封面时优先显示原图，无封面时使用生成式封面。</p>
+  </header>
+
+  <div class="layout">
+    <div class="stage-col">
+      <div class="theme-switch" role="tablist">
+        <button id="btn-dark" class="on" type="button">深色</button>
+        <button id="btn-light" type="button">浅色</button>
+      </div>
+      <div class="phone">
+        <div class="side-btn l1"></div><div class="side-btn l2"></div><div class="side-btn r1"></div>
+        <div class="screen playing" id="screen" data-theme="dark">
+
+          <div class="statusbar"><span>9:41</span>
+            <span class="icons">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M2 16.1A5 5 0 0 1 5.6 14a6.5 6.5 0 0 1 12.8 0A5 5 0 0 1 22 16.1L22 19H2z" opacity=".95"/></svg>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 3.2 13.9 9l5.8 1.9-5.8 1.9L12 18.6 10.1 12.8 4.3 10.9 10.1 9z"/></svg>
+              <svg viewBox="0 0 24 24" width="22" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="7" width="17" height="10" rx="3"/><rect x="20.5" y="10" width="2" height="4" rx="1" fill="currentColor" stroke="none"/><rect x="4" y="9" width="11" height="6" rx="1.5" fill="currentColor" stroke="none"/></svg>
+            </span>
+          </div>
+          <div class="island"></div>
+
+          <div class="navbar">
+            <button class="nbtn" aria-label="场景切换">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </button>
+            <div class="spacer"></div>
+            <button class="nbtn" aria-label="喜欢">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+
+          <div class="control">
+            <div class="p-title">三体-广播剧</div>
+            <div class="p-sub">第 152 集 · 惊鲲初现</div>
+            <div class="p-progress">
+              <div class="slider"><i></i><b></b></div>
+              <div class="p-times"><span>1:02:14</span><span>-1:25:46</span></div>
+            </div>
+            <div class="transport">
+              <button class="cbtn" aria-label="更多">
+                <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg>
+              </button>
+              <button class="cbtn" aria-label="上一集">
+                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M20 7v10l-8.5-5L20 7Z"/><rect x="3.6" y="6" width="2.3" height="12" rx="1.1"/></svg>
+              </button>
+              <button class="cbtn main fill" id="ctl-play" aria-label="播放或暂停">
+                <svg class="ic-pause" viewBox="0 0 24 24" width="22" height="22"><rect x="6" y="4.5" width="4" height="15" rx="1.3"/><rect x="14" y="4.5" width="4" height="15" rx="1.3"/></svg>
+                <svg class="ic-play" viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z"/></svg>
+              </button>
+              <button class="cbtn" aria-label="下一集">
+                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7v10l8.5-5L4 7Z"/><rect x="18.1" y="6" width="2.3" height="12" rx="1.1"/></svg>
+              </button>
+              <button class="cbtn" aria-label="播放模式">
+                <svg viewBox="0 0 24 24" width="19" height="19"><path d="M17 2.5 20.5 6 17 9.5"/><path d="M3.5 11.5V9.5A3.5 3.5 0 0 1 7 6h13.5"/><path d="M7 21.5 3.5 18 7 14.5"/><path d="M20.5 12.5v2a3.5 3.5 0 0 1-3.5 3.5H3.5"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="content">
+            <div class="lib-head">
+              <h2>有声书</h2>
+              <div class="acts">
+                <button class="abtn" aria-label="排序">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v14"/><path d="m4 15 3 3 3-3"/><path d="M17 20V6"/><path d="m14 9 3-3 3 3"/></svg>
+                </button>
+                <button class="abtn primary" aria-label="添加文件">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="scroll">
+              <div class="hero-wrap">
+                <div class="sec-cap">继续收听</div>
+                <div class="hero">
+                  <div class="thumb">
+                    <div class="cover cv-a" style="box-shadow:none">
+                      <div class="base"></div><div class="rings"></div><div class="mono">三</div>
+                      <div class="sheen"></div><div class="vig"></div>
+                    </div>
+                  </div>
+                  <div class="tx">
+                    <h5>三体-广播剧</h5>
+                    <div class="ep">第 152 集 · 惊鲲初现</div>
+                    <div class="prow">
+                      <div class="bar"><i></i></div>
+                      <div class="pmeta"><span>已听 42%</span><span>还剩约 5 小时</span></div>
+                    </div>
+                  </div>
+                  <button class="pplay fill" id="hero-play" aria-label="续播">
+                    <svg class="ic-pause" viewBox="0 0 24 24" width="17" height="17"><rect x="6" y="4.5" width="4" height="15" rx="1.3"/><rect x="14" y="4.5" width="4" height="15" rx="1.3"/></svg>
+                    <svg class="ic-play" viewBox="0 0 24 24" width="17" height="17"><path d="M8 5.5v13l11-6.5z"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="sec-row">
+                <span class="st">全部有声书</span><span class="cnt">25</span>
+                <button class="sort">最近收听
+                  <svg viewBox="0 0 24 24" width="11" height="11"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
+
+              <div class="grid">
+                <div class="tile is-current">
+                  <div class="art">
+                    <div class="cover cv-a">
+                      <div class="base"></div><div class="rings"></div><div class="mono">三</div>
+                      <div class="spine">三体 · 广播剧</div><div class="glyph">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                      </div><div class="sheen"></div><div class="vig"></div>
+                      <div class="pill"><span class="wv"><i></i><i></i><i></i></span>正在播放</div>
+                    </div>
+                  </div>
+                  <div class="meta">
+                    <div class="tt">三体-广播剧</div>
+                    <div class="tbar"><i style="width:42%"></i></div>
+                    <div class="sub">261 集 · 听到 42%</div>
+                  </div>
+                </div>
+
+                <div class="tile">
+                  <div class="art">
+                    <div class="cover cv-b">
+                      <div class="base"></div><div class="rings"></div><div class="mono">时</div>
+                      <div class="spine">时间简史</div><div class="glyph">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                      </div><div class="sheen"></div><div class="vig"></div>
+                    </div>
+                  </div>
+                  <div class="meta">
+                    <div class="tt">时间简史</div>
+                    <div class="sub">共 137 集</div>
+                  </div>
+                </div>
+
+                <div class="tile">
+                  <div class="art">
+                    <div class="cover cv-c">
+                      <div class="base"></div><div class="rings"></div><div class="mono">水</div>
+                      <div class="spine">水浒传</div><div class="glyph">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                      </div><div class="sheen"></div><div class="vig"></div>
+                      <div class="dl">
+                        <svg viewBox="0 0 24 24" width="11" height="11"><path d="M17.5 19a4.5 4.5 0 0 0 .42-8.98 6 6 0 0 0-11.35-1.44A5 5 0 0 0 7 18.6h10.5z" opacity=".7"/><path d="M12 11v6"/><path d="m9.5 14.5 2.5 2.5 2.5-2.5"/></svg>
+                        64%
+                      </div>
+                      <div class="dl-strip"><i></i></div>
+                    </div>
+                  </div>
+                  <div class="meta">
+                    <div class="tt">水浒传</div>
+                    <div class="tbar"><i style="width:12%"></i></div>
+                    <div class="sub">270 集 · 听到 12%</div>
+                  </div>
+                </div>
+
+                <div class="tile">
+                  <div class="art">
+                    <div class="cover cv-d">
+                      <div class="base"></div><div class="rings"></div><div class="mono">说</div>
+                      <div class="spine">说英语</div><div class="glyph">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                      </div><div class="sheen"></div><div class="vig"></div>
+                    </div>
+                  </div>
+                  <div class="meta">
+                    <div class="tt">说英语</div>
+                    <div class="tbar"><i style="width:87%"></i></div>
+                    <div class="sub">65 集 · 听到 87%</div>
+                  </div>
+                </div>
+
+                <div class="tile">
+                  <div class="art">
+                    <div class="cover cv-e">
+                      <div class="base"></div><div class="rings"></div><div class="mono">预</div>
+                      <div class="spine">三体 · 预告片花</div><div class="glyph">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                      </div><div class="sheen"></div><div class="vig"></div>
+                    </div>
+                  </div>
+                  <div class="meta">
+                    <div class="tt">三体-预告片花</div>
+                    <div class="sub">共 3 集</div>
+                  </div>
+                </div>
+
+                <div class="tile">
+                  <div class="art">
+                    <div class="cover cv-f">
+                      <div class="base"></div><div class="rings"></div><div class="mono">万</div>
+                      <div class="spine">万历十五年</div><div class="glyph">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                      </div><div class="sheen"></div><div class="vig"></div>
+                    </div>
+                  </div>
+                  <div class="meta">
+                    <div class="tt">万历十五年</div>
+                    <div class="tbar done"><i style="width:100%"></i></div>
+                    <div class="sub"><span class="done-ic"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span>21 集 · 已听完</div>
+                  </div>
+                </div>
+              </div>
+
+              <button class="show-all">显示全部 25 本
+                <svg viewBox="0 0 24 24" width="12" height="12"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="homebar"><i></i></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="notes">
+      <div class="card problems">
+        <h3>现状问题</h3>
+        <ul>
+          <li>无内嵌封面时退化为随机高饱和色块，观感粗糙</li>
+          <li>标题、集数、原始文件名全部堆叠在色块内部</li>
+          <li>「上次播放」显示未处理的文件名与 info 图标</li>
+          <li>播放进度数据完全未展示，无法判断听到哪</li>
+        </ul>
+      </div>
+
+      <div class="card note">
+        <div class="num">1</div>
+        <div>
+          <h4>生成式封面</h4>
+          <p>无内嵌封面时，按书名<b>确定性生成</b>封面：深色双色调渐变 + 声波纹理 + 首字大字 + 书脊题名，色相沿用现有哈希算法；有封面时直接显示原图。</p>
+        </div>
+      </div>
+
+      <div class="card note">
+        <div class="num">2</div>
+        <div>
+          <h4>信息层级下沉</h4>
+          <p>标题、集数、进度移到<b>封面下方</b>，与 Apple Podcasts / 图书一致；文件名净化为「第 N 集 · 章节名」，不再暴露 <b>_ 和 .mp3</b>。</p>
+        </div>
+      </div>
+
+      <div class="card note">
+        <div class="num">3</div>
+        <div>
+          <h4>继续收听卡</h4>
+          <p>「上次播放」升级为置顶续听卡：章节名、进度条、剩余时长、一键续播，最高频操作一步直达。</p>
+        </div>
+      </div>
+
+      <div class="card note">
+        <div class="num">4</div>
+        <div>
+          <h4>状态可视化</h4>
+          <p>每本书一条 <b>4px 进度条</b>（在听 / 已听完）；iCloud 下载显示玻璃胶囊 + 底部进度条；正在播放的书显示动效声波胶囊与强调色描边。</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const screen = document.getElementById('screen');
+const btnDark = document.getElementById('btn-dark');
+const btnLight = document.getElementById('btn-light');
+
+function setTheme(t) {
+  screen.dataset.theme = t;
+  btnDark.classList.toggle('on', t === 'dark');
+  btnLight.classList.toggle('on', t === 'light');
+}
+btnDark.addEventListener('click', () => setTheme('dark'));
+btnLight.addEventListener('click', () => setTheme('light'));
+
+function togglePlay() {
+  screen.classList.toggle('playing');
+}
+document.getElementById('ctl-play').addEventListener('click', togglePlay);
+document.getElementById('hero-play').addEventListener('click', togglePlay);
+</script>
+</body>
+</html>
