@@ -126,109 +126,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error en la verificación de la App Store"
+            "value": "La verificació amb l'App Store ha fallat"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Weryfikacja App Store nie powiodła się"
+            "value": "Ověření App Store selhalo"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Store verification failed"
+            "value": "App Store-bekræftelse mislykkedes"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Store verification failed"
+            "value": "Η επαλήθευση App Store απέτυχε"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error en la verificación de la App Store"
+            "value": "La verificación con el App Store falló"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Store verification failed"
+            "value": "App Storen vahvistus epäonnistui"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "La vérification de l'App Store a échoué"
+            "value": "La vérification App Store a échoué"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Store verification failed"
+            "value": "אימות App Store נכשל"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Store verification failed"
+            "value": "App Store सत्यापन विफल रहा"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Store verification failed"
+            "value": "Provjera App Storea nije uspjela"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Store verification failed"
+            "value": "Az App Store-ellenőrzés sikertelen"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verifikasi App Store gagal"
+            "value": "Pengesahan App Store gagal"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Store verification failed"
+            "value": "App Store-bekreftelsen mislyktes"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Falha na verificação da App Store"
+            "value": "A verificação da App Store falhou"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "La verifica dell'App Store non è riuscita"
+            "value": "Verificarea App Store a eșuat"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Weryfikacja App Store nie powiodła się"
+            "value": "Overenie App Store zlyhalo"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Store verification failed"
+            "value": "App Store-verifieringen misslyckades"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Проверка в App Store не удалась"
+            "value": "Перевірка App Store не вдалася"
           }
         }
       }
@@ -358,37 +358,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudieron cargar productos desde la App Store"
+            "value": "No s'han pogut carregar els productes de l'App Store"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie można załadować produktów z App Store"
+            "value": "Produkty z App Store nelze načíst"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not load products from the App Store"
+            "value": "Produkterne kunne ikke indlæses fra App Store"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not load products from the App Store"
+            "value": "Δεν ήταν δυνατή η φόρτωση προϊόντων από το App Store"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudieron cargar productos desde la App Store"
+            "value": "No se pudieron cargar los productos del App Store"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not load products from the App Store"
+            "value": "Tuotteita ei voitu ladata App Storesta"
           }
         },
         "fr-CA": {
@@ -400,67 +400,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not load products from the App Store"
+            "value": "לא ניתן לטעון מוצרים מ-App Store"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not load products from the App Store"
+            "value": "App Store से उत्पाद लोड नहीं हो सके"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not load products from the App Store"
+            "value": "Nije moguće učitati proizvode iz App Storea"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not load products from the App Store"
+            "value": "Nem sikerült betölteni a termékeket az App Store-ból"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak dapat memuat produk dari App Store"
+            "value": "Tidak dapat memuatkan produk dari App Store"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not load products from the App Store"
+            "value": "Kunne ikke laste inn produkter fra App Store"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não foi possível carregar produtos da App Store"
+            "value": "Não foi possível carregar os produtos da App Store"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossibile caricare i prodotti dall'App Store"
+            "value": "Nu s-au putut încărca produsele din App Store"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie można załadować produktów z App Store"
+            "value": "Produkty z App Store nie je možné načítať"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not load products from the App Store"
+            "value": "Det gick inte att läsa in produkter från App Store"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не удалось загрузить продукты из App Store."
+            "value": "Не вдалося завантажити продукти з App Store"
           }
         }
       }
@@ -596,31 +596,31 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "dzień"
+            "value": "den"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "day"
+            "value": "dag"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "day"
+            "value": "ημέρα"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "dia"
+            "value": "día"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "day"
+            "value": "päivä"
           }
         },
         "fr-CA": {
@@ -632,25 +632,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "day"
+            "value": "יום"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "day"
+            "value": "दिन"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "day"
+            "value": "dan"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "day"
+            "value": "nap"
           }
         },
         "ms": {
@@ -662,7 +662,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "day"
+            "value": "dag"
           }
         },
         "pt-PT": {
@@ -674,19 +674,19 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "giorno"
+            "value": "zi"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "dzień"
+            "value": "deň"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "day"
+            "value": "dag"
           }
         },
         "uk": {
@@ -822,25 +822,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versión gratuita"
+            "value": "Versió gratuïta"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Darmowa wersja"
+            "value": "Bezplatná verze"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free version"
+            "value": "Gratisversion"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free version"
+            "value": "Δωρεάν έκδοση"
           }
         },
         "es-419": {
@@ -852,7 +852,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free version"
+            "value": "Ilmaisversio"
           }
         },
         "fr-CA": {
@@ -864,37 +864,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free version"
+            "value": "גרסה חינמית"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free version"
+            "value": "मुफ़्त संस्करण"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free version"
+            "value": "Besplatna verzija"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free version"
+            "value": "Ingyenes verzió"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versi gratis"
+            "value": "Versi percuma"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free version"
+            "value": "Gratisversjon"
           }
         },
         "pt-PT": {
@@ -906,25 +906,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versione gratuita"
+            "value": "Versiunea gratuită"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Darmowa wersja"
+            "value": "Bezplatná verzia"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free version"
+            "value": "Gratisversion"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Бесплатная версия"
+            "value": "Безкоштовна версія"
           }
         }
       }
@@ -1055,109 +1055,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compras y suscripciones dentro de la aplicación"
+            "value": "Compres integrades i subscripcions"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zakupy i subskrypcje w aplikacji"
+            "value": "Nákupy v aplikaci a předplatná"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "In-App purchases and subscriptions"
+            "value": "Køb i appen og abonnementer"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "In-App purchases and subscriptions"
+            "value": "Αγορές εντός εφαρμογής και συνδρομές"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compras y suscripciones dentro de la aplicación"
+            "value": "Compras dentro de la app y suscripciones"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "In-App purchases and subscriptions"
+            "value": "Sovelluksen sisäiset ostot ja tilaukset"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Achats et abonnements intégrés"
+            "value": "Achats intégrés et abonnements"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "In-App purchases and subscriptions"
+            "value": "רכישות בתוך האפליקציה ומנויים"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "In-App purchases and subscriptions"
+            "value": "इन-ऐप खरीदारी और सदस्यताएँ"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "In-App purchases and subscriptions"
+            "value": "Kupnje unutar aplikacije i pretplate"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "In-App purchases and subscriptions"
+            "value": "Alkalmazáson belüli vásárlások és előfizetések"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pembelian dan langganan dalam Aplikasi"
+            "value": "Pembelian dalam apl dan langganan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "In-App purchases and subscriptions"
+            "value": "Kjøp i appen og abonnementer"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compras e assinaturas no aplicativo"
+            "value": "Compras na app e subscrições"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acquisti e abbonamenti in-app"
+            "value": "Achiziții din aplicație și abonamente"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zakupy i subskrypcje w aplikacji"
+            "value": "Nákupy v aplikácii a predplatné"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "In-App purchases and subscriptions"
+            "value": "Köp i appen och prenumerationer"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Покупки и подписки в приложении"
+            "value": "Покупки в застосунку та підписки"
           }
         }
       }
@@ -1293,19 +1293,19 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "miesiąc"
+            "value": "měsíc"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "month"
+            "value": "måned"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "month"
+            "value": "μήνας"
           }
         },
         "es-419": {
@@ -1317,7 +1317,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "month"
+            "value": "kuukausi"
           }
         },
         "fr-CA": {
@@ -1329,25 +1329,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "month"
+            "value": "חודש"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "month"
+            "value": "महीना"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "month"
+            "value": "mjesec"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "month"
+            "value": "hónap"
           }
         },
         "ms": {
@@ -1359,7 +1359,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "month"
+            "value": "måned"
           }
         },
         "pt-PT": {
@@ -1371,25 +1371,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "mese"
+            "value": "lună"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "miesiąc"
+            "value": "mesiac"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "month"
+            "value": "månad"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "месяц"
+            "value": "місяць"
           }
         }
       }
@@ -1519,37 +1519,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las compras no están disponibles en esta plataforma."
+            "value": "Les compres no estan disponibles en aquesta plataforma"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zakupy nie są dostępne na tej platformie"
+            "value": "Nákupy nejsou na této platformě dostupné"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Purchases are not available on this platform"
+            "value": "Køb er ikke tilgængelige på denne platform"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Purchases are not available on this platform"
+            "value": "Οι αγορές δεν είναι διαθέσιμες σε αυτή την πλατφόρμα"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las compras no están disponibles en esta plataforma."
+            "value": "Las compras no están disponibles en esta plataforma"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Purchases are not available on this platform"
+            "value": "Ostot eivät ole käytettävissä tällä alustalla"
           }
         },
         "fr-CA": {
@@ -1561,37 +1561,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Purchases are not available on this platform"
+            "value": "רכישות אינן זמינות בפלטפורמה זו"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Purchases are not available on this platform"
+            "value": "इस प्लेटफ़ॉर्म पर खरीदारी उपलब्ध नहीं है"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Purchases are not available on this platform"
+            "value": "Kupnje nisu dostupne na ovoj platformi"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Purchases are not available on this platform"
+            "value": "A vásárlások nem érhetők el ezen a platformon"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pembelian tidak tersedia di platform ini"
+            "value": "Pembelian tidak tersedia pada platform ini"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Purchases are not available on this platform"
+            "value": "Kjøp er ikke tilgjengelig på denne plattformen"
           }
         },
         "pt-PT": {
@@ -1603,25 +1603,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gli acquisti non sono disponibili su questa piattaforma"
+            "value": "Achizițiile nu sunt disponibile pe această platformă"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zakupy nie są dostępne na tej platformie"
+            "value": "Nákupy nie sú dostupné na tejto platforme"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Purchases are not available on this platform"
+            "value": "Köp är inte tillgängliga på denna plattform"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Покупки недоступны на этой платформе."
+            "value": "Покупки недоступні на цій платформі"
           }
         }
       }
@@ -1751,109 +1751,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "versión profesional"
+            "value": "Versió Pro"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wersja profesjonalna"
+            "value": "Verze Pro"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pro version"
+            "value": "Pro-version"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pro version"
+            "value": "Έκδοση Pro"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "versión profesional"
+            "value": "Versión Pro"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pro version"
+            "value": "Pro-versio"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version professionnelle"
+            "value": "Version Pro"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pro version"
+            "value": "גרסת Pro"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pro version"
+            "value": "प्रो संस्करण"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pro version"
+            "value": "Pro verzija"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pro version"
+            "value": "Pro verzió"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versi pro"
+            "value": "Versi Pro"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pro version"
+            "value": "Pro-versjon"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versão profissional"
+            "value": "Versão Pro"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versione Pro"
+            "value": "Versiunea Pro"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wersja profesjonalna"
+            "value": "Verzia Pro"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pro version"
+            "value": "Pro-version"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Про версия"
+            "value": "Версія Pro"
           }
         }
       }
@@ -1983,25 +1983,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tienda"
+            "value": "Botiga"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sklep"
+            "value": "Obchod"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Store"
+            "value": "Butik"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Store"
+            "value": "Κατάστημα"
           }
         },
         "es-419": {
@@ -2013,49 +2013,49 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Store"
+            "value": "Kauppa"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magasin"
+            "value": "Boutique"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Store"
+            "value": "חנות"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Store"
+            "value": "स्टोर"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Store"
+            "value": "Trgovina"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Store"
+            "value": "Áruház"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toko"
+            "value": "Kedai"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Store"
+            "value": "Butikk"
           }
         },
         "pt-PT": {
@@ -2067,19 +2067,19 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Negozio"
+            "value": "Magazin"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sklep"
+            "value": "Obchod"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Store"
+            "value": "Butik"
           }
         },
         "uk": {
@@ -2215,109 +2215,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versión definitiva"
+            "value": "Versió Ultimate"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wersja ostateczna"
+            "value": "Verze Ultimate"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ultimate version"
+            "value": "Ultimate-version"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ultimate version"
+            "value": "Έκδοση Ultimate"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versión definitiva"
+            "value": "Versión Ultimate"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ultimate version"
+            "value": "Ultimate-versio"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version ultime"
+            "value": "Version Ultimate"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ultimate version"
+            "value": "גרסת Ultimate"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ultimate version"
+            "value": "अल्टीमेट संस्करण"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ultimate version"
+            "value": "Ultimate verzija"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ultimate version"
+            "value": "Ultimate verzió"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versi pamungkas"
+            "value": "Versi Ultimate"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ultimate version"
+            "value": "Ultimate-versjon"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versão final"
+            "value": "Versão Ultimate"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versione definitiva"
+            "value": "Versiunea Ultimate"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wersja ostateczna"
+            "value": "Verzia Ultimate"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ultimate version"
+            "value": "Ultimate-versionen"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Окончательная версия"
+            "value": "Версія Ultimate"
           }
         }
       }
@@ -2447,25 +2447,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "semana"
+            "value": "setmana"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "tydzień"
+            "value": "týden"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "week"
+            "value": "uge"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "week"
+            "value": "εβδομάδα"
           }
         },
         "es-419": {
@@ -2477,7 +2477,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "week"
+            "value": "viikko"
           }
         },
         "fr-CA": {
@@ -2489,25 +2489,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "week"
+            "value": "שבוע"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "week"
+            "value": "सप्ताह"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "week"
+            "value": "tjedan"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "week"
+            "value": "hét"
           }
         },
         "ms": {
@@ -2519,7 +2519,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "week"
+            "value": "uke"
           }
         },
         "pt-PT": {
@@ -2531,25 +2531,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "settimana"
+            "value": "săptămână"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "tydzień"
+            "value": "týždeň"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "week"
+            "value": "vecka"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "неделя"
+            "value": "тиждень"
           }
         }
       }
@@ -2679,7 +2679,7 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "año"
+            "value": "any"
           }
         },
         "cs": {
@@ -2691,13 +2691,13 @@
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "year"
+            "value": "år"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "year"
+            "value": "έτος"
           }
         },
         "es-419": {
@@ -2709,7 +2709,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "year"
+            "value": "vuosi"
           }
         },
         "fr-CA": {
@@ -2721,25 +2721,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "year"
+            "value": "שנה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "year"
+            "value": "वर्ष"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "year"
+            "value": "godina"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "year"
+            "value": "év"
           }
         },
         "ms": {
@@ -2751,7 +2751,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "year"
+            "value": "år"
           }
         },
         "pt-PT": {
@@ -2763,7 +2763,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "anno"
+            "value": "an"
           }
         },
         "sk": {
@@ -2775,13 +2775,13 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "year"
+            "value": "år"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "год"
+            "value": "рік"
           }
         }
       }

@@ -126,25 +126,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Una guía de primera ejecución para un repositorio vacío."
+            "value": "Una guia de primera execució per a un repositori buit."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przewodnik po pierwszym uruchomieniu dla pustego repozytorium."
+            "value": "Průvodce prvním spuštěním pro prázdné úložiště."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "A first-run guide for an empty repository."
+            "value": "En vejledning til første kørsel for et tomt lager."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "A first-run guide for an empty repository."
+            "value": "Οδηγός πρώτης εκτέλεσης για ένα κενό αποθετήριο."
           }
         },
         "es-419": {
@@ -156,49 +156,49 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "A first-run guide for an empty repository."
+            "value": "Ensimmäisen käynnistyksen opas tyhjälle tietovarastolle."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un guide de première exécution pour un référentiel vide."
+            "value": "Un guide de première exécution pour un dépôt vide."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "A first-run guide for an empty repository."
+            "value": "מדריך להפעלה ראשונה עבור מאגר ריק."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "A first-run guide for an empty repository."
+            "value": "खाली रिपॉज़िटरी के लिए प्रथम-रन गाइड।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "A first-run guide for an empty repository."
+            "value": "Vodič za prvo pokretanje za prazno spremište."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A first-run guide for an empty repository."
+            "value": "Első használat útmutató üres tárhelyhez."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panduan yang dijalankan pertama kali untuk repositori kosong."
+            "value": "Panduan kali pertama untuk repositori kosong."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "A first-run guide for an empty repository."
+            "value": "En veiledning for første kjøring for et tomt lager."
           }
         },
         "pt-PT": {
@@ -210,25 +210,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Una guida di prima esecuzione per un repository vuoto."
+            "value": "Un ghid de primă rulare pentru un depozit gol."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przewodnik po pierwszym uruchomieniu dla pustego repozytorium."
+            "value": "Sprievodca prvým spustením pre prázdne úložisko."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "A first-run guide for an empty repository."
+            "value": "En guide för första körningen för en tom lagringsplats."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Руководство по первому запуску пустого репозитория."
+            "value": "Посібник першого запуску для порожнього сховища."
           }
         }
       }
@@ -358,109 +358,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aparece sólo cuando el repositorio está vacío."
+            "value": "Només apareix quan el repositori és buit."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pojawia się tylko wtedy, gdy repozytorium jest puste."
+            "value": "Zobrazí se pouze v případě, že je úložiště prázdné."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appears only when the repository is empty."
+            "value": "Vises kun, når lageret er tomt."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appears only when the repository is empty."
+            "value": "Εμφανίζεται μόνο όταν το αποθετήριο είναι κενό."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aparece sólo cuando el repositorio está vacío."
+            "value": "Solo aparece cuando el repositorio está vacío."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appears only when the repository is empty."
+            "value": "Näkyy vain, kun tietovarasto on tyhjä."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apparaît uniquement lorsque le référentiel est vide."
+            "value": "N'apparaît que lorsque le dépôt est vide."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appears only when the repository is empty."
+            "value": "מופיע רק כאשר המאגר ריק."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appears only when the repository is empty."
+            "value": "केवल तब दिखाई देता है जब रिपॉज़िटरी खाली हो।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appears only when the repository is empty."
+            "value": "Prikazuje se samo kad je spremište prazno."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appears only when the repository is empty."
+            "value": "Csak akkor jelenik meg, ha a tárhely üres."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hanya muncul ketika repositori kosong."
+            "value": "Hanya muncul apabila repositori kosong."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appears only when the repository is empty."
+            "value": "Vises bare når lageret er tomt."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aparece apenas quando o repositório está vazio."
+            "value": "Só aparece quando o repositório está vazio."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appare solo quando il repository è vuoto."
+            "value": "Apare doar când depozitul este gol."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pojawia się tylko wtedy, gdy repozytorium jest puste."
+            "value": "Zobrazí sa iba vtedy, keď je úložisko prázdne."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appears only when the repository is empty."
+            "value": "Visas bara när lagringsplatsen är tom."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Появляется только тогда, когда репозиторий пуст."
+            "value": "Показується лише коли сховище порожнє."
           }
         }
       }
@@ -590,109 +590,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "El repositorio de audiolibros está vacío. Toque el botón ⋯ a continuación para agregar audiolibros."
+            "value": "El dipòsit d'audiolllibres és buit. Toca el botó ⋯ de sota per afegir audiolllibres."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repozytorium książek audio jest puste. Naciśnij przycisk ⋯ poniżej, aby dodać książki audio."
+            "value": "Úložiště audioknih je prázdné. Klepnutím na tlačítko ⋯ níže přidejte audioknihy."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook repository is empty. Tap the ⋯ button below to add audiobooks."
+            "value": "Lydbogslageret er tomt. Tryk på knappen ⋯ nedenfor for at tilføje lydbøger."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook repository is empty. Tap the ⋯ button below to add audiobooks."
+            "value": "Το αποθετήριο ηχητικών βιβλίων είναι κενό. Πατήστε το κουμπί ⋯ παρακάτω για να προσθέσετε ηχητικά βιβλία."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "El repositorio de audiolibros está vacío. Toque el botón ⋯ a continuación para agregar audiolibros."
+            "value": "El repositorio de audiolibros está vacío. Toca el botón ⋯ de abajo para añadir audiolibros."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook repository is empty. Tap the ⋯ button below to add audiobooks."
+            "value": "Äänikirjatietovarasto on tyhjä. Lisää äänikirjoja napauttamalla alla olevaa ⋯-painiketta."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le référentiel de livres audio est vide. Appuyez sur le bouton ⋯ ci-dessous pour ajouter des livres audio."
+            "value": "Le dépôt de livres audio est vide. Touchez le bouton ⋯ ci-dessous pour ajouter des livres audio."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook repository is empty. Tap the ⋯ button below to add audiobooks."
+            "value": "מאגר ספרי השמע ריק. הקש על כפתור ⋯ למטה כדי להוסיף ספרי שמע."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook repository is empty. Tap the ⋯ button below to add audiobooks."
+            "value": "ऑडियोबुक रिपॉज़िटरी खाली है। ऑडियोबुक जोड़ने के लिए नीचे ⋯ बटन पर टैप करें।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook repository is empty. Tap the ⋯ button below to add audiobooks."
+            "value": "Spremište zvučnih knjiga je prazno. Dodirni gumb ⋯ u nastavku za dodavanje zvučnih knjiga."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook repository is empty. Tap the ⋯ button below to add audiobooks."
+            "value": "A hangoskönyv-tárhely üres. Érintsd meg az alábbi ⋯ gombot hangoskönyvek hozzáadásához."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repositori buku audio kosong. Ketuk tombol ⋯ di bawah untuk menambahkan buku audio."
+            "value": "Repositori buku audio kosong. Ketik butang ⋯ di bawah untuk menambah buku audio."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook repository is empty. Tap the ⋯ button below to add audiobooks."
+            "value": "Lydboklageret er tomt. Trykk på ⋯-knappen nedenfor for å legge til lydbøker."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O repositório de audiolivros está vazio. Toque no botão ⋯ abaixo para adicionar audiolivros."
+            "value": "O repositório de audiolivros está vazio. Toca no botão ⋯ em baixo para adicionar audiolivros."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il repository degli audiolibri è vuoto. Tocca il pulsante ⋯ qui sotto per aggiungere audiolibri."
+            "value": "Depozitul de cărți audio este gol. Atinge butonul ⋯ de mai jos pentru a adăuga cărți audio."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repozytorium książek audio jest puste. Naciśnij przycisk ⋯ poniżej, aby dodać książki audio."
+            "value": "Úložisko audiokníh je prázdne. Klepnutím na tlačidlo ⋯ nižšie pridajte audioknihy."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook repository is empty. Tap the ⋯ button below to add audiobooks."
+            "value": "Ljudbokslagringsplatsen är tom. Tryck på knappen ⋯ nedan för att lägga till ljudböcker."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Репозиторий аудиокниг пуст. Нажмите кнопку ⋯ ниже, чтобы добавить аудиокниги."
+            "value": "Сховище аудіокниг порожнє. Торкніться кнопки ⋯ нижче, щоб додати аудіокниги."
           }
         }
       }
@@ -822,25 +822,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Encabezado de marca"
+            "value": "Capçalera de marca"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nagłówek marki"
+            "value": "Záhlaví značky"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brand Header"
+            "value": "Brandheader"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brand Header"
+            "value": "Κεφαλίδα επωνυμίας"
           }
         },
         "es-419": {
@@ -852,7 +852,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brand Header"
+            "value": "Brändin ylätunniste"
           }
         },
         "fr-CA": {
@@ -864,37 +864,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brand Header"
+            "value": "כותרת מיתוג"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brand Header"
+            "value": "ब्रांड हेडर"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brand Header"
+            "value": "Zaglavlje brenda"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brand Header"
+            "value": "Márkafejléc"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tajuk Merek"
+            "value": "Pengepala Jenama"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brand Header"
+            "value": "Merkeheader"
           }
         },
         "pt-PT": {
@@ -906,25 +906,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Intestazione del marchio"
+            "value": "Antet de marcă"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nagłówek marki"
+            "value": "Hlavička značky"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brand Header"
+            "value": "Varumärkesrubrik"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Заголовок бренда"
+            "value": "Заголовок бренду"
           }
         }
       }
@@ -1054,109 +1054,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Encabezado de marca: el ícono de la aplicación y una línea de bienvenida reemplazan la portada del álbum."
+            "value": "Capçalera de marca: la icona de l'app i una línia de benvinguda substitueixen la portada de l'àlbum."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nagłówek marki: ikona aplikacji i linia powitalna zastępują okładkę albumu."
+            "value": "Záhlaví značky: ikona aplikace a uvítací řádek nahrazují obal alba."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brand Header: the app icon and a welcome line take the place of the album cover."
+            "value": "Brandheader: appikonet og en velkomstlinje erstatter albumcoveret."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brand Header: the app icon and a welcome line take the place of the album cover."
+            "value": "Κεφαλίδα επωνυμίας: το εικονίδιο της εφαρμογής και μια γραμμή καλωσορίσματος αντικαθιστούν το εξώφυλλο του άλμπουμ."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Encabezado de marca: el ícono de la aplicación y una línea de bienvenida reemplazan la portada del álbum."
+            "value": "Encabezado de marca: el icono de la app y una línea de bienvenida sustituyen la portada del álbum."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brand Header: the app icon and a welcome line take the place of the album cover."
+            "value": "Brändin ylätunniste: sovelluskuvake ja tervetulorivi korvaavat albumin kannen."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "En-tête de marque : l'icône de l'application et une ligne de bienvenue remplacent la couverture de l'album."
+            "value": "En-tête de marque : l'icône de l'app et une ligne de bienvenue remplacent la couverture de l'album."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brand Header: the app icon and a welcome line take the place of the album cover."
+            "value": "כותרת מיתוג: סמל האפליקציה ושורת ברכה מחליפים את עטיפת האלבום."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brand Header: the app icon and a welcome line take the place of the album cover."
+            "value": "ब्रांड हेडर: ऐप आइकन और स्वागत पंक्ति एल्बम कवर की जगह लेते हैं।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brand Header: the app icon and a welcome line take the place of the album cover."
+            "value": "Zaglavlje brenda: ikona aplikacije i pozdravni redak zamjenjuju naslovnicu albuma."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brand Header: the app icon and a welcome line take the place of the album cover."
+            "value": "Márkafejléc: az alkalmazásikon és egy üdvözlő sor veszi át az album borítójának helyét."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Header Merek: ikon aplikasi dan garis selamat datang menggantikan sampul album."
+            "value": "Pengepala Jenama: ikon apl dan baris alu-aluan menggantikan kulit album."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brand Header: the app icon and a welcome line take the place of the album cover."
+            "value": "Merkeheader: appikonet og en velkomstlinje erstatter albumomslaget."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cabeçalho da marca: o ícone do aplicativo e uma linha de boas-vindas ocupam o lugar da capa do álbum."
+            "value": "Cabeçalho da marca: o ícone da app e uma linha de boas-vindas substituem a capa do álbum."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brand Header: l'icona dell'app e una riga di benvenuto prendono il posto della copertina dell'album."
+            "value": "Antet de marcă: pictograma aplicației și o linie de bun venit înlocuiesc coperta albumului."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nagłówek marki: ikona aplikacji i linia powitalna zastępują okładkę albumu."
+            "value": "Hlavička značky: ikona aplikácie a uvítací riadok nahrádzajú obal albumu."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brand Header: the app icon and a welcome line take the place of the album cover."
+            "value": "Varumärkesrubrik: appikonen och en välkomstrad ersätter albumomslaget."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Фирменный заголовок: значок приложения и строка приветствия заменяют обложку альбома."
+            "value": "Заголовок бренду: значок застосунку та вітальний рядок замінюють обкладинку альбому."
           }
         }
       }
@@ -1286,25 +1286,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capacidades principales"
+            "value": "Capacitats principals"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podstawowe możliwości"
+            "value": "Základní schopnosti"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Kerneegenskaber"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Βασικές δυνατότητες"
           }
         },
         "es-419": {
@@ -1316,49 +1316,49 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Ydinominaisuudet"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capacités de base"
+            "value": "Capacités principales"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "יכולות ליבה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "मुख्य क्षमताएँ"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Osnovne mogućnosti"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Alapvető képességek"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kemampuan Inti"
+            "value": "Keupayaan Teras"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Kjernefunksjoner"
           }
         },
         "pt-PT": {
@@ -1370,25 +1370,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capacità fondamentali"
+            "value": "Capabilități de bază"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podstawowe możliwości"
+            "value": "Základné schopnosti"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Kärnfunktioner"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Основные возможности"
+            "value": "Основні можливості"
           }
         }
       }
@@ -1518,25 +1518,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repositorio vacío"
+            "value": "Dipòsit buit"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puste repozytorium"
+            "value": "Prázdné úložiště"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty Repository"
+            "value": "Tomt lager"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty Repository"
+            "value": "Κενό αποθετήριο"
           }
         },
         "es-419": {
@@ -1548,7 +1548,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty Repository"
+            "value": "Tyhjä tietovarasto"
           }
         },
         "fr-CA": {
@@ -1560,25 +1560,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty Repository"
+            "value": "מאגר ריק"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty Repository"
+            "value": "खाली रिपॉज़िटरी"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty Repository"
+            "value": "Prazno spremište"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty Repository"
+            "value": "Üres tárhely"
           }
         },
         "ms": {
@@ -1590,7 +1590,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty Repository"
+            "value": "Tomt lager"
           }
         },
         "pt-PT": {
@@ -1602,25 +1602,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repository vuoto"
+            "value": "Depozit gol"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puste repozytorium"
+            "value": "Prázdne úložisko"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty Repository"
+            "value": "Tom lagringsplats"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Пустой репозиторий"
+            "value": "Порожнє сховище"
           }
         }
       }
@@ -1750,109 +1750,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repositorio vacío: la guía aparece solo cuando se confirma que el repositorio está vacío."
+            "value": "Dipòsit buit: la guia només apareix quan es confirma que el dipòsit és buit."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puste repozytorium: przewodnik pojawia się tylko wtedy, gdy zostanie potwierdzone, że repozytorium jest puste."
+            "value": "Prázdné úložiště: průvodce se zobrazí, jen když je úložiště potvrzeně prázdné."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty Repository: the guide appears only when the repository is confirmed empty."
+            "value": "Tomt lager: vejledningen vises kun, når lageret er bekræftet tomt."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty Repository: the guide appears only when the repository is confirmed empty."
+            "value": "Κενό αποθετήριο: ο οδηγός εμφανίζεται μόνο όταν επιβεβαιωθεί ότι το αποθετήριο είναι κενό."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repositorio vacío: la guía aparece solo cuando se confirma que el repositorio está vacío."
+            "value": "Repositorio vacío: la guía solo aparece cuando se confirma que el repositorio está vacío."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty Repository: the guide appears only when the repository is confirmed empty."
+            "value": "Tyhjä tietovarasto: opas näkyy vain, kun tietovarasto on vahvistettu tyhjäksi."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Référentiel vide : le guide apparaît uniquement lorsque le référentiel est confirmé vide."
+            "value": "Dépôt vide : le guide n'apparaît que lorsque le dépôt est confirmé vide."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty Repository: the guide appears only when the repository is confirmed empty."
+            "value": "מאגר ריק: המדריך מופיע רק כשהמאגר מאומת כריק."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty Repository: the guide appears only when the repository is confirmed empty."
+            "value": "खाली रिपॉज़िटरी: गाइड केवल तब दिखता है जब रिपॉज़िटरी खाली होने की पुष्टि होती है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty Repository: the guide appears only when the repository is confirmed empty."
+            "value": "Prazno spremište: vodič se prikazuje samo kad je potvrđeno da je spremište prazno."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty Repository: the guide appears only when the repository is confirmed empty."
+            "value": "Üres tárhely: az útmutató csak akkor jelenik meg, ha a tárhely üressége megerősített."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repositori Kosong: panduan hanya muncul ketika repositori dikonfirmasi kosong."
+            "value": "Repositori Kosong: panduan hanya muncul apabila repositori disahkan kosong."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty Repository: the guide appears only when the repository is confirmed empty."
+            "value": "Tomt lager: veiviseren vises bare når lageret er bekreftet tomt."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repositório Vazio: o guia aparece somente quando o repositório é confirmado como vazio."
+            "value": "Repositório vazio: o guia só aparece quando o repositório é confirmado como vazio."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repository vuoto: la guida appare solo quando il repository viene confermato vuoto."
+            "value": "Depozit gol: ghidul apare doar când depozitul este confirmat gol."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puste repozytorium: przewodnik pojawia się tylko wtedy, gdy zostanie potwierdzone, że repozytorium jest puste."
+            "value": "Prázdne úložisko: sprievodca sa zobrazí, len keď je úložisko potvrdené ako prázdne."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty Repository: the guide appears only when the repository is confirmed empty."
+            "value": "Tom lagringsplats: guiden visas bara när lagringsplatsen är bekräftat tom."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Пустой репозиторий: руководство появляется только в том случае, если репозиторий подтвержден пустым."
+            "value": "Порожнє сховище: посібник з'являється лише коли підтверджено, що сховище порожнє."
           }
         }
       }
@@ -1982,25 +1982,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notas"
+            "value": "Notes"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notatki"
+            "value": "Poznámky"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Noter"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Σημειώσεις"
           }
         },
         "es-419": {
@@ -2012,49 +2012,49 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Muistiinpanot"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remarques"
+            "value": "Notes"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "הערות"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "नोट्स"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Bilješke"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Jegyzetek"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Catatan"
+            "value": "Nota"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Notater"
           }
         },
         "pt-PT": {
@@ -2072,19 +2072,19 @@
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notatki"
+            "value": "Poznámky"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Anteckningar"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Примечания"
+            "value": "Нотатки"
           }
         }
       }
@@ -2214,37 +2214,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descripción general"
+            "value": "Resum"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przegląd"
+            "value": "Přehled"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Oversigt"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Επισκόπηση"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descripción general"
+            "value": "Resumen"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Yleiskatsaus"
           }
         },
         "fr-CA": {
@@ -2256,37 +2256,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "סקירה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "अवलोकन"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Pregled"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Áttekintés"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ikhtisar"
+            "value": "Gambaran Keseluruhan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Oversikt"
           }
         },
         "pt-PT": {
@@ -2298,25 +2298,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panoramica"
+            "value": "Prezentare generală"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przegląd"
+            "value": "Prehľad"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Översikt"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Обзор"
+            "value": "Огляд"
           }
         }
       }
@@ -2446,13 +2446,13 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Complemento"
+            "value": "Connector"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wtyczka"
+            "value": "Zásuvný modul"
           }
         },
         "da": {
@@ -2464,7 +2464,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Πρόσθετο"
           }
         },
         "es-419": {
@@ -2476,79 +2476,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Liitännäinen"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Extension"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "תוסף"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "प्लगइन"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Dodatak"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Bővítmény"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pengaya"
+            "value": "Pemalam"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Programtillegg"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plug-in"
+            "value": "Extensão"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plug-in"
+            "value": "Extensie"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wtyczka"
+            "value": "Zásuvný modul"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Insticksprogram"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Плагин"
+            "value": "Плагін"
           }
         }
       }
@@ -2678,25 +2678,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guía del repositorio"
+            "value": "Guia del dipòsit"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przewodnik po repozytorium"
+            "value": "Průvodce úložištěm"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repository Guide"
+            "value": "Lagervejledning"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repository Guide"
+            "value": "Οδηγός αποθετηρίου"
           }
         },
         "es-419": {
@@ -2708,37 +2708,37 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repository Guide"
+            "value": "Tietovaraston opas"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guide du référentiel"
+            "value": "Guide du dépôt"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repository Guide"
+            "value": "מדריך מאגר"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repository Guide"
+            "value": "रिपॉज़िटरी गाइड"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repository Guide"
+            "value": "Vodič kroz spremište"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repository Guide"
+            "value": "Tárhelyútmutató"
           }
         },
         "ms": {
@@ -2750,7 +2750,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repository Guide"
+            "value": "Lagerveiledning"
           }
         },
         "pt-PT": {
@@ -2762,25 +2762,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guida all'archivio"
+            "value": "Ghidul depozitului"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przewodnik po repozytorium"
+            "value": "Sprievodca úložiskom"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repository Guide"
+            "value": "Lagringsplatsguide"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Руководство по репозиторию"
+            "value": "Путівник сховищем"
           }
         }
       }
@@ -2910,109 +2910,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muestra una guía de primera ejecución cuando el repositorio está vacío."
+            "value": "Mostra una guia d'inici quan el dipòsit és buit."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pokazuje przewodnik pierwszego uruchomienia, gdy repozytorium jest puste."
+            "value": "Zobrazuje úvodního průvodce, když je úložiště prázdné."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows a first-run guide when the repository is empty."
+            "value": "Viser en førstegangsvejledning, når lageret er tomt."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows a first-run guide when the repository is empty."
+            "value": "Εμφανίζει έναν οδηγό πρώτης εκτέλεσης όταν το αποθετήριο είναι κενό."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muestra una guía de primera ejecución cuando el repositorio está vacío."
+            "value": "Muestra una guía de inicio cuando el repositorio está vacío."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows a first-run guide when the repository is empty."
+            "value": "Näyttää ensikäynnistyksen oppaan, kun tietovarasto on tyhjä."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Affiche un guide de première exécution lorsque le référentiel est vide."
+            "value": "Affiche un guide de premier lancement lorsque le dépôt est vide."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows a first-run guide when the repository is empty."
+            "value": "מציג מדריך הפעלה ראשונה כשהמאגר ריק."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows a first-run guide when the repository is empty."
+            "value": "रिपॉज़िटरी खाली होने पर प्रथम-रन मार्गदर्शिका दिखाता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows a first-run guide when the repository is empty."
+            "value": "Prikazuje vodič za prvo pokretanje kad je spremište prazno."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows a first-run guide when the repository is empty."
+            "value": "Első használati útmutatót mutat, ha a tárhely üres."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Menampilkan panduan yang dijalankan pertama kali saat repositori kosong."
+            "value": "Menunjukkan panduan kali pertama apabila repositori kosong."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows a first-run guide when the repository is empty."
+            "value": "Viser en førstegangsveiledning når lageret er tomt."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostra um guia de primeira execução quando o repositório está vazio."
+            "value": "Mostra um guia de primeira utilização quando o repositório está vazio."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostra una guida di prima esecuzione quando il repository è vuoto."
+            "value": "Afișează un ghid de prima utilizare când depozitul este gol."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pokazuje przewodnik pierwszego uruchomienia, gdy repozytorium jest puste."
+            "value": "Zobrazuje úvodného sprievodcu, keď je úložisko prázdne."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows a first-run guide when the repository is empty."
+            "value": "Visar en förstagångsguide när lagringsplatsen är tom."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Показывает руководство по первому запуску, когда репозиторий пуст."
+            "value": "Показує посібник першого запуску, коли сховище порожнє."
           }
         }
       }
@@ -3142,109 +3142,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muestra una breve guía en la parte superior del área de control del reproductor cuando el repositorio está vacío."
+            "value": "Mostra una guia breu a la part superior de l'àrea de control del reproductor quan el dipòsit és buit."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pokazuje krótki przewodnik u góry obszaru sterowania odtwarzaczem, gdy repozytorium jest puste."
+            "value": "Zobrazuje krátkého průvodce v horní části ovládací oblasti přehrávače, když je úložiště prázdné."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows a short guide at the top of the player control area when the repository is empty."
+            "value": "Viser en kort vejledning øverst i afspillerens kontrolområde, når lageret er tomt."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows a short guide at the top of the player control area when the repository is empty."
+            "value": "Εμφανίζει έναν σύντομο οδηγό στο επάνω μέρος της περιοχής ελέγχου του αναπαραγωγέα όταν το αποθετήριο είναι κενό."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muestra una breve guía en la parte superior del área de control del reproductor cuando el repositorio está vacío."
+            "value": "Muestra una guía breve en la parte superior del área de control del reproductor cuando el repositorio está vacío."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows a short guide at the top of the player control area when the repository is empty."
+            "value": "Näyttää lyhyen oppaan soittimen hallinta-alueen yläosassa, kun tietovarasto on tyhjä."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Affiche un petit guide en haut de la zone de contrôle du lecteur lorsque le référentiel est vide."
+            "value": "Affiche un guide court en haut de la zone de contrôle du lecteur lorsque le dépôt est vide."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows a short guide at the top of the player control area when the repository is empty."
+            "value": "מציג מדריך קצר בראש אזור הבקרה של הנגן כשהמאגר ריק."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows a short guide at the top of the player control area when the repository is empty."
+            "value": "रिपॉज़िटरी खाली होने पर प्लेयर नियंत्रण क्षेत्र के शीर्ष पर संक्षिप्त मार्गदर्शिका दिखाता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows a short guide at the top of the player control area when the repository is empty."
+            "value": "Prikazuje kratki vodič na vrhu upravljačkog područja playera kad je spremište prazno."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows a short guide at the top of the player control area when the repository is empty."
+            "value": "Rövid útmutatót mutat a lejátszó vezérlőterületének tetején, ha a tárhely üres."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Menampilkan panduan singkat di bagian atas area kontrol pemain saat repositori kosong."
+            "value": "Menunjukkan panduan ringkas di bahagian atas kawasan kawalan pemain apabila repositori kosong."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows a short guide at the top of the player control area when the repository is empty."
+            "value": "Viser en kort veiledning øverst i spillerens kontrollområde når lageret er tomt."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostra um breve guia no topo da área de controle do player quando o repositório está vazio."
+            "value": "Mostra um guia curto na parte superior da área de controlo do reprodutor quando o repositório está vazio."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostra una breve guida nella parte superiore dell'area di controllo del lettore quando il repository è vuoto."
+            "value": "Afișează un ghid scurt în partea de sus a zonei de control a playerului când depozitul este gol."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pokazuje krótki przewodnik u góry obszaru sterowania odtwarzaczem, gdy repozytorium jest puste."
+            "value": "Zobrazuje krátkeho sprievodcu v hornej časti ovládacej oblasti prehrávača, keď je úložisko prázdne."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows a short guide at the top of the player control area when the repository is empty."
+            "value": "Visar en kort guide högst upp i spelarens kontrollområde när lagringsplatsen är tom."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Показывает краткое руководство в верхней части области управления проигрывателем, когда репозиторий пуст."
+            "value": "Показує короткий посібник у верхній частині області керування програвача, коли сховище порожнє."
           }
         }
       }
@@ -3374,109 +3374,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muestra el ícono de la aplicación y una línea de bienvenida donde estaría la portada del álbum."
+            "value": "Mostra la icona de l'app i una línia de benvinguda on aniria la portada de l'àlbum."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pokazuje ikonę aplikacji i linię powitalną w miejscu, w którym powinna znajdować się okładka albumu."
+            "value": "Zobrazuje ikonu aplikace a uvítací řádek tam, kde by byl obal alba."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows the app icon and a welcome line where the album cover would be."
+            "value": "Viser appikon og en velkomstlinje, hvor albumcoveret ville være."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows the app icon and a welcome line where the album cover would be."
+            "value": "Εμφανίζει το εικονίδιο της εφαρμογής και μια γραμμή καλωσορίσματος εκεί όπου θα ήταν το εξώφυλλο του άλμπουμ."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muestra el ícono de la aplicación y una línea de bienvenida donde estaría la portada del álbum."
+            "value": "Muestra el icono de la app y una línea de bienvenida donde iría la portada del álbum."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows the app icon and a welcome line where the album cover would be."
+            "value": "Näyttää sovelluksen kuvakkeen ja tervetulorivin siinä, missä albumin kansi olisi."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Affiche l'icône de l'application et une ligne de bienvenue à l'endroit où se trouverait la couverture de l'album."
+            "value": "Affiche l'icône de l'app et une ligne de bienvenue là où serait la pochette de l'album."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows the app icon and a welcome line where the album cover would be."
+            "value": "מציג את סמל האפליקציה ושורת ברכה במקום שבו הייתה כריכת האלבום."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows the app icon and a welcome line where the album cover would be."
+            "value": "वहाँ ऐप आइकन और स्वागत पंक्ति दिखाता है जहाँ एल्बम कवर होता।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows the app icon and a welcome line where the album cover would be."
+            "value": "Prikazuje ikonu aplikacije i redak dobrodošlice gdje bi bila naslovnica albuma."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows the app icon and a welcome line where the album cover would be."
+            "value": "Megjeleníti az alkalmazás ikonját és egy üdvözlő sort ott, ahol az album borítója lenne."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Menampilkan ikon aplikasi dan baris selamat datang di mana sampul album berada."
+            "value": "Menunjukkan ikon apl dan baris alu-aluan di tempat muka depan album."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows the app icon and a welcome line where the album cover would be."
+            "value": "Viser appikonet og en velkomstlinje der albumomslaget ville vært."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostra o ícone do aplicativo e uma linha de boas-vindas onde estaria a capa do álbum."
+            "value": "Mostra o ícone da app e uma linha de boas-vindas onde estaria a capa do álbum."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostra l'icona dell'app e una riga di benvenuto dove si troverebbe la copertina dell'album."
+            "value": "Afișează pictograma aplicației și o linie de bun venit acolo unde ar fi coperta albumului."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pokazuje ikonę aplikacji i linię powitalną w miejscu, w którym powinna znajdować się okładka albumu."
+            "value": "Zobrazuje ikonu aplikácie a uvítací riadok tam, kde by bol obal albumu."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows the app icon and a welcome line where the album cover would be."
+            "value": "Visar appikonen och en välkomstrad där albumomslaget skulle vara."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Показывает значок приложения и строку приветствия на месте обложки альбома."
+            "value": "Показує піктограму застосунку та вітальний рядок там, де була б обкладинка альбому."
           }
         }
       }
@@ -3606,37 +3606,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Comience a usar Cisum"
+            "value": "Comença a utilitzar Cisum"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zacznij używać Cisum"
+            "value": "Začněte používat Cisum"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start using Cisum"
+            "value": "Begynd at bruge Cisum"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start using Cisum"
+            "value": "Ξεκινήστε να χρησιμοποιείτε το Cisum"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Comience a usar Cisum"
+            "value": "Empieza a usar Cisum"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start using Cisum"
+            "value": "Aloita Cisumin käyttö"
           }
         },
         "fr-CA": {
@@ -3648,67 +3648,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start using Cisum"
+            "value": "התחל להשתמש ב-Cisum"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start using Cisum"
+            "value": "Cisum का उपयोग शुरू करें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start using Cisum"
+            "value": "Počni koristiti Cisum"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start using Cisum"
+            "value": "Kezdje el használni a Cisumot"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mulai gunakan Cisum"
+            "value": "Mula menggunakan Cisum"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start using Cisum"
+            "value": "Begynn å bruke Cisum"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Comece a usar Cisum"
+            "value": "Começa a usar o Cisum"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inizia a utilizzare Cisum"
+            "value": "Începe să folosești Cisum"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zacznij używać Cisum"
+            "value": "Začnite používať Cisum"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start using Cisum"
+            "value": "Börja använda Cisum"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Начните использовать Цисум"
+            "value": "Почніть користуватися Cisum"
           }
         }
       }
@@ -3838,109 +3838,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "La guía queda oculta una vez que el repositorio tiene contenido."
+            "value": "La guia s'amaga quan el dipòsit té contingut."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przewodnik jest ukryty, gdy repozytorium zawiera treść."
+            "value": "Průvodce se skryje, jakmile úložiště obsahuje obsah."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "The guide is hidden once the repository has content."
+            "value": "Guiden skjules, når lageret har indhold."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "The guide is hidden once the repository has content."
+            "value": "Ο οδηγός κρύβεται μόλις το αποθετήριο αποκτήσει περιεχόμενο."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "La guía queda oculta una vez que el repositorio tiene contenido."
+            "value": "La guía se oculta cuando el repositorio tiene contenido."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "The guide is hidden once the repository has content."
+            "value": "Opas piilotetaan, kun tietovarastossa on sisältöä."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le guide est masqué une fois que le référentiel a du contenu."
+            "value": "Le guide est masqué dès que le dépôt contient du contenu."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "The guide is hidden once the repository has content."
+            "value": "המדריך מוסתר ברגע שיש תוכן במאגר."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "The guide is hidden once the repository has content."
+            "value": "रिपॉज़िटरी में सामग्री आने पर मार्गदर्शिका छिप जाती है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The guide is hidden once the repository has content."
+            "value": "Vodič se skriva kad spremište dobije sadržaj."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "The guide is hidden once the repository has content."
+            "value": "Az útmutató elrejtőzik, amint a tárhelyen tartalom van."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panduan ini disembunyikan setelah repositori memiliki konten."
+            "value": "Panduan disembunyikan apabila repositori mempunyai kandungan."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "The guide is hidden once the repository has content."
+            "value": "Veiledningen skjules når lageret har innhold."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O guia fica oculto quando o repositório tem conteúdo."
+            "value": "O guia é ocultado quando o repositório tem conteúdo."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "La guida viene nascosta una volta che il repository ha contenuti."
+            "value": "Ghidul este ascuns odată ce depozitul are conținut."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przewodnik jest ukryty, gdy repozytorium zawiera treść."
+            "value": "Sprievodca sa skryje, keď úložisko obsahuje obsah."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "The guide is hidden once the repository has content."
+            "value": "Guiden döljs när lagringsplatsen har innehåll."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Руководство скрывается, как только в репозитории появится контент."
+            "value": "Посібник ховається, щойно сховище отримує вміст."
           }
         }
       }
@@ -4070,109 +4070,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "La guía se inyecta en el área de control del reproductor a través de ControlViewProviding."
+            "value": "La guia s'injecta a l'àrea de control del reproductor mitjançant ControlViewProviding."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przewodnik jest wstrzykiwany do obszaru sterowania odtwarzacza za pośrednictwem ControlViewProviding."
+            "value": "Průvodce je vložen do ovládací oblasti přehrávače prostřednictvím ControlViewProviding."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "The guide is injected into the player control area via ControlViewProviding."
+            "value": "Guiden injiceres i afspillerens kontrolområde via ControlViewProviding."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "The guide is injected into the player control area via ControlViewProviding."
+            "value": "Ο οδηγός εισάγεται στην περιοχή ελέγχου του αναπαραγωγέα μέσω του ControlViewProviding."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "La guía se inyecta en el área de control del reproductor a través de ControlViewProviding."
+            "value": "La guía se inyecta en el área de control del reproductor mediante ControlViewProviding."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "The guide is injected into the player control area via ControlViewProviding."
+            "value": "Opas lisätään soittimen hallinta-alueelle ControlViewProvidingin kautta."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le guide est injecté dans la zone de contrôle du joueur via ControlViewProviding."
+            "value": "Le guide est injecté dans la zone de contrôle du lecteur via ControlViewProviding."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "The guide is injected into the player control area via ControlViewProviding."
+            "value": "המדריך מוזרק לאזור הבקרה של הנגן באמצעות ControlViewProviding."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "The guide is injected into the player control area via ControlViewProviding."
+            "value": "मार्गदर्शिका ControlViewProviding के माध्यम से प्लेयर नियंत्रण क्षेत्र में इंजेक्ट की जाती है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The guide is injected into the player control area via ControlViewProviding."
+            "value": "Vodič se ubacuje u upravljačko područje playera putem ControlViewProviding."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "The guide is injected into the player control area via ControlViewProviding."
+            "value": "Az útmutató a ControlViewProviding segítségével injektálódik a lejátszó vezérlőterületére."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panduan ini dimasukkan ke area kontrol pemutar melalui ControlViewProviding."
+            "value": "Panduan disuntik ke kawasan kawalan pemain melalui ControlViewProviding."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "The guide is injected into the player control area via ControlViewProviding."
+            "value": "Veiledningen injiseres i spillerens kontrollområde via ControlViewProviding."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O guia é injetado na área de controle do player via ControlViewProviding."
+            "value": "O guia é injetado na área de controlo do reprodutor através de ControlViewProviding."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "La guida viene inserita nell'area di controllo del lettore tramite ControlViewProviding."
+            "value": "Ghidul este injectat în zona de control a playerului prin ControlViewProviding."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przewodnik jest wstrzykiwany do obszaru sterowania odtwarzacza za pośrednictwem ControlViewProviding."
+            "value": "Sprievodca sa vkladá do ovládacej oblasti prehrávača prostredníctvom ControlViewProviding."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "The guide is injected into the player control area via ControlViewProviding."
+            "value": "Guiden injiceras i spelarens kontrollområde via ControlViewProviding."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Руководство вводится в область управления плеером через ControlViewProviding."
+            "value": "Посібник впроваджено в область керування програвача через ControlViewProviding."
           }
         }
       }
@@ -4302,13 +4302,13 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tipo"
+            "value": "Tipus"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wpisz"
+            "value": "Typ"
           }
         },
         "da": {
@@ -4320,7 +4320,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Τύπος"
           }
         },
         "es-419": {
@@ -4332,43 +4332,43 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Tyyppi"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tapez"
+            "value": "Type"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "סוג"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "प्रकार"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Vrsta"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Típus"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ketik"
+            "value": "Jenis"
           }
         },
         "nb": {
@@ -4386,19 +4386,19 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digitare"
+            "value": "Tip"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wpisz"
+            "value": "Typ"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Typ"
           }
         },
         "uk": {
@@ -4534,25 +4534,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manual de usuario"
+            "value": "Manual d'usuari"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Instrukcja obsługi"
+            "value": "Uživatelská příručka"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Brugervejledning"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Εγχειρίδιο χρήσης"
           }
         },
         "es-419": {
@@ -4564,7 +4564,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Käyttöopas"
           }
         },
         "fr-CA": {
@@ -4576,67 +4576,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "מדריך למשתמש"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "उपयोगकर्ता पुस्तिका"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Korisnički priručnik"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Felhasználói kézikönyv"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panduan Pengguna"
+            "value": "Manual Pengguna"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Brukerhåndbok"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manual do usuário"
+            "value": "Manual do utilizador"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manuale dell'utente"
+            "value": "Manual de utilizare"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Instrukcja obsługi"
+            "value": "Používateľská príručka"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Användarhandbok"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Руководство пользователя"
+            "value": "Посібник користувача"
           }
         }
       }
@@ -4766,13 +4766,13 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versión"
+            "value": "Versió"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wersja"
+            "value": "Verze"
           }
         },
         "da": {
@@ -4784,7 +4784,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Έκδοση"
           }
         },
         "es-419": {
@@ -4796,7 +4796,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Versio"
           }
         },
         "fr-CA": {
@@ -4808,25 +4808,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "גרסה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "संस्करण"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Verzija"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Verzió"
           }
         },
         "ms": {
@@ -4838,7 +4838,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Versjon"
           }
         },
         "pt-PT": {
@@ -4850,13 +4850,13 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versione"
+            "value": "Versiune"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wersja"
+            "value": "Verzia"
           }
         },
         "sv": {
@@ -4868,7 +4868,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Версия"
+            "value": "Версія"
           }
         }
       }

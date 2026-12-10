@@ -126,109 +126,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recopile entradas OSLog en archivos de disco con rotación automática y limpieza"
+            "value": "Recull les entrades d'OSLog en fitxers de disc amb rotació i neteja automàtiques"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zbieraj wpisy OSLog do plików dyskowych za pomocą automatycznego obracania i czyszczenia"
+            "value": "Shromažďovat položky OSLog do souborů na disku s automatickou rotací a čištěním"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Collect OSLog entries to disk files with auto-rotation and cleanup"
+            "value": "Indsaml OSLog-poster i diskfiler med automatisk rotation og oprydning"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Collect OSLog entries to disk files with auto-rotation and cleanup"
+            "value": "Συλλογή καταχωρίσεων OSLog σε αρχεία δίσκου με αυτόματη εναλλαγή και καθαρισμό"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recopile entradas OSLog en archivos de disco con rotación automática y limpieza"
+            "value": "Recopila las entradas de OSLog en archivos de disco con rotación y limpieza automáticas"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Collect OSLog entries to disk files with auto-rotation and cleanup"
+            "value": "Kerää OSLog-merkinnät levytiedostoihin automaattisella kierrolla ja siivouksella"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Collectez les entrées OSLog sur les fichiers disque avec rotation et nettoyage automatiques"
+            "value": "Collecte les entrées OSLog dans des fichiers disque avec rotation et nettoyage automatiques"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Collect OSLog entries to disk files with auto-rotation and cleanup"
+            "value": "אוסף רשומות OSLog לקובצי דיסק עם סבב וניקוי אוטומטיים"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Collect OSLog entries to disk files with auto-rotation and cleanup"
+            "value": "ऑटो-रोटेशन और सफ़ाई के साथ OSLog प्रविष्टियाँ डिस्क फ़ाइलों में एकत्र करें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Collect OSLog entries to disk files with auto-rotation and cleanup"
+            "value": "Prikuplja OSLog zapise u datoteke na disku s automatskom rotacijom i čišćenjem"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Collect OSLog entries to disk files with auto-rotation and cleanup"
+            "value": "Az OSLog-bejegyzéseket lemezfájlokba gyűjti automatikus rotációval és tisztítással"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kumpulkan entri OSLog ke file disk dengan rotasi otomatis dan pembersihan"
+            "value": "Kumpul entri OSLog ke fail cakera dengan putaran dan pembersihan automatik"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Collect OSLog entries to disk files with auto-rotation and cleanup"
+            "value": "Samler OSLog-oppføringer i diskfiler med automatisk rotasjon og opprydding"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Colete entradas do OSLog em arquivos de disco com rotação automática e limpeza"
+            "value": "Recolhe entradas OSLog em ficheiros de disco com rotação e limpeza automáticas"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Raccogli le voci OSLog su file su disco con rotazione e pulizia automatiche"
+            "value": "Colectează intrările OSLog în fișiere pe disc cu rotație și curățare automate"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zbieraj wpisy OSLog do plików dyskowych za pomocą automatycznego obracania i czyszczenia"
+            "value": "Zhromažďuje položky OSLog do súborov na disku s automatickou rotáciou a čistením"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Collect OSLog entries to disk files with auto-rotation and cleanup"
+            "value": "Samlar OSLog-poster i diskfiler med automatisk rotation och städning"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Собирайте записи OSLog в файлы на диске с помощью автоматического поворота и очистки."
+            "value": "Збирає записи OSLog у файли на диску з автоматичною ротацією та очищенням"
           }
         }
       }
@@ -358,25 +358,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registro de archivos"
+            "value": "Registre de fitxers"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dziennik plików"
+            "value": "Protokol souborů"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Log"
+            "value": "Fillog"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Log"
+            "value": "Αρχείο καταγραφής αρχείων"
           }
         },
         "es-419": {
@@ -388,79 +388,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Log"
+            "value": "Tiedostoloki"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Journal de fichiers"
+            "value": "Journal des fichiers"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Log"
+            "value": "יומן קבצים"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Log"
+            "value": "फ़ाइल लॉग"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Log"
+            "value": "Zapisnik datoteka"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Log"
+            "value": "Fájlnapló"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Catatan Berkas"
+            "value": "Log Fail"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Log"
+            "value": "Fillogg"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registro de arquivo"
+            "value": "Registo de ficheiros"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registro dei file"
+            "value": "Jurnal fișiere"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dziennik plików"
+            "value": "Záznam súborov"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Log"
+            "value": "Fillogg"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Файл журнала"
+            "value": "Журнал файлів"
           }
         }
       }
@@ -590,109 +590,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registra el tiempo de ejecución de la aplicación y las operaciones de archivos para ayudar a solucionar problemas"
+            "value": "Registra l'execució de l'app i les operacions de fitxers per ajudar a resoldre problemes"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rejestruje środowisko wykonawcze aplikacji i operacje na plikach, aby pomóc w rozwiązywaniu problemów"
+            "value": "Zaznamenává běh aplikace a operace se soubory pro usnadnění řešení problémů"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logs app runtime and file operations to help troubleshoot issues"
+            "value": "Logger appens kørsel og filhandlinger for at hjælpe med fejlfinding"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logs app runtime and file operations to help troubleshoot issues"
+            "value": "Καταγράφει την εκτέλεση της εφαρμογής και τις λειτουργίες αρχείων για βοήθεια στην αντιμετώπιση προβλημάτων"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registra el tiempo de ejecución de la aplicación y las operaciones de archivos para ayudar a solucionar problemas"
+            "value": "Registra la ejecución de la app y las operaciones de archivos para ayudar a resolver problemas"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logs app runtime and file operations to help troubleshoot issues"
+            "value": "Tallentaa sovelluksen suorituksen ja tiedostotoiminnot ongelmien ratkaisun tueksi"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistre l'exécution de l'application et les opérations sur les fichiers pour aider à résoudre les problèmes"
+            "value": "Journalise l'exécution de l'app et les opérations de fichiers pour aider au dépannage"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logs app runtime and file operations to help troubleshoot issues"
+            "value": "מתעד את ריצת האפליקציה ופעולות הקבצים כדי לסייע בפתרון בעיות"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logs app runtime and file operations to help troubleshoot issues"
+            "value": "समस्याओं का निवारण करने में मदद के लिए ऐप रनटाइम और फ़ाइल संचालन लॉग करता है"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logs app runtime and file operations to help troubleshoot issues"
+            "value": "Bilježi izvršavanje aplikacije i operacije datotekama radi pomoći pri rješavanju problema"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logs app runtime and file operations to help troubleshoot issues"
+            "value": "Naplózza az alkalmazás futását és fájlműveleteit a hibaelhárítás segítéséhez"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mencatat runtime aplikasi dan operasi file untuk membantu memecahkan masalah"
+            "value": "Merekod masa jalan apl dan operasi fail untuk membantu menyelesaikan masalah"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logs app runtime and file operations to help troubleshoot issues"
+            "value": "Logger appens kjøring og filoperasjoner for å hjelpe med feilsøking"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registra o tempo de execução do aplicativo e as operações de arquivo para ajudar a solucionar problemas"
+            "value": "Regista a execução da app e as operações de ficheiros para ajudar a resolver problemas"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registra il runtime dell'app e le operazioni sui file per facilitare la risoluzione dei problemi"
+            "value": "Înregistrează rularea aplicației și operațiunile cu fișiere pentru a ajuta la depanare"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rejestruje środowisko wykonawcze aplikacji i operacje na plikach, aby pomóc w rozwiązywaniu problemów"
+            "value": "Zaznamenáva beh aplikácie a operácie so súbormi na pomoc pri riešení problémov"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logs app runtime and file operations to help troubleshoot issues"
+            "value": "Loggar appens körning och filåtgärder för att hjälpa till med felsökning"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Регистрирует время выполнения приложений и операции с файлами, что помогает устранять неполадки."
+            "value": "Записує виконання застосунку та операції з файлами для допомоги у вирішенні проблем"
           }
         }
       }
@@ -822,25 +822,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manual de usuario"
+            "value": "Manual d'usuari"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Instrukcja obsługi"
+            "value": "Uživatelská příručka"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Brugervejledning"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Εγχειρίδιο χρήσης"
           }
         },
         "es-419": {
@@ -852,7 +852,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Käyttöopas"
           }
         },
         "fr-CA": {
@@ -864,67 +864,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "מדריך למשתמש"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "उपयोगकर्ता पुस्तिका"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Korisnički priručnik"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Felhasználói kézikönyv"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panduan Pengguna"
+            "value": "Manual Pengguna"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Brukerhåndbok"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manual do usuário"
+            "value": "Manual do utilizador"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manuale dell'utente"
+            "value": "Manual de utilizare"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Instrukcja obsługi"
+            "value": "Používateľská príručka"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Användarhandbok"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Руководство пользователя"
+            "value": "Посібник користувача"
           }
         }
       }
@@ -1054,13 +1054,13 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versión"
+            "value": "Versió"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wersja"
+            "value": "Verze"
           }
         },
         "da": {
@@ -1072,7 +1072,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Έκδοση"
           }
         },
         "es-419": {
@@ -1084,7 +1084,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Versio"
           }
         },
         "fr-CA": {
@@ -1096,25 +1096,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "גרסה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "संस्करण"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Verzija"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Verzió"
           }
         },
         "ms": {
@@ -1126,7 +1126,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Versjon"
           }
         },
         "pt-PT": {
@@ -1138,13 +1138,13 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versione"
+            "value": "Versiune"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wersja"
+            "value": "Verzia"
           }
         },
         "sv": {
@@ -1156,7 +1156,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Версия"
+            "value": "Версія"
           }
         }
       }
@@ -1286,13 +1286,13 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tipo"
+            "value": "Tipus"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wpisz"
+            "value": "Typ"
           }
         },
         "da": {
@@ -1304,7 +1304,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Τύπος"
           }
         },
         "es-419": {
@@ -1316,43 +1316,43 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Tyyppi"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tapez"
+            "value": "Type"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "סוג"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "प्रकार"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Vrsta"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Típus"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ketik"
+            "value": "Jenis"
           }
         },
         "nb": {
@@ -1370,19 +1370,19 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digitare"
+            "value": "Tip"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wpisz"
+            "value": "Typ"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Typ"
           }
         },
         "uk": {
@@ -1518,13 +1518,13 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Complemento"
+            "value": "Connector"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wtyczka"
+            "value": "Zásuvný modul"
           }
         },
         "da": {
@@ -1536,7 +1536,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Πρόσθετο"
           }
         },
         "es-419": {
@@ -1548,79 +1548,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Liitännäinen"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Extension"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "תוסף"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "प्लगइन"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Dodatak"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Bővítmény"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pengaya"
+            "value": "Pemalam"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Programtillegg"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plug-in"
+            "value": "Extensão"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plug-in"
+            "value": "Extensie"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wtyczka"
+            "value": "Zásuvný modul"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Insticksprogram"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Плагин"
+            "value": "Плагін"
           }
         }
       }
@@ -1750,25 +1750,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capacidades principales"
+            "value": "Capacitats principals"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podstawowe możliwości"
+            "value": "Základní schopnosti"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Kerneegenskaber"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Βασικές δυνατότητες"
           }
         },
         "es-419": {
@@ -1780,49 +1780,49 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Ydinominaisuudet"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capacités de base"
+            "value": "Capacités principales"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "יכולות ליבה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "मुख्य क्षमताएँ"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Osnovne mogućnosti"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Alapvető képességek"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kemampuan Inti"
+            "value": "Keupayaan Teras"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Kjernefunksjoner"
           }
         },
         "pt-PT": {
@@ -1834,25 +1834,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capacità fondamentali"
+            "value": "Capabilități de bază"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podstawowe możliwości"
+            "value": "Základné schopnosti"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Kärnfunktioner"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Основные возможности"
+            "value": "Основні можливості"
           }
         }
       }
@@ -1982,109 +1982,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registra eventos clave en tiempo de ejecución."
+            "value": "Enregistra els esdeveniments clau en temps d'execució."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rejestruje kluczowe zdarzenia w czasie wykonywania."
+            "value": "Zaznamenává klíčové události za běhu."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Records key runtime events."
+            "value": "Registrerer vigtige kørselshændelser."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Records key runtime events."
+            "value": "Καταγράφει βασικά συμβάντα κατά την εκτέλεση."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registra eventos clave en tiempo de ejecución."
+            "value": "Registra los eventos clave en tiempo de ejecución."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Records key runtime events."
+            "value": "Tallentaa keskeiset suoritusaikaiset tapahtumat."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistre les événements d’exécution clés."
+            "value": "Enregistre les événements clés à l'exécution."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Records key runtime events."
+            "value": "מתעד אירועי ריצה מרכזיים."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Records key runtime events."
+            "value": "मुख्य रनटाइम ईवेंट रिकॉर्ड करता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Records key runtime events."
+            "value": "Bilježi ključne događaje izvršavanja."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Records key runtime events."
+            "value": "Rögzíti a fő futásidejű eseményeket."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Merekam peristiwa runtime utama."
+            "value": "Merekod peristiwa masa jalan utama."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Records key runtime events."
+            "value": "Registrerer viktige kjøretidshandlinger."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registra os principais eventos de tempo de execução."
+            "value": "Regista os eventos-chave de execução."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registra gli eventi chiave di runtime."
+            "value": "Înregistrează evenimente cheie de rulare."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rejestruje kluczowe zdarzenia w czasie wykonywania."
+            "value": "Zaznamenáva kľúčové udalosti za behu."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Records key runtime events."
+            "value": "Registrerar viktiga körtidshändelser."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Записывает ключевые события времени выполнения."
+            "value": "Записує ключові події виконання."
           }
         }
       }
@@ -2214,25 +2214,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registro"
+            "value": "Registre"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rejestrowanie"
+            "value": "Protokolování"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging"
+            "value": "Logning"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging"
+            "value": "Καταγραφή"
           }
         },
         "es-419": {
@@ -2244,7 +2244,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging"
+            "value": "Lokitus"
           }
         },
         "fr-CA": {
@@ -2256,31 +2256,31 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging"
+            "value": "רישום ביומן"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging"
+            "value": "लॉगिंग"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging"
+            "value": "Zapisivanje"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging"
+            "value": "Naplózás"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pencatatan"
+            "value": "Pembalakan"
           }
         },
         "nb": {
@@ -2292,31 +2292,31 @@
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registro"
+            "value": "Registo"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registrazione"
+            "value": "Înregistrare în jurnal"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rejestrowanie"
+            "value": "Zaznamenávanie"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging"
+            "value": "Loggning"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ведение журнала"
+            "value": "Журналювання"
           }
         }
       }
@@ -2446,25 +2446,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Busca registros por palabra clave."
+            "value": "Cerca registres per paraula clau."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przeszukuje logi według słowa kluczowego."
+            "value": "Hledá v protokolech podle klíčového slova."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searches logs by keyword."
+            "value": "Søger i logfiler efter nøgleord."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searches logs by keyword."
+            "value": "Αναζητά αρχεία καταγραφής με λέξη-κλειδί."
           }
         },
         "es-419": {
@@ -2476,7 +2476,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searches logs by keyword."
+            "value": "Hakee lokeista avainsanan mukaan."
           }
         },
         "fr-CA": {
@@ -2488,67 +2488,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searches logs by keyword."
+            "value": "מחפש ביומנים לפי מילת מפתח."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searches logs by keyword."
+            "value": "कीवर्ड द्वारा लॉग खोजता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searches logs by keyword."
+            "value": "Pretražuje zapise po ključnoj riječi."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searches logs by keyword."
+            "value": "Kulcsszó alapján keres a naplókban."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mencari log berdasarkan kata kunci."
+            "value": "Mencari log mengikut kata kunci."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searches logs by keyword."
+            "value": "Søker i logger etter nøkkelord."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pesquisa logs por palavra-chave."
+            "value": "Pesquisa registos por palavra-chave."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cerca i registri per parola chiave."
+            "value": "Caută în jurnale după cuvânt-cheie."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przeszukuje logi według słowa kluczowego."
+            "value": "Hľadá v denníkoch podľa kľúčového slova."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searches logs by keyword."
+            "value": "Söker i loggar efter nyckelord."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ищет журналы по ключевым словам."
+            "value": "Шукає в журналах за ключовим словом."
           }
         }
       }
@@ -2678,109 +2678,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registros de búsqueda"
+            "value": "Cerca registres"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przeszukaj dzienniki"
+            "value": "Hledat v protokolech"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Logs"
+            "value": "Søg i logfiler"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Logs"
+            "value": "Αναζήτηση αρχείων καταγραφής"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registros de búsqueda"
+            "value": "Buscar registros"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Logs"
+            "value": "Hae lokeista"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Journaux de recherche"
+            "value": "Rechercher dans les journaux"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Logs"
+            "value": "חפש ביומנים"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Logs"
+            "value": "लॉग खोजें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Logs"
+            "value": "Pretraži zapise"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Logs"
+            "value": "Naplók keresése"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Log Pencarian"
+            "value": "Cari Log"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Logs"
+            "value": "Søk i logger"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registros de pesquisa"
+            "value": "Pesquisar registos"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cerca registri"
+            "value": "Caută în jurnale"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przeszukaj dzienniki"
+            "value": "Hľadať v denníkoch"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Logs"
+            "value": "Sök loggar"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Поиск журналов"
+            "value": "Пошук у журналах"
           }
         }
       }
@@ -2910,37 +2910,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Borra registros históricos."
+            "value": "Esborra els registres històrics."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Czyści logi historyczne."
+            "value": "Vymaže historické protokoly."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clears historical logs."
+            "value": "Rydder historiske logfiler."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clears historical logs."
+            "value": "Διαγράφει τα ιστορικά αρχεία καταγραφής."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Borra registros históricos."
+            "value": "Borra los registros históricos."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clears historical logs."
+            "value": "Tyhjentää historialliset lokit."
           }
         },
         "fr-CA": {
@@ -2952,67 +2952,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clears historical logs."
+            "value": "מנקה יומנים היסטוריים."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clears historical logs."
+            "value": "ऐतिहासिक लॉग साफ़ करता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clears historical logs."
+            "value": "Briše povijesne zapise."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clears historical logs."
+            "value": "Törli az előzménynaplókat."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Menghapus log sejarah."
+            "value": "Mengosongkan log sejarah."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clears historical logs."
+            "value": "Sletter historiske logger."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Limpa registros históricos."
+            "value": "Apaga os registos históricos."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cancella i registri storici."
+            "value": "Șterge jurnalele istorice."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Czyści logi historyczne."
+            "value": "Vymaže historické záznamy."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clears historical logs."
+            "value": "Rensar historiska loggar."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Очищает исторические журналы."
+            "value": "Видаляє історичні журнали."
           }
         }
       }
@@ -3142,37 +3142,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "limpiar"
+            "value": "Neteja"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Posprzątaj"
+            "value": "Vyčistit"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clean Up"
+            "value": "Ryd op"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clean Up"
+            "value": "Καθαρισμός"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "limpiar"
+            "value": "Limpiar"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clean Up"
+            "value": "Siivoa"
           }
         },
         "fr-CA": {
@@ -3184,37 +3184,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clean Up"
+            "value": "ניקוי"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clean Up"
+            "value": "साफ़ करें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clean Up"
+            "value": "Počisti"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clean Up"
+            "value": "Tisztítás"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Membersihkan"
+            "value": "Bersihkan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clean Up"
+            "value": "Rydd opp"
           }
         },
         "pt-PT": {
@@ -3226,25 +3226,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulisci"
+            "value": "Curăță"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Posprzątaj"
+            "value": "Vyčistiť"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clean Up"
+            "value": "Rensa"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Очистить"
+            "value": "Очистити"
           }
         }
       }
@@ -3374,37 +3374,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descripción general"
+            "value": "Resum"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przegląd"
+            "value": "Přehled"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Oversigt"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Επισκόπηση"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descripción general"
+            "value": "Resumen"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Yleiskatsaus"
           }
         },
         "fr-CA": {
@@ -3416,37 +3416,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "סקירה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "अवलोकन"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Pregled"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Áttekintés"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ikhtisar"
+            "value": "Gambaran Keseluruhan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Oversikt"
           }
         },
         "pt-PT": {
@@ -3458,25 +3458,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panoramica"
+            "value": "Prezentare generală"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przegląd"
+            "value": "Prehľad"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Översikt"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Обзор"
+            "value": "Огляд"
           }
         }
       }
@@ -3606,109 +3606,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registro: registra eventos clave en tiempo de ejecución."
+            "value": "Registre: enregistra els esdeveniments clau d'execució."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rejestrowanie: rejestruje kluczowe zdarzenia w czasie wykonywania."
+            "value": "Protokolování: zaznamenává klíčové události běhu."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging: records key runtime events."
+            "value": "Logning: registrerer vigtige hændelser under kørsel."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging: records key runtime events."
+            "value": "Καταγραφή: καταγράφει βασικά συμβάντα εκτέλεσης."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registro: registra eventos clave en tiempo de ejecución."
+            "value": "Registro: registra los eventos clave de ejecución."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging: records key runtime events."
+            "value": "Lokitus: tallentaa keskeiset suoritustapahtumat."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Journalisation : enregistre les événements d'exécution clés."
+            "value": "Journalisation : enregistre les événements clés d'exécution."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging: records key runtime events."
+            "value": "רישום ביומן: מתעד אירועי ריצה מרכזיים."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging: records key runtime events."
+            "value": "लॉगिंग: मुख्य रनटाइम ईवेंट रिकॉर्ड करता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging: records key runtime events."
+            "value": "Zapisivanje: bilježi ključne događaje izvršavanja."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging: records key runtime events."
+            "value": "Naplózás: rögzíti a kulcsfontosságú futásidejű eseményeket."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging: mencatat kejadian runtime utama."
+            "value": "Pembalakan: merekodkan peristiwa masa jalan utama."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging: records key runtime events."
+            "value": "Logging: registrerer viktige kjøretidshandelser."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging: registra os principais eventos de tempo de execução."
+            "value": "Registo: registra os eventos principais de execução."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registrazione: registra gli eventi chiave di runtime."
+            "value": "Înregistrare în jurnal: înregistrează evenimentele cheie de rulare."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rejestrowanie: rejestruje kluczowe zdarzenia w czasie wykonywania."
+            "value": "Zaznamenávanie: zaznamenáva kľúčové udalosti behu."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging: records key runtime events."
+            "value": "Loggning: registrerar viktiga körtidshändelser."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ведение журнала: записывает ключевые события времени выполнения."
+            "value": "Журналювання: записує ключові події виконання."
           }
         }
       }
@@ -3838,25 +3838,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buscar registros: busca registros por palabra clave."
+            "value": "Cerca registres: cerca registres per paraula clau."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Szukaj dzienników: przeszukuje logi według słowa kluczowego."
+            "value": "Hledat v protokolech: hledá v protokolech podle klíčového slova."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Logs: searches logs by keyword."
+            "value": "Søg i logfiler: søger i logfiler efter nøgleord."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Logs: searches logs by keyword."
+            "value": "Αναζήτηση αρχείων καταγραφής: αναζητά αρχεία καταγραφής με λέξη-κλειδί."
           }
         },
         "es-419": {
@@ -3868,79 +3868,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Logs: searches logs by keyword."
+            "value": "Hae lokeista: hakee lokitiedostoista avainsanan mukaan."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rechercher des journaux : recherche les journaux par mot-clé."
+            "value": "Rechercher dans les journaux : recherche les journaux par mot-clé."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Logs: searches logs by keyword."
+            "value": "חפש ביומנים: מחפש ביומנים לפי מילת מפתח."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Logs: searches logs by keyword."
+            "value": "लॉग खोजें: कीवर्ड द्वारा लॉग खोजता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Logs: searches logs by keyword."
+            "value": "Pretraži zapise: pretražuje zapise po ključnoj riječi."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Logs: searches logs by keyword."
+            "value": "Naplók keresése: kulcsszó alapján keres a naplókban."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Log Pencarian: mencari log berdasarkan kata kunci."
+            "value": "Cari Log: mencari log mengikut kata kunci."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Logs: searches logs by keyword."
+            "value": "Søk i logger: søker i logger etter nøkkelord."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pesquisar logs: pesquisa logs por palavra-chave."
+            "value": "Pesquisar registos: pesquisa registos por palavra-chave."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cerca registri: cerca i registri per parola chiave."
+            "value": "Caută în jurnale: caută în jurnale după cuvânt-cheie."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Szukaj dzienników: przeszukuje logi według słowa kluczowego."
+            "value": "Hľadať v denníkoch: hľadá v denníkoch podľa kľúčového slova."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Logs: searches logs by keyword."
+            "value": "Sök loggar: söker i loggar efter nyckelord."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Поиск журналов: поиск журналов по ключевому слову."
+            "value": "Пошук у журналах: шукає в журналах за ключовим словом."
           }
         }
       }
@@ -4070,25 +4070,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Limpiar: borra los registros históricos."
+            "value": "Neteja: esborra els registres històrics."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oczyść: czyści logi historyczne."
+            "value": "Vyčistit: vymaže historické protokoly."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clean Up: clears historical logs."
+            "value": "Ryd op: rydder historiske logfiler."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clean Up: clears historical logs."
+            "value": "Καθαρισμός: διαγράφει τα ιστορικά αρχεία καταγραφής."
           }
         },
         "es-419": {
@@ -4100,79 +4100,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clean Up: clears historical logs."
+            "value": "Siivoa: tyhjentää historialliset lokit."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nettoyer : efface les journaux historiques."
+            "value": "Nettoyer : efface les journaux historiques."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clean Up: clears historical logs."
+            "value": "ניקוי: מנקה יומנים היסטוריים."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clean Up: clears historical logs."
+            "value": "साफ़ करें: ऐतिहासिक लॉग साफ़ करता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clean Up: clears historical logs."
+            "value": "Počisti: briše povijesne zapise."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clean Up: clears historical logs."
+            "value": "Tisztítás: törli az előzménynaplókat."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clean Up: membersihkan log sejarah."
+            "value": "Bersihkan: mengosongkan log sejarah."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clean Up: clears historical logs."
+            "value": "Rydd opp: sletter historiske logger."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Limpar: limpa registros históricos."
+            "value": "Limpar: apaga os registos históricos."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulisci: cancella i registri storici."
+            "value": "Curăță: șterge jurnalele istorice."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oczyść: czyści logi historyczne."
+            "value": "Vyčistiť: vymaže historické záznamy."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clean Up: clears historical logs."
+            "value": "Rensa: rensar historiska loggar."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Очистка: очищает исторические журналы."
+            "value": "Очистити: видаляє історичні журнали."
           }
         }
       }
@@ -4302,25 +4302,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operaciones básicas"
+            "value": "Operacions bàsiques"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podstawowe operacje"
+            "value": "Základní operace"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Grundlæggende handlinger"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Βασικές λειτουργίες"
           }
         },
         "es-419": {
@@ -4332,7 +4332,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Perustoiminnot"
           }
         },
         "fr-CA": {
@@ -4344,67 +4344,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "פעולות בסיסיות"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "बुनियादी संचालन"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Osnovne radnje"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Alapműveletek"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operasi Dasar"
+            "value": "Operasi Asas"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Grunnleggende handlinger"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operações Básicas"
+            "value": "Operações básicas"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operazioni di base"
+            "value": "Operațiuni de bază"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podstawowe operacje"
+            "value": "Základné operácie"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Grundläggande åtgärder"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Основные операции"
+            "value": "Базові операції"
           }
         }
       }
@@ -4534,37 +4534,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre la vista de registro para inspeccionar registros."
+            "value": "Obre la vista del registre per inspeccionar els registres."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwiera widok dziennika w celu sprawdzenia zapisów."
+            "value": "Otevře zobrazení protokolu pro kontrolu záznamů."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the log view to inspect records."
+            "value": "Åbner logvisningen for at inspicere poster."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the log view to inspect records."
+            "value": "Ανοίγει την προβολή αρχείου καταγραφής για έλεγχο εγγραφών."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre la vista de registro para inspeccionar registros."
+            "value": "Abre la vista del registro para inspeccionar los registros."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the log view to inspect records."
+            "value": "Avaa lokinäkymän tietueiden tarkasteluun."
           }
         },
         "fr-CA": {
@@ -4576,67 +4576,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the log view to inspect records."
+            "value": "פותח את תצוגת היומן לבדיקת רשומות."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the log view to inspect records."
+            "value": "रिकॉर्ड जाँचने के लिए लॉग दृश्य खोलता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the log view to inspect records."
+            "value": "Otvara prikaz zapisa za pregled zapisa."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the log view to inspect records."
+            "value": "Megnyitja a naplónézetet a rekordok vizsgálatához."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Membuka tampilan log untuk memeriksa catatan."
+            "value": "Membuka paparan log untuk memeriksa rekod."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the log view to inspect records."
+            "value": "Åpner loggvisningen for å inspisere poster."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre a visualização de log para inspecionar registros."
+            "value": "Abre a vista do registo para inspecionar os registos."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apre la vista registro per esaminare i record."
+            "value": "Deschide vizualizarea jurnalului pentru a inspecta înregistrările."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwiera widok dziennika w celu sprawdzenia zapisów."
+            "value": "Otvorí zobrazenie denníka na kontrolu záznamov."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the log view to inspect records."
+            "value": "Öppnar loggvyn för att granska poster."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открывает просмотр журнала для проверки записей."
+            "value": "Відкриває подання журналу для перегляду записів."
           }
         }
       }
@@ -4766,79 +4766,79 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Búsquedas por palabra clave para localizar problemas."
+            "value": "Cerca per paraula clau per localitzar problemes."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wyszukuje według słów kluczowych, aby zlokalizować problemy."
+            "value": "Hledá podle klíčového slova k nalezení problémů."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searches by keyword to locate issues."
+            "value": "Søger efter nøgleord for at finde problemer."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searches by keyword to locate issues."
+            "value": "Αναζητά με λέξη-κλειδί για τον εντοπισμό προβλημάτων."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Búsquedas por palabra clave para localizar problemas."
+            "value": "Busca por palabra clave para localizar problemas."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searches by keyword to locate issues."
+            "value": "Hakee avainsanan mukaan ongelmien paikantamiseksi."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recherches par mot-clé pour localiser les problèmes."
+            "value": "Recherche par mot-clé pour localiser les problèmes."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searches by keyword to locate issues."
+            "value": "מחפש לפי מילת מפתח לאיתור בעיות."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searches by keyword to locate issues."
+            "value": "समस्याएँ खोजने के लिए कीवर्ड से खोजता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searches by keyword to locate issues."
+            "value": "Pretražuje po ključnoj riječi za pronalaženje problema."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searches by keyword to locate issues."
+            "value": "Kulcsszó alapján keres a problémák megtalálásához."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pencarian berdasarkan kata kunci untuk menemukan masalah."
+            "value": "Mencari mengikut kata kunci untuk mencari isu."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searches by keyword to locate issues."
+            "value": "Søker etter nøkkelord for å finne problemer."
           }
         },
         "pt-PT": {
@@ -4850,25 +4850,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ricerche per parola chiave per individuare i problemi."
+            "value": "Caută după cuvânt-cheie pentru a localiza problemele."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wyszukuje według słów kluczowych, aby zlokalizować problemy."
+            "value": "Hľadá podľa kľúčového slova na nájdenie problémov."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searches by keyword to locate issues."
+            "value": "Söker efter nyckelord för att hitta problem."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Поиск по ключевому слову для обнаружения проблем."
+            "value": "Шукає за ключовим словом для пошуку проблем."
           }
         }
       }
@@ -4998,25 +4998,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Borra periódicamente los registros caducados."
+            "value": "Esborra periòdicament els registres caducats."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Okresowo usuwa wygasłe dzienniki."
+            "value": "Pravidelně čistí prošlé protokoly."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Periodically clears expired logs."
+            "value": "Rydder med jævne mellemrum udløbne logfiler."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Periodically clears expired logs."
+            "value": "Καθαρίζει περιοδικά τα ληγμένα αρχεία καταγραφής."
           }
         },
         "es-419": {
@@ -5028,7 +5028,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Periodically clears expired logs."
+            "value": "Tyhjentää vanhentuneet lokit säännöllisesti."
           }
         },
         "fr-CA": {
@@ -5040,67 +5040,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Periodically clears expired logs."
+            "value": "מנקה מעת לעת יומנים שפג תוקפם."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Periodically clears expired logs."
+            "value": "समय-समय पर समाप्त हो चुके लॉग साफ़ करता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Periodically clears expired logs."
+            "value": "Povremeno briše istekle zapise."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Periodically clears expired logs."
+            "value": "Rendszeresen törli a lejárt naplókat."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Menghapus log yang kedaluwarsa secara berkala."
+            "value": "Berkala mengosongkan log yang tamat tempoh."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Periodically clears expired logs."
+            "value": "Sletter utløpte logger med jevne mellomrom."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Limpa periodicamente os logs expirados."
+            "value": "Limpa periodicamente os registos expirados."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cancella periodicamente i registri scaduti."
+            "value": "Șterge periodic jurnalele expirate."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Okresowo usuwa wygasłe dzienniki."
+            "value": "Pravidelne čistí vypršané denníky."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Periodically clears expired logs."
+            "value": "Rensar regelbundet utgångna loggar."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Периодически очищает просроченные журналы."
+            "value": "Періодично очищає застарілі журнали."
           }
         }
       }
@@ -5230,25 +5230,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notas"
+            "value": "Notes"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notatki"
+            "value": "Poznámky"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Noter"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Σημειώσεις"
           }
         },
         "es-419": {
@@ -5260,49 +5260,49 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Muistiinpanot"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remarques"
+            "value": "Notes"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "הערות"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "नोट्स"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Bilješke"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Jegyzetek"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Catatan"
+            "value": "Nota"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Notater"
           }
         },
         "pt-PT": {
@@ -5320,19 +5320,19 @@
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notatki"
+            "value": "Poznámky"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Anteckningar"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Примечания"
+            "value": "Нотатки"
           }
         }
       }
@@ -5462,79 +5462,79 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disponible solo en macOS."
+            "value": "Només disponible a macOS."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dostępne tylko w systemie macOS."
+            "value": "K dispozici pouze na macOS."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available on macOS only."
+            "value": "Kun tilgængelig på macOS."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available on macOS only."
+            "value": "Διαθέσιμο μόνο σε macOS."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disponible solo en macOS."
+            "value": "Solo disponible en macOS."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available on macOS only."
+            "value": "Saatavilla vain macOS:ssä."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disponible sur macOS uniquement."
+            "value": "Disponible uniquement sur macOS."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available on macOS only."
+            "value": "זמין ב-macOS בלבד."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available on macOS only."
+            "value": "केवल macOS पर उपलब्ध।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available on macOS only."
+            "value": "Dostupno samo na macOS-u."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available on macOS only."
+            "value": "Csak macOS-en érhető el."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hanya tersedia di macOS."
+            "value": "Tersedia pada macOS sahaja."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available on macOS only."
+            "value": "Kun tilgjengelig på macOS."
           }
         },
         "pt-PT": {
@@ -5546,25 +5546,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disponibile solo su macOS."
+            "value": "Disponibil doar pe macOS."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dostępne tylko w systemie macOS."
+            "value": "Dostupné iba v macOS."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available on macOS only."
+            "value": "Endast tillgängligt på macOS."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Доступно только на MacOS."
+            "value": "Доступно лише на macOS."
           }
         }
       }

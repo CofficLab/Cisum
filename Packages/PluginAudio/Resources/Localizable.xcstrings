@@ -126,109 +126,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error al inicializar la biblioteca de audio"
+            "value": "Ha fallat la inicialització de la biblioteca d'àudio"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicjowanie biblioteki audio nie powiodło się"
+            "value": "Inicializace zvukové knihovny selhala"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio Library Initialization Failed"
+            "value": "Initialisering af lydbibliotek mislykkedes"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio Library Initialization Failed"
+            "value": "Η αρχικοποίηση της βιβλιοθήκης ήχου απέτυχε"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error al inicializar la biblioteca de audio"
+            "value": "Falló la inicialización de la biblioteca de audio"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio Library Initialization Failed"
+            "value": "Äänikirjaston alustus epäonnistui"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Échec de l'initialisation de la bibliothèque audio"
+            "value": "L'initialisation de la bibliothèque audio a échoué"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio Library Initialization Failed"
+            "value": "אתחול ספריית השמע נכשל"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio Library Initialization Failed"
+            "value": "ऑडियो लाइब्रेरी प्रारंभ करना विफल रहा"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio Library Initialization Failed"
+            "value": "Inicijalizacija zvučne knjižnice nije uspjela"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio Library Initialization Failed"
+            "value": "A hangtár inicializálása sikertelen"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inisialisasi Perpustakaan Audio Gagal"
+            "value": "Permulaan Pustaka Audio gagal"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio Library Initialization Failed"
+            "value": "Initialisering av lydbiblioteket mislyktes"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Falha na inicialização da biblioteca de áudio"
+            "value": "A inicialização da biblioteca de áudio falhou"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inizializzazione della libreria audio non riuscita"
+            "value": "Inițializarea bibliotecii audio a eșuat"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicjowanie biblioteki audio nie powiodło się"
+            "value": "Inicializácia zvukovej knižnice zlyhala"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio Library Initialization Failed"
+            "value": "Initiering av ljudbiblioteket misslyckades"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ошибка инициализации аудиобиблиотеки"
+            "value": "Ініціалізація аудіобібліотеки не вдалася"
           }
         }
       }
@@ -359,25 +359,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reproducción de audio"
+            "value": "Reproducció d'àudio"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odtwarzanie dźwięku"
+            "value": "Přehrávání zvuku"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio playback"
+            "value": "Lydafspilning"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio playback"
+            "value": "Αναπαραγωγή ήχου"
           }
         },
         "es-419": {
@@ -389,7 +389,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio playback"
+            "value": "Äänentoisto"
           }
         },
         "fr-CA": {
@@ -401,37 +401,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio playback"
+            "value": "השמעת שמע"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio playback"
+            "value": "ऑडियो प्लेबैक"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio playback"
+            "value": "Reprodukcija zvuka"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio playback"
+            "value": "Hanglejátszás"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pemutaran audio"
+            "value": "Main balik audio"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio playback"
+            "value": "Lydavspilling"
           }
         },
         "pt-PT": {
@@ -443,25 +443,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Riproduzione audio"
+            "value": "Redare audio"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odtwarzanie dźwięku"
+            "value": "Prehrávanie zvuku"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio playback"
+            "value": "Ljuduppspelning"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Воспроизведение аудио"
+            "value": "Відтворення аудіо"
           }
         }
       }
@@ -591,25 +591,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operaciones básicas"
+            "value": "Operacions bàsiques"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podstawowe operacje"
+            "value": "Základní operace"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Grundlæggende handlinger"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Βασικές λειτουργίες"
           }
         },
         "es-419": {
@@ -621,7 +621,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Perustoiminnot"
           }
         },
         "fr-CA": {
@@ -633,67 +633,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "פעולות בסיסיות"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "बुनियादी संचालन"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Osnovne radnje"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Alapműveletek"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operasi Dasar"
+            "value": "Operasi Asas"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Grunnleggende handlinger"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operações Básicas"
+            "value": "Operações básicas"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operazioni di base"
+            "value": "Operațiuni de bază"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podstawowe operacje"
+            "value": "Základné operácie"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Grundläggande åtgärder"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Основные операции"
+            "value": "Базові операції"
           }
         }
       }
@@ -823,109 +823,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Haga clic en cualquier música para comenzar a reproducir."
+            "value": "Fes clic a qualsevol música per començar a reproduir."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kliknij dowolną muzykę, aby rozpocząć odtwarzanie."
+            "value": "Kliknutím na libovolnou hudbu zahájíte přehrávání."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Click any music to start playing."
+            "value": "Klik på en vilkårlig musik for at begynde afspilning."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Click any music to start playing."
+            "value": "Κάντε κλικ σε οποιαδήποτε μουσική για να ξεκινήσει η αναπαραγωγή."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Haga clic en cualquier música para comenzar a reproducir."
+            "value": "Haz clic en cualquier música para empezar a reproducir."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Click any music to start playing."
+            "value": "Napsauta mitä tahansa musiikkia aloittaaksesi toiston."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cliquez sur n'importe quelle musique pour commencer à jouer."
+            "value": "Cliquez sur une musique pour commencer la lecture."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Click any music to start playing."
+            "value": "לחץ על כל מוזיקה כדי להתחיל להשמיע."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Click any music to start playing."
+            "value": "चलाना शुरू करने के लिए किसी भी संगीत पर क्लिक करें।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Click any music to start playing."
+            "value": "Klikni na bilo koju glazbu za početak reprodukcije."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Click any music to start playing."
+            "value": "Kattintson bármelyik zenére a lejátszás indításához."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klik musik apa saja untuk mulai diputar."
+            "value": "Klik mana-mana muzik untuk mula memainkan."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Click any music to start playing."
+            "value": "Klikk på en vilkårlig musikk for å begynne avspilling."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clique em qualquer música para começar a tocar."
+            "value": "Clica em qualquer música para começar a reproduzir."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fai clic su qualsiasi brano musicale per iniziare a riprodurlo."
+            "value": "Dă clic pe orice muzică pentru a începe redarea."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kliknij dowolną muzykę, aby rozpocząć odtwarzanie."
+            "value": "Kliknutím na ľubovoľnú hudbu spustíte prehrávanie."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Click any music to start playing."
+            "value": "Klicka på valfri musik för att börja spela."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нажмите любую музыку, чтобы начать воспроизведение."
+            "value": "Натисніть будь-яку музику, щоб почати відтворення."
           }
         }
       }
@@ -1055,25 +1055,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capacidades principales"
+            "value": "Capacitats principals"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podstawowe możliwości"
+            "value": "Základní schopnosti"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Kerneegenskaber"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Βασικές δυνατότητες"
           }
         },
         "es-419": {
@@ -1085,49 +1085,49 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Ydinominaisuudet"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capacités de base"
+            "value": "Capacités principales"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "יכולות ליבה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "मुख्य क्षमताएँ"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Osnovne mogućnosti"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Alapvető képességek"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kemampuan Inti"
+            "value": "Keupayaan Teras"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Kjernefunksjoner"
           }
         },
         "pt-PT": {
@@ -1139,25 +1139,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capacità fondamentali"
+            "value": "Capabilități de bază"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podstawowe możliwości"
+            "value": "Základné schopnosti"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Kärnfunktioner"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Основные возможности"
+            "value": "Основні можливості"
           }
         }
       }
@@ -1287,25 +1287,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicializando..."
+            "value": "Inicialitzant..."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicjowanie..."
+            "value": "Inicializace..."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Initializing..."
+            "value": "Initialiserer..."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Initializing..."
+            "value": "Αρχικοποίηση..."
           }
         },
         "es-419": {
@@ -1317,7 +1317,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Initializing..."
+            "value": "Alustetaan..."
           }
         },
         "fr-CA": {
@@ -1329,67 +1329,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Initializing..."
+            "value": "מאתחל..."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Initializing..."
+            "value": "प्रारंभ हो रहा है..."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Initializing..."
+            "value": "Inicijalizacija..."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Initializing..."
+            "value": "Inicializálás..."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Menginisialisasi..."
+            "value": "Memulakan..."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Initializing..."
+            "value": "Initialiserer..."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicializando..."
+            "value": "A inicializar..."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inizializzazione..."
+            "value": "Se inițializează..."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicjowanie..."
+            "value": "Inicializácia..."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Initializing..."
+            "value": "Initierar..."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Инициализация..."
+            "value": "Ініціалізація..."
           }
         }
       }
@@ -1519,109 +1519,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Administre, explore y reproduzca archivos de música locales"
+            "value": "Gestiona, explora i reprodueix fitxers de música locals"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zarządzaj, przeglądaj i odtwarzaj lokalne pliki muzyczne"
+            "value": "Spravujte, procházejte a přehrávejte místní hudební soubory"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manage, browse, and play local music files"
+            "value": "Administrer, gennemse og afspil lokale musikfiler"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manage, browse, and play local music files"
+            "value": "Διαχειριστείτε, περιηγηθείτε και αναπαράγετε τοπικά μουσικά αρχεία"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Administre, explore y reproduzca archivos de música locales"
+            "value": "Gestiona, explora y reproduce archivos de música locales"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manage, browse, and play local music files"
+            "value": "Hallinnoi, selaa ja toista paikallisia musiikkitiedostoja"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gérer, parcourir et lire des fichiers musicaux locaux"
+            "value": "Gérez, parcourez et écoutez des fichiers musicaux locaux"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manage, browse, and play local music files"
+            "value": "נהל, עיין והשמע קובצי מוזיקה מקומיים"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manage, browse, and play local music files"
+            "value": "स्थानीय संगीत फ़ाइलें प्रबंधित, ब्राउज़ और चलाएँ"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manage, browse, and play local music files"
+            "value": "Upravljaj, pregledaj i reproduciraj lokalne glazbene datoteke"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manage, browse, and play local music files"
+            "value": "Helyi zenei fájlok kezelése, böngészése és lejátszása"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kelola, jelajahi, dan putar file musik lokal"
+            "value": "Urus, semak imbas dan mainkan fail muzik setempat"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manage, browse, and play local music files"
+            "value": "Administrer, bla gjennom og spill av lokale musikkfiler"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gerencie, navegue e reproduza arquivos de música locais"
+            "value": "Gere, explora e reproduz ficheiros de música locais"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gestisci, sfoglia e riproduci file musicali locali"
+            "value": "Gestionează, răsfoiește și redă fișiere muzicale locale"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zarządzaj, przeglądaj i odtwarzaj lokalne pliki muzyczne"
+            "value": "Spravujte, prehliadajte a prehrávajte miestne hudobné súbory"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manage, browse, and play local music files"
+            "value": "Hantera, bläddra bland och spela upp lokala musikfiler"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Управляйте, просматривайте и воспроизводите локальные музыкальные файлы"
+            "value": "Керуйте, переглядайте та відтворюйте локальні музичні файли"
           }
         }
       }
@@ -1751,109 +1751,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Administra archivos de música locales y navega por categoría."
+            "value": "Gestiona els fitxers de música locals i explora per categoria."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zarządza lokalnymi plikami muzycznymi i przegląda według kategorii."
+            "value": "Spravuje místní hudební soubory a prochází podle kategorie."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manages local music files and browses by category."
+            "value": "Administrerer lokale musikfiler og gennemser efter kategori."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manages local music files and browses by category."
+            "value": "Διαχειρίζεται τοπικά μουσικά αρχεία και περιηγείται ανά κατηγορία."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Administra archivos de música locales y navega por categoría."
+            "value": "Gestiona los archivos de música locales y explora por categoría."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manages local music files and browses by category."
+            "value": "Hallinnoi paikallisia musiikkitiedostoja ja selaa luokittain."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gère les fichiers de musique locaux et parcourt par catégorie."
+            "value": "Gère les fichiers musicaux locaux et parcourt par catégorie."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manages local music files and browses by category."
+            "value": "מנהל קובצי מוזיקה מקומיים ומעיין לפי קטגוריה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manages local music files and browses by category."
+            "value": "स्थानीय संगीत फ़ाइलें प्रबंधित करता है और श्रेणी के अनुसार ब्राउज़ करता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manages local music files and browses by category."
+            "value": "Upravlja lokalnim glazbenim datotekama i pregledava po kategoriji."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manages local music files and browses by category."
+            "value": "A helyi zenei fájlokat kezeli, és kategória szerint böngész."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mengelola file musik lokal dan menelusuri berdasarkan kategori."
+            "value": "Mengurus fail muzik setempat dan menyemak imbas mengikut kategori."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manages local music files and browses by category."
+            "value": "Administrerer lokale musikkfiler og bla gjennom etter kategori."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gerencia arquivos de música locais e navega por categoria."
+            "value": "Gere os ficheiros de música locais e explora por categoria."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gestisce i file musicali locali e sfoglia per categoria."
+            "value": "Gestionează fișierele muzicale locale și răsfoiește după categorie."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zarządza lokalnymi plikami muzycznymi i przegląda według kategorii."
+            "value": "Spravuje miestne hudobné súbory a prehliada podľa kategórie."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manages local music files and browses by category."
+            "value": "Hanterar lokala musikfiler och bläddrar efter kategori."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Управляет локальными музыкальными файлами и просматривает их по категориям."
+            "value": "Керує локальними музичними файлами та переглядає за категоріями."
           }
         }
       }
@@ -1983,25 +1983,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Biblioteca multimedia"
+            "value": "Biblioteca multimèdia"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Biblioteka multimediów"
+            "value": "Knihovna médií"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Library"
+            "value": "Mediebibliotek"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Library"
+            "value": "Βιβλιοθήκη πολυμέσων"
           }
         },
         "es-419": {
@@ -2013,79 +2013,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Library"
+            "value": "Mediakirjasto"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Médiathèque"
+            "value": "Bibliothèque multimédia"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Library"
+            "value": "ספריית מדיה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Library"
+            "value": "मीडिया लाइब्रेरी"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Library"
+            "value": "Knjižnica medija"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Library"
+            "value": "Médiatár"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Perpustakaan Media"
+            "value": "Pustaka Media"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Library"
+            "value": "Mediebibliotek"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Biblioteca de mídia"
+            "value": "Biblioteca multimédia"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Biblioteca multimediale"
+            "value": "Biblioteca media"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Biblioteka multimediów"
+            "value": "Knižnica médií"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Library"
+            "value": "Mediebibliotek"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Медиатека"
+            "value": "Бібліотека медіа"
           }
         }
       }
@@ -2215,109 +2215,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Biblioteca multimedia: gestiona archivos de música locales y navega por categoría."
+            "value": "Biblioteca multimèdia: gestiona els fitxers de música locals i explora per categoria."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Biblioteka multimediów: zarządza lokalnymi plikami muzycznymi i przegląda według kategorii."
+            "value": "Knihovna médií: spravuje místní hudební soubory a prochází podle kategorie."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Library: manages local music files and browses by category."
+            "value": "Mediebibliotek: administrerer lokale musikfiler og gennemser efter kategori."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Library: manages local music files and browses by category."
+            "value": "Βιβλιοθήκη πολυμέσων: διαχειρίζεται τοπικά μουσικά αρχεία και περιηγείται ανά κατηγορία."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Biblioteca multimedia: gestiona archivos de música locales y navega por categoría."
+            "value": "Biblioteca multimedia: gestiona los archivos de música locales y explora por categoría."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Library: manages local music files and browses by category."
+            "value": "Mediakirjasto: hallinnoi paikallisia musiikkitiedostoja ja selaa luokittain."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Médiathèque : gère les fichiers musicaux locaux et parcourt par catégorie."
+            "value": "Bibliothèque multimédia : gère les fichiers musicaux locaux et parcourt par catégorie."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Library: manages local music files and browses by category."
+            "value": "ספריית מדיה: מנהלת קובצי מוזיקה מקומיים ומעיינת לפי קטגוריה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Library: manages local music files and browses by category."
+            "value": "मीडिया लाइब्रेरी: स्थानीय संगीत फ़ाइलें प्रबंधित करती है और श्रेणी के अनुसार ब्राउज़ करती है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Library: manages local music files and browses by category."
+            "value": "Knjižnica medija: upravlja lokalnim glazbenim datotekama i pregledava po kategoriji."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Library: manages local music files and browses by category."
+            "value": "Médiatár: a helyi zenei fájlokat kezeli, és kategória szerint böngész."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Perpustakaan Media: mengelola file musik lokal dan menelusuri berdasarkan kategori."
+            "value": "Pustaka Media: mengurus fail muzik setempat dan menyemak imbas mengikut kategori."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Library: manages local music files and browses by category."
+            "value": "Mediebibliotek: administrerer lokale musikkfiler og bla gjennom etter kategori."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Biblioteca de mídia: gerencia arquivos de música locais e navega por categoria."
+            "value": "Biblioteca multimédia: gere os ficheiros de música locais e explora por categoria."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Libreria multimediale: gestisce i file musicali locali e li sfoglia per categoria."
+            "value": "Biblioteca media: gestionează fișierele muzicale locale și răsfoiește după categorie."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Biblioteka multimediów: zarządza lokalnymi plikami muzycznymi i przegląda według kategorii."
+            "value": "Knižnica médií: spravuje miestne hudobné súbory a prehliada podľa kategórie."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Library: manages local music files and browses by category."
+            "value": "Mediebibliotek: hanterar lokala musikfiler och bläddrar efter kategori."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Медиатека: управляет локальными музыкальными файлами и осуществляет просмотр по категориям."
+            "value": "Бібліотека медіа: керує локальними музичними файлами та переглядає за категоріями."
           }
         }
       }
@@ -2448,37 +2448,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "musica"
+            "value": "Música"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muzyka"
+            "value": "Hudba"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Music"
+            "value": "Musik"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Music"
+            "value": "Μουσική"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "musica"
+            "value": "Música"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Music"
+            "value": "Musiikki"
           }
         },
         "fr-CA": {
@@ -2490,37 +2490,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Music"
+            "value": "מוזיקה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Music"
+            "value": "संगीत"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Music"
+            "value": "Glazba"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Music"
+            "value": "Zene"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Musik"
+            "value": "Muzik"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Music"
+            "value": "Musikk"
           }
         },
         "pt-PT": {
@@ -2532,25 +2532,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Musica"
+            "value": "Muzică"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muzyka"
+            "value": "Hudba"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Music"
+            "value": "Musik"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Музыка"
+            "value": "Музика"
           }
         }
       }
@@ -2686,19 +2686,19 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Biblioteka muzyczna"
+            "value": "Hudební knihovna"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Music Library"
+            "value": "Musikbibliotek"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Music Library"
+            "value": "Μουσική βιβλιοθήκη"
           }
         },
         "es-419": {
@@ -2710,7 +2710,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Music Library"
+            "value": "Musiikkikirjasto"
           }
         },
         "fr-CA": {
@@ -2722,37 +2722,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Music Library"
+            "value": "ספריית מוזיקה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Music Library"
+            "value": "संगीत लाइब्रेरी"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Music Library"
+            "value": "Glazbena knjižnica"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Music Library"
+            "value": "Zenei könyvtár"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Perpustakaan Musik"
+            "value": "Pustaka Muzik"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Music Library"
+            "value": "Musikkbibliotek"
           }
         },
         "pt-PT": {
@@ -2764,25 +2764,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Biblioteca musicale"
+            "value": "Biblioteca muzicală"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Biblioteka muzyczna"
+            "value": "Hudobná knižnica"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Music Library"
+            "value": "Musikbibliotek"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Музыкальная библиотека"
+            "value": "Музична бібліотека"
           }
         }
       }
@@ -2912,25 +2912,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notas"
+            "value": "Notes"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notatki"
+            "value": "Poznámky"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Noter"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Σημειώσεις"
           }
         },
         "es-419": {
@@ -2942,49 +2942,49 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Muistiinpanot"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remarques"
+            "value": "Notes"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "הערות"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "नोट्स"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Bilješke"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Jegyzetek"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Catatan"
+            "value": "Nota"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Notater"
           }
         },
         "pt-PT": {
@@ -3002,19 +3002,19 @@
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notatki"
+            "value": "Poznámky"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Anteckningar"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Примечания"
+            "value": "Нотатки"
           }
         }
       }
@@ -3144,25 +3144,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre la escena de la biblioteca de música para explorar toda la música."
+            "value": "Obre l'escena de la biblioteca de música per explorar tota la música."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwiera scenę biblioteki muzycznej, w której można przeglądać całą muzykę."
+            "value": "Otevře scénu hudební knihovny pro procházení veškeré hudby."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the music library scene to browse all music."
+            "value": "Åbner musikbiblioteksscenen for at gennemse al musik."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the music library scene to browse all music."
+            "value": "Ανοίγει τη σκηνή μουσικής βιβλιοθήκης για περιήγηση σε όλη τη μουσική."
           }
         },
         "es-419": {
@@ -3174,7 +3174,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the music library scene to browse all music."
+            "value": "Avaa musiikkikirjastoskenen kaiken musiikin selaamiseen."
           }
         },
         "fr-CA": {
@@ -3186,67 +3186,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the music library scene to browse all music."
+            "value": "פותח את סצנת ספריית המוזיקה לעיון בכל המוזיקה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the music library scene to browse all music."
+            "value": "सभी संगीत ब्राउज़ करने के लिए संगीत लाइब्रेरी सीन खोलता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the music library scene to browse all music."
+            "value": "Otvara scenu glazbene knjižnice za pregled sve glazbe."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the music library scene to browse all music."
+            "value": "Megnyitja a zenei könyvtár jelenetet az összes zene böngészéséhez."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Membuka adegan perpustakaan musik untuk menelusuri semua musik."
+            "value": "Membuka babak pustaka muzik untuk melayari semua muzik."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the music library scene to browse all music."
+            "value": "Åpner musikkbiblioteksscenen for å bla gjennom all musikk."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre a cena da biblioteca de música para navegar por todas as músicas."
+            "value": "Abre a cena da biblioteca de música para explorar toda a música."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apre la scena della libreria musicale per sfogliare tutta la musica."
+            "value": "Deschide scena bibliotecii muzicale pentru a răsfoi toată muzica."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwiera scenę biblioteki muzycznej, w której można przeglądać całą muzykę."
+            "value": "Otvorí scénu hudobnej knižnice na prehliadanie všetkej hudby."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the music library scene to browse all music."
+            "value": "Öppnar musikbiblioteksscenen för att bläddra bland all musik."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открывает сцену музыкальной библиотеки для просмотра всей музыки."
+            "value": "Відкриває сцену музичної бібліотеки для перегляду всієї музики."
           }
         }
       }
@@ -3376,37 +3376,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descripción general"
+            "value": "Resum"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przegląd"
+            "value": "Přehled"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Oversigt"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Επισκόπηση"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descripción general"
+            "value": "Resumen"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Yleiskatsaus"
           }
         },
         "fr-CA": {
@@ -3418,37 +3418,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "סקירה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "अवलोकन"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Pregled"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Áttekintés"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ikhtisar"
+            "value": "Gambaran Keseluruhan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Oversikt"
           }
         },
         "pt-PT": {
@@ -3460,25 +3460,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panoramica"
+            "value": "Prezentare generală"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przegląd"
+            "value": "Prehľad"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Översikt"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Обзор"
+            "value": "Огляд"
           }
         }
       }
@@ -3608,109 +3608,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jugar"
+            "value": "Reprodueix"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zagraj"
+            "value": "Přehrát"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play"
+            "value": "Afspil"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play"
+            "value": "Αναπαραγωγή"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jugar"
+            "value": "Reproducir"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play"
+            "value": "Toista"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jouer"
+            "value": "Lecture"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play"
+            "value": "נגן"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play"
+            "value": "चलाएँ"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play"
+            "value": "Reproduciraj"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play"
+            "value": "Lejátszás"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mainkan"
+            "value": "Main"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play"
+            "value": "Spill av"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jogar"
+            "value": "Reproduzir"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gioca"
+            "value": "Redă"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zagraj"
+            "value": "Prehrať"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play"
+            "value": "Spela"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Играть"
+            "value": "Відтворити"
           }
         }
       }
@@ -3840,25 +3840,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reproducir: inicia la reproducción desde la biblioteca de música."
+            "value": "Reprodueix: inicia la reproducció des de la biblioteca de música."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odtwórz: rozpoczyna odtwarzanie z biblioteki muzycznej."
+            "value": "Přehrát: spustí přehrávání z hudební knihovny."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play: starts playback from the music library."
+            "value": "Afspil: starter afspilning fra musikbiblioteket."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play: starts playback from the music library."
+            "value": "Αναπαραγωγή: ξεκινά την αναπαραγωγή από τη μουσική βιβλιοθήκη."
           }
         },
         "es-419": {
@@ -3870,79 +3870,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play: starts playback from the music library."
+            "value": "Toista: aloittaa toiston musiikkikirjastosta."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lecture : démarre la lecture à partir de la bibliothèque musicale."
+            "value": "Lecture : démarre la lecture depuis la bibliothèque musicale."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play: starts playback from the music library."
+            "value": "נגן: מתחיל השמעה מספריית המוזיקה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play: starts playback from the music library."
+            "value": "चलाएँ: संगीत लाइब्रेरी से प्लेबैक शुरू करता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play: starts playback from the music library."
+            "value": "Reproduciraj: pokreće reprodukciju iz glazbene knjižnice."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play: starts playback from the music library."
+            "value": "Lejátszás: elindítja a lejátszást a zenei könyvtárból."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Putar: memulai pemutaran dari perpustakaan musik."
+            "value": "Main: mula main semula dari pustaka muzik."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play: starts playback from the music library."
+            "value": "Spill av: starter avspilling fra musikkbiblioteket."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reproduzir: inicia a reprodução da biblioteca de música."
+            "value": "Reproduzir: inicia a reprodução a partir da biblioteca de música."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Riproduci: avvia la riproduzione dalla libreria musicale."
+            "value": "Redă: pornește redarea din biblioteca muzicală."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odtwórz: rozpoczyna odtwarzanie z biblioteki muzycznej."
+            "value": "Prehrať: spustí prehrávanie z hudobnej knižnice."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play: starts playback from the music library."
+            "value": "Spela: startar uppspelning från musikbiblioteket."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Воспроизвести: запускает воспроизведение из музыкальной библиотеки."
+            "value": "Відтворити: запускає відтворення з музичної бібліотеки."
           }
         }
       }
@@ -4072,13 +4072,13 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Complemento"
+            "value": "Connector"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wtyczka"
+            "value": "Zásuvný modul"
           }
         },
         "da": {
@@ -4090,7 +4090,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Πρόσθετο"
           }
         },
         "es-419": {
@@ -4102,79 +4102,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Liitännäinen"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Extension"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "תוסף"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "प्लगइन"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Dodatak"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Bővítmény"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pengaya"
+            "value": "Pemalam"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Programtillegg"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plug-in"
+            "value": "Extensão"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plug-in"
+            "value": "Extensie"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wtyczka"
+            "value": "Zásuvný modul"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Insticksprogram"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Плагин"
+            "value": "Плагін"
           }
         }
       }
@@ -4304,109 +4304,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Localice rápidamente música por nombre."
+            "value": "Localitza ràpidament música pel nom."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Szybko zlokalizuj muzykę według nazwy."
+            "value": "Rychle vyhledá hudbu podle názvu."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quickly locate music by name."
+            "value": "Find musik hurtigt efter navn."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quickly locate music by name."
+            "value": "Εντοπίζει γρήγορα μουσική με βάση το όνομα."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Localice rápidamente música por nombre."
+            "value": "Localiza rápidamente música por nombre."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quickly locate music by name."
+            "value": "Paikantaa musiikin nopeasti nimen mukaan."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Localisez rapidement la musique par son nom."
+            "value": "Localise rapidement la musique par nom."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quickly locate music by name."
+            "value": "מאתר במהירות מוזיקה לפי שם."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quickly locate music by name."
+            "value": "नाम से संगीत शीघ्रता से खोजता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quickly locate music by name."
+            "value": "Brzo pronalazi glazbu prema nazivu."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quickly locate music by name."
+            "value": "Gyorsan megkeresi a zenét név szerint."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Temukan musik dengan cepat berdasarkan nama."
+            "value": "Mencari muzik dengan pantas mengikut nama."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quickly locate music by name."
+            "value": "Finner musikk raskt etter navn."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Localize rapidamente músicas por nome."
+            "value": "Localiza rapidamente música por nome."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Individua rapidamente la musica per nome."
+            "value": "Localizează rapid muzica după nume."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Szybko zlokalizuj muzykę według nazwy."
+            "value": "Rýchlo vyhľadá hudbu podľa názvu."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quickly locate music by name."
+            "value": "Hittar snabbt musik efter namn."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Быстро находите музыку по названию."
+            "value": "Швидко знаходить музику за назвою."
           }
         }
       }
@@ -4536,25 +4536,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buscar"
+            "value": "Cerca"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Szukaj"
+            "value": "Hledat"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search"
+            "value": "Søg"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search"
+            "value": "Αναζήτηση"
           }
         },
         "es-419": {
@@ -4566,49 +4566,49 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search"
+            "value": "Haku"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recherche"
+            "value": "Rechercher"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search"
+            "value": "חיפוש"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search"
+            "value": "खोजें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search"
+            "value": "Pretraži"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search"
+            "value": "Keresés"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mencari"
+            "value": "Cari"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search"
+            "value": "Søk"
           }
         },
         "pt-PT": {
@@ -4620,25 +4620,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ricerca"
+            "value": "Caută"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Szukaj"
+            "value": "Hľadať"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search"
+            "value": "Sök"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Поиск"
+            "value": "Пошук"
           }
         }
       }
@@ -4768,109 +4768,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buscar: encuentre rápidamente música por nombre."
+            "value": "Cerca: troba ràpidament música pel nom."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wyszukiwanie: szybko znajduj muzykę według nazwy."
+            "value": "Hledat: rychle najde hudbu podle názvu."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search: quickly find music by name."
+            "value": "Søg: find musik hurtigt efter navn."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search: quickly find music by name."
+            "value": "Αναζήτηση: εντοπίζει γρήγορα μουσική με βάση το όνομα."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buscar: encuentre rápidamente música por nombre."
+            "value": "Buscar: encuentra rápidamente música por nombre."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search: quickly find music by name."
+            "value": "Haku: löydä musiikki nopeasti nimen mukaan."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recherche : trouvez rapidement de la musique par nom."
+            "value": "Rechercher : trouve rapidement la musique par nom."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search: quickly find music by name."
+            "value": "חיפוש: מאתר במהירות מוזיקה לפי שם."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search: quickly find music by name."
+            "value": "खोजें: नाम से संगीत शीघ्रता से खोजें।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search: quickly find music by name."
+            "value": "Pretraži: brzo pronalazi glazbu prema nazivu."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search: quickly find music by name."
+            "value": "Keresés: gyorsan megtalálja a zenét név szerint."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pencarian: temukan musik dengan cepat berdasarkan nama."
+            "value": "Cari: cari muzik dengan pantas mengikut nama."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search: quickly find music by name."
+            "value": "Søk: finn musikk raskt etter navn."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pesquisa: encontre músicas rapidamente por nome."
+            "value": "Pesquisar: encontra rapidamente música por nome."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cerca: trova rapidamente la musica per nome."
+            "value": "Caută: găsește rapid muzica după nume."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wyszukiwanie: szybko znajduj muzykę według nazwy."
+            "value": "Hľadať: rýchlo nájde hudbu podľa názvu."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search: quickly find music by name."
+            "value": "Sök: hitta musik snabbt efter namn."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Поиск: быстрый поиск музыки по названию."
+            "value": "Пошук: швидко знаходить музику за назвою."
           }
         }
       }
@@ -5000,109 +5000,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Primero configure la ubicación de almacenamiento de la biblioteca multimedia."
+            "value": "Primer defineix la ubicació d'emmagatzematge de la biblioteca multimèdia."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Najpierw ustaw lokalizację przechowywania biblioteki multimediów."
+            "value": "Nejprve nastavte umístění úložiště knihovny médií."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set the media library storage location first."
+            "value": "Angiv først lagerplaceringen for mediebiblioteket."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set the media library storage location first."
+            "value": "Ορίστε πρώτα τη θέση αποθήκευσης της βιβλιοθήκης πολυμέσων."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Primero configure la ubicación de almacenamiento de la biblioteca multimedia."
+            "value": "Primero define la ubicación de almacenamiento de la biblioteca multimedia."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set the media library storage location first."
+            "value": "Aseta ensin mediakirjaston tallennussijainti."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Définissez d’abord l’emplacement de stockage de la médiathèque."
+            "value": "Définissez d'abord l'emplacement de stockage de la médiathèque."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set the media library storage location first."
+            "value": "תחילה הגדר את מיקום האחסון של ספריית המדיה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set the media library storage location first."
+            "value": "पहले मीडिया लाइब्रेरी का संग्रहण स्थान सेट करें।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set the media library storage location first."
+            "value": "Najprije postavi lokaciju pohrane medijske knjižnice."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set the media library storage location first."
+            "value": "Először állítsa be a médiakönyvtár tárolási helyét."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Atur lokasi penyimpanan perpustakaan media terlebih dahulu."
+            "value": "Tetapkan lokasi storan pustaka media dahulu."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set the media library storage location first."
+            "value": "Angi lagringsplasseringen for mediebiblioteket først."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Defina primeiro o local de armazenamento da biblioteca de mídia."
+            "value": "Define primeiro a localização de armazenamento da biblioteca de multimédia."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impostare prima la posizione di archiviazione del catalogo multimediale."
+            "value": "Setează mai întâi locația de stocare a bibliotecii media."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Najpierw ustaw lokalizację przechowywania biblioteki multimediów."
+            "value": "Najprv nastavte umiestnenie úložiska knižnice médií."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set the media library storage location first."
+            "value": "Ange lagringsplatsen för mediebiblioteket först."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сначала установите место хранения медиатеки."
+            "value": "Спершу задайте розташування сховища медіабібліотеки."
           }
         }
       }
@@ -5232,25 +5232,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicia la reproducción desde la biblioteca de música."
+            "value": "Inicia la reproducció des de la biblioteca de música."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rozpoczyna odtwarzanie z biblioteki muzycznej."
+            "value": "Spustí přehrávání z hudební knihovny."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starts playback from the music library."
+            "value": "Starter afspilning fra musikbiblioteket."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starts playback from the music library."
+            "value": "Ξεκινά την αναπαραγωγή από τη μουσική βιβλιοθήκη."
           }
         },
         "es-419": {
@@ -5262,79 +5262,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starts playback from the music library."
+            "value": "Aloittaa toiston musiikkikirjastosta."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Démarre la lecture à partir de la bibliothèque musicale."
+            "value": "Démarre la lecture depuis la bibliothèque musicale."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starts playback from the music library."
+            "value": "מתחיל השמעה מספריית המוזיקה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starts playback from the music library."
+            "value": "संगीत लाइब्रेरी से प्लेबैक शुरू करता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starts playback from the music library."
+            "value": "Pokreće reprodukciju iz glazbene knjižnice."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starts playback from the music library."
+            "value": "Elindítja a lejátszást a zenei könyvtárból."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Memulai pemutaran dari perpustakaan musik."
+            "value": "Mula main semula dari pustaka muzik."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starts playback from the music library."
+            "value": "Starter avspilling fra musikkbiblioteket."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicia a reprodução da biblioteca de música."
+            "value": "Inicia a reprodução a partir da biblioteca de música."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avvia la riproduzione dalla libreria musicale."
+            "value": "Pornește redarea din biblioteca muzicală."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rozpoczyna odtwarzanie z biblioteki muzycznej."
+            "value": "Spustí prehrávanie z hudobnej knižnice."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starts playback from the music library."
+            "value": "Startar uppspelning från musikbiblioteket."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Запускает воспроизведение из музыкальной библиотеки."
+            "value": "Запускає відтворення з музичної бібліотеки."
           }
         }
       }
@@ -5464,25 +5464,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "La ubicación de almacenamiento ha cambiado"
+            "value": "La ubicació d'emmagatzematge ha canviat"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Miejsce przechowywania uległo zmianie"
+            "value": "Umístění úložiště se změnilo"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage location has changed"
+            "value": "Lagerplaceringen er ændret"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage location has changed"
+            "value": "Η θέση αποθήκευσης άλλαξε"
           }
         },
         "es-419": {
@@ -5494,79 +5494,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage location has changed"
+            "value": "Tallennussijainti on muuttunut"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le lieu de stockage a changé"
+            "value": "L'emplacement de stockage a changé"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage location has changed"
+            "value": "מיקום האחסון השתנה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage location has changed"
+            "value": "संग्रहण स्थान बदल गया है"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage location has changed"
+            "value": "Lokacija pohrane se promijenila"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage location has changed"
+            "value": "A tárolási hely megváltozott"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lokasi penyimpanan telah berubah"
+            "value": "Lokasi storan telah berubah"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage location has changed"
+            "value": "Lagringsplasseringen er endret"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O local de armazenamento mudou"
+            "value": "A localização de armazenamento mudou"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "La posizione di archiviazione è cambiata"
+            "value": "Locația de stocare s-a schimbat"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Miejsce przechowywania uległo zmianie"
+            "value": "Umiestnenie úložiska sa zmenilo"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage location has changed"
+            "value": "Lagringsplatsen har ändrats"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Место хранения изменилось"
+            "value": "Розташування сховища змінилося"
           }
         }
       }
@@ -5696,37 +5696,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ubicación de almacenamiento no establecida"
+            "value": "Ubicació d'emmagatzematge no definida"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie ustawiono lokalizacji przechowywania"
+            "value": "Umístění úložiště není nastaveno"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage Location Not Set"
+            "value": "Lagerplacering ikke angivet"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage Location Not Set"
+            "value": "Η θέση αποθήκευσης δεν έχει οριστεί"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ubicación de almacenamiento no establecida"
+            "value": "Ubicación de almacenamiento no definida"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage Location Not Set"
+            "value": "Tallennussijaintia ei ole asetettu"
           }
         },
         "fr-CA": {
@@ -5738,67 +5738,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage Location Not Set"
+            "value": "מיקום האחסון לא הוגדר"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage Location Not Set"
+            "value": "संग्रहण स्थान सेट नहीं है"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage Location Not Set"
+            "value": "Lokacija pohrane nije postavljena"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage Location Not Set"
+            "value": "A tárolási hely nincs beállítva"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lokasi Penyimpanan Tidak Ditetapkan"
+            "value": "Lokasi Storan Tidak Ditetapkan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage Location Not Set"
+            "value": "Lagringsplassering er ikke angitt"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Local de armazenamento não definido"
+            "value": "Localização de armazenamento não definida"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Posizione di archiviazione non impostata"
+            "value": "Locația de stocare nu este setată"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie ustawiono lokalizacji przechowywania"
+            "value": "Umiestnenie úložiska nie je nastavené"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage Location Not Set"
+            "value": "Lagringsplatsen är inte angiven"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Место хранения не установлено"
+            "value": "Розташування сховища не задано"
           }
         }
       }
@@ -5928,109 +5928,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "La biblioteca de música depende de una ubicación de almacenamiento local; configúrelo primero en Configuración."
+            "value": "La biblioteca de música depèn d'una ubicació d'emmagatzematge local; configura-la primer a Configuració."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Biblioteka muzyczna zależy od lokalnej lokalizacji przechowywania; najpierw skonfiguruj go w Ustawieniach."
+            "value": "Hudební knihovna závisí na místním umístění úložiště; nejprve ho nastavte v Nastavení."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "The music library depends on a local storage location; configure it in Settings first."
+            "value": "Musikbiblioteket afhænger af en lokal lagerplacering; konfigurer den først i Indstillinger."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "The music library depends on a local storage location; configure it in Settings first."
+            "value": "Η μουσική βιβλιοθήκη εξαρτάται από μια τοπική θέση αποθήκευσης· διαμορφώστε την πρώτα στις Ρυθμίσεις."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "La biblioteca de música depende de una ubicación de almacenamiento local; configúrelo primero en Configuración."
+            "value": "La biblioteca de música depende de una ubicación de almacenamiento local; configúrala primero en Ajustes."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "The music library depends on a local storage location; configure it in Settings first."
+            "value": "Musiikkikirjasto edellyttää paikallista tallennussijaintia; määritä se ensin asetuksissa."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "La bibliothèque musicale dépend d'un emplacement de stockage local ; configurez-le d’abord dans Paramètres."
+            "value": "La bibliothèque musicale dépend d'un emplacement de stockage local ; configurez-le d'abord dans les Réglages."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "The music library depends on a local storage location; configure it in Settings first."
+            "value": "ספריית המוזיקה תלויה במיקום אחסון מקומי; הגדר אותו תחילה בהגדרות."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "The music library depends on a local storage location; configure it in Settings first."
+            "value": "संगीत लाइब्रेरी स्थानीय संग्रहण स्थान पर निर्भर करती है; पहले इसे सेटिंग्स में कॉन्फ़िगर करें।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The music library depends on a local storage location; configure it in Settings first."
+            "value": "Glazbena knjižnica ovisi o lokalnoj lokaciji pohrane; prvo je konfiguriraj u postavkama."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "The music library depends on a local storage location; configure it in Settings first."
+            "value": "A zenei könyvtár helyi tárolási helytől függ; először állítsa be a Beállításokban."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Perpustakaan musik bergantung pada lokasi penyimpanan lokal; konfigurasikan di Pengaturan terlebih dahulu."
+            "value": "Pustaka muzik bergantung pada lokasi storan setempat; konfigurkannya dahulu dalam Tetapan."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "The music library depends on a local storage location; configure it in Settings first."
+            "value": "Musikkbiblioteket avhenger av en lokal lagringsplassering; konfigurer den først i Innstillinger."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "A biblioteca de música depende de um local de armazenamento local; configure-o primeiro em Configurações."
+            "value": "A biblioteca de música depende de uma localização de armazenamento local; configura-a primeiro nas Definições."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "La libreria musicale dipende da una posizione di archiviazione locale; configuralo prima in Impostazioni."
+            "value": "Biblioteca muzicală depinde de o locație de stocare locală; configureaz-o mai întâi în Setări."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Biblioteka muzyczna zależy od lokalnej lokalizacji przechowywania; najpierw skonfiguruj go w Ustawieniach."
+            "value": "Hudobná knižnica závisí od miestneho umiestnenia úložiska; najprv ho nastavte v Nastaveniach."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "The music library depends on a local storage location; configure it in Settings first."
+            "value": "Musikbiblioteket är beroende av en lokal lagringsplats; konfigurera den först i Inställningar."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Музыкальная библиотека зависит от локального места хранения; сначала настройте его в настройках."
+            "value": "Музична бібліотека залежить від локального розташування сховища; спершу налаштуйте його в Параметрах."
           }
         }
       }
@@ -6160,109 +6160,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Intente reabrir la aplicación o verificar la configuración de la biblioteca multimedia."
+            "value": "Prova de tornar a obrir l'app o de comprovar la configuració de la biblioteca multimèdia."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spróbuj ponownie otworzyć aplikację lub sprawdzić ustawienia biblioteki multimediów."
+            "value": "Zkuste aplikaci znovu otevřít nebo zkontrolovat nastavení mediální knihovny."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try reopening the app or checking media library settings."
+            "value": "Prøv at genåbne appen eller kontrollere indstillingerne for mediebiblioteket."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try reopening the app or checking media library settings."
+            "value": "Δοκιμάστε να ανοίξετε ξανά την εφαρμογή ή να ελέγξετε τις ρυθμίσεις της βιβλιοθήκης πολυμέσων."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Intente reabrir la aplicación o verificar la configuración de la biblioteca multimedia."
+            "value": "Prueba a volver a abrir la app o a comprobar los ajustes de la biblioteca multimedia."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try reopening the app or checking media library settings."
+            "value": "Yritä avata sovellus uudelleen tai tarkista mediakirjaston asetukset."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Essayez de rouvrir l'application ou de vérifier les paramètres de la bibliothèque multimédia."
+            "value": "Essayez de rouvrir l'app ou de vérifier les réglages de la médiathèque."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try reopening the app or checking media library settings."
+            "value": "נסה לפתוח מחדש את האפליקציה או לבדוק את הגדרות ספריית המדיה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try reopening the app or checking media library settings."
+            "value": "ऐप को फिर से खोलने या मीडिया लाइब्रेरी सेटिंग्स जाँचने का प्रयास करें।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try reopening the app or checking media library settings."
+            "value": "Pokušaj ponovno otvoriti aplikaciju ili provjeriti postavke medijske knjižnice."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try reopening the app or checking media library settings."
+            "value": "Próbálja újra megnyitni az alkalmazást, vagy ellenőrizze a médiakönyvtár beállításait."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Coba buka kembali aplikasi atau periksa pengaturan perpustakaan media."
+            "value": "Cuba buka semula apl atau semak tetapan pustaka media."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try reopening the app or checking media library settings."
+            "value": "Prøv å åpne appen på nytt eller kontrollere innstillingene for mediebiblioteket."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tente reabrir o aplicativo ou verificar as configurações da biblioteca de mídia."
+            "value": "Tenta reabrir a app ou verificar as definições da biblioteca multimédia."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prova a riaprire l'app o a controllare le impostazioni del catalogo multimediale."
+            "value": "Încearcă să redeschizi aplicația sau să verifici setările bibliotecii media."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spróbuj ponownie otworzyć aplikację lub sprawdzić ustawienia biblioteki multimediów."
+            "value": "Skúste znova otvoriť aplikáciu alebo skontrolovať nastavenia mediálnej knižnice."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try reopening the app or checking media library settings."
+            "value": "Försök öppna appen igen eller kontrollera inställningarna för mediebiblioteket."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Попробуйте снова открыть приложение или проверить настройки медиатеки."
+            "value": "Спробуйте знову відкрити застосунок або перевірити налаштування медіабібліотеки."
           }
         }
       }
@@ -6392,13 +6392,13 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tipo"
+            "value": "Tipus"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wpisz"
+            "value": "Typ"
           }
         },
         "da": {
@@ -6410,7 +6410,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Τύπος"
           }
         },
         "es-419": {
@@ -6422,43 +6422,43 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Tyyppi"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tapez"
+            "value": "Type"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "סוג"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "प्रकार"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Vrsta"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Típus"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ketik"
+            "value": "Jenis"
           }
         },
         "nb": {
@@ -6476,19 +6476,19 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digitare"
+            "value": "Tip"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wpisz"
+            "value": "Typ"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Typ"
           }
         },
         "uk": {
@@ -6624,37 +6624,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utilice el campo de búsqueda para filtrar música por nombre."
+            "value": "Utilitza el camp de cerca per filtrar música per nom."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Użyj pola wyszukiwania, aby filtrować muzykę według nazwy."
+            "value": "Pomocí vyhledávacího pole filtrujte hudbu podle názvu."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use the search field to filter music by name."
+            "value": "Brug søgefeltet til at filtrere musik efter navn."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use the search field to filter music by name."
+            "value": "Χρησιμοποιήστε το πεδίο αναζήτησης για φιλτράρισμα μουσικής κατά όνομα."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utilice el campo de búsqueda para filtrar música por nombre."
+            "value": "Usa el campo de búsqueda para filtrar música por nombre."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use the search field to filter music by name."
+            "value": "Suodata musiikkia nimen mukaan hakukentän avulla."
           }
         },
         "fr-CA": {
@@ -6666,67 +6666,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use the search field to filter music by name."
+            "value": "השתמש בשדה החיפוש כדי לסנן מוזיקה לפי שם."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use the search field to filter music by name."
+            "value": "नाम के अनुसार संगीत फ़िल्टर करने के लिए खोज फ़ील्ड का उपयोग करें।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use the search field to filter music by name."
+            "value": "Upotrijebi polje pretraživanja za filtriranje glazbe po nazivu."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use the search field to filter music by name."
+            "value": "A keresőmezővel szűrheti a zenét név szerint."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gunakan kolom pencarian untuk memfilter musik berdasarkan nama."
+            "value": "Guna medan carian untuk menapis muzik mengikut nama."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use the search field to filter music by name."
+            "value": "Bruk søkefeltet til å filtrere musikk etter navn."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use o campo de pesquisa para filtrar músicas por nome."
+            "value": "Utiliza o campo de pesquisa para filtrar música por nome."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utilizza il campo di ricerca per filtrare la musica per nome."
+            "value": "Folosește câmpul de căutare pentru a filtra muzica după nume."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Użyj pola wyszukiwania, aby filtrować muzykę według nazwy."
+            "value": "Pomocou vyhľadávacieho poľa filtrujte hudbu podľa názvu."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use the search field to filter music by name."
+            "value": "Använd sökfältet för att filtrera musik efter namn."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Используйте поле поиска, чтобы фильтровать музыку по названию."
+            "value": "Використовуйте поле пошуку, щоб фільтрувати музику за назвою."
           }
         }
       }
@@ -6856,25 +6856,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manual de usuario"
+            "value": "Manual d'usuari"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Instrukcja obsługi"
+            "value": "Uživatelská příručka"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Brugervejledning"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Εγχειρίδιο χρήσης"
           }
         },
         "es-419": {
@@ -6886,7 +6886,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Käyttöopas"
           }
         },
         "fr-CA": {
@@ -6898,67 +6898,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "מדריך למשתמש"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "उपयोगकर्ता पुस्तिका"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Korisnički priručnik"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Felhasználói kézikönyv"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panduan Pengguna"
+            "value": "Manual Pengguna"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Brukerhåndbok"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manual do usuário"
+            "value": "Manual do utilizador"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manuale dell'utente"
+            "value": "Manual de utilizare"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Instrukcja obsługi"
+            "value": "Používateľská príručka"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Användarhandbok"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Руководство пользователя"
+            "value": "Посібник користувача"
           }
         }
       }
@@ -7088,13 +7088,13 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versión"
+            "value": "Versió"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wersja"
+            "value": "Verze"
           }
         },
         "da": {
@@ -7106,7 +7106,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Έκδοση"
           }
         },
         "es-419": {
@@ -7118,7 +7118,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Versio"
           }
         },
         "fr-CA": {
@@ -7130,25 +7130,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "גרסה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "संस्करण"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Verzija"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Verzió"
           }
         },
         "ms": {
@@ -7160,7 +7160,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Versjon"
           }
         },
         "pt-PT": {
@@ -7172,13 +7172,13 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versione"
+            "value": "Versiune"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wersja"
+            "value": "Verzia"
           }
         },
         "sv": {
@@ -7190,7 +7190,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Версия"
+            "value": "Версія"
           }
         }
       }

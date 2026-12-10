@@ -126,67 +126,67 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld %@ falló"
+            "value": "%lld %@ han fallat"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld %@ nie powiodło się"
+            "value": "%lld %@ selhalo"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld %@ failed"
+            "value": "%lld %@ mislykkedes"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld %@ failed"
+            "value": "%lld %@ απέτυχαν"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld %@ falló"
+            "value": "%lld %@ fallaron"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld %@ failed"
+            "value": "%lld %@ epäonnistui"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld %@ a échoué"
+            "value": "%lld %@ ont échoué"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld %@ failed"
+            "value": "%lld %@ נכשלו"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld %@ failed"
+            "value": "%lld %@ विफल रहे"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld %@ failed"
+            "value": "%lld %@ nije uspjelo"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld %@ failed"
+            "value": "%lld %@ sikertelen"
           }
         },
         "ms": {
@@ -198,37 +198,37 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld %@ failed"
+            "value": "%lld %@ mislyktes"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld %@ falhou"
+            "value": "%lld %@ falharam"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld %@ non riuscito"
+            "value": "%lld %@ au eșuat"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld %@ nie powiodło się"
+            "value": "%lld %@ zlyhalo"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld %@ failed"
+            "value": "%lld %@ misslyckades"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld %@ не удалось"
+            "value": "%lld %@ не вдалися"
           }
         }
       }
@@ -358,79 +358,79 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disponible solo en macOS."
+            "value": "Només disponible a macOS."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dostępne tylko w systemie macOS."
+            "value": "K dispozici pouze na macOS."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available on macOS only."
+            "value": "Kun tilgængelig på macOS."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available on macOS only."
+            "value": "Διαθέσιμο μόνο σε macOS."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disponible solo en macOS."
+            "value": "Solo disponible en macOS."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available on macOS only."
+            "value": "Saatavilla vain macOS:ssä."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disponible sur macOS uniquement."
+            "value": "Disponible uniquement sur macOS."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available on macOS only."
+            "value": "זמין ב-macOS בלבד."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available on macOS only."
+            "value": "केवल macOS पर उपलब्ध।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available on macOS only."
+            "value": "Dostupno samo na macOS-u."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available on macOS only."
+            "value": "Csak macOS-en érhető el."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hanya tersedia di macOS."
+            "value": "Tersedia pada macOS sahaja."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available on macOS only."
+            "value": "Kun tilgjengelig på macOS."
           }
         },
         "pt-PT": {
@@ -442,25 +442,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disponibile solo su macOS."
+            "value": "Disponibil doar pe macOS."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dostępne tylko w systemie macOS."
+            "value": "Dostupné iba v macOS."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available on macOS only."
+            "value": "Endast tillgängligt på macOS."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Доступно только на MacOS."
+            "value": "Доступно лише на macOS."
           }
         }
       }
@@ -590,25 +590,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operaciones básicas"
+            "value": "Operacions bàsiques"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podstawowe operacje"
+            "value": "Základní operace"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Grundlæggende handlinger"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Βασικές λειτουργίες"
           }
         },
         "es-419": {
@@ -620,7 +620,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Perustoiminnot"
           }
         },
         "fr-CA": {
@@ -632,67 +632,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "פעולות בסיסיות"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "बुनियादी संचालन"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Osnovne radnje"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Alapműveletek"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operasi Dasar"
+            "value": "Operasi Asas"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Grunnleggende handlinger"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operações Básicas"
+            "value": "Operações básicas"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operazioni di base"
+            "value": "Operațiuni de bază"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podstawowe operacje"
+            "value": "Základné operácie"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Grundläggande åtgärder"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Основные операции"
+            "value": "Базові операції"
           }
         }
       }
@@ -822,109 +822,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "El plan básico admite hasta archivos %lld"
+            "value": "El pla bàsic admet fins a %lld fitxers"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plan podstawowy obsługuje do %lld plików"
+            "value": "Základní plán podporuje až %lld souborů"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic plan supports up to %lld files"
+            "value": "Grundplan understøtter op til %lld filer"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic plan supports up to %lld files"
+            "value": "Το βασικό πρόγραμμα υποστηρίζει έως %lld αρχεία"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "El plan básico admite hasta archivos %lld"
+            "value": "El plan básico admite hasta %lld archivos"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic plan supports up to %lld files"
+            "value": "Perusohjelma tukee enintään %lld tiedostoa"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le plan de base prend en charge jusqu'à %lld fichiers"
+            "value": "Le forfait de base prend en charge jusqu'à %lld fichiers"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic plan supports up to %lld files"
+            "value": "התוכנית הבסיסית תומכת בעד %lld קבצים"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic plan supports up to %lld files"
+            "value": "बुनियादी योजना अधिकतम %lld फ़ाइलों का समर्थन करती है"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic plan supports up to %lld files"
+            "value": "Osnovni plan podržava do %lld datoteka"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic plan supports up to %lld files"
+            "value": "Az alapcsomag legfeljebb %lld fájlt támogat"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paket dasar mendukung hingga %lld file"
+            "value": "Pelan asas menyokong sehingga %lld fail"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic plan supports up to %lld files"
+            "value": "Grunnplanen støtter opptil %lld filer"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O plano básico suporta até %lld arquivos"
+            "value": "O plano básico suporta até %lld ficheiros"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il piano di base supporta fino a %lld file"
+            "value": "Planul de bază acceptă până la %lld fișiere"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plan podstawowy obsługuje do %lld plików"
+            "value": "Základný plán podporuje až %lld súborov"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic plan supports up to %lld files"
+            "value": "Basplanen stöder upp till %lld filer"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Базовый план поддерживает до %lld файлов."
+            "value": "Базовий план підтримує до %lld файлів"
           }
         }
       }
@@ -1054,109 +1054,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brindis de finalización"
+            "value": "Avis de finalització"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tost na zakończenie"
+            "value": "Oznámení o dokončení"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Completion Toast"
+            "value": "Fuldførelsesmeddelelse"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Completion Toast"
+            "value": "Ειδοποίηση ολοκλήρωσης"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brindis de finalización"
+            "value": "Aviso de finalización"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Completion Toast"
+            "value": "Valmistumisilmoitus"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toast d'achèvement"
+            "value": "Notification de fin"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Completion Toast"
+            "value": "התראת השלמה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Completion Toast"
+            "value": "पूर्णता टोस्ट"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Completion Toast"
+            "value": "Obavijest o dovršetku"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Completion Toast"
+            "value": "Befejezési értesítés"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Roti Bakar Penyelesaian"
+            "value": "Toast Penyempurnaan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Completion Toast"
+            "value": "Fullføringsvarsel"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brinde de Conclusão"
+            "value": "Aviso de conclusão"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brindisi di completamento"
+            "value": "Notificare de finalizare"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tost na zakończenie"
+            "value": "Oznámenie o dokončení"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Completion Toast"
+            "value": "Slutförandemeddelande"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Тост за завершение"
+            "value": "Сповіщення про завершення"
           }
         }
       }
@@ -1286,109 +1286,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tostada de finalización: brinda información sobre el estado después de copiar."
+            "value": "Avis de finalització: dona informació d'estat després de copiar."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toast ukończenia: wyświetla informację o stanie po skopiowaniu."
+            "value": "Oznámení o dokončení: poskytuje zpětnou vazbu o stavu po zkopírování."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Completion Toast: gives status feedback after copying."
+            "value": "Fuldførelsesmeddelelse: giver statusfeedback efter kopiering."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Completion Toast: gives status feedback after copying."
+            "value": "Ειδοποίηση ολοκλήρωσης: παρέχει ανατροφοδότηση κατάστασης μετά την αντιγραφή."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tostada de finalización: brinda información sobre el estado después de copiar."
+            "value": "Aviso de finalización: muestra el estado después de copiar."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Completion Toast: gives status feedback after copying."
+            "value": "Valmistumisilmoitus: antaa tilapalautteen kopioinnin jälkeen."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toast d'achèvement : donne un retour d'état après la copie."
+            "value": "Notification de fin : fournit un retour d'état après la copie."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Completion Toast: gives status feedback after copying."
+            "value": "התראת השלמה: מספקת משוב סטטוס לאחר ההעתקה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Completion Toast: gives status feedback after copying."
+            "value": "पूर्णता टोस्ट: कॉपी करने के बाद स्थिति प्रतिक्रिया देता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Completion Toast: gives status feedback after copying."
+            "value": "Obavijest o dovršetku: pruža povratnu informaciju o stanju nakon kopiranja."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Completion Toast: gives status feedback after copying."
+            "value": "Befejezési értesítés: állapot-visszajelzést ad másolás után."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Completion Toast: memberikan umpan balik status setelah penyalinan."
+            "value": "Toast Penyempurnaan: memberikan maklum balas status selepas menyalin."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Completion Toast: gives status feedback after copying."
+            "value": "Fullføringsvarsel: gir statusrespons etter kopiering."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brinde de conclusão: fornece feedback de status após a cópia."
+            "value": "Aviso de conclusão: dá feedback de estado após copiar."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toast di completamento: fornisce un feedback sullo stato dopo la copia."
+            "value": "Notificare de finalizare: oferă feedback de stare după copiere."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toast ukończenia: wyświetla informację o stanie po skopiowaniu."
+            "value": "Oznámenie o dokončení: poskytuje spätnú väzbu o stave po kopírovaní."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Completion Toast: gives status feedback after copying."
+            "value": "Slutförandemeddelande: ger statusåterkoppling efter kopiering."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Тост о завершении: сообщает о статусе после копирования."
+            "value": "Сповіщення про завершення: показує стан після копіювання."
           }
         }
       }
@@ -1518,25 +1518,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia la música actual al portapapeles."
+            "value": "Copia la música actual al porta-retalls."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiuje bieżącą muzykę do schowka."
+            "value": "Zkopíruje aktuální hudbu do schránky."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copies the current music to the clipboard."
+            "value": "Kopierer den aktuelle musik til udklipsholderen."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copies the current music to the clipboard."
+            "value": "Αντιγράφει την τρέχουσα μουσική στο πρόχειρο."
           }
         },
         "es-419": {
@@ -1548,7 +1548,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copies the current music to the clipboard."
+            "value": "Kopioi nykyisen musiikin leikepöydälle."
           }
         },
         "fr-CA": {
@@ -1560,37 +1560,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copies the current music to the clipboard."
+            "value": "מעתיק את המוזיקה הנוכחית ללוח."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copies the current music to the clipboard."
+            "value": "वर्तमान संगीत को क्लिपबोर्ड पर कॉपी करता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copies the current music to the clipboard."
+            "value": "Kopira trenutačnu glazbu u međuspremnik."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copies the current music to the clipboard."
+            "value": "Az aktuális zenét a vágólapra másolja."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Menyalin musik saat ini ke clipboard."
+            "value": "Menyalin muzik semasa ke papan keratan."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copies the current music to the clipboard."
+            "value": "Kopierer gjeldende musikk til utklippstavlen."
           }
         },
         "pt-PT": {
@@ -1602,25 +1602,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia la musica corrente negli appunti."
+            "value": "Copiază muzica curentă în clipboard."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiuje bieżącą muzykę do schowka."
+            "value": "Skopíruje aktuálnu hudbu do schránky."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copies the current music to the clipboard."
+            "value": "Kopierar den aktuella musiken till urklipp."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Копирует текущую музыку в буфер обмена."
+            "value": "Копіює поточну музику в буфер обміну."
           }
         }
       }
@@ -1750,25 +1750,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiar"
+            "value": "Copia"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiuj"
+            "value": "Kopírovat"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy"
+            "value": "Kopier"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy"
+            "value": "Αντιγραφή"
           }
         },
         "es-419": {
@@ -1780,37 +1780,37 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy"
+            "value": "Kopioi"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copie"
+            "value": "Copier"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy"
+            "value": "העתק"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy"
+            "value": "कॉपी करें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy"
+            "value": "Kopiraj"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy"
+            "value": "Másolás"
           }
         },
         "ms": {
@@ -1822,7 +1822,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy"
+            "value": "Kopier"
           }
         },
         "pt-PT": {
@@ -1834,25 +1834,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia"
+            "value": "Copiază"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiuj"
+            "value": "Kopírovať"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy"
+            "value": "Kopiera"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Копировать"
+            "value": "Копіювати"
           }
         }
       }
@@ -1982,25 +1982,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia completada"
+            "value": "Còpia completada"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopia ukończona"
+            "value": "Kopírování dokončeno"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy completed"
+            "value": "Kopiering fuldført"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy completed"
+            "value": "Η αντιγραφή ολοκληρώθηκε"
           }
         },
         "es-419": {
@@ -2012,7 +2012,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy completed"
+            "value": "Kopiointi valmis"
           }
         },
         "fr-CA": {
@@ -2024,37 +2024,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy completed"
+            "value": "ההעתקה הושלמה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy completed"
+            "value": "कॉपी पूर्ण"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy completed"
+            "value": "Kopiranje dovršeno"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy completed"
+            "value": "Másolás kész"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Penyalinan selesai"
+            "value": "Salinan selesai"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy completed"
+            "value": "Kopiering fullført"
           }
         },
         "pt-PT": {
@@ -2066,25 +2066,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia completata"
+            "value": "Copiere finalizată"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopia ukończona"
+            "value": "Kopírovanie dokončené"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy completed"
+            "value": "Kopiering klar"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Копирование завершено"
+            "value": "Копіювання завершено"
           }
         }
       }
@@ -2214,109 +2214,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copie archivos de música actuales al portapapeles con un solo clic"
+            "value": "Copia els fitxers de música actuals al porta-retalls amb un sol clic"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skopiuj aktualne pliki muzyczne do schowka jednym kliknięciem"
+            "value": "Zkopírujte aktuální hudební soubory do schránky jediným kliknutím"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy current music files to the clipboard with one click"
+            "value": "Kopier aktuelle musikfiler til udklipsholderen med ét klik"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy current music files to the clipboard with one click"
+            "value": "Αντιγράψτε τα τρέχοντα μουσικά αρχεία στο πρόχειρο με ένα κλικ"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copie archivos de música actuales al portapapeles con un solo clic"
+            "value": "Copia los archivos de música actuales al portapapeles con un solo clic"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy current music files to the clipboard with one click"
+            "value": "Kopioi nykyiset musiikkitiedostot leikepöydälle yhdellä napsautuksella"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiez les fichiers de musique actuels dans le presse-papiers en un seul clic"
+            "value": "Copiez les fichiers musicaux actuels dans le presse-papiers en un clic"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy current music files to the clipboard with one click"
+            "value": "העתק את קובצי המוזיקה הנוכחיים ללוח בלחיצה אחת"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy current music files to the clipboard with one click"
+            "value": "वर्तमान संगीत फ़ाइलों को एक क्लिक में क्लिपबोर्ड पर कॉपी करें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy current music files to the clipboard with one click"
+            "value": "Kopiraj trenutačne glazbene datoteke u međuspremnik jednim klikom"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy current music files to the clipboard with one click"
+            "value": "Másolja az aktuális zenei fájlokat a vágólapra egy kattintással"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salin file musik saat ini ke clipboard dengan satu klik"
+            "value": "Salin fail muzik semasa ke papan keratan dengan satu klik"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy current music files to the clipboard with one click"
+            "value": "Kopier gjeldende musikkfiler til utklippstavlen med ett klikk"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copie os arquivos de música atuais para a área de transferência com um clique"
+            "value": "Copia os ficheiros de música atuais para a área de transferência com um clique"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia i file musicali correnti negli appunti con un clic"
+            "value": "Copiază fișierele muzicale curente în clipboard cu un singur clic"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skopiuj aktualne pliki muzyczne do schowka jednym kliknięciem"
+            "value": "Skopírujte aktuálne hudobné súbory do schránky jediným kliknutím"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy current music files to the clipboard with one click"
+            "value": "Kopiera aktuella musikfiler till urklipp med ett klick"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Скопируйте текущие музыкальные файлы в буфер обмена одним щелчком мыши."
+            "value": "Копіюйте поточні музичні файли в буфер обміну одним клацанням"
           }
         }
       }
@@ -2446,25 +2446,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiar archivo"
+            "value": "Copia el fitxer"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skopiuj plik"
+            "value": "Kopírovat soubor"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy File"
+            "value": "Kopier fil"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy File"
+            "value": "Αντιγραφή αρχείου"
           }
         },
         "es-419": {
@@ -2476,7 +2476,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy File"
+            "value": "Kopioi tiedosto"
           }
         },
         "fr-CA": {
@@ -2488,67 +2488,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy File"
+            "value": "העתק קובץ"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy File"
+            "value": "फ़ाइल कॉपी करें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy File"
+            "value": "Kopiraj datoteku"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy File"
+            "value": "Fájl másolása"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salin Berkas"
+            "value": "Salin Fail"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy File"
+            "value": "Kopier fil"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiar arquivo"
+            "value": "Copiar ficheiro"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia file"
+            "value": "Copiază fișierul"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skopiuj plik"
+            "value": "Kopírovať súbor"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy File"
+            "value": "Kopiera fil"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Копировать файл"
+            "value": "Копіювати файл"
           }
         }
       }
@@ -2678,25 +2678,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiar archivo: copia la música actual al portapapeles."
+            "value": "Copia el fitxer: copia la música actual al porta-retalls."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiuj plik: kopiuje bieżącą muzykę do schowka."
+            "value": "Kopírovat soubor: zkopíruje aktuální hudbu do schránky."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy File: copies the current music to the clipboard."
+            "value": "Kopier fil: kopierer den aktuelle musik til udklipsholderen."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy File: copies the current music to the clipboard."
+            "value": "Αντιγραφή αρχείου: αντιγράφει την τρέχουσα μουσική στο πρόχειρο."
           }
         },
         "es-419": {
@@ -2708,79 +2708,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy File: copies the current music to the clipboard."
+            "value": "Kopioi tiedosto: kopioi nykyisen musiikin leikepöydälle."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copier le fichier : copie la musique actuelle dans le presse-papiers."
+            "value": "Copier le fichier : copie la musique actuelle dans le presse-papiers."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy File: copies the current music to the clipboard."
+            "value": "העתק קובץ: מעתיק את המוזיקה הנוכחית ללוח."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy File: copies the current music to the clipboard."
+            "value": "फ़ाइल कॉपी करें: वर्तमान संगीत को क्लिपबोर्ड पर कॉपी करता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy File: copies the current music to the clipboard."
+            "value": "Kopiraj datoteku: kopira trenutačnu glazbu u međuspremnik."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy File: copies the current music to the clipboard."
+            "value": "Fájl másolása: az aktuális zenét a vágólapra másolja."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salin File: menyalin musik saat ini ke clipboard."
+            "value": "Salin Fail: menyalin muzik semasa ke papan keratan."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy File: copies the current music to the clipboard."
+            "value": "Kopier fil: kopierer gjeldende musikk til utklippstavlen."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiar arquivo: copia a música atual para a área de transferência."
+            "value": "Copiar ficheiro: copia a música atual para a área de transferência."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia file: copia la musica corrente negli appunti."
+            "value": "Copiază fișierul: copiază muzica curentă în clipboard."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiuj plik: kopiuje bieżącą muzykę do schowka."
+            "value": "Kopírovať súbor: skopíruje aktuálnu hudbu do schránky."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy File: copies the current music to the clipboard."
+            "value": "Kopiera fil: kopierar den aktuella musiken till urklipp."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Копировать файл: копирует текущую музыку в буфер обмена."
+            "value": "Копіювати файл: копіює поточну музику в буфер обміну."
           }
         }
       }
@@ -2910,109 +2910,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copie archivos en segundo plano, solo macOS"
+            "value": "Copia fitxers en segon pla, només a macOS"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiuj pliki w tle, tylko macOS"
+            "value": "Kopírovat soubory na pozadí, pouze macOS"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy files in the background, macOS only"
+            "value": "Kopier filer i baggrunden, kun macOS"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy files in the background, macOS only"
+            "value": "Αντιγραφή αρχείων στο παρασκήνιο, μόνο macOS"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copie archivos en segundo plano, solo macOS"
+            "value": "Copiar archivos en segundo plano, solo macOS"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy files in the background, macOS only"
+            "value": "Kopioi tiedostot taustalla, vain macOS"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copier des fichiers en arrière-plan, macOS uniquement"
+            "value": "Copier les fichiers en arrière-plan, macOS uniquement"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy files in the background, macOS only"
+            "value": "העתק קבצים ברקע, macOS בלבד"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy files in the background, macOS only"
+            "value": "पृष्ठभूमि में फ़ाइलें कॉपी करें, केवल macOS"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy files in the background, macOS only"
+            "value": "Kopiraj datoteke u pozadini, samo macOS"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy files in the background, macOS only"
+            "value": "Fájlok másolása a háttérben, csak macOS"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salin file di latar belakang, hanya macOS"
+            "value": "Salin fail di latar belakang, macOS sahaja"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy files in the background, macOS only"
+            "value": "Kopier filer i bakgrunnen, kun macOS"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copie arquivos em segundo plano, somente macOS"
+            "value": "Copiar ficheiros em segundo plano, apenas macOS"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia i file in background, solo macOS"
+            "value": "Copiază fișierele în fundal, doar macOS"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiuj pliki w tle, tylko macOS"
+            "value": "Kopírovať súbory na pozadí, iba macOS"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy files in the background, macOS only"
+            "value": "Kopiera filer i bakgrunden, endast macOS"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Копирование файлов в фоновом режиме, только для macOS"
+            "value": "Копіювати файли у фоновому режимі, лише macOS"
           }
         }
       }
@@ -3142,37 +3142,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Límite de copias alcanzado"
+            "value": "S'ha assolit el límit de còpies"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Osiągnięto limit kopii"
+            "value": "Dosaženo limitu kopírování"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy limit reached"
+            "value": "Kopieringsgrænsen er nået"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy limit reached"
+            "value": "Επιτεύχθηκε το όριο αντιγραφής"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Límite de copias alcanzado"
+            "value": "Se alcanzó el límite de copia"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy limit reached"
+            "value": "Kopiointiraja saavutettu"
           }
         },
         "fr-CA": {
@@ -3184,67 +3184,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy limit reached"
+            "value": "הגעת למגבלת ההעתקה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy limit reached"
+            "value": "कॉपी सीमा पूरी हुई"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy limit reached"
+            "value": "Dosegnuto ograničenje kopiranja"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy limit reached"
+            "value": "Elérte a másolási korlátot"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Batas penyalinan tercapai"
+            "value": "Had salin dicapai"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy limit reached"
+            "value": "Kopieringsgrensen er nådd"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Limite de cópias atingido"
+            "value": "Limite de cópia atingido"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Limite di copia raggiunto"
+            "value": "Limita de copiere a fost atinsă"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Osiągnięto limit kopii"
+            "value": "Dosiahnutý limit kopírovania"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy limit reached"
+            "value": "Kopieringsgränsen har nåtts"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Достигнут лимит копирования"
+            "value": "Досягнуто ліміту копіювання"
           }
         }
       }
@@ -3374,25 +3374,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "El servicio de copia no está disponible"
+            "value": "El servei de còpia no està disponible"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usługa kopiowania jest niedostępna"
+            "value": "Služba kopírování není k dispozici"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy service is unavailable"
+            "value": "Kopieringstjenesten er utilgængelig"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy service is unavailable"
+            "value": "Η υπηρεσία αντιγραφής δεν είναι διαθέσιμη"
           }
         },
         "es-419": {
@@ -3404,7 +3404,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy service is unavailable"
+            "value": "Kopiointipalvelu ei ole käytettävissä"
           }
         },
         "fr-CA": {
@@ -3416,37 +3416,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy service is unavailable"
+            "value": "שירות ההעתקה אינו זמין"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy service is unavailable"
+            "value": "कॉपी सेवा उपलब्ध नहीं है"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy service is unavailable"
+            "value": "Usluga kopiranja nije dostupna"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy service is unavailable"
+            "value": "A másolási szolgáltatás nem érhető el"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Layanan fotokopi tidak tersedia"
+            "value": "Perkhidmatan salin tidak tersedia"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy service is unavailable"
+            "value": "Kopieringstjenesten er utilgjengelig"
           }
         },
         "pt-PT": {
@@ -3458,25 +3458,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il servizio di copia non è disponibile"
+            "value": "Serviciul de copiere nu este disponibil"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usługa kopiowania jest niedostępna"
+            "value": "Služba kopírovania nie je dostupná"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy service is unavailable"
+            "value": "Kopieringstjänsten är inte tillgänglig"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Служба копирования недоступна"
+            "value": "Служба копіювання недоступна"
           }
         }
       }
@@ -3606,37 +3606,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "copiar tarea"
+            "value": "tasca de còpia"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "skopiuj zadanie"
+            "value": "úloha kopírování"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy task"
+            "value": "kopieringsopgave"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy task"
+            "value": "εργασία αντιγραφής"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "copiar tarea"
+            "value": "tarea de copia"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy task"
+            "value": "kopiointitehtävä"
           }
         },
         "fr-CA": {
@@ -3648,37 +3648,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy task"
+            "value": "משימת העתקה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy task"
+            "value": "कॉपी कार्य"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy task"
+            "value": "zadatak kopiranja"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy task"
+            "value": "másolási feladat"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "menyalin tugas"
+            "value": "tugasan salin"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy task"
+            "value": "kopieringsoppgave"
           }
         },
         "pt-PT": {
@@ -3690,25 +3690,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "attività di copia"
+            "value": "sarcină de copiere"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "skopiuj zadanie"
+            "value": "úloha kopírovania"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy task"
+            "value": "kopieringsuppgift"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "задача копирования"
+            "value": "завдання копіювання"
           }
         }
       }
@@ -3838,37 +3838,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "copiar tareas"
+            "value": "tasques de còpia"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "kopiuj zadania"
+            "value": "úlohy kopírování"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy tasks"
+            "value": "kopieringsopgaver"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy tasks"
+            "value": "εργασίες αντιγραφής"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "copiar tareas"
+            "value": "tareas de copia"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy tasks"
+            "value": "kopiointitehtävät"
           }
         },
         "fr-CA": {
@@ -3880,67 +3880,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy tasks"
+            "value": "משימות העתקה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy tasks"
+            "value": "कॉपी कार्य"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy tasks"
+            "value": "zadaci kopiranja"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy tasks"
+            "value": "másolási feladatok"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "menyalin tugas"
+            "value": "tugasan salin"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy tasks"
+            "value": "kopieringsoppgaver"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "copiar tarefas"
+            "value": "tarefas de cópia"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "copiare compiti"
+            "value": "sarcini de copiere"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "kopiuj zadania"
+            "value": "úlohy kopírovania"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy tasks"
+            "value": "kopieringsuppgifter"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "копирование задач"
+            "value": "завдання копіювання"
           }
         }
       }
@@ -4070,25 +4070,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiando %lld %@"
+            "value": "Copiant %lld %@"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiowanie %lld %@"
+            "value": "Kopírování %lld %@"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying %lld %@"
+            "value": "Kopierer %lld %@"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying %lld %@"
+            "value": "Αντιγραφή %lld %@"
           }
         },
         "es-419": {
@@ -4100,7 +4100,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying %lld %@"
+            "value": "Kopioidaan %lld %@"
           }
         },
         "fr-CA": {
@@ -4112,25 +4112,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying %lld %@"
+            "value": "מעתיק %lld %@"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying %lld %@"
+            "value": "%lld %@ कॉपी हो रहा है"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying %lld %@"
+            "value": "Kopiranje %lld %@"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying %lld %@"
+            "value": "%lld %@ másolása"
           }
         },
         "ms": {
@@ -4142,37 +4142,37 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying %lld %@"
+            "value": "Kopierer %lld %@"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiando %lld %@"
+            "value": "A copiar %lld %@"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia %lld %@"
+            "value": "Se copiază %lld %@"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiowanie %lld %@"
+            "value": "Kopírovanie %lld %@"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying %lld %@"
+            "value": "Kopierar %lld %@"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Копирование %lld %@"
+            "value": "Копіювання %lld %@"
           }
         }
       }
@@ -4302,67 +4302,67 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiando %lld %@, %lld falló"
+            "value": "Copiant %lld %@, %lld han fallat"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiowanie %lld %@, %lld nie powiodło się"
+            "value": "Kopírování %lld %@, %lld selhalo"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying %lld %@, %lld failed"
+            "value": "Kopierer %lld %@, %lld mislykkedes"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying %lld %@, %lld failed"
+            "value": "Αντιγραφή %lld %@, %lld απέτυχαν"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiando %lld %@, %lld falló"
+            "value": "Copiando %lld %@, %lld fallaron"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying %lld %@, %lld failed"
+            "value": "Kopioidaan %lld %@, %lld epäonnistui"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "La copie de %lld %@, %lld a échoué"
+            "value": "Copie de %lld %@, %lld en échec"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying %lld %@, %lld failed"
+            "value": "מעתיק %lld %@, %lld נכשלו"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying %lld %@, %lld failed"
+            "value": "%lld %@ कॉपी हो रहा है, %lld विफल"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying %lld %@, %lld failed"
+            "value": "Kopiranje %lld %@, %lld nije uspjelo"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying %lld %@, %lld failed"
+            "value": "%lld %@ másolása, %lld sikertelen"
           }
         },
         "ms": {
@@ -4374,37 +4374,37 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying %lld %@, %lld failed"
+            "value": "Kopierer %lld %@, %lld mislyktes"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiando %lld %@, %lld falhou"
+            "value": "A copiar %lld %@, %lld falharam"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia di %lld %@, %lld non riuscita"
+            "value": "Se copiază %lld %@, %lld au eșuat"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiowanie %lld %@, %lld nie powiodło się"
+            "value": "Kopírovanie %lld %@, %lld zlyhalo"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying %lld %@, %lld failed"
+            "value": "Kopierar %lld %@, %lld misslyckades"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Копирование %lld %@, %lld не удалось"
+            "value": "Копіювання %lld %@, %lld не вдалося"
           }
         }
       }
@@ -4534,25 +4534,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capacidades principales"
+            "value": "Capacitats principals"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podstawowe możliwości"
+            "value": "Základní schopnosti"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Kerneegenskaber"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Βασικές δυνατότητες"
           }
         },
         "es-419": {
@@ -4564,49 +4564,49 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Ydinominaisuudet"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capacités de base"
+            "value": "Capacités principales"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "יכולות ליבה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "मुख्य क्षमताएँ"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Osnovne mogućnosti"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Alapvető képességek"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kemampuan Inti"
+            "value": "Keupayaan Teras"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Kjernefunksjoner"
           }
         },
         "pt-PT": {
@@ -4618,25 +4618,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capacità fondamentali"
+            "value": "Capabilități de bază"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podstawowe możliwości"
+            "value": "Základné schopnosti"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Kärnfunktioner"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Основные возможности"
+            "value": "Основні можливості"
           }
         }
       }
@@ -4766,25 +4766,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suscripción actual: "
+            "value": "Subscripció actual: "
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aktualna subskrypcja: "
+            "value": "Aktuální předplatné: "
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current subscription: "
+            "value": "Aktuelt abonnement: "
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current subscription: "
+            "value": "Τρέχουσα συνδρομή: "
           }
         },
         "es-419": {
@@ -4796,79 +4796,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current subscription: "
+            "value": "Nykyinen tilaus: "
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abonnement en cours : "
+            "value": "Abonnement actuel : "
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current subscription: "
+            "value": "המינוי הנוכחי: "
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current subscription: "
+            "value": "वर्तमान सदस्यता: "
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current subscription: "
+            "value": "Trenutačna pretplata: "
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current subscription: "
+            "value": "Aktuális előfizetés: "
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Langganan saat ini: "
+            "value": "Langganan semasa: "
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current subscription: "
+            "value": "Gjeldende abonnement: "
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Assinatura atual: "
+            "value": "Subscrição atual: "
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abbonamento attuale: "
+            "value": "Abonamentul curent: "
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aktualna subskrypcja: "
+            "value": "Aktuálne predplatné: "
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current subscription: "
+            "value": "Aktuell prenumeration: "
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Текущая подписка: "
+            "value": "Поточна підписка: "
           }
         }
       }
@@ -4998,109 +4998,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error al eliminar: %@"
+            "value": "Ha fallat la supressió: %@"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usunięcie nie powiodło się: %@"
+            "value": "Smazání selhalo: %@"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete failed: %@"
+            "value": "Sletning mislykkedes: %@"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete failed: %@"
+            "value": "Η διαγραφή απέτυχε: %@"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error al eliminar: %@"
+            "value": "Falló la eliminación: %@"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete failed: %@"
+            "value": "Poisto epäonnistui: %@"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Échec de la suppression : %@"
+            "value": "La suppression a échoué : %@"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete failed: %@"
+            "value": "המחיקה נכשלה: %@"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete failed: %@"
+            "value": "हटाना विफल रहा: %@"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete failed: %@"
+            "value": "Brisanje nije uspjelo: %@"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete failed: %@"
+            "value": "A törlés sikertelen: %@"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Penghapusan gagal: %@"
+            "value": "Pemadaman gagal: %@"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete failed: %@"
+            "value": "Sletting mislyktes: %@"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Falha na exclusão: %@"
+            "value": "A eliminação falhou: %@"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminazione non riuscita: %@"
+            "value": "Ștergerea a eșuat: %@"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usunięcie nie powiodło się: %@"
+            "value": "Odstránenie zlyhalo: %@"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete failed: %@"
+            "value": "Borttagning misslyckades: %@"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не удалось удалить: %@"
+            "value": "Не вдалося видалити: %@"
           }
         }
       }
@@ -5230,109 +5230,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error al eliminar: se cambió la lista de tareas de copia. Por favor inténtalo de nuevo."
+            "value": "Ha fallat la supressió: la llista de tasques de còpia ha canviat. Torna-ho a provar."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usuwanie nie powiodło się: zmieniono listę zadań kopiowania. Spróbuj ponownie."
+            "value": "Smazání selhalo: seznam úloh kopírování se změnil. Zkuste to znovu."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete failed: copy task list changed. Please try again."
+            "value": "Sletning mislykkedes: kopieringsopgavelisten blev ændret. Prøv igen."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete failed: copy task list changed. Please try again."
+            "value": "Η διαγραφή απέτυχε: η λίστα εργασιών αντιγραφής άλλαξε. Δοκιμάστε ξανά."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error al eliminar: se cambió la lista de tareas de copia. Por favor inténtalo de nuevo."
+            "value": "Falló la eliminación: la lista de tareas de copia cambió. Inténtalo de nuevo."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete failed: copy task list changed. Please try again."
+            "value": "Poisto epäonnistui: kopiointitehtäväluettelo muuttui. Yritä uudelleen."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Échec de la suppression : la liste des tâches de copie a été modifiée. Veuillez réessayer."
+            "value": "La suppression a échoué : la liste des tâches de copie a changé. Veuillez réessayer."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete failed: copy task list changed. Please try again."
+            "value": "המחיקה נכשלה: רשימת משימות ההעתקה השתנתה. נסה שוב."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete failed: copy task list changed. Please try again."
+            "value": "हटाना विफल रहा: कॉपी कार्य सूची बदल गई। कृपया पुनः प्रयास करें।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete failed: copy task list changed. Please try again."
+            "value": "Brisanje nije uspjelo: popis zadataka kopiranja se promijenio. Pokušaj ponovno."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete failed: copy task list changed. Please try again."
+            "value": "A törlés sikertelen: a másolási feladatlista megváltozott. Kérjük, próbálja újra."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Penghapusan gagal: daftar tugas penyalinan diubah. Silakan coba lagi."
+            "value": "Pemadaman gagal: senarai tugas salin berubah. Sila cuba lagi."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete failed: copy task list changed. Please try again."
+            "value": "Sletting mislyktes: kopieringsoppgavelisten ble endret. Prøv igjen."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Falha na exclusão: lista de tarefas de cópia alterada. Por favor, tente novamente."
+            "value": "A eliminação falhou: a lista de tarefas de cópia mudou. Tenta novamente."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminazione non riuscita: copia elenco attività modificato. Per favore riprova."
+            "value": "Ștergerea a eșuat: lista sarcinilor de copiere s-a schimbat. Încearcă din nou."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usuwanie nie powiodło się: zmieniono listę zadań kopiowania. Spróbuj ponownie."
+            "value": "Odstránenie zlyhalo: zoznam úloh kopírovania sa zmenil. Skúste to znova."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete failed: copy task list changed. Please try again."
+            "value": "Borttagning misslyckades: kopieringsuppgiftslistan ändrades. Försök igen."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Удаление не удалось: список задач копирования изменен. Пожалуйста, попробуйте еще раз."
+            "value": "Не вдалося видалити: список завдань копіювання змінився. Повторіть спробу."
           }
         }
       }
@@ -5462,25 +5462,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arrastra y suelta archivos de música aquí"
+            "value": "Arrossega i deixa anar fitxers de música aquí"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przeciągnij i upuść tutaj pliki muzyczne"
+            "value": "Sem přetáhněte hudební soubory"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drag and drop music files here"
+            "value": "Træk og slip musikfiler her"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drag and drop music files here"
+            "value": "Σύρετε και αποθέστε μουσικά αρχεία εδώ"
           }
         },
         "es-419": {
@@ -5492,79 +5492,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drag and drop music files here"
+            "value": "Vedä ja pudota musiikkitiedostot tähän"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Glissez et déposez des fichiers musicaux ici"
+            "value": "Glissez-déposez des fichiers musicaux ici"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drag and drop music files here"
+            "value": "גרור ושחרר קובצי מוזיקה כאן"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drag and drop music files here"
+            "value": "संगीत फ़ाइलें यहाँ खींचें और छोड़ें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drag and drop music files here"
+            "value": "Ovdje povuci i ispusti glazbene datoteke"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drag and drop music files here"
+            "value": "Húzza ide a zenei fájlokat"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seret dan lepas file musik di sini"
+            "value": "Seret dan lepas fail muzik di sini"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drag and drop music files here"
+            "value": "Dra og slipp musikkfiler her"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arraste e solte arquivos de música aqui"
+            "value": "Arrasta e larga ficheiros de música aqui"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trascina e rilascia i file musicali qui"
+            "value": "Trage și plasează fișierele muzicale aici"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przeciągnij i upuść tutaj pliki muzyczne"
+            "value": "Sem pretiahnite hudobné súbory"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drag and drop music files here"
+            "value": "Dra och släpp musikfiler här"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Перетащите сюда музыкальные файлы"
+            "value": "Перетягніть музичні файли сюди"
           }
         }
       }
@@ -5694,25 +5694,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo preparar el archivo: %@"
+            "value": "No s'ha pogut preparar el fitxer: %@"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie udało się przygotować pliku: %@"
+            "value": "Nepodařilo se připravit soubor: %@"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to prepare file: %@"
+            "value": "Kunne ikke forberede fil: %@"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to prepare file: %@"
+            "value": "Αποτυχία προετοιμασίας αρχείου: %@"
           }
         },
         "es-419": {
@@ -5724,79 +5724,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to prepare file: %@"
+            "value": "Tiedoston valmistelu epäonnistui: %@"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Échec de la préparation du fichier : %@"
+            "value": "Échec de la préparation du fichier : %@"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to prepare file: %@"
+            "value": "הכנת הקובץ נכשלה: %@"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to prepare file: %@"
+            "value": "फ़ाइल तैयार करने में विफল: %@"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to prepare file: %@"
+            "value": "Nije moguće pripremiti datoteku: %@"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to prepare file: %@"
+            "value": "Nem sikerült előkészíteni a fájlt: %@"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gagal menyiapkan file: %@"
+            "value": "Gagal menyediakan fail: %@"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to prepare file: %@"
+            "value": "Kunne ikke forberede fil: %@"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Falha ao preparar o arquivo: %@"
+            "value": "Falha ao preparar o ficheiro: %@"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossibile preparare il file: %@"
+            "value": "Pregătirea fișierului a eșuat: %@"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie udało się przygotować pliku: %@"
+            "value": "Nepodarilo sa pripraviť súbor: %@"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to prepare file: %@"
+            "value": "Det gick inte att förbereda filen: %@"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не удалось подготовить файл: %@"
+            "value": "Не вдалося підготувати файл: %@"
           }
         }
       }
@@ -5926,25 +5926,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "archivo"
+            "value": "fitxer"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "plik"
+            "value": "soubor"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "file"
+            "value": "fil"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "file"
+            "value": "αρχείο"
           }
         },
         "es-419": {
@@ -5956,7 +5956,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "file"
+            "value": "tiedosto"
           }
         },
         "fr-CA": {
@@ -5968,61 +5968,61 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "file"
+            "value": "קובץ"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "file"
+            "value": "फ़ाइल"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "file"
+            "value": "datoteka"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "file"
+            "value": "fájl"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "mengajukan"
+            "value": "fail"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "file"
+            "value": "fil"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "arquivo"
+            "value": "ficheiro"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "file"
+            "value": "fișier"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "plik"
+            "value": "súbor"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "file"
+            "value": "fil"
           }
         },
         "uk": {
@@ -6158,25 +6158,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "archivos"
+            "value": "fitxers"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "pliki"
+            "value": "soubory"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "files"
+            "value": "filer"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "files"
+            "value": "αρχεία"
           }
         },
         "es-419": {
@@ -6188,7 +6188,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "files"
+            "value": "tiedostot"
           }
         },
         "fr-CA": {
@@ -6200,67 +6200,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "files"
+            "value": "קבצים"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "files"
+            "value": "फ़ाइलें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "files"
+            "value": "datoteke"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "files"
+            "value": "fájlok"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "file"
+            "value": "fail"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "files"
+            "value": "filer"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "arquivos"
+            "value": "ficheiros"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "file"
+            "value": "fișiere"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "pliki"
+            "value": "súbory"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "files"
+            "value": "filer"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "файлы"
+            "value": "файли"
           }
         }
       }
@@ -6390,25 +6390,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versión gratuita"
+            "value": "Versió gratuïta"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Darmowa wersja"
+            "value": "Bezplatná verze"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free version"
+            "value": "Gratisversion"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free version"
+            "value": "Δωρεάν έκδοση"
           }
         },
         "es-419": {
@@ -6420,7 +6420,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free version"
+            "value": "Ilmaisversio"
           }
         },
         "fr-CA": {
@@ -6432,37 +6432,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free version"
+            "value": "גרסה חינמית"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free version"
+            "value": "मुफ़्त संस्करण"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free version"
+            "value": "Besplatna verzija"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free version"
+            "value": "Ingyenes verzió"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versi gratis"
+            "value": "Versi percuma"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free version"
+            "value": "Gratisversjon"
           }
         },
         "pt-PT": {
@@ -6474,25 +6474,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versione gratuita"
+            "value": "Versiunea gratuită"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Darmowa wersja"
+            "value": "Bezplatná verzia"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free version"
+            "value": "Gratisversion"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Бесплатная версия"
+            "value": "Безкоштовна версія"
           }
         }
       }
@@ -6622,109 +6622,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Proporciona información sobre el estado después de copiar."
+            "value": "Mostra l'estat després de copiar."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wyświetla informację o stanie po skopiowaniu."
+            "value": "Po zkopírování poskytuje zpětnou vazbu o stavu."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gives status feedback after copying."
+            "value": "Giver statusfeedback efter kopiering."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gives status feedback after copying."
+            "value": "Παρέχει ανατροφοδότηση κατάστασης μετά την αντιγραφή."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Proporciona información sobre el estado después de copiar."
+            "value": "Muestra el estado después de copiar."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gives status feedback after copying."
+            "value": "Antaa tilapalautteen kopioinnin jälkeen."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Donne un retour d’état après la copie."
+            "value": "Fournit un retour d'état après la copie."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gives status feedback after copying."
+            "value": "מספק משוב סטטוס לאחר ההעתקה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gives status feedback after copying."
+            "value": "कॉपी करने के बाद स्थिति प्रतिक्रिया देता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gives status feedback after copying."
+            "value": "Pruža povratnu informaciju o stanju nakon kopiranja."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gives status feedback after copying."
+            "value": "Állapot-visszajelzést ad másolás után."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Memberikan umpan balik status setelah menyalin."
+            "value": "Memberikan maklum balas status selepas menyalin."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gives status feedback after copying."
+            "value": "Gir statusrespons etter kopiering."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fornece feedback de status após a cópia."
+            "value": "Dá feedback de estado após copiar."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fornisce un feedback sullo stato dopo la copia."
+            "value": "Oferă feedback de stare după copiere."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wyświetla informację o stanie po skopiowaniu."
+            "value": "Poskytuje spätnú väzbu o stave po kopírovaní."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gives status feedback after copying."
+            "value": "Ger statusåterkoppling efter kopiering."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Дает обратную связь о состоянии после копирования."
+            "value": "Показує стан після копіювання."
           }
         }
       }
@@ -6854,37 +6854,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "En progreso"
+            "value": "En curs"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "W toku"
+            "value": "Probíhá"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "In Progress"
+            "value": "I gang"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "In Progress"
+            "value": "Σε εξέλιξη"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "En progreso"
+            "value": "En curso"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "In Progress"
+            "value": "Käynnissä"
           }
         },
         "fr-CA": {
@@ -6896,67 +6896,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "In Progress"
+            "value": "בתהליך"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "In Progress"
+            "value": "प्रगति पर"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "In Progress"
+            "value": "U tijeku"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "In Progress"
+            "value": "Folyamatban"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sedang Berlangsung"
+            "value": "Sedang berjalan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "In Progress"
+            "value": "Pågår"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Em andamento"
+            "value": "Em curso"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "In corso"
+            "value": "În curs"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "W toku"
+            "value": "Prebieha"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "In Progress"
+            "value": "Pågår"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "В процессе"
+            "value": "Виконується"
           }
         }
       }
@@ -7086,37 +7086,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin tareas de copia"
+            "value": "No hi ha tasques de còpia"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Żadnych zadań kopiowania"
+            "value": "Žádné úlohy kopírování"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "No copy tasks"
+            "value": "Ingen kopieringsopgaver"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "No copy tasks"
+            "value": "Καμία εργασία αντιγραφής"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin tareas de copia"
+            "value": "No hay tareas de copia"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "No copy tasks"
+            "value": "Ei kopiointitehtäviä"
           }
         },
         "fr-CA": {
@@ -7128,67 +7128,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "No copy tasks"
+            "value": "אין משימות העתקה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "No copy tasks"
+            "value": "कोई कॉपी कार्य नहीं"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "No copy tasks"
+            "value": "Nema zadataka kopiranja"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "No copy tasks"
+            "value": "Nincsenek másolási feladatok"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada tugas penyalinan"
+            "value": "Tiada tugas salin"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "No copy tasks"
+            "value": "Ingen kopieringsoppgaver"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nenhuma tarefa de cópia"
+            "value": "Não há tarefas de cópia"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nessuna attività di copia"
+            "value": "Nicio sarcină de copiere"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Żadnych zadań kopiowania"
+            "value": "Žiadne úlohy kopírovania"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "No copy tasks"
+            "value": "Inga kopieringsuppgifter"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нет задач копирования"
+            "value": "Немає завдань копіювання"
           }
         }
       }
@@ -7318,37 +7318,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se agregaron archivos"
+            "value": "No s'ha afegit cap fitxer"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie dodano żadnych plików"
+            "value": "Nebyly přidány žádné soubory"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "No files were added"
+            "value": "Ingen filer blev tilføjet"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "No files were added"
+            "value": "Δεν προστέθηκαν αρχεία"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se agregaron archivos"
+            "value": "No se añadió ningún archivo"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "No files were added"
+            "value": "Tiedostoja ei lisätty"
           }
         },
         "fr-CA": {
@@ -7360,67 +7360,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "No files were added"
+            "value": "לא נוספו קבצים"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "No files were added"
+            "value": "कोई फ़ाइल नहीं जोड़ी गई"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "No files were added"
+            "value": "Nije dodana nijedna datoteka"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "No files were added"
+            "value": "Nem lettek fájlok hozzáadva"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada file yang ditambahkan"
+            "value": "Tiada fail ditambah"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "No files were added"
+            "value": "Ingen filer ble lagt til"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nenhum arquivo foi adicionado"
+            "value": "Não foi adicionado nenhum ficheiro"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nessun file è stato aggiunto"
+            "value": "Nu au fost adăugate fișiere"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie dodano żadnych plików"
+            "value": "Neboli pridané žiadne súbory"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "No files were added"
+            "value": "Inga filer lades till"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Файлы не были добавлены"
+            "value": "Файлів не додано"
           }
         }
       }
@@ -7550,25 +7550,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notas"
+            "value": "Notes"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notatki"
+            "value": "Poznámky"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Noter"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Σημειώσεις"
           }
         },
         "es-419": {
@@ -7580,49 +7580,49 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Muistiinpanot"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remarques"
+            "value": "Notes"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "הערות"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "नोट्स"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Bilješke"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Jegyzetek"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Catatan"
+            "value": "Nota"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Notater"
           }
         },
         "pt-PT": {
@@ -7640,19 +7640,19 @@
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notatki"
+            "value": "Poznámky"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Anteckningar"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Примечания"
+            "value": "Нотатки"
           }
         }
       }
@@ -7782,109 +7782,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solo se agregaron archivos %lld porque el límite de copias gratuitas está casi lleno"
+            "value": "Només s'han afegit %lld fitxers perquè el límit de còpies gratuïtes està gairebé ple"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dodano tylko pliki %lld, ponieważ limit bezpłatnej kopii jest prawie pełny"
+            "value": "Bylo přidáno pouze %lld souborů, protože limit bezplatných kopií je téměř plný"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only %lld files were added because the free copy limit is almost full"
+            "value": "Kun %lld filer blev tilføjet, fordi grænsen for gratis kopier næsten er nået"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only %lld files were added because the free copy limit is almost full"
+            "value": "Προστέθηκαν μόνο %lld αρχεία επειδή το όριο δωρεάν αντιγράφων είναι σχεδόν γεμάτο"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solo se agregaron archivos %lld porque el límite de copias gratuitas está casi lleno"
+            "value": "Solo se añadieron %lld archivos porque el límite de copias gratuitas está casi lleno"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only %lld files were added because the free copy limit is almost full"
+            "value": "Vain %lld tiedostoa lisättiin, koska ilmaisten kopioiden raja on lähes täynnä"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seuls les fichiers %lld ont été ajoutés car la limite de copie gratuite est presque atteinte."
+            "value": "Seuls %lld fichiers ont été ajoutés, car la limite de copies gratuites est presque atteinte"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only %lld files were added because the free copy limit is almost full"
+            "value": "נוספו רק %lld קבצים מכיוון שמגבלת ההעתקות החינמיות כמעט מלאה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only %lld files were added because the free copy limit is almost full"
+            "value": "केवल %lld फ़ाइलें जोड़ी गईं क्योंकि मुफ़्त कॉपी की सीमा लगभग भर गई है"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only %lld files were added because the free copy limit is almost full"
+            "value": "Dodano samo %lld datoteka jer je ograničenje besplatnih kopija gotovo dosegnuto"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only %lld files were added because the free copy limit is almost full"
+            "value": "Csak %lld fájl lett hozzáadva, mert az ingyenes másolási korlát majdnem betelt"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hanya %lld file yang ditambahkan karena batas salinan gratis hampir penuh"
+            "value": "Hanya %lld fail ditambah kerana had salinan percuma hampir penuh"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only %lld files were added because the free copy limit is almost full"
+            "value": "Bare %lld filer ble lagt til fordi grensen for gratis kopier er nesten nådd"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apenas %lld arquivos foram adicionados porque o limite de cópias gratuitas está quase cheio"
+            "value": "Só foram adicionados %lld ficheiros porque o limite de cópias gratuitas está quase cheio"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sono stati aggiunti solo file %lld perché il limite delle copie gratuite è quasi pieno"
+            "value": "Au fost adăugate doar %lld fișiere deoarece limita de copii gratuite este aproape atinsă"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dodano tylko pliki %lld, ponieważ limit bezpłatnej kopii jest prawie pełny"
+            "value": "Pridalo sa len %lld súborov, pretože limit bezplatných kópií je takmer plný"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only %lld files were added because the free copy limit is almost full"
+            "value": "Endast %lld filer lades till eftersom gränsen för gratis kopior nästan är nådd"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Были добавлены только файлы %lld, так как лимит бесплатных копий почти исчерпан."
+            "value": "Додано лише %lld файлів, оскільки ліміт безкоштовних копій майже вичерпано"
           }
         }
       }
@@ -8014,37 +8014,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descripción general"
+            "value": "Resum"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przegląd"
+            "value": "Přehled"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Oversigt"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Επισκόπηση"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descripción general"
+            "value": "Resumen"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Yleiskatsaus"
           }
         },
         "fr-CA": {
@@ -8056,37 +8056,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "סקירה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "अवलोकन"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Pregled"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Áttekintés"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ikhtisar"
+            "value": "Gambaran Keseluruhan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Oversikt"
           }
         },
         "pt-PT": {
@@ -8098,25 +8098,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panoramica"
+            "value": "Prezentare generală"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przegląd"
+            "value": "Prehľad"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Översikt"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Обзор"
+            "value": "Огляд"
           }
         }
       }
@@ -8246,25 +8246,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pega el archivo copiado en la ubicación de destino."
+            "value": "Enganxa el fitxer copiat a la ubicació de destinació."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wkleja skopiowany plik w lokalizacji docelowej."
+            "value": "Vloží zkopírovaný soubor do cílového umístění."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pastes the copied file at the target location."
+            "value": "Indsætter den kopierede fil på målplaceringen."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pastes the copied file at the target location."
+            "value": "Επικολλά το αντιγραμμένο αρχείο στη θέση προορισμού."
           }
         },
         "es-419": {
@@ -8276,7 +8276,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pastes the copied file at the target location."
+            "value": "Liittää kopioidun tiedoston kohdesijaintiin."
           }
         },
         "fr-CA": {
@@ -8288,67 +8288,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pastes the copied file at the target location."
+            "value": "מדביק את הקובץ שהועתק במיקום היעד."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pastes the copied file at the target location."
+            "value": "कॉपी की गई फ़ाइल को लक्ष्य स्थान पर चिपकाता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pastes the copied file at the target location."
+            "value": "Zalijepi kopiranu datoteku na odredišnu lokaciju."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pastes the copied file at the target location."
+            "value": "Beilleszti a másolt fájlt a célhelyre."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tempelkan file yang disalin di lokasi target."
+            "value": "Tampal fail yang disalin di lokasi sasaran."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pastes the copied file at the target location."
+            "value": "Lim inn den kopierte filen på målplasseringen."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cola o arquivo copiado no local de destino."
+            "value": "Cola o ficheiro copiado na localização de destino."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Incolla il file copiato nella posizione di destinazione."
+            "value": "Lipește fișierul copiat la locația țintă."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wkleja skopiowany plik w lokalizacji docelowej."
+            "value": "Vloží skopírovaný súbor do cieľového umiestnenia."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pastes the copied file at the target location."
+            "value": "Klistrar in den kopierade filen på målplatsen."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вставляет скопированный файл в целевое расположение."
+            "value": "Вставляє скопійований файл у цільове розташування."
           }
         }
       }
@@ -8478,37 +8478,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se denegó el permiso para acceder al archivo original."
+            "value": "S'ha denegat el permís per accedir al fitxer original"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odmówiono dostępu do oryginalnego pliku"
+            "value": "Přístup k původnímu souboru byl zamítnut"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permission to access the original file was denied"
+            "value": "Adgang til den oprindelige fil blev nægtet"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permission to access the original file was denied"
+            "value": "Δεν παραχωρήθηκε άδεια πρόσβασης στο αρχικό αρχείο"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se denegó el permiso para acceder al archivo original."
+            "value": "Se denegó el permiso para acceder al archivo original"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permission to access the original file was denied"
+            "value": "Käyttöoikeus alkuperäiseen tiedostoon evättiin"
           }
         },
         "fr-CA": {
@@ -8520,67 +8520,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permission to access the original file was denied"
+            "value": "ההרשאה לגשת לקובץ המקורי נדחתה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permission to access the original file was denied"
+            "value": "मूल फ़ाइल तक पहुँचने की अनुमति अस्वीकृत की गई"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permission to access the original file was denied"
+            "value": "Dopuštenje za pristup izvornoj datoteci je odbijeno"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permission to access the original file was denied"
+            "value": "Az eredeti fájl eléréséhez szükséges engedélyt megtagadták"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Izin untuk mengakses file asli ditolak"
+            "value": "Kebenaran untuk mengakses fail asal ditolak"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permission to access the original file was denied"
+            "value": "Tilgang til den opprinnelige filen ble avslått"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "A permissão para acessar o arquivo original foi negada"
+            "value": "A permissão para aceder ao ficheiro original foi negada"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il permesso di accedere al file originale è stato negato"
+            "value": "Permisiunea de a accesa fișierul original a fost refuzată"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odmówiono dostępu do oryginalnego pliku"
+            "value": "Povolenie na prístup k pôvodnému súboru bolo zamietnuté"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permission to access the original file was denied"
+            "value": "Behörighet att komma åt originalfilen nekades"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Разрешение на доступ к исходному файлу было отклонено"
+            "value": "Доступ до оригінального файлу відхилено"
           }
         }
       }
@@ -8710,109 +8710,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reproduzca cualquier música y luego haga clic en el botón copiar."
+            "value": "Reprodueix qualsevol música i després clica el botó de còpia."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odtwórz dowolną muzykę, a następnie kliknij przycisk kopiowania."
+            "value": "Přehrajte jakoukoli hudbu a poté klikněte na tlačítko kopírování."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play any music, then click the copy button."
+            "value": "Afspil noget musik, og klik derefter på kopieringsknappen."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play any music, then click the copy button."
+            "value": "Αναπαράγετε οποιαδήποτε μουσική και μετά κάντε κλικ στο κουμπί αντιγραφής."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reproduzca cualquier música y luego haga clic en el botón copiar."
+            "value": "Reproduce cualquier música y luego haz clic en el botón de copia."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play any music, then click the copy button."
+            "value": "Toista mitä tahansa musiikkia ja napsauta sitten kopiointipainiketta."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jouez n’importe quelle musique, puis cliquez sur le bouton Copier."
+            "value": "Lisez n'importe quelle musique, puis cliquez sur le bouton de copie."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play any music, then click the copy button."
+            "value": "נגן מוזיקה כלשהי, ולאחר מכן לחץ על כפתור ההעתקה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play any music, then click the copy button."
+            "value": "कोई भी संगीत चलाएँ, फिर कॉपी बटन पर क्लिक करें।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play any music, then click the copy button."
+            "value": "Reproduciraj bilo koju glazbu, zatim klikni gumb za kopiranje."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play any music, then click the copy button."
+            "value": "Játsszon le bármilyen zenét, majd kattintson a másolás gombra."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Putar musik apa saja, lalu klik tombol salin."
+            "value": "Main sebarang muzik, kemudian klik butang salin."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play any music, then click the copy button."
+            "value": "Spill av hvilken som helst musikk, og klikk deretter på kopieringsknappen."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toque qualquer música e clique no botão copiar."
+            "value": "Reproduz qualquer música e, em seguida, clica no botão de cópia."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Riproduci qualsiasi musica, quindi fai clic sul pulsante Copia."
+            "value": "Redă orice muzică, apoi fă clic pe butonul de copiere."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odtwórz dowolną muzykę, a następnie kliknij przycisk kopiowania."
+            "value": "Prehrajte akúkoľvek hudbu a potom kliknite na tlačidlo kopírovania."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play any music, then click the copy button."
+            "value": "Spela valfri musik och klicka sedan på kopieringsknappen."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Воспроизведите любую музыку, затем нажмите кнопку копирования."
+            "value": "Відтворіть будь-яку музику, а потім натисніть кнопку копіювання."
           }
         }
       }
@@ -8942,13 +8942,13 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Complemento"
+            "value": "Connector"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wtyczka"
+            "value": "Zásuvný modul"
           }
         },
         "da": {
@@ -8960,7 +8960,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Πρόσθετο"
           }
         },
         "es-419": {
@@ -8972,79 +8972,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Liitännäinen"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Extension"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "תוסף"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "प्लगइन"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Dodatak"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Bővítmény"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pengaya"
+            "value": "Pemalam"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Programtillegg"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plug-in"
+            "value": "Extensão"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plug-in"
+            "value": "Extensie"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wtyczka"
+            "value": "Zásuvný modul"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Insticksprogram"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Плагин"
+            "value": "Плагін"
           }
         }
       }
@@ -9174,109 +9174,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Algunos archivos caídos no se pudieron cargar"
+            "value": "No s'han pogut carregar alguns fitxers arrossegats"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie można załadować niektórych upuszczonych plików"
+            "value": "Některé přetažené soubory nebylo možné načíst"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some dropped files could not be loaded"
+            "value": "Nogle af de trukne filer kunne ikke indlæses"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some dropped files could not be loaded"
+            "value": "Ορισμένα αρχεία που σύρθηκαν δεν ήταν δυνατό να φορτωθούν"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Algunos archivos caídos no se pudieron cargar"
+            "value": "No se pudieron cargar algunos archivos arrastrados"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some dropped files could not be loaded"
+            "value": "Joitakin pudotettuja tiedostoja ei voitu ladata"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Certains fichiers supprimés n'ont pas pu être chargés"
+            "value": "Certains fichiers déposés n'ont pas pu être chargés"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some dropped files could not be loaded"
+            "value": "לא ניתן היה לטעון כמה קבצים שנגררו"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some dropped files could not be loaded"
+            "value": "कुछ छोड़ी गई फ़ाइलें लोड नहीं हो सकीं"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some dropped files could not be loaded"
+            "value": "Neke ispuštene datoteke nije bilo moguće učitati"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some dropped files could not be loaded"
+            "value": "Néhány behúzott fájlt nem sikerült betölteni"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beberapa file yang terjatuh tidak dapat dimuat"
+            "value": "Sesetengah fail yang dilepaskan tidak dapat dimuatkan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some dropped files could not be loaded"
+            "value": "Noen av de droppede filene kunne ikke lastes inn"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alguns arquivos descartados não puderam ser carregados"
+            "value": "Não foi possível carregar alguns ficheiros largados"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossibile caricare alcuni file eliminati"
+            "value": "Unele fișiere trase nu au putut fi încărcate"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie można załadować niektórych upuszczonych plików"
+            "value": "Niektoré presunuté súbory nebolo možné načítať"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some dropped files could not be loaded"
+            "value": "Vissa släppta filer kunde inte läsas in"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Некоторые переброшенные файлы не удалось загрузить."
+            "value": "Деякі перетягнуті файли не вдалося завантажити"
           }
         }
       }
@@ -9406,109 +9406,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se omitieron algunos archivos porque no son archivos de audio compatibles."
+            "value": "S'han omès alguns fitxers perquè no són fitxers d'àudio compatibles"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niektóre pliki zostały pominięte, ponieważ nie są obsługiwane pliki audio"
+            "value": "Některé soubory byly přeskočeny, protože nejsou podporované zvukové soubory"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some files were skipped because they are not supported audio files"
+            "value": "Nogle filer blev sprunget over, fordi de ikke er understøttede lydfiler"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some files were skipped because they are not supported audio files"
+            "value": "Ορισμένα αρχεία παραλείφθηκαν επειδή δεν είναι υποστηριζόμενα αρχεία ήχου"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se omitieron algunos archivos porque no son archivos de audio compatibles."
+            "value": "Se omitieron algunos archivos porque no son archivos de audio compatibles"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some files were skipped because they are not supported audio files"
+            "value": "Jotkin tiedostot ohitettiin, koska ne eivät ole tuettuja äänitiedostoja"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Certains fichiers ont été ignorés car ils ne sont pas des fichiers audio pris en charge"
+            "value": "Certains fichiers ont été ignorés car ce ne sont pas des fichiers audio pris en charge"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some files were skipped because they are not supported audio files"
+            "value": "דילגו על כמה קבצים מכיוון שהם אינם קובצי שמע נתמכים"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some files were skipped because they are not supported audio files"
+            "value": "कुछ फ़ाइलें छोड़ दी गईं क्योंकि वे समर्थित ऑडियो फ़ाइलें नहीं हैं"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some files were skipped because they are not supported audio files"
+            "value": "Neke datoteke su preskočene jer nisu podržane zvučne datoteke"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some files were skipped because they are not supported audio files"
+            "value": "Néhány fájlt kihagytunk, mert nem támogatott hangfájlok"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beberapa file dilewati karena file audio tersebut tidak didukung"
+            "value": "Sesetengah fail dilangkau kerana ia bukan fail audio yang disokong"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some files were skipped because they are not supported audio files"
+            "value": "Noen filer ble hoppet over fordi de ikke er støttede lydfiler"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alguns arquivos foram ignorados porque não são arquivos de áudio suportados"
+            "value": "Alguns ficheiros foram ignorados porque não são ficheiros de áudio suportados"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alcuni file sono stati ignorati perché non sono file audio supportati"
+            "value": "Unele fișiere au fost omise deoarece nu sunt fișiere audio acceptate"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niektóre pliki zostały pominięte, ponieważ nie są obsługiwane pliki audio"
+            "value": "Niektoré súbory boli preskočené, pretože nie sú podporované zvukové súbory"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some files were skipped because they are not supported audio files"
+            "value": "Vissa filer hoppades över eftersom de inte är ljudfiler som stöds"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Некоторые файлы были пропущены, поскольку они не поддерживаются аудиофайлами."
+            "value": "Деякі файли пропущено, оскільки вони не є підтримуваними аудіофайлами"
           }
         }
       }
@@ -9638,25 +9638,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "La ubicación de almacenamiento no está disponible"
+            "value": "La ubicació d'emmagatzematge no està disponible"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Miejsce przechowywania jest niedostępne"
+            "value": "Umístění úložiště není k dispozici"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage location is unavailable"
+            "value": "Lagerplaceringen er utilgængelig"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage location is unavailable"
+            "value": "Η θέση αποθήκευσης δεν είναι διαθέσιμη"
           }
         },
         "es-419": {
@@ -9668,79 +9668,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage location is unavailable"
+            "value": "Tallennussijainti ei ole käytettävissä"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'emplacement de stockage n'est pas disponible"
+            "value": "L'emplacement de stockage est indisponible"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage location is unavailable"
+            "value": "מיקום האחסון אינו זמין"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage location is unavailable"
+            "value": "संग्रहण स्थान अनुपलब्ध है"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage location is unavailable"
+            "value": "Lokacija pohrane nije dostupna"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage location is unavailable"
+            "value": "A tárolási hely nem érhető el"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lokasi penyimpanan tidak tersedia"
+            "value": "Lokasi storan tidak tersedia"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage location is unavailable"
+            "value": "Lagringsplasseringen er utilgjengelig"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O local de armazenamento não está disponível"
+            "value": "A localização de armazenamento não está disponível"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "La posizione di archiviazione non è disponibile"
+            "value": "Locația de stocare nu este disponibilă"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Miejsce przechowywania jest niedostępne"
+            "value": "Umiestnenie úložiska nie je k dispozícii"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storage location is unavailable"
+            "value": "Lagringsplatsen är otillgänglig"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Место хранения недоступно"
+            "value": "Розташування сховища недоступне"
           }
         }
       }
@@ -9870,37 +9870,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Formatos admitidos"
+            "value": "Formats compatibles"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Obsługiwane formaty"
+            "value": "Podporované formáty"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supported Formats"
+            "value": "Understøttede formater"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supported Formats"
+            "value": "Υποστηριζόμενες μορφές"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Formatos admitidos"
+            "value": "Formatos compatibles"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supported Formats"
+            "value": "Tuetut muodot"
           }
         },
         "fr-CA": {
@@ -9912,67 +9912,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supported Formats"
+            "value": "פורמטים נתמכים"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supported Formats"
+            "value": "समर्थित फ़ॉर्मेट"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supported Formats"
+            "value": "Podržani formati"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supported Formats"
+            "value": "Támogatott formátumok"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Format yang Didukung"
+            "value": "Format Disokong"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supported Formats"
+            "value": "Støttede formater"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Formatos Suportados"
+            "value": "Formatos suportados"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Formati supportati"
+            "value": "Formate acceptate"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Obsługiwane formaty"
+            "value": "Podporované formáty"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supported Formats"
+            "value": "Format som stöds"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Поддерживаемые форматы"
+            "value": "Підтримувані формати"
           }
         }
       }
@@ -10102,25 +10102,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ya no se puede acceder al archivo original"
+            "value": "Ja no es pot accedir al fitxer original"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie można już uzyskać dostępu do oryginalnego pliku"
+            "value": "K původnímu souboru již nelze přistoupit"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "The original file can no longer be accessed"
+            "value": "Der kan ikke længere fås adgang til den oprindelige fil"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "The original file can no longer be accessed"
+            "value": "Δεν είναι πλέον δυνατή η πρόσβαση στο αρχικό αρχείο"
           }
         },
         "es-419": {
@@ -10132,7 +10132,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "The original file can no longer be accessed"
+            "value": "Alkuperäiseen tiedostoon ei enää pääse käsiksi"
           }
         },
         "fr-CA": {
@@ -10144,67 +10144,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "The original file can no longer be accessed"
+            "value": "לא ניתן עוד לגשת לקובץ המקורי"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "The original file can no longer be accessed"
+            "value": "मूल फ़ाइल तक अब पहुँचा नहीं जा सकता"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The original file can no longer be accessed"
+            "value": "Izvornoj datoteci više nije moguće pristupiti"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "The original file can no longer be accessed"
+            "value": "Az eredeti fájl már nem érhető el"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "File asli tidak dapat diakses lagi"
+            "value": "Fail asal tidak lagi boleh diakses"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "The original file can no longer be accessed"
+            "value": "Den opprinnelige filen er ikke lenger tilgjengelig"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O arquivo original não pode mais ser acessado"
+            "value": "Já não é possível aceder ao ficheiro original"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non è più possibile accedere al file originale"
+            "value": "Fișierul original nu mai poate fi accesat"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie można już uzyskać dostępu do oryginalnego pliku"
+            "value": "K pôvodnému súboru už nemožno získať prístup"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "The original file can no longer be accessed"
+            "value": "Den ursprungliga filen kan inte längre nås"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Исходный файл больше не доступен"
+            "value": "Доступ до оригінального файлу більше неможливий"
           }
         }
       }
@@ -10334,13 +10334,13 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tipo"
+            "value": "Tipus"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wpisz"
+            "value": "Typ"
           }
         },
         "da": {
@@ -10352,7 +10352,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Τύπος"
           }
         },
         "es-419": {
@@ -10364,43 +10364,43 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Tyyppi"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tapez"
+            "value": "Type"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "סוג"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "प्रकार"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Vrsta"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Típus"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ketik"
+            "value": "Jenis"
           }
         },
         "nb": {
@@ -10418,19 +10418,19 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digitare"
+            "value": "Tip"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wpisz"
+            "value": "Typ"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Typ"
           }
         },
         "uk": {
@@ -10566,25 +10566,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manual de usuario"
+            "value": "Manual d'usuari"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Instrukcja obsługi"
+            "value": "Uživatelská příručka"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Brugervejledning"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Εγχειρίδιο χρήσης"
           }
         },
         "es-419": {
@@ -10596,7 +10596,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Käyttöopas"
           }
         },
         "fr-CA": {
@@ -10608,67 +10608,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "מדריך למשתמש"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "उपयोगकर्ता पुस्तिका"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Korisnički priručnik"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Felhasználói kézikönyv"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panduan Pengguna"
+            "value": "Manual Pengguna"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Brukerhåndbok"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manual do usuário"
+            "value": "Manual do utilizador"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manuale dell'utente"
+            "value": "Manual de utilizare"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Instrukcja obsługi"
+            "value": "Používateľská príručka"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Användarhandbok"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Руководство пользователя"
+            "value": "Посібник користувача"
           }
         }
       }
@@ -10798,13 +10798,13 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versión"
+            "value": "Versió"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wersja"
+            "value": "Verze"
           }
         },
         "da": {
@@ -10816,7 +10816,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Έκδοση"
           }
         },
         "es-419": {
@@ -10828,7 +10828,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Versio"
           }
         },
         "fr-CA": {
@@ -10840,25 +10840,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "גרסה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "संस्करण"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Verzija"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Verzió"
           }
         },
         "ms": {
@@ -10870,7 +10870,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Versjon"
           }
         },
         "pt-PT": {
@@ -10882,13 +10882,13 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versione"
+            "value": "Versiune"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wersja"
+            "value": "Verzia"
           }
         },
         "sv": {
@@ -10900,7 +10900,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Версия"
+            "value": "Версія"
           }
         }
       }
@@ -11030,25 +11030,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esperando para copiar"
+            "value": "Esperant per copiar"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oczekiwanie na kopiowanie"
+            "value": "Čeká na kopírování"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waiting to Copy"
+            "value": "Venter på at kopiere"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waiting to Copy"
+            "value": "Αναμονή για αντιγραφή"
           }
         },
         "es-419": {
@@ -11060,7 +11060,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waiting to Copy"
+            "value": "Odotetaan kopiointia"
           }
         },
         "fr-CA": {
@@ -11072,25 +11072,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waiting to Copy"
+            "value": "ממתין להעתקה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waiting to Copy"
+            "value": "कॉपी करने की प्रतीक्षा"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waiting to Copy"
+            "value": "Čeka kopiranje"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waiting to Copy"
+            "value": "Másolásra vár"
           }
         },
         "ms": {
@@ -11102,37 +11102,37 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waiting to Copy"
+            "value": "Venter på å kopiere"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esperando para copiar"
+            "value": "A aguardar cópia"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "In attesa di copiare"
+            "value": "Se așteaptă copierea"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oczekiwanie na kopiowanie"
+            "value": "Čaká na kopírovanie"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waiting to Copy"
+            "value": "Väntar på att kopiera"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ожидание копирования"
+            "value": "Очікування копіювання"
           }
         }
       }

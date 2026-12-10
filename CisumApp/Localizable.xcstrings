@@ -127,109 +127,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "El directorio de soporte de aplicaciones no existe"
+            "value": "La carpeta App Support no existeix"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Katalog wsparcia aplikacji nie istnieje"
+            "value": "Adresář App Support neexistuje"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Support directory does not exist"
+            "value": "Mappen App Support findes ikke"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Support directory does not exist"
+            "value": "Ο φάκελος App Support δεν υπάρχει"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "El directorio de soporte de aplicaciones no existe"
+            "value": "La carpeta App Support no existe"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Support directory does not exist"
+            "value": "App Support -hakemistoa ei ole"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le répertoire App Support n’existe pas"
+            "value": "Le dossier App Support n'existe pas"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Support directory does not exist"
+            "value": "תיקיית התמיכה של האפליקציה אינה קיימת"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Support directory does not exist"
+            "value": "App Support डायरेक्टरी मौजूद नहीं है"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Support directory does not exist"
+            "value": "Mapa App Support ne postoji"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Support directory does not exist"
+            "value": "Az App Support mappa nem létezik"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Direktori Dukungan Aplikasi tidak ada"
+            "value": "Direktori Sokongan App tidak wujud"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Support directory does not exist"
+            "value": "App Support-mappen finnes ikke"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O diretório de suporte do aplicativo não existe"
+            "value": "A pasta App Support não existe"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "La directory di supporto dell'app non esiste"
+            "value": "Directorul App Support nu există"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Katalog wsparcia aplikacji nie istnieje"
+            "value": "Priečinok App Support neexistuje"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "App Support directory does not exist"
+            "value": "Mappen App Support finns inte"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Каталог поддержки приложений не существует"
+            "value": "Каталог App Support не існує"
           }
         }
       }
@@ -359,25 +359,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apariencia"
+            "value": "Aparença"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wygląd"
+            "value": "Vzhled"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appearance"
+            "value": "Udseende"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appearance"
+            "value": "Εμφάνιση"
           }
         },
         "es-419": {
@@ -389,7 +389,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appearance"
+            "value": "Ulkoasu"
           }
         },
         "fr-CA": {
@@ -401,25 +401,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appearance"
+            "value": "מראה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appearance"
+            "value": "रूप"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appearance"
+            "value": "Izgled"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appearance"
+            "value": "Megjelenés"
           }
         },
         "ms": {
@@ -431,7 +431,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appearance"
+            "value": "Utseende"
           }
         },
         "pt-PT": {
@@ -443,25 +443,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aspetto"
+            "value": "Aspect"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wygląd"
+            "value": "Vzhľad"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appearance"
+            "value": "Utseende"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Внешний вид"
+            "value": "Вигляд"
           }
         }
       }
@@ -824,25 +824,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "El directorio del contenedor no existe"
+            "value": "El directori del contenidor no existeix"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Katalog kontenerów nie istnieje"
+            "value": "Adresář kontejneru neexistuje"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Container directory does not exist"
+            "value": "Containerbiblioteket findes ikke"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Container directory does not exist"
+            "value": "Ο κατάλογος του κοντέινερ δεν υπάρχει"
           }
         },
         "es-419": {
@@ -854,7 +854,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Container directory does not exist"
+            "value": "Säiliön hakemistoa ei ole olemassa"
           }
         },
         "fr-CA": {
@@ -866,67 +866,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Container directory does not exist"
+            "value": "ספריית המיכל אינה קיימת"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Container directory does not exist"
+            "value": "कंटेनर निर्देशिका मौजूद नहीं है"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Container directory does not exist"
+            "value": "Direktorij spremnika ne postoji"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Container directory does not exist"
+            "value": "A tároló könyvtára nem létezik"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Direktori kontainer tidak ada"
+            "value": "Direktori bekas tidak wujud"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Container directory does not exist"
+            "value": "Container-mappen finnes ikke"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O diretório do contêiner não existe"
+            "value": "O diretório do contentor não existe"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "La directory del contenitore non esiste"
+            "value": "Directorul containerului nu există"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Katalog kontenerów nie istnieje"
+            "value": "Adresár kontajnera neexistuje"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Container directory does not exist"
+            "value": "Behållarkatalogen finns inte"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Каталог контейнера не существует"
+            "value": "Каталог контейнера не існує"
           }
         }
       }
@@ -1057,25 +1057,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "El directorio de la base de datos no existe"
+            "value": "El directori de la base de dades no existeix"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Katalog bazy danych nie istnieje"
+            "value": "Adresář databáze neexistuje"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Database directory does not exist"
+            "value": "Databasebiblioteket findes ikke"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Database directory does not exist"
+            "value": "Ο κατάλογος της βάσης δεδομένων δεν υπάρχει"
           }
         },
         "es-419": {
@@ -1087,79 +1087,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Database directory does not exist"
+            "value": "Tietokantakansiota ei ole olemassa"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le répertoire de la base de données n'existe pas"
+            "value": "Le répertoire de base de données n'existe pas"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Database directory does not exist"
+            "value": "ספריית מסד הנתונים אינה קיימת"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Database directory does not exist"
+            "value": "डेटाबेस निर्देशिका मौजूद नहीं है"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Database directory does not exist"
+            "value": "Direktorij baze podataka ne postoji"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Database directory does not exist"
+            "value": "Az adatbázis-könyvtár nem létezik"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Direktori database tidak ada"
+            "value": "Direktori pangkalan data tidak wujud"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Database directory does not exist"
+            "value": "Databasemappen finnes ikke"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O diretório do banco de dados não existe"
+            "value": "O diretório da base de dados não existe"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "La directory del database non esiste"
+            "value": "Directorul bazei de date nu există"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Katalog bazy danych nie istnieje"
+            "value": "Adresár databázy neexistuje"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Database directory does not exist"
+            "value": "Databaskatalogen finns inte"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Каталог базы данных не существует"
+            "value": "Каталог бази даних не існує"
           }
         }
       }
@@ -1290,13 +1290,13 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "DEPURAR"
+            "value": "DEBUG"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "DEBUGUJ"
+            "value": "DEBUG"
           }
         },
         "da": {
@@ -1314,7 +1314,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "DEPURAR"
+            "value": "DEBUG"
           }
         },
         "fi": {
@@ -1326,7 +1326,7 @@
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "DÉBOGAGE"
+            "value": "DEBUG"
           }
         },
         "he": {
@@ -1368,7 +1368,7 @@
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "DEBUGAR"
+            "value": "DEBUG"
           }
         },
         "ro": {
@@ -1380,7 +1380,7 @@
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "DEBUGUJ"
+            "value": "DEBUG"
           }
         },
         "sv": {
@@ -1392,7 +1392,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "ОТЛАДКА"
+            "value": "DEBUG"
           }
         }
       }
@@ -1523,37 +1523,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "El directorio de documentos no existe."
+            "value": "El directori de documents no existeix"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Katalog Dokumenty nie istnieje"
+            "value": "Adresář dokumentů neexistuje"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Documents directory does not exist"
+            "value": "Dokumentbiblioteket findes ikke"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Documents directory does not exist"
+            "value": "Ο κατάλογος εγγράφων δεν υπάρχει"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "El directorio de documentos no existe."
+            "value": "El directorio de documentos no existe"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Documents directory does not exist"
+            "value": "Asiakirjakansiota ei ole olemassa"
           }
         },
         "fr-CA": {
@@ -1565,37 +1565,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Documents directory does not exist"
+            "value": "ספריית המסמכים אינה קיימת"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Documents directory does not exist"
+            "value": "दस्तावेज़ निर्देशिका मौजूद नहीं है"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Documents directory does not exist"
+            "value": "Direktorij dokumenata ne postoji"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Documents directory does not exist"
+            "value": "A dokumentumok könyvtára nem létezik"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Direktori dokumen tidak ada"
+            "value": "Direktori dokumen tidak wujud"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Documents directory does not exist"
+            "value": "Dokumentmappen finnes ikke"
           }
         },
         "pt-PT": {
@@ -1607,25 +1607,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "La directory dei documenti non esiste"
+            "value": "Directorul de documente nu există"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Katalog Dokumenty nie istnieje"
+            "value": "Adresár dokumentov neexistuje"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Documents directory does not exist"
+            "value": "Dokumentkatalogen finns inte"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Каталог документов не существует"
+            "value": "Каталог документів не існує"
           }
         }
       }
@@ -1755,25 +1755,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error al abrir el directorio"
+            "value": "Error en obrir el directori"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Błąd podczas otwierania katalogu"
+            "value": "Chyba při otevírání adresáře"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error Opening Directory"
+            "value": "Fejl ved åbning af mappe"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error Opening Directory"
+            "value": "Σφάλμα ανοίγματος καταλόγου"
           }
         },
         "es-419": {
@@ -1785,79 +1785,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error Opening Directory"
+            "value": "Virhe hakemiston avaamisessa"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erreur lors de l'ouverture du répertoire"
+            "value": "Erreur d'ouverture du dossier"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error Opening Directory"
+            "value": "שגיאה בפתיחת הספרייה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error Opening Directory"
+            "value": "निर्देशिका खोलने में त्रुटि"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error Opening Directory"
+            "value": "Pogreška pri otvaranju direktorija"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error Opening Directory"
+            "value": "Hiba a könyvtár megnyitásakor"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kesalahan Membuka Direktori"
+            "value": "Ralat Membuka Direktori"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error Opening Directory"
+            "value": "Feil ved åpning av mappe"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erro ao abrir diretório"
+            "value": "Erro ao abrir o diretório"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Errore durante l'apertura della directory"
+            "value": "Eroare la deschiderea directorului"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Błąd podczas otwierania katalogu"
+            "value": "Chyba pri otváraní adresára"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error Opening Directory"
+            "value": "Fel vid öppning av katalog"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ошибка открытия каталога"
+            "value": "Помилка відкриття каталогу"
           }
         }
       }
@@ -1993,19 +1993,19 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przechodzi do poprzedniego utworu."
+            "value": "Přejde na předchozí skladbu."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Goes to the previous track."
+            "value": "Går til det forrige spor."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Goes to the previous track."
+            "value": "Μεταβαίνει στο προηγούμενο κομμάτι."
           }
         },
         "es-419": {
@@ -2017,7 +2017,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Goes to the previous track."
+            "value": "Siirtyy edelliseen kappaleeseen."
           }
         },
         "fr-CA": {
@@ -2029,37 +2029,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Goes to the previous track."
+            "value": "עובר לרצועה הקודמת."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Goes to the previous track."
+            "value": "पिछले ट्रैक पर जाता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Goes to the previous track."
+            "value": "Prelazi na prethodni zapis."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Goes to the previous track."
+            "value": "Az előző számra lép."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beralih ke trek sebelumnya."
+            "value": "Pergi ke trek sebelumnya."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Goes to the previous track."
+            "value": "Går til forrige spor."
           }
         },
         "pt-PT": {
@@ -2071,25 +2071,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passa alla traccia precedente."
+            "value": "Trece la piesa anterioară."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przechodzi do poprzedniego utworu."
+            "value": "Prejde na predchádzajúcu skladbu."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Goes to the previous track."
+            "value": "Går till föregående spår."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Переход к предыдущему треку."
+            "value": "Переходить до попереднього треку."
           }
         }
       }
@@ -2219,37 +2219,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Caché de medios"
+            "value": "Memòria cau multimèdia"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pamięć podręczna multimediów"
+            "value": "Mezipaměť médií"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Cache"
+            "value": "Mediecache"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Cache"
+            "value": "Προσωρινή μνήμη πολυμέσων"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Caché de medios"
+            "value": "Caché de multimedia"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Cache"
+            "value": "Mediivälimuisti"
           }
         },
         "fr-CA": {
@@ -2261,67 +2261,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Cache"
+            "value": "מטמון מדיה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Cache"
+            "value": "मीडिया कैश"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Cache"
+            "value": "Predmemorija medija"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Cache"
+            "value": "Médiagyorsítótár"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tembolok Media"
+            "value": "Cache Media"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Cache"
+            "value": "Mediebuffer"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cache de mídia"
+            "value": "Cache de multimédia"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cache multimediale"
+            "value": "Memorie cache media"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pamięć podręczna multimediów"
+            "value": "Mediálna vyrovnávacia pamäť"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media Cache"
+            "value": "Mediacache"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Медиа-кэш"
+            "value": "Кеш медіа"
           }
         }
       }
@@ -2451,25 +2451,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Caché de red"
+            "value": "Memòria cau de xarxa"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pamięć podręczna sieci"
+            "value": "Síťová mezipaměť"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Network Cache"
+            "value": "Netværkscache"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Network Cache"
+            "value": "Προσωρινή μνήμη δικτύου"
           }
         },
         "es-419": {
@@ -2481,7 +2481,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Network Cache"
+            "value": "Verkkovälimuisti"
           }
         },
         "fr-CA": {
@@ -2493,37 +2493,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Network Cache"
+            "value": "מטמון רשת"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Network Cache"
+            "value": "नेटवर्क कैश"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Network Cache"
+            "value": "Mrežna predmemorija"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Network Cache"
+            "value": "Hálózati gyorsítótár"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tembolok Jaringan"
+            "value": "Cache Rangkaian"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Network Cache"
+            "value": "Nettverksbuffer"
           }
         },
         "pt-PT": {
@@ -2535,25 +2535,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cache di rete"
+            "value": "Memorie cache rețea"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pamięć podręczna sieci"
+            "value": "Sieťová vyrovnávacia pamäť"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Network Cache"
+            "value": "Nätverkscache"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сетевой кэш"
+            "value": "Мережевий кеш"
           }
         }
       }
@@ -2683,37 +2683,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Siguiente pista"
+            "value": "Pista següent"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Następny utwór"
+            "value": "Další skladba"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next Track"
+            "value": "Næste spor"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next Track"
+            "value": "Επόμενο κομμάτι"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Siguiente pista"
+            "value": "Pista siguiente"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next Track"
+            "value": "Seuraava kappale"
           }
         },
         "fr-CA": {
@@ -2725,67 +2725,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next Track"
+            "value": "רצועה הבאה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next Track"
+            "value": "अगला ट्रैक"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next Track"
+            "value": "Sljedeći zapis"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next Track"
+            "value": "Következő szám"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lagu Berikutnya"
+            "value": "Trek Seterusnya"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next Track"
+            "value": "Neste spor"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Próxima faixa"
+            "value": "Faixa seguinte"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Traccia successiva"
+            "value": "Piesa următoare"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Następny utwór"
+            "value": "Ďalšia skladba"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next Track"
+            "value": "Nästa spår"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Следующий трек"
+            "value": "Наступний трек"
           }
         }
       }
@@ -2915,7 +2915,7 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "bien"
+            "value": "D'acord"
           }
         },
         "cs": {
@@ -2939,7 +2939,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "bien"
+            "value": "OK"
           }
         },
         "fi": {
@@ -2951,37 +2951,37 @@
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "D'accord"
+            "value": "OK"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "OK"
+            "value": "אישור"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OK"
+            "value": "ठीक है"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "OK"
+            "value": "U redu"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "OK"
+            "value": "Rendben"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oke"
+            "value": "OK"
           }
         },
         "nb": {
@@ -2999,7 +2999,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Va bene"
+            "value": "OK"
           }
         },
         "sk": {
@@ -3017,7 +3017,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "ОК"
+            "value": "OK"
           }
         }
       }
@@ -3148,109 +3148,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio de soporte de aplicaciones"
+            "value": "Obre la carpeta de suport de l'app"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog wsparcia aplikacji"
+            "value": "Otevřít složku podpory aplikace"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open App Support Directory"
+            "value": "Åbn app-supportmappe"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open App Support Directory"
+            "value": "Άνοιγμα φακέλου υποστήριξης εφαρμογής"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio de soporte de aplicaciones"
+            "value": "Abrir la carpeta de soporte de la app"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open App Support Directory"
+            "value": "Avaa apin tukikansio"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir le répertoire de support des applications"
+            "value": "Ouvrir le dossier de support de l'app"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open App Support Directory"
+            "value": "פתח תיקיית תמיכת האפליקציה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open App Support Directory"
+            "value": "ऐप सहायता फ़ोल्डर खोलें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open App Support Directory"
+            "value": "Otvori mapu podrške aplikacije"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open App Support Directory"
+            "value": "Az alkalmazás támogatási mappájának megnyitása"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buka Direktori Dukungan Aplikasi"
+            "value": "Buka Folder Sokongan Apl"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open App Support Directory"
+            "value": "Åpne appstøttemappen"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abra o diretório de suporte de aplicativos"
+            "value": "Abrir a pasta de suporte da app"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri la directory di supporto dell'app"
+            "value": "Deschide dosarul de suport al aplicației"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog wsparcia aplikacji"
+            "value": "Otvoriť priečinok podpory aplikácie"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open App Support Directory"
+            "value": "Öppna appens supportmapp"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открыть каталог поддержки приложений"
+            "value": "Відкрити теку підтримки застосунку"
           }
         }
       }
@@ -3381,109 +3381,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio de contenedores"
+            "value": "Obre la carpeta del contenidor"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog kontenerów"
+            "value": "Otevřít složku kontejneru"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Container Directory"
+            "value": "Åbn containermappe"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Container Directory"
+            "value": "Άνοιγμα φακέλου κοντέινερ"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio de contenedores"
+            "value": "Abrir la carpeta del contenedor"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Container Directory"
+            "value": "Avaa säilön kansio"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir le répertoire des conteneurs"
+            "value": "Ouvrir le dossier du conteneur"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Container Directory"
+            "value": "פתח תיקיית מכולה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Container Directory"
+            "value": "कंटेनर फ़ोल्डर खोलें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Container Directory"
+            "value": "Otvori mapu spremnika"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Container Directory"
+            "value": "A tárolómappa megnyitása"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buka Direktori Kontainer"
+            "value": "Buka Folder Bekas"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Container Directory"
+            "value": "Åpne beholdermappe"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir diretório de contêineres"
+            "value": "Abrir a pasta do contentor"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri la directory dei contenitori"
+            "value": "Deschide dosarul containerului"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog kontenerów"
+            "value": "Otvoriť priečinok kontajnera"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Container Directory"
+            "value": "Öppna containermappen"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открыть каталог контейнеров"
+            "value": "Відкрити теку контейнера"
           }
         }
       }
@@ -3614,109 +3614,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio de base de datos"
+            "value": "Obre la carpeta de la base de dades"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog bazy danych"
+            "value": "Otevřít složku databáze"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Database Directory"
+            "value": "Åbn databasemappe"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Database Directory"
+            "value": "Άνοιγμα φακέλου βάσης δεδομένων"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio de base de datos"
+            "value": "Abrir la carpeta de la base de datos"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Database Directory"
+            "value": "Avaa tietokantakansio"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir le répertoire de base de données"
+            "value": "Ouvrir le dossier de la base de données"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Database Directory"
+            "value": "פתח תיקיית מסד נתונים"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Database Directory"
+            "value": "डेटाबेस फ़ोल्डर खोलें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Database Directory"
+            "value": "Otvori mapu baze podataka"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Database Directory"
+            "value": "Adatbázismappa megnyitása"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buka Direktori Basis Data"
+            "value": "Buka Folder Pangkalan Data"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Database Directory"
+            "value": "Åpne databasemappe"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abra o diretório do banco de dados"
+            "value": "Abrir a pasta da base de dados"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri la directory del database"
+            "value": "Deschide dosarul bazei de date"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog bazy danych"
+            "value": "Otvoriť priečinok databázy"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Database Directory"
+            "value": "Öppna databasmappen"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открыть каталог базы данных"
+            "value": "Відкрити теку бази даних"
           }
         }
       }
@@ -3847,109 +3847,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio de documentos"
+            "value": "Obre la carpeta de documents"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog dokumentów"
+            "value": "Otevřít složku dokumentů"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Documents Directory"
+            "value": "Åbn dokumentmappe"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Documents Directory"
+            "value": "Άνοιγμα φακέλου εγγράφων"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio de documentos"
+            "value": "Abrir la carpeta de documentos"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Documents Directory"
+            "value": "Avaa asiakirjakansio"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir le répertoire de documents"
+            "value": "Ouvrir le dossier de documents"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Documents Directory"
+            "value": "פתח תיקיית מסמכים"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Documents Directory"
+            "value": "दस्तावेज़ फ़ोल्डर खोलें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Documents Directory"
+            "value": "Otvori mapu dokumenata"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Documents Directory"
+            "value": "Dokumentumok mappa megnyitása"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buka Direktori Dokumen"
+            "value": "Buka Folder Dokumen"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Documents Directory"
+            "value": "Åpne dokumentmappe"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir diretório de documentos"
+            "value": "Abrir a pasta de documentos"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri la directory dei documenti"
+            "value": "Deschide dosarul de documente"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog dokumentów"
+            "value": "Otvoriť priečinok dokumentov"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Documents Directory"
+            "value": "Öppna dokumentmappen"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открыть каталог документов"
+            "value": "Відкрити теку документів"
           }
         }
       }
@@ -4079,37 +4079,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reproducir/Pausar"
+            "value": "Reprodueix/Pausa"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odtwórz/Wstrzymaj"
+            "value": "Přehrát/Pozastavit"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play/Pause"
+            "value": "Afspil/Pause"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play/Pause"
+            "value": "Αναπαραγωγή/Παύση"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reproducir/Pausar"
+            "value": "Reproducir/Pausa"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play/Pause"
+            "value": "Toista/Keskeytä"
           }
         },
         "fr-CA": {
@@ -4121,67 +4121,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play/Pause"
+            "value": "נגן/השהה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play/Pause"
+            "value": "चलाएँ/रोकें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play/Pause"
+            "value": "Reproduciraj/Pauziraj"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play/Pause"
+            "value": "Lejátszás/Szünet"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Putar/Jeda"
+            "value": "Main/Jeda"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play/Pause"
+            "value": "Spill av/Pause"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reproduzir/Pausar"
+            "value": "Reproduzir/Pausa"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Riproduci/Pausa"
+            "value": "Redă/Pauză"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odtwórz/Wstrzymaj"
+            "value": "Prehrať/Pozastaviť"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play/Pause"
+            "value": "Spela/Pausa"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Воспроизведение/Пауза"
+            "value": "Відтворити/Пауза"
           }
         }
       }
@@ -4317,19 +4317,19 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Poprzedni utwór"
+            "value": "Předchozí skladba"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Previous Track"
+            "value": "Forrige spor"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Previous Track"
+            "value": "Προηγούμενο κομμάτι"
           }
         },
         "es-419": {
@@ -4341,7 +4341,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Previous Track"
+            "value": "Edellinen kappale"
           }
         },
         "fr-CA": {
@@ -4353,67 +4353,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Previous Track"
+            "value": "רצועה קודמת"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Previous Track"
+            "value": "पिछला ट्रैक"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Previous Track"
+            "value": "Prethodni zapis"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Previous Track"
+            "value": "Előző szám"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lagu Sebelumnya"
+            "value": "Trek Sebelumnya"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Previous Track"
+            "value": "Forrige spor"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Faixa Anterior"
+            "value": "Faixa anterior"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Traccia precedente"
+            "value": "Piesa anterioară"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Poprzedni utwór"
+            "value": "Predchádzajúca skladba"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Previous Track"
+            "value": "Föregående spår"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Предыдущий трек"
+            "value": "Попередній трек"
           }
         }
       }
@@ -4544,109 +4544,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Configuración"
+            "value": "Configuració"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ustawienia"
+            "value": "Nastavení"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Settings"
+            "value": "Indstillinger"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Settings"
+            "value": "Ρυθμίσεις"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Configuración"
+            "value": "Ajustes"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Settings"
+            "value": "Asetukset"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paramètres"
+            "value": "Réglages"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Settings"
+            "value": "הגדרות"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Settings"
+            "value": "सेटिंग्स"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Settings"
+            "value": "Postavke"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Settings"
+            "value": "Beállítások"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pengaturan"
+            "value": "Tetapan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Settings"
+            "value": "Innstillinger"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Configurações"
+            "value": "Definições"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impostazioni"
+            "value": "Setări"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ustawienia"
+            "value": "Nastavenia"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Settings"
+            "value": "Inställningar"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Настройки"
+            "value": "Налаштування"
           }
         }
       }
@@ -4776,37 +4776,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salta a la siguiente pista."
+            "value": "Salta a la pista següent."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przechodzi do następnego utworu."
+            "value": "Přeskočí na další skladbu."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skips to the next track."
+            "value": "Springer til næste spor."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skips to the next track."
+            "value": "Μεταβαίνει στο επόμενο κομμάτι."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salta a la siguiente pista."
+            "value": "Salta a la pista siguiente."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skips to the next track."
+            "value": "Siirtyy seuraavaan kappaleeseen."
           }
         },
         "fr-CA": {
@@ -4818,67 +4818,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skips to the next track."
+            "value": "מדלג לרצועה הבאה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skips to the next track."
+            "value": "अगले ट्रैक पर जाता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skips to the next track."
+            "value": "Preskače na sljedeći zapis."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skips to the next track."
+            "value": "A következő számra ugrik."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lompat ke trek berikutnya."
+            "value": "Melompat ke trek seterusnya."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skips to the next track."
+            "value": "Hopper til neste spor."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pula para a próxima faixa."
+            "value": "Salta para a faixa seguinte."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passa alla traccia successiva."
+            "value": "Sare la piesa următoare."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przechodzi do następnego utworu."
+            "value": "Preskočí na ďalšiu skladbu."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skips to the next track."
+            "value": "Hoppar till nästa spår."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Переход к следующему треку."
+            "value": "Переходить до наступного треку."
           }
         }
       }
@@ -5014,19 +5014,19 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Temat"
+            "value": "Motiv"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Theme"
+            "value": "Tema"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Theme"
+            "value": "Θέμα"
           }
         },
         "es-419": {
@@ -5038,7 +5038,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Theme"
+            "value": "Teema"
           }
         },
         "fr-CA": {
@@ -5050,25 +5050,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Theme"
+            "value": "ערכת נושא"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Theme"
+            "value": "थीम"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Theme"
+            "value": "Tema"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Theme"
+            "value": "Téma"
           }
         },
         "ms": {
@@ -5080,7 +5080,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Theme"
+            "value": "Tema"
           }
         },
         "pt-PT": {
@@ -5092,19 +5092,19 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tema"
+            "value": "Temă"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Temat"
+            "value": "Téma"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Theme"
+            "value": "Tema"
           }
         },
         "uk": {
@@ -5240,25 +5240,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Caché de miniaturas"
+            "value": "Memòria cau de miniatures"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pamięć podręczna miniatur"
+            "value": "Mezipaměť náhledů"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thumbnail Cache"
+            "value": "Miniaturecache"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thumbnail Cache"
+            "value": "Προσωρινή μνήμη μικρογραφιών"
           }
         },
         "es-419": {
@@ -5270,49 +5270,49 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thumbnail Cache"
+            "value": "Pikkukuvien välimuisti"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cache de vignettes"
+            "value": "Cache des vignettes"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thumbnail Cache"
+            "value": "מטמון תמונות ממוזערות"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thumbnail Cache"
+            "value": "थंबनेल कैश"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thumbnail Cache"
+            "value": "Predmemorija sličica"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thumbnail Cache"
+            "value": "Bélyegkép-gyorsítótár"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tembolok Gambar Kecil"
+            "value": "Cache lakaran kenit"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thumbnail Cache"
+            "value": "Miniatyrbuffer"
           }
         },
         "pt-PT": {
@@ -5324,25 +5324,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cache delle miniature"
+            "value": "Memorie cache miniaturi"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pamięć podręczna miniatur"
+            "value": "Vyrovnávacia pamäť miniatúr"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thumbnail Cache"
+            "value": "Miniatyrbildscache"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Кэш миниатюр"
+            "value": "Кеш мініатюр"
           }
         }
       }
@@ -5472,25 +5472,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alterna el estado de reproducción."
+            "value": "Alterna l'estat de reproducció."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przełącza stan odtwarzania."
+            "value": "Přepíná stav přehrávání."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toggles playback state."
+            "value": "Skifter afspilningstilstand."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toggles playback state."
+            "value": "Εναλλάσσει την κατάσταση αναπαραγωγής."
           }
         },
         "es-419": {
@@ -5502,49 +5502,49 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toggles playback state."
+            "value": "Vaihtaa toistotilaa."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bascule l’état de lecture."
+            "value": "Bascule l'état de lecture."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toggles playback state."
+            "value": "מחליף את מצב הנגינה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toggles playback state."
+            "value": "प्लेबैक स्थिति टॉगल करता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toggles playback state."
+            "value": "Mijenja stanje reprodukcije."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toggles playback state."
+            "value": "Váltja a lejátszási állapotot."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mengalihkan status pemutaran."
+            "value": "Menogol keadaan main semula."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toggles playback state."
+            "value": "Veksler avspillingstilstand."
           }
         },
         "pt-PT": {
@@ -5556,25 +5556,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cambia lo stato di riproduzione."
+            "value": "Comută starea de redare."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przełącza stan odtwarzania."
+            "value": "Prepína stav prehrávania."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toggles playback state."
+            "value": "Växlar uppspelningstillstånd."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Переключает состояние воспроизведения."
+            "value": "Перемикає стан відтворення."
           }
         }
       }

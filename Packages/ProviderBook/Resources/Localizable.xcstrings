@@ -126,25 +126,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se produjo un error al inicializar el complemento."
+            "value": "S'ha produït un error en inicialitzar el connector."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wystąpił błąd podczas inicjowania wtyczki."
+            "value": "Při inicializaci pluginu došlo k chybě."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "An error occurred while initializing the plugin."
+            "value": "Der opstod en fejl under initialisering af plugin'et."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "An error occurred while initializing the plugin."
+            "value": "Παρουσιάστηκε σφάλμα κατά την αρχικοποίηση του πρόσθετου."
           }
         },
         "es-419": {
@@ -156,79 +156,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "An error occurred while initializing the plugin."
+            "value": "Liitännäisen alustuksen aikana tapahtui virhe."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Une erreur s'est produite lors de l'initialisation du plugin."
+            "value": "Une erreur s'est produite lors de l'initialisation de l'extension."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "An error occurred while initializing the plugin."
+            "value": "אירעה שגיאה בעת אתחול התוסף."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "An error occurred while initializing the plugin."
+            "value": "प्लगइन प्रारंभ करते समय कोई त्रुटि हुई।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "An error occurred while initializing the plugin."
+            "value": "Došlo je do pogreške pri inicijalizaciji dodatka."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "An error occurred while initializing the plugin."
+            "value": "Hiba történt a bővítmény inicializálásakor."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Terjadi kesalahan saat menginisialisasi plugin."
+            "value": "Ralat berlaku semasa memulakan pemalam."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "An error occurred while initializing the plugin."
+            "value": "Det oppstod en feil under initialisering av programtillegget."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ocorreu um erro ao inicializar o plugin."
+            "value": "Ocorreu um erro ao inicializar a extensão."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Si è verificato un errore durante l'inizializzazione del plugin."
+            "value": "A apărut o eroare la inițializarea modulului."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wystąpił błąd podczas inicjowania wtyczki."
+            "value": "Pri inicializácii doplnku sa vyskytla chyba."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "An error occurred while initializing the plugin."
+            "value": "Ett fel uppstod när tillägget initierades."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Произошла ошибка при инициализации плагина."
+            "value": "Під час ініціалізації плагіна сталася помилка."
           }
         }
       }
@@ -358,25 +358,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiolibro"
+            "value": "Audiolllibre"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Książka audio"
+            "value": "Audiokniha"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook"
+            "value": "Lydbog"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook"
+            "value": "Ηχητικό βιβλίο"
           }
         },
         "es-419": {
@@ -388,7 +388,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook"
+            "value": "Äänikirja"
           }
         },
         "fr-CA": {
@@ -400,25 +400,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook"
+            "value": "ספר שמע"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook"
+            "value": "ऑडियोबुक"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook"
+            "value": "Zvučna knjiga"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook"
+            "value": "Hangoskönyv"
           }
         },
         "ms": {
@@ -430,7 +430,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook"
+            "value": "Lydbok"
           }
         },
         "pt-PT": {
@@ -442,25 +442,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiolibro"
+            "value": "Carte audio"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Książka audio"
+            "value": "Audiokniha"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook"
+            "value": "Ljudbok"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Аудиокнига"
+            "value": "Аудіокнига"
           }
         }
       }
@@ -590,25 +590,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reproducción de audiolibros"
+            "value": "Reproducció d'audiolllibres"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odtwarzanie audiobooków"
+            "value": "Přehrávání audioknih"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook playback"
+            "value": "Lydbogsafspilning"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook playback"
+            "value": "Αναπαραγωγή ηχητικών βιβλίων"
           }
         },
         "es-419": {
@@ -620,79 +620,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook playback"
+            "value": "Äänikirjan toisto"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lecture de livres audio"
+            "value": "Lecture des livres audio"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook playback"
+            "value": "השמעת ספרי שמע"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook playback"
+            "value": "ऑडियोबुक प्लेबैक"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook playback"
+            "value": "Reprodukcija zvučnih knjiga"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook playback"
+            "value": "Hangoskönyv-lejátszás"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pemutaran buku audio"
+            "value": "Main balik buku audio"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook playback"
+            "value": "Lydbokavspilling"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reprodução de audiolivro"
+            "value": "Reprodução de audiolivros"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Riproduzione di audiolibri"
+            "value": "Redare cărți audio"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odtwarzanie audiobooków"
+            "value": "Prehrávanie audiokníh"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audiobook playback"
+            "value": "Ljudboksuppspelning"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Воспроизведение аудиокниги"
+            "value": "Відтворення аудіокниг"
           }
         }
       }
@@ -822,109 +822,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "La configuración del host del complemento del libro está incompleta"
+            "value": "La configuració de l'amfitrió del connector de llibres està incompleta"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Konfiguracja hosta wtyczki Book jest niekompletna"
+            "value": "Konfigurace hostitele zásuvného modulu knih není úplná"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Book plugin host configuration is incomplete"
+            "value": "Konfigurationen af bog-plugin-værten er ufuldstændig"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Book plugin host configuration is incomplete"
+            "value": "Η διαμόρφωση του κεντρικού υπολογιστή πρόσθετου βιβλίων είναι ελλιπής"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "La configuración del host del complemento del libro está incompleta"
+            "value": "La configuración del host del complemento de libros está incompleta"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Book plugin host configuration is incomplete"
+            "value": "Kirjaliitännäisen isännän määritys on puutteellinen"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "La configuration de l'hôte du plugin de livre est incomplète"
+            "value": "La configuration de l'hôte de l'extension de livres est incomplète"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Book plugin host configuration is incomplete"
+            "value": "תצורת מארח התוסף של הספרים אינה שלמה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Book plugin host configuration is incomplete"
+            "value": "पुस्तक प्लगइन होस्ट कॉन्फ़िगरेशन अधूरा है"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Book plugin host configuration is incomplete"
+            "value": "Konfiguracija hosta dodatka za knjige nije potpuna"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Book plugin host configuration is incomplete"
+            "value": "A könyvbővítmény-gazdagép konfigurációja hiányos"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Konfigurasi host plugin buku tidak lengkap"
+            "value": "Konfigurasi hos pemalam buku tidak lengkap"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Book plugin host configuration is incomplete"
+            "value": "Konfigurasjonen av bok-plugin-verten er ufullstendig"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "A configuração do host do plugin de livro está incompleta"
+            "value": "A configuração do anfitrião da extensão de livros está incompleta"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "La configurazione dell'host del plug-in del libro è incompleta"
+            "value": "Configurația gazdei modulului de cărți este incompletă"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Konfiguracja hosta wtyczki Book jest niekompletna"
+            "value": "Konfigurácia hostiteľa doplnku kníh nie je úplná"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Book plugin host configuration is incomplete"
+            "value": "Konfigurationen för boktilläggsvärden är ofullständig"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Конфигурация хоста плагина книги не завершена"
+            "value": "Конфігурація хоста плагіна книг неповна"
           }
         }
       }
@@ -1054,109 +1054,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verifique los permisos del disco y la configuración de la ruta."
+            "value": "Comprova els permisos de disc i la configuració de camins."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sprawdź uprawnienia dysku i ustawienia ścieżki."
+            "value": "Zkontrolujte oprávnění disku a nastavení cest."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check disk permissions and path settings."
+            "value": "Kontroller diskrettigheder og stiindstillinger."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check disk permissions and path settings."
+            "value": "Ελέγξτε τα δικαιώματα δίσκου και τις ρυθμίσεις διαδρομών."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verifique los permisos del disco y la configuración de la ruta."
+            "value": "Comprueba los permisos de disco y la configuración de rutas."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check disk permissions and path settings."
+            "value": "Tarkista levyn käyttöoikeudet ja polkuasetukset."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vérifiez les autorisations du disque et les paramètres de chemin."
+            "value": "Vérifiez les autorisations de disque et les réglages de chemin."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check disk permissions and path settings."
+            "value": "בדוק הרשאות דיסק והגדרות נתיב."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check disk permissions and path settings."
+            "value": "डिस्क अनुमतियाँ और पथ सेटिंग्स जाँचें।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check disk permissions and path settings."
+            "value": "Provjeri dopuštenja diska i postavke putanja."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check disk permissions and path settings."
+            "value": "Ellenőrizze a lemezjogosultságokat és az elérési út beállításait."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Periksa izin disk dan pengaturan jalur."
+            "value": "Semak kebenaran cakera dan tetapan laluan."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check disk permissions and path settings."
+            "value": "Kontroller diskrettigheter og stiinnstillinger."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verifique as permissões do disco e as configurações de caminho."
+            "value": "Verifica as permissões de disco e as definições de caminho."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Controlla le autorizzazioni del disco e le impostazioni del percorso."
+            "value": "Verifică permisiunile discului și setările de cale."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sprawdź uprawnienia dysku i ustawienia ścieżki."
+            "value": "Skontrolujte oprávnenia disku a nastavenia ciest."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check disk permissions and path settings."
+            "value": "Kontrollera diskbehörigheter och sökvägsinställningar."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Проверьте права доступа к диску и настройки пути."
+            "value": "Перевірте дозволи диска й налаштування шляхів."
           }
         }
       }
@@ -1286,109 +1286,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verifique el flujo de inicio de la aplicación."
+            "value": "Comprova el flux d'inici de l'app."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sprawdź przebieg uruchamiania aplikacji."
+            "value": "Zkontrolujte průběh spuštění aplikace."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the app startup flow."
+            "value": "Kontroller appens opstartsforløb."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the app startup flow."
+            "value": "Ελέγξτε τη ροή εκκίνησης της εφαρμογής."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verifique el flujo de inicio de la aplicación."
+            "value": "Comprueba el flujo de inicio de la app."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the app startup flow."
+            "value": "Tarkista sovelluksen käynnistysvirta."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vérifiez le flux de démarrage de l'application."
+            "value": "Vérifiez le flux de démarrage de l'app."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the app startup flow."
+            "value": "בדוק את זרימת האתחול של האפליקציה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the app startup flow."
+            "value": "ऐप स्टार्टअप प्रवाह जाँचें।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the app startup flow."
+            "value": "Provjeri tijek pokretanja aplikacije."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the app startup flow."
+            "value": "Ellenőrizze az alkalmazás indítási folyamatát."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Periksa alur permulaan aplikasi."
+            "value": "Semak aliran permulaan apl."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the app startup flow."
+            "value": "Kontroller appens oppstartsflyt."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verifique o fluxo de inicialização do aplicativo."
+            "value": "Verifica o fluxo de arranque da app."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Controlla il flusso di avvio dell'app."
+            "value": "Verifică fluxul de pornire al aplicației."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sprawdź przebieg uruchamiania aplikacji."
+            "value": "Skontrolujte priebeh spustenia aplikácie."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the app startup flow."
+            "value": "Kontrollera appens startflöde."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Проверьте процесс запуска приложения."
+            "value": "Перевірте процес запуску застосунку."
           }
         }
       }
@@ -1518,37 +1518,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verifique el orden de reproducción o elija otro elemento."
+            "value": "Comprova l'ordre de reproducció o tria un altre element."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sprawdź kolejność odtwarzania lub wybierz inny element."
+            "value": "Zkontrolujte pořadí přehrávání nebo zvolte jinou položku."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the playback order or choose another item."
+            "value": "Kontroller afspilningsrækkefølgen, eller vælg et andet element."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the playback order or choose another item."
+            "value": "Ελέγξτε τη σειρά αναπαραγωγής ή επιλέξτε άλλο στοιχείο."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verifique el orden de reproducción o elija otro elemento."
+            "value": "Comprueba el orden de reproducción o elige otro elemento."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the playback order or choose another item."
+            "value": "Tarkista toistojärjestys tai valitse toinen kohde."
           }
         },
         "fr-CA": {
@@ -1560,67 +1560,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the playback order or choose another item."
+            "value": "בדוק את סדר ההשמעה או בחר פריט אחר."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the playback order or choose another item."
+            "value": "प्लेबैक क्रम जाँचें या कोई अन्य आइटम चुनें।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the playback order or choose another item."
+            "value": "Provjeri redoslijed reprodukcije ili odaberi drugu stavku."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the playback order or choose another item."
+            "value": "Ellenőrizze a lejátszási sorrendet, vagy válasszon másik elemet."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Periksa urutan pemutaran atau pilih item lain."
+            "value": "Semak susunan main balik atau pilih item lain."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the playback order or choose another item."
+            "value": "Kontroller avspillingsrekkefølgen, eller velg et annet element."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verifique a ordem de reprodução ou escolha outro item."
+            "value": "Verifica a ordem de reprodução ou escolhe outro item."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Controlla l'ordine di riproduzione o scegli un altro elemento."
+            "value": "Verifică ordinea de redare sau alege alt element."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sprawdź kolejność odtwarzania lub wybierz inny element."
+            "value": "Skontrolujte poradie prehrávania alebo vyberte inú položku."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the playback order or choose another item."
+            "value": "Kontrollera uppspelningsordningen eller välj ett annat objekt."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Проверьте порядок воспроизведения или выберите другой элемент."
+            "value": "Перевірте порядок відтворення або виберіть інший елемент."
           }
         }
       }
@@ -1750,25 +1750,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disco no encontrado"
+            "value": "Disc no trobat"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie znaleziono dysku"
+            "value": "Disk nenalezen"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disk not found"
+            "value": "Disk ikke fundet"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disk not found"
+            "value": "Ο δίσκος δεν βρέθηκε"
           }
         },
         "es-419": {
@@ -1780,7 +1780,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disk not found"
+            "value": "Levyä ei löytynyt"
           }
         },
         "fr-CA": {
@@ -1792,37 +1792,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disk not found"
+            "value": "הדיסק לא נמצא"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disk not found"
+            "value": "डिस्क नहीं मिली"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disk not found"
+            "value": "Disk nije pronađen"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disk not found"
+            "value": "A lemez nem található"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disk tidak ditemukan"
+            "value": "Cakera tidak ditemui"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disk not found"
+            "value": "Disken ble ikke funnet"
           }
         },
         "pt-PT": {
@@ -1834,25 +1834,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disco non trovato"
+            "value": "Discul nu a fost găsit"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie znaleziono dysku"
+            "value": "Disk sa nenašiel"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disk not found"
+            "value": "Disken hittades inte"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Диск не найден"
+            "value": "Диск не знайдено"
           }
         }
       }
@@ -1982,109 +1982,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error de inicialización: %@"
+            "value": "La inicialització ha fallat: %@"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicjalizacja nie powiodła się: %@"
+            "value": "Inicializace selhala: %@"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Initialization failed: %@"
+            "value": "Initialisering mislykkedes: %@"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Initialization failed: %@"
+            "value": "Η αρχικοποίηση απέτυχε: %@"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error de inicialización: %@"
+            "value": "Falló la inicialización: %@"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Initialization failed: %@"
+            "value": "Alustus epäonnistui: %@"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Échec de l'initialisation : %@"
+            "value": "L'initialisation a échoué : %@"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Initialization failed: %@"
+            "value": "האתחול נכשל: %@"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Initialization failed: %@"
+            "value": "प्रारंभ विफল: %@"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Initialization failed: %@"
+            "value": "Inicijalizacija nije uspjela: %@"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Initialization failed: %@"
+            "value": "Az inicializálás sikertelen: %@"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inisialisasi gagal: %@"
+            "value": "Permulaan gagal: %@"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Initialization failed: %@"
+            "value": "Initialisering mislyktes: %@"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Falha na inicialização: %@"
+            "value": "A inicialização falhou: %@"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inizializzazione non riuscita: %@"
+            "value": "Inițializarea a eșuat: %@"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicjalizacja nie powiodła się: %@"
+            "value": "Inicializácia zlyhala: %@"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Initialization failed: %@"
+            "value": "Initiering misslyckades: %@"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Инициализация не удалась: %@"
+            "value": "Ініціалізація не вдалася: %@"
           }
         }
       }
@@ -2214,109 +2214,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "No hay próximo capítulo o archivo"
+            "value": "No hi ha cap capítol ni fitxer següents"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Żadnego następnego rozdziału ani pliku"
+            "value": "Neexistuje další kapitola ani soubor"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "No next chapter or file"
+            "value": "Ingen næste kapitel eller fil"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "No next chapter or file"
+            "value": "Δεν υπάρχει επόμενο κεφάλαιο ή αρχείο"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "No hay próximo capítulo o archivo"
+            "value": "No hay ningún capítulo ni archivo siguientes"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "No next chapter or file"
+            "value": "Ei seuraavaa lukua tai tiedostoa"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pas de chapitre ou de fichier suivant"
+            "value": "Aucun chapitre ni fichier suivant"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "No next chapter or file"
+            "value": "אין פרק או קובץ הבא"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "No next chapter or file"
+            "value": "कोई अगला अध्याय या फ़ाइल नहीं"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "No next chapter or file"
+            "value": "Nema sljedećeg poglavlja ni datoteke"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "No next chapter or file"
+            "value": "Nincs következő fejezet vagy fájl"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada bab atau file berikutnya"
+            "value": "Tiada bab atau fail seterusnya"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "No next chapter or file"
+            "value": "Ingen neste kapittel eller fil"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nenhum próximo capítulo ou arquivo"
+            "value": "Não há nenhum capítulo nem ficheiro seguintes"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nessun capitolo o file successivo"
+            "value": "Nu există niciun capitol sau fișier următor"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Żadnego następnego rozdziału ani pliku"
+            "value": "Neexistuje ďalšia kapitola ani súbor"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "No next chapter or file"
+            "value": "Inget nästa kapitel eller fil"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нет следующей главы или файла"
+            "value": "Немає наступного розділу або файлу"
           }
         }
       }
@@ -2446,109 +2446,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin capítulo ni archivo anterior"
+            "value": "No hi ha cap capítol ni fitxer anteriors"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brak poprzedniego rozdziału lub pliku"
+            "value": "Neexistuje předchozí kapitola ani soubor"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "No previous chapter or file"
+            "value": "Ingen forrige kapitel eller fil"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "No previous chapter or file"
+            "value": "Δεν υπάρχει προηγούμενο κεφάλαιο ή αρχείο"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin capítulo ni archivo anterior"
+            "value": "No hay ningún capítulo ni archivo anteriores"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "No previous chapter or file"
+            "value": "Ei edellistä lukua tai tiedostoa"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucun chapitre ou fichier précédent"
+            "value": "Aucun chapitre ni fichier précédent"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "No previous chapter or file"
+            "value": "אין פרק או קובץ קודם"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "No previous chapter or file"
+            "value": "कोई पिछला अध्याय या फ़ाइल नहीं"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "No previous chapter or file"
+            "value": "Nema prethodnog poglavlja ni datoteke"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "No previous chapter or file"
+            "value": "Nincs előző fejezet vagy fájl"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada bab atau file sebelumnya"
+            "value": "Tiada bab atau fail sebelumnya"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "No previous chapter or file"
+            "value": "Ingen forrige kapittel eller fil"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nenhum capítulo ou arquivo anterior"
+            "value": "Não há nenhum capítulo nem ficheiro anteriores"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nessun capitolo o file precedente"
+            "value": "Nu există niciun capitol sau fișier anterior"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brak poprzedniego rozdziału lub pliku"
+            "value": "Neexistuje predchádzajúca kapitola ani súbor"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "No previous chapter or file"
+            "value": "Inget föregående kapitel eller fil"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нет предыдущей главы или файла"
+            "value": "Немає попереднього розділу або файлу"
           }
         }
       }
@@ -2679,25 +2679,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ninguno"
+            "value": "Cap"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Żadne"
+            "value": "Žádné"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "None"
+            "value": "Ingen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "None"
+            "value": "Κανένα"
           }
         },
         "es-419": {
@@ -2709,7 +2709,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "None"
+            "value": "Ei mitään"
           }
         },
         "fr-CA": {
@@ -2721,37 +2721,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "None"
+            "value": "ללא"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "None"
+            "value": "कोई नहीं"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "None"
+            "value": "Nijedan"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "None"
+            "value": "Nincs"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada"
+            "value": "Tiada"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "None"
+            "value": "Ingen"
           }
         },
         "pt-PT": {
@@ -2763,25 +2763,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nessuno"
+            "value": "Niciunul"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Żadne"
+            "value": "Žiadne"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "None"
+            "value": "Ingen"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нет"
+            "value": "Немає"
           }
         }
       }
@@ -2911,109 +2911,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "La aplicación no ha inyectado la configuración de la base de datos ni de la ruta de almacenamiento."
+            "value": "L'app no ha injectat la configuració de la base de dades ni la ruta d'emmagatzematge."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplikacja nie wprowadziła konfiguracji bazy danych i ścieżki przechowywania."
+            "value": "Aplikace nevložila konfiguraci databáze a cesty úložiště."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "The app has not injected database and storage path configuration."
+            "value": "Appen har ikke injiceret database- og lagerstikonfiguration."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "The app has not injected database and storage path configuration."
+            "value": "Η εφαρμογή δεν έχει εισαγάγει τη διαμόρφωση βάσης δεδομένων και διαδρομής αποθήκευσης."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "La aplicación no ha inyectado la configuración de la base de datos ni de la ruta de almacenamiento."
+            "value": "La app no ha inyectado la configuración de la base de datos ni la ruta de almacenamiento."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "The app has not injected database and storage path configuration."
+            "value": "Sovellus ei ole lisännyt tietokannan ja tallennuspolun määritystä."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'application n'a pas injecté la configuration de la base de données et du chemin de stockage."
+            "value": "L'app n'a pas injecté la configuration de la base de données et du chemin de stockage."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "The app has not injected database and storage path configuration."
+            "value": "האפליקציה לא הזריקה תצורת מסד נתונים ונתיב אחסון."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "The app has not injected database and storage path configuration."
+            "value": "ऐप ने डेटाबेस और संग्रहण पथ कॉन्फ़िगरेशन इंजेक्ट नहीं किया है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The app has not injected database and storage path configuration."
+            "value": "Aplikacija nije ubacila konfiguraciju baze podataka i putanje pohrane."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "The app has not injected database and storage path configuration."
+            "value": "Az alkalmazás nem injektálta az adatbázis- és tárolóútvonal-konfigurációt."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplikasi belum memasukkan konfigurasi database dan jalur penyimpanan."
+            "value": "Apl tidak menyuntik konfigurasi pangkalan data dan laluan storan."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "The app has not injected database and storage path configuration."
+            "value": "Appen har ikke injisert database- og lagringsstikonfigurasjon."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O aplicativo não injetou configuração do banco de dados e do caminho de armazenamento."
+            "value": "A app não injetou a configuração da base de dados nem do caminho de armazenamento."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'app non ha inserito la configurazione del database e del percorso di archiviazione."
+            "value": "Aplicația nu a injectat configurația bazei de date și a căii de stocare."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplikacja nie wprowadziła konfiguracji bazy danych i ścieżki przechowywania."
+            "value": "Aplikácia nevložila konfiguráciu databázy a cesty úložiska."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "The app has not injected database and storage path configuration."
+            "value": "Appen har inte injicerat databas- och lagringssökvägskonfiguration."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Приложение не внедрило конфигурацию базы данных и пути к хранилищу."
+            "value": "Застосунок не впровадив конфігурацію бази даних і шляху сховища."
           }
         }
       }
@@ -3143,25 +3143,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "El elemento actual ya es el primer elemento."
+            "value": "L'element actual ja és el primer element."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bieżący element jest już pierwszym elementem."
+            "value": "Aktuální položka je již první položkou."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current item is already the first item."
+            "value": "Det aktuelle element er allerede det første element."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current item is already the first item."
+            "value": "Το τρέχον στοιχείο είναι ήδη το πρώτο στοιχείο."
           }
         },
         "es-419": {
@@ -3173,7 +3173,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current item is already the first item."
+            "value": "Nykyinen kohde on jo ensimmäinen kohde."
           }
         },
         "fr-CA": {
@@ -3185,37 +3185,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current item is already the first item."
+            "value": "הפריט הנוכחי כבר הפריט הראשון."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current item is already the first item."
+            "value": "वर्तमान आइटम पहले से ही पहला आइटम है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current item is already the first item."
+            "value": "Trenutačna stavka već je prva stavka."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current item is already the first item."
+            "value": "Az aktuális elem már az első elem."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Item saat ini sudah menjadi item pertama."
+            "value": "Item semasa sudah menjadi item pertama."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current item is already the first item."
+            "value": "Gjeldende element er allerede det første elementet."
           }
         },
         "pt-PT": {
@@ -3227,25 +3227,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'elemento corrente è già il primo elemento."
+            "value": "Elementul actual este deja primul element."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bieżący element jest już pierwszym elementem."
+            "value": "Aktuálna položka je už prvá položka."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current item is already the first item."
+            "value": "Det aktuella objektet är redan det första objektet."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Текущий элемент уже является первым элементом."
+            "value": "Поточний елемент уже є першим елементом."
           }
         }
       }
@@ -3375,25 +3375,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "El elemento actual ya es el último elemento."
+            "value": "L'element actual ja és l'últim element."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bieżący element jest już ostatnim elementem."
+            "value": "Aktuální položka je již poslední položkou."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current item is already the last item."
+            "value": "Det aktuelle element er allerede det sidste element."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current item is already the last item."
+            "value": "Το τρέχον στοιχείο είναι ήδη το τελευταίο στοιχείο."
           }
         },
         "es-419": {
@@ -3405,7 +3405,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current item is already the last item."
+            "value": "Nykyinen kohde on jo viimeinen kohde."
           }
         },
         "fr-CA": {
@@ -3417,37 +3417,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current item is already the last item."
+            "value": "הפריט הנוכחי כבר הפריט האחרון."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current item is already the last item."
+            "value": "वर्तमान आइटम पहले से ही अंतिम आइटम है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current item is already the last item."
+            "value": "Trenutačna stavka već je posljednja stavka."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current item is already the last item."
+            "value": "Az aktuális elem már az utolsó elem."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Item saat ini sudah menjadi item terakhir."
+            "value": "Item semasa sudah menjadi item terakhir."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current item is already the last item."
+            "value": "Gjeldende element er allerede det siste elementet."
           }
         },
         "pt-PT": {
@@ -3459,25 +3459,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'elemento corrente è già l'ultimo elemento."
+            "value": "Elementul actual este deja ultimul element."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bieżący element jest już ostatnim elementem."
+            "value": "Aktuálna položka je už posledná položka."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "The current item is already the last item."
+            "value": "Det aktuella objektet är redan det sista objektet."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Текущий элемент уже является последним элементом."
+            "value": "Поточний елемент уже є останнім елементом."
           }
         }
       }
@@ -3607,37 +3607,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "La ruta del disco especificada no existe o no se puede acceder a ella."
+            "value": "La ruta de disc especificada no existeix o no s'hi pot accedir."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podana ścieżka dysku nie istnieje lub nie można uzyskać do niej dostępu."
+            "value": "Zadaná cesta na disku neexistuje nebo k ní nelze přistoupit."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "The specified disk path does not exist or cannot be accessed."
+            "value": "Den angivne disksti findes ikke, eller der kan ikke fås adgang til den."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "The specified disk path does not exist or cannot be accessed."
+            "value": "Η καθορισμένη διαδρομή δίσκου δεν υπάρχει ή δεν είναι προσβάσιμη."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "La ruta del disco especificada no existe o no se puede acceder a ella."
+            "value": "La ruta de disco especificada no existe o no se puede acceder a ella."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "The specified disk path does not exist or cannot be accessed."
+            "value": "Määritettyä levypolkua ei ole olemassa tai siihen ei voi päästä käsiksi."
           }
         },
         "fr-CA": {
@@ -3649,67 +3649,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "The specified disk path does not exist or cannot be accessed."
+            "value": "נתיב הדיסק שצוין אינו קיים או שאין גישה אליו."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "The specified disk path does not exist or cannot be accessed."
+            "value": "निर्दिष्ट डिस्क पथ मौजूद नहीं है या उस तक पहुँचा नहीं जा सकता।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The specified disk path does not exist or cannot be accessed."
+            "value": "Navedena putanja na disku ne postoji ili joj nije moguće pristupiti."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "The specified disk path does not exist or cannot be accessed."
+            "value": "A megadott lemezútvonal nem létezik, vagy nem érhető el."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jalur disk yang ditentukan tidak ada atau tidak dapat diakses."
+            "value": "Laluan cakera yang dinyatakan tidak wujud atau tidak boleh diakses."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "The specified disk path does not exist or cannot be accessed."
+            "value": "Den angitte diskstien finnes ikke eller er utilgjengelig."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O caminho do disco especificado não existe ou não pode ser acessado."
+            "value": "O caminho de disco especificado não existe ou não é acessível."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il percorso del disco specificato non esiste o non è possibile accedervi."
+            "value": "Calea de disc specificată nu există sau nu poate fi accesată."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podana ścieżka dysku nie istnieje lub nie można uzyskać do niej dostępu."
+            "value": "Zadaná cesta na disku neexistuje alebo k nej nemožno získať prístup."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "The specified disk path does not exist or cannot be accessed."
+            "value": "Den angivna disksökvägen finns inte eller kan inte nås."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Указанный путь к диску не существует или недоступен."
+            "value": "Вказаний шлях на диску не існує або недоступний."
           }
         }
       }
@@ -3839,109 +3839,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Intente reiniciar la aplicación o verificar la configuración."
+            "value": "Prova de reiniciar l'app o de comprovar la configuració."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spróbuj ponownie uruchomić aplikację lub sprawdź ustawienia."
+            "value": "Zkuste restartovat aplikaci nebo zkontrolovat nastavení."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try restarting the app or checking settings."
+            "value": "Prøv at genstarte appen eller kontrollere indstillingerne."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try restarting the app or checking settings."
+            "value": "Δοκιμάστε να επανεκκινήσετε την εφαρμογή ή να ελέγξετε τις ρυθμίσεις."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Intente reiniciar la aplicación o verificar la configuración."
+            "value": "Prueba a reiniciar la app o a comprobar los ajustes."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try restarting the app or checking settings."
+            "value": "Yritä käynnistää sovellus uudelleen tai tarkista asetukset."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Essayez de redémarrer l'application ou de vérifier les paramètres."
+            "value": "Essayez de redémarrer l'app ou de vérifier les réglages."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try restarting the app or checking settings."
+            "value": "נסה להפעיל מחדש את האפליקציה או לבדוק את ההגדרות."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try restarting the app or checking settings."
+            "value": "ऐप को पुनः आरंभ करने या सेटिंग्स जाँचने का प्रयास करें।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try restarting the app or checking settings."
+            "value": "Pokušaj ponovno pokrenuti aplikaciju ili provjeriti postavke."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try restarting the app or checking settings."
+            "value": "Próbálja újraindítani az alkalmazást, vagy ellenőrizze a beállításokat."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Coba mulai ulang aplikasi atau periksa pengaturan."
+            "value": "Cuba mulakan semula apl atau semak tetapan."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try restarting the app or checking settings."
+            "value": "Prøv å starte appen på nytt eller kontrollere innstillingene."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tente reiniciar o aplicativo ou verificar as configurações."
+            "value": "Tenta reiniciar a app ou verificar as definições."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prova a riavviare l'app o a controllare le impostazioni."
+            "value": "Încearcă să repornești aplicația sau să verifici setările."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spróbuj ponownie uruchomić aplikację lub sprawdź ustawienia."
+            "value": "Skúste reštartovať aplikáciu alebo skontrolovať nastavenia."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try restarting the app or checking settings."
+            "value": "Försök starta om appen eller kontrollera inställningarna."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Попробуйте перезапустить приложение или проверить настройки."
+            "value": "Спробуйте перезапустити застосунок або перевірити налаштування."
           }
         }
       }
@@ -4071,25 +4071,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se puede acceder al disco"
+            "value": "No es pot accedir al disc"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie można uzyskać dostępu do dysku"
+            "value": "Nelze přistoupit k disku"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unable to access disk"
+            "value": "Kan ikke få adgang til disken"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unable to access disk"
+            "value": "Δεν είναι δυνατή η πρόσβαση στον δίσκο"
           }
         },
         "es-419": {
@@ -4101,7 +4101,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unable to access disk"
+            "value": "Levylle ei voi päästä käsiksi"
           }
         },
         "fr-CA": {
@@ -4113,67 +4113,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unable to access disk"
+            "value": "לא ניתן לגשת לדיסק"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unable to access disk"
+            "value": "डिस्क तक पहुँचने में असमर्थ"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unable to access disk"
+            "value": "Nije moguće pristupiti disku"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unable to access disk"
+            "value": "Nem érhető el a lemez"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak dapat mengakses disk"
+            "value": "Tidak dapat mengakses cakera"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unable to access disk"
+            "value": "Får ikke tilgang til disken"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não é possível acessar o disco"
+            "value": "Não é possível aceder ao disco"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossibile accedere al disco"
+            "value": "Nu se poate accesa discul"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie można uzyskać dostępu do dysku"
+            "value": "Nemožno získať prístup k disku"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unable to access disk"
+            "value": "Det går inte att komma åt disken"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Невозможно получить доступ к диску"
+            "value": "Не вдається отримати доступ до диска"
           }
         }
       }

@@ -358,25 +358,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se produjo un error"
+            "value": "S'ha produït un error"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wystąpił błąd"
+            "value": "Došlo k chybě"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "An error occurred"
+            "value": "Der opstod en fejl"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "An error occurred"
+            "value": "Παρουσιάστηκε σφάλμα"
           }
         },
         "es-419": {
@@ -388,7 +388,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "An error occurred"
+            "value": "Tapahtui virhe"
           }
         },
         "fr-CA": {
@@ -400,37 +400,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "An error occurred"
+            "value": "אירעה שגיאה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "An error occurred"
+            "value": "कोई त्रुटि हुई"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "An error occurred"
+            "value": "Došlo je do pogreške"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "An error occurred"
+            "value": "Hiba történt"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Terjadi kesalahan"
+            "value": "Ralat berlaku"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "An error occurred"
+            "value": "Det oppstod en feil"
           }
         },
         "pt-PT": {
@@ -442,25 +442,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Si è verificato un errore"
+            "value": "A apărut o eroare"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wystąpił błąd"
+            "value": "Vyskytla sa chyba"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "An error occurred"
+            "value": "Ett fel uppstod"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Произошла ошибка"
+            "value": "Сталася помилка"
           }
         }
       }
@@ -590,25 +590,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiado"
+            "value": "Copiat"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skopiowano"
+            "value": "Zkopírováno"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copied"
+            "value": "Kopieret"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copied"
+            "value": "Αντιγράφηκε"
           }
         },
         "es-419": {
@@ -620,7 +620,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copied"
+            "value": "Kopioitu"
           }
         },
         "fr-CA": {
@@ -632,25 +632,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copied"
+            "value": "הועתק"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copied"
+            "value": "कॉपी किया गया"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copied"
+            "value": "Kopirano"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copied"
+            "value": "Másolva"
           }
         },
         "ms": {
@@ -662,7 +662,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copied"
+            "value": "Kopiert"
           }
         },
         "pt-PT": {
@@ -674,25 +674,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiato"
+            "value": "Copiat"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skopiowano"
+            "value": "Skopírované"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copied"
+            "value": "Kopierat"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Скопировано"
+            "value": "Скопійовано"
           }
         }
       }
@@ -822,25 +822,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error de copia"
+            "value": "Error de còpia"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Błąd kopiowania"
+            "value": "Chyba kopírování"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy Error"
+            "value": "Kopieringsfejl"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy Error"
+            "value": "Σφάλμα αντιγραφής"
           }
         },
         "es-419": {
@@ -852,7 +852,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy Error"
+            "value": "Kopiointivirhe"
           }
         },
         "fr-CA": {
@@ -864,37 +864,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy Error"
+            "value": "שגיאת העתקה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy Error"
+            "value": "कॉपी त्रुटि"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy Error"
+            "value": "Pogreška kopiranja"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy Error"
+            "value": "Másolási hiba"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kesalahan Salin"
+            "value": "Ralat Salin"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy Error"
+            "value": "Kopieringsfeil"
           }
         },
         "pt-PT": {
@@ -906,25 +906,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Errore di copia"
+            "value": "Eroare de copiere"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Błąd kopiowania"
+            "value": "Chyba kopírovania"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy Error"
+            "value": "Kopieringsfel"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ошибка копирования"
+            "value": "Помилка копіювання"
           }
         }
       }
@@ -1054,25 +1054,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiar URL"
+            "value": "Copia l'URL"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skopiuj adres URL"
+            "value": "Kopírovat URL"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy URL"
+            "value": "Kopier URL"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy URL"
+            "value": "Αντιγραφή URL"
           }
         },
         "es-419": {
@@ -1084,7 +1084,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy URL"
+            "value": "Kopioi URL"
           }
         },
         "fr-CA": {
@@ -1096,25 +1096,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy URL"
+            "value": "העתק כתובת URL"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy URL"
+            "value": "URL कॉपी करें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy URL"
+            "value": "Kopiraj URL"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy URL"
+            "value": "URL másolása"
           }
         },
         "ms": {
@@ -1126,7 +1126,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy URL"
+            "value": "Kopier URL"
           }
         },
         "pt-PT": {
@@ -1138,25 +1138,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia l'URL"
+            "value": "Copiază URL-ul"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skopiuj adres URL"
+            "value": "Kopírovať URL"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy URL"
+            "value": "Kopiera URL"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Копировать URL"
+            "value": "Копіювати URL"
           }
         }
       }
@@ -1286,25 +1286,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo generar la miniatura: %@"
+            "value": "No s'ha pogut generar la miniatura: %@"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie można wygenerować miniatury: %@"
+            "value": "Miniaturu nelze vytvořit: %@"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not generate thumbnail: %@"
+            "value": "Miniaturen kunne ikke genereres: %@"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not generate thumbnail: %@"
+            "value": "Δεν ήταν δυνατή η δημιουργία μικρογραφίας: %@"
           }
         },
         "es-419": {
@@ -1316,49 +1316,49 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not generate thumbnail: %@"
+            "value": "Esikatselukuvaa ei voitu luoda: %@"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossible de générer la vignette : %@"
+            "value": "Impossible de générer la miniature : %@"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not generate thumbnail: %@"
+            "value": "לא ניתן ליצור תמונה ממוזערת: %@"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not generate thumbnail: %@"
+            "value": "थंबनेल नहीं बनाया जा सका: %@"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not generate thumbnail: %@"
+            "value": "Nije moguće stvoriti sličicu: %@"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not generate thumbnail: %@"
+            "value": "Nem sikerült bélyegképet létrehozni: %@"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak dapat membuat thumbnail: %@"
+            "value": "Tidak dapat menjana imej kecil: %@"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not generate thumbnail: %@"
+            "value": "Kunne ikke generere miniatyrbilde: %@"
           }
         },
         "pt-PT": {
@@ -1370,25 +1370,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossibile generare la miniatura: %@"
+            "value": "Nu s-a putut genera miniatura: %@"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie można wygenerować miniatury: %@"
+            "value": "Nie je možné vytvoriť miniatúru: %@"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not generate thumbnail: %@"
+            "value": "Det gick inte att skapa miniatyrbild: %@"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не удалось создать миниатюру: %@"
+            "value": "Не вдалося створити мініатюру: %@"
           }
         }
       }
@@ -1518,37 +1518,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Depurar"
+            "value": "Depuració"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Debuguj"
+            "value": "Ladění"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Debug"
+            "value": "Fejlfinding"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Debug"
+            "value": "Αποσφαλμάτωση"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Depurar"
+            "value": "Depuración"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Debug"
+            "value": "Virheenkorjaus"
           }
         },
         "fr-CA": {
@@ -1560,67 +1560,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Debug"
+            "value": "ניפוי שגיאות"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Debug"
+            "value": "डीबग"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Debug"
+            "value": "Otklanjanje pogrešaka"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Debug"
+            "value": "Hibakeresés"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Men-debug"
+            "value": "Nyahpepijat"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Debug"
+            "value": "Feilsøking"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Depurar"
+            "value": "Depuração"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Debug"
+            "value": "Depanare"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Debuguj"
+            "value": "Ladenie"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Debug"
+            "value": "Felsökning"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Отладка"
+            "value": "Налагодження"
           }
         }
       }
@@ -1750,109 +1750,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descarga fallida"
+            "value": "La baixada ha fallat"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pobieranie nie powiodło się"
+            "value": "Stahování selhalo"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download Failed"
+            "value": "Download mislykkedes"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download Failed"
+            "value": "Η λήψη απέτυχε"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descarga fallida"
+            "value": "La descarga falló"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download Failed"
+            "value": "Lataus epäonnistui"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Échec du téléchargement"
+            "value": "Le téléchargement a échoué"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download Failed"
+            "value": "ההורדה נכשלה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download Failed"
+            "value": "डाउनलोड विफल"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download Failed"
+            "value": "Preuzimanje nije uspjelo"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download Failed"
+            "value": "A letöltés sikertelen"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pengunduhan Gagal"
+            "value": "Muat turun gagal"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download Failed"
+            "value": "Nedlasting mislyktes"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Falha no download"
+            "value": "O download falhou"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download non riuscito"
+            "value": "Descărcarea a eșuat"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pobieranie nie powiodło się"
+            "value": "Stiahnutie zlyhalo"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download Failed"
+            "value": "Nedladdning misslyckades"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Загрузка не удалась"
+            "value": "Завантаження не вдалося"
           }
         }
       }
@@ -1982,109 +1982,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error de descarga: %@"
+            "value": "La baixada ha fallat: %@"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pobieranie nie powiodło się: %@"
+            "value": "Stahování selhalo: %@"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download failed: %@"
+            "value": "Download mislykkedes: %@"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download failed: %@"
+            "value": "Η λήψη απέτυχε: %@"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error de descarga: %@"
+            "value": "La descarga falló: %@"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download failed: %@"
+            "value": "Lataus epäonnistui: %@"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Échec du téléchargement : %@"
+            "value": "Le téléchargement a échoué : %@"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download failed: %@"
+            "value": "ההורדה נכשלה: %@"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download failed: %@"
+            "value": "डाउनलोड विफल रहा: %@"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download failed: %@"
+            "value": "Preuzimanje nije uspjelo: %@"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download failed: %@"
+            "value": "A letöltés sikertelen: %@"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pengunduhan gagal: %@"
+            "value": "Muat turun gagal: %@"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download failed: %@"
+            "value": "Nedlasting mislyktes: %@"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Falha no download: %@"
+            "value": "O download falhou: %@"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download non riuscito: %@"
+            "value": "Descărcarea a eșuat: %@"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pobieranie nie powiodło się: %@"
+            "value": "Stiahnutie zlyhalo: %@"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download failed: %@"
+            "value": "Nedladdning misslyckades: %@"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Загрузка не удалась: %@"
+            "value": "Завантаження не вдалося: %@"
           }
         }
       }
@@ -2214,25 +2214,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Detalles del error"
+            "value": "Detalls de l'error"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Szczegóły błędu"
+            "value": "Podrobnosti chyby"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error Details"
+            "value": "Fejldetaljer"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error Details"
+            "value": "Λεπτομέρειες σφάλματος"
           }
         },
         "es-419": {
@@ -2244,7 +2244,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error Details"
+            "value": "Virheen tiedot"
           }
         },
         "fr-CA": {
@@ -2256,37 +2256,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error Details"
+            "value": "פרטי השגיאה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error Details"
+            "value": "त्रुटि विवरण"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error Details"
+            "value": "Pojedinosti pogreške"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error Details"
+            "value": "Hiba részletei"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Detail Kesalahan"
+            "value": "Butiran Ralat"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error Details"
+            "value": "Feildetaljer"
           }
         },
         "pt-PT": {
@@ -2298,25 +2298,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dettagli errore"
+            "value": "Detalii eroare"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Szczegóły błędu"
+            "value": "Podrobnosti chyby"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error Details"
+            "value": "Felinformation"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Подробности ошибки"
+            "value": "Подробиці помилки"
           }
         }
       }
@@ -2446,109 +2446,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error de ejecución: %@"
+            "value": "L'execució ha fallat: %@"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wykonanie nie powiodło się: %@"
+            "value": "Provedení selhalo: %@"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Execution failed: %@"
+            "value": "Udførelse mislykkedes: %@"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Execution failed: %@"
+            "value": "Η εκτέλεση απέτυχε: %@"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error de ejecución: %@"
+            "value": "Falló la ejecución: %@"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Execution failed: %@"
+            "value": "Suoritus epäonnistui: %@"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Échec de l'exécution : %@"
+            "value": "L'exécution a échoué : %@"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Execution failed: %@"
+            "value": "הביצוע נכשל: %@"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Execution failed: %@"
+            "value": "निष्पादन विफल रहा: %@"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Execution failed: %@"
+            "value": "Izvršenje nije uspjelo: %@"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Execution failed: %@"
+            "value": "A végrehajtás sikertelen: %@"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eksekusi gagal: %@"
+            "value": "Pelaksanaan gagal: %@"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Execution failed: %@"
+            "value": "Utførelse mislyktes: %@"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Falha na execução: %@"
+            "value": "A execução falhou: %@"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esecuzione fallita: %@"
+            "value": "Execuția a eșuat: %@"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wykonanie nie powiodło się: %@"
+            "value": "Vykonanie zlyhalo: %@"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Execution failed: %@"
+            "value": "Körning misslyckades: %@"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не удалось выполнить: %@"
+            "value": "Виконання не вдалося: %@"
           }
         }
       }
@@ -2678,25 +2678,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Archivo no encontrado"
+            "value": "Fitxer no trobat"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie znaleziono pliku"
+            "value": "Soubor nenalezen"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Not Found"
+            "value": "Fil ikke fundet"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Not Found"
+            "value": "Το αρχείο δεν βρέθηκε"
           }
         },
         "es-419": {
@@ -2708,7 +2708,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Not Found"
+            "value": "Tiedostoa ei löytynyt"
           }
         },
         "fr-CA": {
@@ -2720,67 +2720,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Not Found"
+            "value": "הקובץ לא נמצא"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Not Found"
+            "value": "फ़ाइल नहीं मिली"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Not Found"
+            "value": "Datoteka nije pronađena"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Not Found"
+            "value": "A fájl nem található"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Berkas Tidak Ditemukan"
+            "value": "Fail Tidak Ditemui"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Not Found"
+            "value": "Filen ble ikke funnet"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arquivo não encontrado"
+            "value": "Ficheiro não encontrado"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "File non trovato"
+            "value": "Fișierul nu a fost găsit"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie znaleziono pliku"
+            "value": "Súbor sa nenašiel"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Not Found"
+            "value": "Filen hittades inte"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Файл не найден"
+            "value": "Файл не знайдено"
           }
         }
       }
@@ -2910,25 +2910,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "URL del archivo"
+            "value": "URL del fitxer"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adres URL pliku"
+            "value": "URL souboru"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "File URL"
+            "value": "Fil-URL"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "File URL"
+            "value": "URL αρχείου"
           }
         },
         "es-419": {
@@ -2940,7 +2940,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "File URL"
+            "value": "Tiedoston URL"
           }
         },
         "fr-CA": {
@@ -2952,67 +2952,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "File URL"
+            "value": "כתובת הקובץ"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "File URL"
+            "value": "फ़ाइल URL"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "File URL"
+            "value": "URL datoteke"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "File URL"
+            "value": "Fájl URL-je"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "URL berkas"
+            "value": "URL Fail"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "File URL"
+            "value": "Fil-URL"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "URL do arquivo"
+            "value": "URL do ficheiro"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "URL del file"
+            "value": "URL fișier"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adres URL pliku"
+            "value": "URL súboru"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "File URL"
+            "value": "Fil-URL"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "URL-адрес файла"
+            "value": "URL файлу"
           }
         }
       }
@@ -3142,79 +3142,79 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "URL no válida"
+            "value": "URL no vàlid"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nieprawidłowy adres URL"
+            "value": "Neplatná adresa URL"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invalid URL"
+            "value": "Ugyldig URL"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invalid URL"
+            "value": "Μη έγκυρο URL"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "URL no válida"
+            "value": "URL no válido"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invalid URL"
+            "value": "Virheellinen URL"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "URL invalide"
+            "value": "URL non valide"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invalid URL"
+            "value": "כתובת URL לא חוקית"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invalid URL"
+            "value": "अमान्य URL"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invalid URL"
+            "value": "Nevažeći URL"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invalid URL"
+            "value": "Érvénytelen URL"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "URL tidak valid"
+            "value": "URL tidak sah"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invalid URL"
+            "value": "Ugyldig URL"
           }
         },
         "pt-PT": {
@@ -3226,25 +3226,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "URL non valido"
+            "value": "URL invalid"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nieprawidłowy adres URL"
+            "value": "Neplatná adresa URL"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invalid URL"
+            "value": "Ogiltig URL"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Неверный URL-адрес"
+            "value": "Неприпустимий URL"
           }
         }
       }
@@ -3374,109 +3374,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio de soporte de aplicaciones"
+            "value": "Obre la carpeta de suport de l'app"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog wsparcia aplikacji"
+            "value": "Otevřít složku podpory aplikace"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open App Support Directory"
+            "value": "Åbn app-supportmappe"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open App Support Directory"
+            "value": "Άνοιγμα φακέλου υποστήριξης εφαρμογής"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio de soporte de aplicaciones"
+            "value": "Abrir la carpeta de soporte de la app"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open App Support Directory"
+            "value": "Avaa apin tukikansio"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir le répertoire de support des applications"
+            "value": "Ouvrir le dossier de support de l'app"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open App Support Directory"
+            "value": "פתח תיקיית תמיכת האפליקציה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open App Support Directory"
+            "value": "ऐप सहायता फ़ोल्डर खोलें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open App Support Directory"
+            "value": "Otvori mapu podrške aplikacije"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open App Support Directory"
+            "value": "Az alkalmazás támogatási mappájának megnyitása"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buka Direktori Dukungan Aplikasi"
+            "value": "Buka Folder Sokongan Apl"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open App Support Directory"
+            "value": "Åpne appstøttemappen"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abra o diretório de suporte de aplicativos"
+            "value": "Abrir a pasta de suporte da app"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri la directory di supporto dell'app"
+            "value": "Deschide dosarul de suport al aplicației"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog wsparcia aplikacji"
+            "value": "Otvoriť priečinok podpory aplikácie"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open App Support Directory"
+            "value": "Öppna appens supportmapp"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открыть каталог поддержки приложений"
+            "value": "Відкрити теку підтримки застосунку"
           }
         }
       }
@@ -3606,109 +3606,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio de caché"
+            "value": "Obre la carpeta de memòria cau"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog pamięci podręcznej"
+            "value": "Otevřít složku mezipaměti"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Cache Directory"
+            "value": "Åbn cachemappe"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Cache Directory"
+            "value": "Άνοιγμα φακέλου προσωρινής μνήμης"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio de caché"
+            "value": "Abrir la carpeta de caché"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Cache Directory"
+            "value": "Avaa välimuistikansio"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir le répertoire de cache"
+            "value": "Ouvrir le dossier de cache"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Cache Directory"
+            "value": "פתח תיקיית מטמון"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Cache Directory"
+            "value": "कैश फ़ोल्डर खोलें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Cache Directory"
+            "value": "Otvori mapu predmemorije"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Cache Directory"
+            "value": "A gyorsítótár-mappa megnyitása"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buka Direktori Cache"
+            "value": "Buka Folder Cache"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Cache Directory"
+            "value": "Åpne buffermappe"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abra o diretório de cache"
+            "value": "Abrir a pasta de cache"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri la directory della cache"
+            "value": "Deschide dosarul de cache"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog pamięci podręcznej"
+            "value": "Otvoriť priečinok vyrovnávacej pamäti"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Cache Directory"
+            "value": "Öppna cachemappen"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открыть каталог кэша"
+            "value": "Відкрити теку кешу"
           }
         }
       }
@@ -3838,109 +3838,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio de contenedores"
+            "value": "Obre la carpeta del contenidor"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog kontenerów"
+            "value": "Otevřít složku kontejneru"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Container Directory"
+            "value": "Åbn containermappe"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Container Directory"
+            "value": "Άνοιγμα φακέλου κοντέινερ"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio de contenedores"
+            "value": "Abrir la carpeta del contenedor"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Container Directory"
+            "value": "Avaa säilön kansio"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir le répertoire des conteneurs"
+            "value": "Ouvrir le dossier du conteneur"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Container Directory"
+            "value": "פתח תיקיית מכולה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Container Directory"
+            "value": "कंटेनर फ़ोल्डर खोलें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Container Directory"
+            "value": "Otvori mapu spremnika"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Container Directory"
+            "value": "A tárolómappa megnyitása"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buka Direktori Kontainer"
+            "value": "Buka Folder Bekas"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Container Directory"
+            "value": "Åpne beholdermappe"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir diretório de contêineres"
+            "value": "Abrir a pasta do contentor"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri la directory dei contenitori"
+            "value": "Deschide dosarul containerului"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog kontenerów"
+            "value": "Otvoriť priečinok kontajnera"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Container Directory"
+            "value": "Öppna containermappen"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открыть каталог контейнеров"
+            "value": "Відкрити теку контейнера"
           }
         }
       }
@@ -4070,109 +4070,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio de documentos"
+            "value": "Obre la carpeta de documents"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog dokumentów"
+            "value": "Otevřít složku dokumentů"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Documents Directory"
+            "value": "Åbn dokumentmappe"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Documents Directory"
+            "value": "Άνοιγμα φακέλου εγγράφων"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio de documentos"
+            "value": "Abrir la carpeta de documentos"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Documents Directory"
+            "value": "Avaa asiakirjakansio"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir le répertoire de documents"
+            "value": "Ouvrir le dossier de documents"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Documents Directory"
+            "value": "פתח תיקיית מסמכים"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Documents Directory"
+            "value": "दस्तावेज़ फ़ोल्डर खोलें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Documents Directory"
+            "value": "Otvori mapu dokumenata"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Documents Directory"
+            "value": "Dokumentumok mappa megnyitása"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buka Direktori Dokumen"
+            "value": "Buka Folder Dokumen"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Documents Directory"
+            "value": "Åpne dokumentmappe"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir diretório de documentos"
+            "value": "Abrir a pasta de documentos"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri la directory dei documenti"
+            "value": "Deschide dosarul de documente"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog dokumentów"
+            "value": "Otvoriť priečinok dokumentov"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Documents Directory"
+            "value": "Öppna dokumentmappen"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открыть каталог документов"
+            "value": "Відкрити теку документів"
           }
         }
       }
@@ -4302,109 +4302,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio de descargas"
+            "value": "Obre la carpeta de baixades"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog pobranych plików"
+            "value": "Otevřít složku stažených souborů"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Downloads Directory"
+            "value": "Åbn downloadmappe"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Downloads Directory"
+            "value": "Άνοιγμα φακέλου λήψεων"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio de descargas"
+            "value": "Abrir la carpeta de descargas"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Downloads Directory"
+            "value": "Avaa latauskansio"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir le répertoire de téléchargements"
+            "value": "Ouvrir le dossier des téléchargements"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Downloads Directory"
+            "value": "פתח תיקיית הורדות"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Downloads Directory"
+            "value": "डाउनलोड फ़ोल्डर खोलें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Downloads Directory"
+            "value": "Otvori mapu preuzimanja"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Downloads Directory"
+            "value": "Letöltések mappa megnyitása"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buka Direktori Unduhan"
+            "value": "Buka Folder Muat Turun"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Downloads Directory"
+            "value": "Åpne nedlastingsmappe"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abra o diretório de downloads"
+            "value": "Abrir a pasta de transferências"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri la directory dei download"
+            "value": "Deschide dosarul de descărcări"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog pobranych plików"
+            "value": "Otvoriť priečinok stiahnutých súborov"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Downloads Directory"
+            "value": "Öppna nedladdningsmappen"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открыть каталог загрузок"
+            "value": "Відкрити теку завантажень"
           }
         }
       }
@@ -4534,37 +4534,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir contenedor de iCloud"
+            "value": "Obre el contenidor d'iCloud"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz kontener iCloud"
+            "value": "Otevřít kontejner iCloud"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open iCloud Container"
+            "value": "Åbn iCloud-container"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open iCloud Container"
+            "value": "Άνοιγμα κοντέινερ iCloud"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir contenedor de iCloud"
+            "value": "Abrir el contenedor de iCloud"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open iCloud Container"
+            "value": "Avaa iCloud-säilö"
           }
         },
         "fr-CA": {
@@ -4576,67 +4576,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open iCloud Container"
+            "value": "פתח מכולת iCloud"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open iCloud Container"
+            "value": "iCloud कंटेनर खोलें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open iCloud Container"
+            "value": "Otvori iCloud spremnik"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open iCloud Container"
+            "value": "iCloud-tároló megnyitása"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buka Kontainer iCloud"
+            "value": "Buka Bekas iCloud"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open iCloud Container"
+            "value": "Åpne iCloud-beholder"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abra o contêiner do iCloud"
+            "value": "Abrir o contentor do iCloud"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri il contenitore iCloud"
+            "value": "Deschide containerul iCloud"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz kontener iCloud"
+            "value": "Otvoriť kontajner iCloud"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open iCloud Container"
+            "value": "Öppna iCloud-container"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открыть контейнер iCloud"
+            "value": "Відкрити контейнер iCloud"
           }
         }
       }
@@ -4766,37 +4766,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir documentos de iCloud"
+            "value": "Obre els documents d'iCloud"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz Dokumenty iCloud"
+            "value": "Otevřít dokumenty iCloud"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open iCloud Documents"
+            "value": "Åbn iCloud-dokumenter"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open iCloud Documents"
+            "value": "Άνοιγμα εγγράφων iCloud"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir documentos de iCloud"
+            "value": "Abrir los documentos de iCloud"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open iCloud Documents"
+            "value": "Avaa iCloud-asiakirjat"
           }
         },
         "fr-CA": {
@@ -4808,25 +4808,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open iCloud Documents"
+            "value": "פתח מסמכי iCloud"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open iCloud Documents"
+            "value": "iCloud दस्तावेज़ खोलें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open iCloud Documents"
+            "value": "Otvori iCloud dokumente"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open iCloud Documents"
+            "value": "iCloud-dokumentumok megnyitása"
           }
         },
         "ms": {
@@ -4838,37 +4838,37 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open iCloud Documents"
+            "value": "Åpne iCloud-dokumenter"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abra documentos do iCloud"
+            "value": "Abrir os documentos do iCloud"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri Documenti iCloud"
+            "value": "Deschide documentele iCloud"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz Dokumenty iCloud"
+            "value": "Otvoriť dokumenty iCloud"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open iCloud Documents"
+            "value": "Öppna iCloud-dokument"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открыть документы iCloud"
+            "value": "Відкрити документи iCloud"
           }
         }
       }
@@ -4998,109 +4998,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soporte de aplicaciones de sistema abierto"
+            "value": "Obre el suport d'app del sistema"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz obsługę aplikacji systemowych"
+            "value": "Otevřít systémovou podporu aplikací"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open System App Support"
+            "value": "Åbn systemets app-support"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open System App Support"
+            "value": "Άνοιγμα υποστήριξης εφαρμογών συστήματος"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soporte de aplicaciones de sistema abierto"
+            "value": "Abrir el soporte de apps del sistema"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open System App Support"
+            "value": "Avaa järjestelmän apituki"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prise en charge des applications système ouvert"
+            "value": "Ouvrir le support d'app du système"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open System App Support"
+            "value": "פתח תמיכת אפליקציות מערכת"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open System App Support"
+            "value": "सिस्टम ऐप सहायता खोलें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open System App Support"
+            "value": "Otvori sistemsku podršku aplikacija"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open System App Support"
+            "value": "Rendszer-alkalmazástámogatás megnyitása"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buka Dukungan Aplikasi Sistem"
+            "value": "Buka Sokongan Apl Sistem"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open System App Support"
+            "value": "Åpne systemets appstøtte"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suporte a aplicativos de sistema aberto"
+            "value": "Abrir o suporte de apps do sistema"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri Supporto app di sistema"
+            "value": "Deschide suportul de aplicații al sistemului"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz obsługę aplikacji systemowych"
+            "value": "Otvoriť systémovú podporu aplikácií"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open System App Support"
+            "value": "Öppna systemets appstöd"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Поддержка приложений открытой системы"
+            "value": "Відкрити підтримку застосунків системи"
           }
         }
       }
@@ -5230,109 +5230,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio temporal"
+            "value": "Obre la carpeta temporal"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog tymczasowy"
+            "value": "Otevřít dočasnou složku"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Temporary Directory"
+            "value": "Åbn midlertidig mappe"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Temporary Directory"
+            "value": "Άνοιγμα προσωρινού φακέλου"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir directorio temporal"
+            "value": "Abrir la carpeta temporal"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Temporary Directory"
+            "value": "Avaa tilapäiskansio"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir le répertoire temporaire"
+            "value": "Ouvrir le dossier temporaire"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Temporary Directory"
+            "value": "פתח תיקייה זמנית"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Temporary Directory"
+            "value": "अस्थायी फ़ोल्डर खोलें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Temporary Directory"
+            "value": "Otvori privremenu mapu"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Temporary Directory"
+            "value": "Ideiglenes mappa megnyitása"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buka Direktori Sementara"
+            "value": "Buka Folder Sementara"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Temporary Directory"
+            "value": "Åpne midlertidig mappe"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir diretório temporário"
+            "value": "Abrir a pasta temporária"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri la directory temporanea"
+            "value": "Deschide dosarul temporar"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz katalog tymczasowy"
+            "value": "Otvoriť dočasný priečinok"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Temporary Directory"
+            "value": "Öppna tillfällig mapp"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открыть временный каталог"
+            "value": "Відкрити тимчасову теку"
           }
         }
       }
@@ -5462,109 +5462,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error en la conversión de cadena: no se pudieron convertir los datos de salida a cadena UTF-8, tamaño de datos: %lld bytes"
+            "value": "La conversió de cadena ha fallat: no s'han pogut convertir les dades de sortida a una cadena UTF-8, mida de les dades: %lld bytes"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Konwersja ciągu nie powiodła się: nie można przekonwertować danych wyjściowych na ciąg UTF-8, rozmiar danych: %lld bajtów"
+            "value": "Konverze řetězce se nezdařila: výstupní data nebylo možné převést na řetězec UTF-8, velikost dat: %lld bajtů"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "String conversion failed: could not convert output data to UTF-8 string, data size: %lld bytes"
+            "value": "Strengkonvertering mislykkedes: kunne ikke konvertere outputdata til en UTF-8-streng, datastørrelse: %lld byte"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "String conversion failed: could not convert output data to UTF-8 string, data size: %lld bytes"
+            "value": "Η μετατροπή συμβολοσειράς απέτυχε: δεν ήταν δυνατή η μετατροπή των δεδομένων εξόδου σε συμβολοσειρά UTF-8, μέγεθος δεδομένων: %lld byte"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error en la conversión de cadena: no se pudieron convertir los datos de salida a cadena UTF-8, tamaño de datos: %lld bytes"
+            "value": "La conversión de cadena falló: no se pudieron convertir los datos de salida a una cadena UTF-8, tamaño de los datos: %lld bytes"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "String conversion failed: could not convert output data to UTF-8 string, data size: %lld bytes"
+            "value": "Merkkijonon muunnos epäonnistui: tulostietoja ei voitu muuntaa UTF-8-merkkijonoksi, tiedon koko: %lld tavua"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Échec de la conversion de chaîne : impossible de convertir les données de sortie en chaîne UTF-8, taille des données : %lld octets"
+            "value": "La conversion de chaîne a échoué : impossible de convertir les données de sortie en chaîne UTF-8, taille des données : %lld octets"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "String conversion failed: could not convert output data to UTF-8 string, data size: %lld bytes"
+            "value": "המרת המחרוזת נכשלה: לא ניתן היה להמיר את נתוני הפלט למחרוזת UTF-8, גודל הנתונים: %lld בתים"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "String conversion failed: could not convert output data to UTF-8 string, data size: %lld bytes"
+            "value": "स्ट्रिंग रूपांतरण विफल: आउटपुट डेटा को UTF-8 स्ट्रिंग में परिवर्तित नहीं किया जा सका, डेटा आकार: %lld बाइट"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "String conversion failed: could not convert output data to UTF-8 string, data size: %lld bytes"
+            "value": "Pretvorba niza nije uspjela: izlazne podatke nije bilo moguće pretvoriti u UTF-8 niz, veličina podataka: %lld bajtova"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "String conversion failed: could not convert output data to UTF-8 string, data size: %lld bytes"
+            "value": "A karakterlánc-konverzió sikertelen: a kimeneti adatok nem konvertálhatók UTF-8 karakterlánccá, adatméret: %lld bájt"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Konversi string gagal: tidak dapat mengonversi data keluaran ke string UTF-8, ukuran data: %lld byte"
+            "value": "Penukaran rentetan gagal: data output tidak dapat ditukar kepada rentetan UTF-8, saiz data: %lld bait"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "String conversion failed: could not convert output data to UTF-8 string, data size: %lld bytes"
+            "value": "Strengkonvertering mislyktes: kunne ikke konvertere utdata til en UTF-8-streng, datastørrelse: %lld byte"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Falha na conversão de string: não foi possível converter os dados de saída em string UTF-8, tamanho dos dados: %lld bytes"
+            "value": "A conversão de cadeia falhou: não foi possível converter os dados de saída numa cadeia UTF-8, tamanho dos dados: %lld bytes"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Conversione della stringa non riuscita: impossibile convertire i dati di output in una stringa UTF-8, dimensione dei dati: %lld byte"
+            "value": "Conversia șirului a eșuat: datele de ieșire nu au putut fi convertite într-un șir UTF-8, dimensiunea datelor: %lld octeți"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Konwersja ciągu nie powiodła się: nie można przekonwertować danych wyjściowych na ciąg UTF-8, rozmiar danych: %lld bajtów"
+            "value": "Konverzia reťazca zlyhala: výstupné údaje nebolo možné previesť na reťazec UTF-8, veľkosť údajov: %lld bajtov"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "String conversion failed: could not convert output data to UTF-8 string, data size: %lld bytes"
+            "value": "Strängkonvertering misslyckades: kunde inte konvertera utdata till en UTF-8-sträng, datastorlek: %lld byte"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ошибка преобразования строки: не удалось преобразовать выходные данные в строку UTF-8, размер данных: %lld байт."
+            "value": "Перетворення рядка не вдалося: не вдалося перетворити вихідні дані на рядок UTF-8, розмір даних: %lld байтів"
           }
         }
       }
@@ -5616,109 +5616,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud Drive is unavailable"
+            "value": "iCloud Drive no està disponible"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud Drive is unavailable"
+            "value": "iCloud Drive není k dispozici"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud Drive is unavailable"
+            "value": "iCloud Drive er utilgængelig"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud Drive is unavailable"
+            "value": "Το iCloud Drive δεν είναι διαθέσιμο"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud Drive is unavailable"
+            "value": "iCloud Drive no está disponible"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud Drive is unavailable"
+            "value": "iCloud Drive ei ole käytettävissä"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud Drive is unavailable"
+            "value": "iCloud Drive est indisponible"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud Drive is unavailable"
+            "value": "iCloud Drive אינו זמין"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud Drive is unavailable"
+            "value": "iCloud Drive अनुपलब्ध है"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud Drive is unavailable"
+            "value": "iCloud Drive nije dostupan"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud Drive is unavailable"
+            "value": "Az iCloud Drive nem érhető el"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud Drive is unavailable"
+            "value": "iCloud Drive tidak tersedia"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud Drive is unavailable"
+            "value": "iCloud Drive er utilgjengelig"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud Drive is unavailable"
+            "value": "O iCloud Drive não está disponível"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud Drive is unavailable"
+            "value": "iCloud Drive nu este disponibil"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud Drive is unavailable"
+            "value": "iCloud Drive nie je k dispozícii"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud Drive is unavailable"
+            "value": "iCloud Drive är otillgänglig"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud Drive is unavailable"
+            "value": "iCloud Drive недоступний"
           }
         },
         "ar": {
@@ -5848,109 +5848,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to start iCloud download: %@"
+            "value": "No s'ha pogut iniciar la baixada d'iCloud: %@"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to start iCloud download: %@"
+            "value": "Nepodařilo se spustit stahování z iCloud: %@"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to start iCloud download: %@"
+            "value": "Kunne ikke starte iCloud-download: %@"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to start iCloud download: %@"
+            "value": "Αποτυχία έναρξης λήψης από iCloud: %@"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to start iCloud download: %@"
+            "value": "No se pudo iniciar la descarga de iCloud: %@"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to start iCloud download: %@"
+            "value": "iCloud-latauksen aloitus epäonnistui: %@"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to start iCloud download: %@"
+            "value": "Échec du démarrage du téléchargement iCloud : %@"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to start iCloud download: %@"
+            "value": "התחלת ההורדה מ-iCloud נכשלה: %@"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to start iCloud download: %@"
+            "value": "iCloud डाउनलोड शुरू करने में विफল: %@"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to start iCloud download: %@"
+            "value": "Nije moguće pokrenuti iCloud preuzimanje: %@"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to start iCloud download: %@"
+            "value": "Nem sikerült elindítani az iCloud-letöltést: %@"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to start iCloud download: %@"
+            "value": "Gagal memulakan muat turun iCloud: %@"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to start iCloud download: %@"
+            "value": "Kunne ikke starte iCloud-nedlasting: %@"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to start iCloud download: %@"
+            "value": "Falha ao iniciar o download do iCloud: %@"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to start iCloud download: %@"
+            "value": "Pornirea descărcării din iCloud a eșuat: %@"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to start iCloud download: %@"
+            "value": "Nepodarilo sa spustiť stiahnutie z iCloud: %@"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to start iCloud download: %@"
+            "value": "Det gick inte att starta iCloud-nedladdning: %@"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed to start iCloud download: %@"
+            "value": "Не вдалося розпочати завантаження з iCloud: %@"
           }
         },
         "ar": {
@@ -6080,109 +6080,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timed out waiting for iCloud file to download: %@"
+            "value": "S'ha esgotat el temps d'espera per baixar el fitxer d'iCloud: %@"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timed out waiting for iCloud file to download: %@"
+            "value": "Vypršel časový limit čekání na stažení souboru z iCloud: %@"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timed out waiting for iCloud file to download: %@"
+            "value": "Timeout ved vent på download af iCloud-fil: %@"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timed out waiting for iCloud file to download: %@"
+            "value": "Έληξε το χρονικό όριο αναμονής για λήψη αρχείου iCloud: %@"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timed out waiting for iCloud file to download: %@"
+            "value": "Se agotó el tiempo de espera para descargar el archivo de iCloud: %@"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timed out waiting for iCloud file to download: %@"
+            "value": "iCloud-tiedoston latauksen aikakatkaisu: %@"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timed out waiting for iCloud file to download: %@"
+            "value": "Délai d'attente dépassé pour le téléchargement du fichier iCloud : %@"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timed out waiting for iCloud file to download: %@"
+            "value": "פג הזמן להמתנה להורדת קובץ iCloud: %@"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timed out waiting for iCloud file to download: %@"
+            "value": "iCloud फ़ाइल डाउनलोड होने की प्रतीक्षा का समय समाप्त: %@"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timed out waiting for iCloud file to download: %@"
+            "value": "Isteklo je vrijeme čekanja na preuzimanje datoteke s iClouda: %@"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timed out waiting for iCloud file to download: %@"
+            "value": "Időtúllépés az iCloud-fájl letöltésére várva: %@"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timed out waiting for iCloud file to download: %@"
+            "value": "Tamat masa menunggu fail iCloud dimuat turun: %@"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timed out waiting for iCloud file to download: %@"
+            "value": "Tidsavbrudd ved venting på nedlasting av iCloud-fil: %@"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timed out waiting for iCloud file to download: %@"
+            "value": "Tempo esgotado à espera do download do ficheiro do iCloud: %@"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timed out waiting for iCloud file to download: %@"
+            "value": "S-a depășit timpul de așteptare pentru descărcarea fișierului iCloud: %@"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timed out waiting for iCloud file to download: %@"
+            "value": "Vypršal časový limit čakania na stiahnutie súboru z iCloud: %@"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timed out waiting for iCloud file to download: %@"
+            "value": "Tidsgränsen överskreds när iCloud-filen skulle laddas ned: %@"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timed out waiting for iCloud file to download: %@"
+            "value": "Час очікування завантаження файлу з iCloud вичерпано: %@"
           }
         },
         "ar": {
@@ -6312,109 +6312,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud download was cancelled"
+            "value": "S'ha cancel·lat la baixada d'iCloud"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud download was cancelled"
+            "value": "Stažení z iCloud bylo zrušeno"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud download was cancelled"
+            "value": "iCloud-download blev annulleret"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud download was cancelled"
+            "value": "Η λήψη από iCloud ακυρώθηκε"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud download was cancelled"
+            "value": "Se canceló la descarga de iCloud"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud download was cancelled"
+            "value": "iCloud-lataus peruutettiin"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud download was cancelled"
+            "value": "Le téléchargement iCloud a été annulé"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud download was cancelled"
+            "value": "הורדת iCloud בוטלה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud download was cancelled"
+            "value": "iCloud डाउनलोड रद्द कर दिया गया"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud download was cancelled"
+            "value": "Preuzimanje s iClouda otkazano je"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud download was cancelled"
+            "value": "Az iCloud-letöltés megszakítva"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud download was cancelled"
+            "value": "Muat turun iCloud dibatalkan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud download was cancelled"
+            "value": "iCloud-nedlastingen ble avbrutt"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud download was cancelled"
+            "value": "O download do iCloud foi cancelado"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud download was cancelled"
+            "value": "Descărcarea din iCloud a fost anulată"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud download was cancelled"
+            "value": "Stiahnutie z iCloud bolo zrušené"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud download was cancelled"
+            "value": "iCloud-nedladdningen avbröts"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud download was cancelled"
+            "value": "Завантаження з iCloud скасовано"
           }
         },
         "ar": {

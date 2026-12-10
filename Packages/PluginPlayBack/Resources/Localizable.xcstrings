@@ -126,25 +126,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un motor de reproducción unificado con gestión del estado de reproducción."
+            "value": "Un motor de reproducció unificat amb gestió de l'estat de reproducció."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ujednolicony silnik odtwarzania z zarządzaniem stanem odtwarzania."
+            "value": "Jednotný přehrávací engine se správou stavu přehrávání."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "A unified playback engine with playback-state management."
+            "value": "En samlet afspilningsmotor med styring af afspilningstilstand."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "A unified playback engine with playback-state management."
+            "value": "Μια ενοποιημένη μηχανή αναπαραγωγής με διαχείριση κατάστασης αναπαραγωγής."
           }
         },
         "es-419": {
@@ -156,7 +156,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "A unified playback engine with playback-state management."
+            "value": "Yhtenäinen toistomoottori, jossa on toistotilan hallinta."
           }
         },
         "fr-CA": {
@@ -168,67 +168,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "A unified playback engine with playback-state management."
+            "value": "מנוע השמעה מאוחד עם ניהול מצב השמעה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "A unified playback engine with playback-state management."
+            "value": "प्लेबैक-स्थिति प्रबंधन के साथ एक एकीकृत प्लेबैक इंजन।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "A unified playback engine with playback-state management."
+            "value": "Jedinstveni motor za reprodukciju s upravljanjem stanjem reprodukcije."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A unified playback engine with playback-state management."
+            "value": "Egységes lejátszómotor lejátszási állapot kezeléssel."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mesin pemutaran terpadu dengan manajemen status pemutaran."
+            "value": "Enjin main balik bersepadu dengan pengurusan keadaan main balik."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "A unified playback engine with playback-state management."
+            "value": "En enhetlig avspillingsmotor med håndtering av avspillingstilstand."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um mecanismo de reprodução unificado com gerenciamento do estado de reprodução."
+            "value": "Um motor de reprodução unificado com gestão do estado de reprodução."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un motore di riproduzione unificato con gestione dello stato di riproduzione."
+            "value": "Un motor de redare unificat cu gestionarea stării de redare."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ujednolicony silnik odtwarzania z zarządzaniem stanem odtwarzania."
+            "value": "Jednotný prehrávací engine so správou stavu prehrávania."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "A unified playback engine with playback-state management."
+            "value": "En enhetlig uppspelningsmotor med hantering av uppspelningsläge."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Унифицированный механизм воспроизведения с управлением состоянием воспроизведения."
+            "value": "Уніфікований механізм відтворення з керуванням станом відтворення."
           }
         }
       }
@@ -358,109 +358,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Después del reinicio, restaura automáticamente el último archivo reproducido (cargado pero no reproducido automáticamente)."
+            "value": "Després de reiniciar, restaura automàticament l'últim fitxer reproduït (carregat però no reproduït automàticament)."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Po ponownym uruchomieniu automatycznie przywraca ostatnio odtwarzany plik (wczytany, ale nie odtwarzany automatycznie)."
+            "value": "Po restartu automaticky obnoví naposledy přehraný soubor (načtený, ale ne automaticky přehraný)."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "After relaunch, automatically restores the last played file (loaded but not auto-played)."
+            "value": "Efter genstart gendanner den automatisk den sidst afspillede fil (indlæst, men ikke autoafspillet)."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "After relaunch, automatically restores the last played file (loaded but not auto-played)."
+            "value": "Μετά την επανεκκίνηση, επαναφέρει αυτόματα το τελευταίο αναπαραχθέν αρχείο (φορτωμένο αλλά όχι αυτόματη αναπαραγωγή)."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Después del reinicio, restaura automáticamente el último archivo reproducido (cargado pero no reproducido automáticamente)."
+            "value": "Tras reiniciar, restaura automáticamente el último archivo reproducido (cargado pero no reproducido automáticamente)."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "After relaunch, automatically restores the last played file (loaded but not auto-played)."
+            "value": "Käynnistyksen jälkeen palauttaa automaattisesti viimeksi toistetun tiedoston (ladattu, mutta ei automaattisesti toistettu)."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Après relance, restaure automatiquement le dernier fichier lu (chargé mais non lu automatiquement)."
+            "value": "Après un redémarrage, restaure automatiquement le dernier fichier lu (chargé mais non lu automatiquement)."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "After relaunch, automatically restores the last played file (loaded but not auto-played)."
+            "value": "לאחר הפעלה מחדש, משחזר אוטומטית את הקובץ האחרון שהושמע (נטען אך לא הושמע אוטומטית)."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "After relaunch, automatically restores the last played file (loaded but not auto-played)."
+            "value": "पुनः लॉन्च के बाद, अंतिम चलाई गई फ़ाइल को स्वतः पुनर्स्थापित करता है (लोड होती है पर स्वतः नहीं चलती)।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "After relaunch, automatically restores the last played file (loaded but not auto-played)."
+            "value": "Nakon ponovnog pokretanja automatski vraća posljednju reproduciranu datoteku (učitanu, ali ne automatski reproduciranu)."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "After relaunch, automatically restores the last played file (loaded but not auto-played)."
+            "value": "Újraindítás után automatikusan visszaállítja a legutóbb lejátszott fájlt (betöltve, de nem automatikusan lejátszva)."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Setelah diluncurkan kembali, secara otomatis memulihkan file yang terakhir diputar (dimuat tetapi tidak diputar otomatis)."
+            "value": "Selepas dilancarkan semula, memulihkan fail terakhir yang dimainkan secara automatik (dimuatkan tetapi tidak dimainkan secara automatik)."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "After relaunch, automatically restores the last played file (loaded but not auto-played)."
+            "value": "Etter omstart gjenoppretter den automatisk den sist spilte filen (lastet inn, men ikke automatisk avspilt)."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Após reiniciar, restaura automaticamente o último arquivo reproduzido (carregado, mas não reproduzido automaticamente)."
+            "value": "Após reiniciar, restaura automaticamente o último ficheiro reproduzido (carregado mas não reproduzido automaticamente)."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dopo il riavvio, ripristina automaticamente l'ultimo file riprodotto (caricato ma non riprodotto automaticamente)."
+            "value": "După repornire, restaurează automat ultimul fișier redat (încărcat, dar nu redat automat)."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Po ponownym uruchomieniu automatycznie przywraca ostatnio odtwarzany plik (wczytany, ale nie odtwarzany automatycznie)."
+            "value": "Po reštarte automaticky obnoví naposledy prehraný súbor (načítaný, ale nie automaticky prehraný)."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "After relaunch, automatically restores the last played file (loaded but not auto-played)."
+            "value": "Efter omstart återställer den automatiskt den senast spelade filen (inläst men inte automatiskt uppspelad)."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "После перезапуска автоматически восстанавливает последний воспроизведенный файл (загруженный, но не воспроизводимый автоматически)."
+            "value": "Після перезапуску автоматично відновлює останній відтворений файл (завантажений, але не відтворений автоматично)."
           }
         }
       }
@@ -590,109 +590,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se utiliza automáticamente cada vez que se reproduce música o contenido de audiolibros."
+            "value": "S'utilitza automàticament sempre que es reprodueix música o contingut d'audiolllibres."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Używane automatycznie przy każdym odtwarzaniu muzyki lub treści audiobooków."
+            "value": "Automaticky se použije vždy při přehrávání hudby nebo audioknih."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatically used whenever music or audiobook content is played."
+            "value": "Bruges automatisk, når der afspilles musik eller lydbogsindhold."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatically used whenever music or audiobook content is played."
+            "value": "Χρησιμοποιείται αυτόματα κάθε φορά που αναπαράγεται μουσική ή περιεχόμενο ηχητικών βιβλίων."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se utiliza automáticamente cada vez que se reproduce música o contenido de audiolibros."
+            "value": "Se usa automáticamente siempre que se reproduce música o contenido de audiolibros."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatically used whenever music or audiobook content is played."
+            "value": "Käytetään automaattisesti aina, kun musiikkia tai äänikirjasisältöä toistetaan."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utilisé automatiquement chaque fois que du contenu de musique ou de livre audio est lu."
+            "value": "Utilisé automatiquement chaque fois que de la musique ou un livre audio est lu."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatically used whenever music or audiobook content is played."
+            "value": "משמש אוטומטית בכל פעם שמתנגנת מוזיקה או תוכן ספר שמע."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatically used whenever music or audiobook content is played."
+            "value": "संगीत या ऑडियोबुक सामग्री चलने पर स्वतः उपयोग होता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatically used whenever music or audiobook content is played."
+            "value": "Automatski se koristi kad god se reproducira glazba ili sadržaj zvučne knjige."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatically used whenever music or audiobook content is played."
+            "value": "Automatikusan használatos, valahányszor zene vagy hangoskönyv-tartalom kerül lejátszásra."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Secara otomatis digunakan setiap kali konten musik atau buku audio diputar."
+            "value": "Digunakan secara automatik apabila muzik atau kandungan buku audio dimainkan."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatically used whenever music or audiobook content is played."
+            "value": "Brukes automatisk når musikk eller lydbokinnhold spilles av."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usado automaticamente sempre que conteúdo de música ou audiolivro é reproduzido."
+            "value": "É usado automaticamente sempre que é reproduzida música ou conteúdo de audiolivros."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utilizzato automaticamente ogni volta che viene riprodotto musica o contenuto di audiolibri."
+            "value": "Este folosit automat când se redă muzică sau conținut de cărți audio."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Używane automatycznie przy każdym odtwarzaniu muzyki lub treści audiobooków."
+            "value": "Automaticky sa použije vždy pri prehrávaní hudby alebo audiokníh."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatically used whenever music or audiobook content is played."
+            "value": "Används automatiskt när musik eller ljudboksinnehåll spelas."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Автоматически используется при воспроизведении музыки или аудиокниги."
+            "value": "Використовується автоматично щоразу, коли відтворюється музика або аудіокнига."
           }
         }
       }
@@ -822,25 +822,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operaciones básicas"
+            "value": "Operacions bàsiques"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podstawowe operacje"
+            "value": "Základní operace"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Grundlæggende handlinger"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Βασικές λειτουργίες"
           }
         },
         "es-419": {
@@ -852,7 +852,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Perustoiminnot"
           }
         },
         "fr-CA": {
@@ -864,67 +864,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "פעולות בסיסיות"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "बुनियादी संचालन"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Osnovne radnje"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Alapműveletek"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operasi Dasar"
+            "value": "Operasi Asas"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Grunnleggende handlinger"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operações Básicas"
+            "value": "Operações básicas"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operazioni di base"
+            "value": "Operațiuni de bază"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podstawowe operacje"
+            "value": "Základné operácie"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Operations"
+            "value": "Grundläggande åtgärder"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Основные операции"
+            "value": "Базові операції"
           }
         }
       }
@@ -1054,25 +1054,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capacidades principales"
+            "value": "Capacitats principals"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podstawowe możliwości"
+            "value": "Základní schopnosti"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Kerneegenskaber"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Βασικές δυνατότητες"
           }
         },
         "es-419": {
@@ -1084,49 +1084,49 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Ydinominaisuudet"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capacités de base"
+            "value": "Capacités principales"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "יכולות ליבה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "मुख्य क्षमताएँ"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Osnovne mogućnosti"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Alapvető képességek"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kemampuan Inti"
+            "value": "Keupayaan Teras"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Kjernefunksjoner"
           }
         },
         "pt-PT": {
@@ -1138,25 +1138,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capacità fondamentali"
+            "value": "Capabilități de bază"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podstawowe możliwości"
+            "value": "Základné schopnosti"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Core Capabilities"
+            "value": "Kärnfunktioner"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Основные возможности"
+            "value": "Основні можливості"
           }
         }
       }
@@ -1292,19 +1292,19 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aktualny"
+            "value": "Aktuální"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current"
+            "value": "Aktuel"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current"
+            "value": "Τρέχον"
           }
         },
         "es-419": {
@@ -1316,7 +1316,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current"
+            "value": "Nykyinen"
           }
         },
         "fr-CA": {
@@ -1328,37 +1328,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current"
+            "value": "נוכחי"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current"
+            "value": "वर्तमान"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current"
+            "value": "Trenutačno"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current"
+            "value": "Aktuális"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saat ini"
+            "value": "Semasa"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current"
+            "value": "Gjeldende"
           }
         },
         "pt-PT": {
@@ -1370,25 +1370,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Corrente"
+            "value": "Curent"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aktualny"
+            "value": "Aktuálne"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current"
+            "value": "Aktuell"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Текущий"
+            "value": "Поточний"
           }
         }
       }
@@ -1518,25 +1518,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Archivo actual"
+            "value": "Fitxer actual"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bieżący plik"
+            "value": "Aktuální soubor"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current File"
+            "value": "Aktuel fil"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current File"
+            "value": "Τρέχον αρχείο"
           }
         },
         "es-419": {
@@ -1548,7 +1548,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current File"
+            "value": "Nykyinen tiedosto"
           }
         },
         "fr-CA": {
@@ -1560,67 +1560,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current File"
+            "value": "קובץ נוכחי"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current File"
+            "value": "वर्तमान फ़ाइल"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current File"
+            "value": "Trenutačna datoteka"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current File"
+            "value": "Aktuális fájl"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Berkas Saat Ini"
+            "value": "Fail Semasa"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current File"
+            "value": "Gjeldende fil"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arquivo atual"
+            "value": "Ficheiro atual"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "File corrente"
+            "value": "Fișier curent"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bieżący plik"
+            "value": "Aktuálny súbor"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current File"
+            "value": "Aktuell fil"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Текущий файл"
+            "value": "Поточний файл"
           }
         }
       }
@@ -1750,109 +1750,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impulsa la decodificación de audio y el control de reproducción."
+            "value": "Impulsa la descodificació d'àudio i el control de reproducció."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Steruje dekodowaniem dźwięku i kontrolą odtwarzania."
+            "value": "Řídí dekódování zvuku a ovládání přehrávání."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drives audio decoding and playback control."
+            "value": "Driver lydafkodning og afspilningskontrol."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drives audio decoding and playback control."
+            "value": "Καθοδηγεί την αποκωδικοποίηση ήχου και τον έλεγχο αναπαραγωγής."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impulsa la decodificación de audio y el control de reproducción."
+            "value": "Impulsa la descodificación de audio y el control de reproducción."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drives audio decoding and playback control."
+            "value": "Ohjaa äänen dekoodausta ja toiston hallintaa."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pilote le décodage audio et le contrôle de la lecture."
+            "value": "Pilote le décodage audio et le contrôle de lecture."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drives audio decoding and playback control."
+            "value": "מניע פענוח שמע ובקרת השמעה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drives audio decoding and playback control."
+            "value": "ऑडियो डिकोडिंग और प्लेबैक नियंत्रण संचालित करता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drives audio decoding and playback control."
+            "value": "Pokreće dekodiranje zvuka i upravljanje reprodukcijom."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drives audio decoding and playback control."
+            "value": "Az audiodekódolást és lejátszásvezérlést hajtja."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mendorong decoding audio dan kontrol pemutaran."
+            "value": "Memacu penyahkodan audio dan kawalan main balik."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drives audio decoding and playback control."
+            "value": "Driver lyddekoding og avspillingskontroll."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aciona a decodificação de áudio e o controle de reprodução."
+            "value": "Impulsiona a descodificação de áudio e o controlo de reprodução."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gestisce la decodifica audio e il controllo della riproduzione."
+            "value": "Conduce decodarea audio și controlul redării."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Steruje dekodowaniem dźwięku i kontrolą odtwarzania."
+            "value": "Riadi dekódovanie zvuku a ovládanie prehrávania."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drives audio decoding and playback control."
+            "value": "Driver ljudavkodning och uppspelningskontroll."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Управляет декодированием звука и управлением воспроизведением."
+            "value": "Керує декодуванням аудіо та відтворенням."
           }
         }
       }
@@ -1982,25 +1982,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duración"
+            "value": "Durada"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Czas trwania"
+            "value": "Trvání"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duration"
+            "value": "Varighed"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duration"
+            "value": "Διάρκεια"
           }
         },
         "es-419": {
@@ -2012,7 +2012,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duration"
+            "value": "Kesto"
           }
         },
         "fr-CA": {
@@ -2024,37 +2024,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duration"
+            "value": "משך"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duration"
+            "value": "अवधि"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duration"
+            "value": "Trajanje"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duration"
+            "value": "Időtartam"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Durasi"
+            "value": "Tempoh"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duration"
+            "value": "Varighet"
           }
         },
         "pt-PT": {
@@ -2066,25 +2066,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Durata"
+            "value": "Durată"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Czas trwania"
+            "value": "Trvanie"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duration"
+            "value": "Längd"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Продолжительность"
+            "value": "Тривалість"
           }
         }
       }
@@ -2214,37 +2214,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fallido"
+            "value": "Ha fallat"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie udało się"
+            "value": "Selhalo"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed"
+            "value": "Mislykkedes"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed"
+            "value": "Απέτυχε"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fallido"
+            "value": "Falló"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed"
+            "value": "Epäonnistui"
           }
         },
         "fr-CA": {
@@ -2256,25 +2256,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed"
+            "value": "נכשל"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed"
+            "value": "विफल"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed"
+            "value": "Nije uspjelo"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed"
+            "value": "Sikertelen"
           }
         },
         "ms": {
@@ -2286,37 +2286,37 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed"
+            "value": "Mislyktes"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Falha"
+            "value": "Falhou"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fallito"
+            "value": "Eșuat"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie udało się"
+            "value": "Zlyhalo"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed"
+            "value": "Misslyckades"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не удалось"
+            "value": "Не вдалося"
           }
         }
       }
@@ -2446,25 +2446,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nombre de archivo"
+            "value": "Nom del fitxer"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nazwa pliku"
+            "value": "Název souboru"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Name"
+            "value": "Filnavn"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Name"
+            "value": "Όνομα αρχείου"
           }
         },
         "es-419": {
@@ -2476,7 +2476,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Name"
+            "value": "Tiedostonimi"
           }
         },
         "fr-CA": {
@@ -2488,67 +2488,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Name"
+            "value": "שם קובץ"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Name"
+            "value": "फ़ाइल नाम"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Name"
+            "value": "Naziv datoteke"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Name"
+            "value": "Fájlnév"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nama File"
+            "value": "Nama Fail"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Name"
+            "value": "Filnavn"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nome do arquivo"
+            "value": "Nome do ficheiro"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nome del file"
+            "value": "Nume fișier"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nazwa pliku"
+            "value": "Názov súboru"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Name"
+            "value": "Filnamn"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Имя файла"
+            "value": "Ім'я файлу"
           }
         }
       }
@@ -2678,37 +2678,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "inactivo"
+            "value": "Inactiu"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bezczynny"
+            "value": "Nečinné"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Idle"
+            "value": "Inaktiv"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Idle"
+            "value": "Αδρανές"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "inactivo"
+            "value": "Inactivo"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Idle"
+            "value": "Jouten"
           }
         },
         "fr-CA": {
@@ -2720,37 +2720,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Idle"
+            "value": "ממתין"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Idle"
+            "value": "निष्क्रिय"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Idle"
+            "value": "Neaktivno"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Idle"
+            "value": "Tétlen"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Menganggur"
+            "value": "Melahu"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Idle"
+            "value": "Inaktiv"
           }
         },
         "pt-PT": {
@@ -2762,25 +2762,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inattivo"
+            "value": "Inactiv"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bezczynny"
+            "value": "Nečinné"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Idle"
+            "value": "Inaktiv"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Простой"
+            "value": "Неактивно"
           }
         }
       }
@@ -2910,25 +2910,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cargando"
+            "value": "S'està carregant"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ładowanie"
+            "value": "Načítání"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Loading"
+            "value": "Indlæser"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Loading"
+            "value": "Φόρτωση"
           }
         },
         "es-419": {
@@ -2940,7 +2940,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Loading"
+            "value": "Ladataan"
           }
         },
         "fr-CA": {
@@ -2952,67 +2952,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Loading"
+            "value": "טוען"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Loading"
+            "value": "लोड हो रहा है"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Loading"
+            "value": "Učitavanje"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Loading"
+            "value": "Betöltés"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Memuat"
+            "value": "Memuatkan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Loading"
+            "value": "Laster inn"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Carregando"
+            "value": "A carregar"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Caricamento in corso"
+            "value": "Se încarcă"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ładowanie"
+            "value": "Načítava sa"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Loading"
+            "value": "Läser in"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Загрузка"
+            "value": "Завантаження"
           }
         }
       }
@@ -3142,37 +3142,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se está reproduciendo ningún archivo actualmente."
+            "value": "Ara mateix no s'està reproduint cap fitxer"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Żaden plik nie jest obecnie odtwarzany"
+            "value": "Aktuálně se žádný soubor nepřehrává"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "No file is currently playing"
+            "value": "Ingen fil afspilles i øjeblikket"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "No file is currently playing"
+            "value": "Κανένα αρχείο δεν αναπαράγεται αυτή τη στιγμή"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se está reproduciendo ningún archivo actualmente."
+            "value": "No se está reproduciendo ningún archivo"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "No file is currently playing"
+            "value": "Mitään tiedostoa ei toisteta juuri nyt"
           }
         },
         "fr-CA": {
@@ -3184,67 +3184,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "No file is currently playing"
+            "value": "אין קובץ שמתנגן כעת"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "No file is currently playing"
+            "value": "अभी कोई फ़ाइल नहीं चल रही"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "No file is currently playing"
+            "value": "Trenutačno se ne reproducira nijedna datoteka"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "No file is currently playing"
+            "value": "Jelenleg egyetlen fájl sem játszik"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada file yang sedang diputar"
+            "value": "Tiada fail dimainkan sekarang"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "No file is currently playing"
+            "value": "Ingen fil spilles av for øyeblikket"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nenhum arquivo está sendo reproduzido no momento"
+            "value": "Nenhum ficheiro está a ser reproduzido"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nessun file è attualmente in riproduzione"
+            "value": "Nu se redă niciun fișier"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Żaden plik nie jest obecnie odtwarzany"
+            "value": "Aktuálne sa neprehráva žiadny súbor"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "No file is currently playing"
+            "value": "Ingen fil spelas upp just nu"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ни один файл в данный момент не воспроизводится"
+            "value": "Зараз не відтворюється жоден файл"
           }
         }
       }
@@ -3374,25 +3374,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin registro"
+            "value": "Sense registre"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brak zapisu"
+            "value": "Žádný záznam"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Record"
+            "value": "Ingen registrering"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Record"
+            "value": "Χωρίς εγγραφή"
           }
         },
         "es-419": {
@@ -3404,7 +3404,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Record"
+            "value": "Ei tietuetta"
           }
         },
         "fr-CA": {
@@ -3416,67 +3416,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Record"
+            "value": "אין רשומה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Record"
+            "value": "कोई रिकॉर्ड नहीं"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Record"
+            "value": "Nema zapisa"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Record"
+            "value": "Nincs rekord"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak Ada Catatan"
+            "value": "Tiada Rekod"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Record"
+            "value": "Ingen post"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sem registro"
+            "value": "Sem registo"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nessuna registrazione"
+            "value": "Fără înregistrare"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brak zapisu"
+            "value": "Žiadny záznam"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Record"
+            "value": "Ingen post"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нет записи"
+            "value": "Немає запису"
           }
         }
       }
@@ -3606,25 +3606,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notas"
+            "value": "Notes"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notatki"
+            "value": "Poznámky"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Noter"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Σημειώσεις"
           }
         },
         "es-419": {
@@ -3636,49 +3636,49 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Muistiinpanot"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remarques"
+            "value": "Notes"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "הערות"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "नोट्स"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Bilješke"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Jegyzetek"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Catatan"
+            "value": "Nota"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Notater"
           }
         },
         "pt-PT": {
@@ -3696,19 +3696,19 @@
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notatki"
+            "value": "Poznámky"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes"
+            "value": "Anteckningar"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Примечания"
+            "value": "Нотатки"
           }
         }
       }
@@ -3838,37 +3838,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descripción general"
+            "value": "Resum"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przegląd"
+            "value": "Přehled"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Oversigt"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Επισκόπηση"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descripción general"
+            "value": "Resumen"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Yleiskatsaus"
           }
         },
         "fr-CA": {
@@ -3880,37 +3880,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "סקירה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "अवलोकन"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Pregled"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Áttekintés"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ikhtisar"
+            "value": "Gambaran Keseluruhan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Oversikt"
           }
         },
         "pt-PT": {
@@ -3922,25 +3922,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panoramica"
+            "value": "Prezentare generală"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przegląd"
+            "value": "Prehľad"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overview"
+            "value": "Översikt"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Обзор"
+            "value": "Огляд"
           }
         }
       }
@@ -4070,37 +4070,37 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Camino"
+            "value": "Ruta"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ścieżka"
+            "value": "Cesta"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Path"
+            "value": "Sti"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Path"
+            "value": "Διαδρομή"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Camino"
+            "value": "Ruta"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Path"
+            "value": "Polku"
           }
         },
         "fr-CA": {
@@ -4112,37 +4112,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Path"
+            "value": "נתיב"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Path"
+            "value": "पथ"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Path"
+            "value": "Putanja"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Path"
+            "value": "Elérési út"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jalan"
+            "value": "Laluan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Path"
+            "value": "Sti"
           }
         },
         "pt-PT": {
@@ -4154,25 +4154,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Percorso"
+            "value": "Cale"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ścieżka"
+            "value": "Cesta"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Path"
+            "value": "Sökväg"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Путь"
+            "value": "Шлях"
           }
         }
       }
@@ -4308,19 +4308,19 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wstrzymano"
+            "value": "Pozastaveno"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paused"
+            "value": "Sat på pause"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paused"
+            "value": "Σε παύση"
           }
         },
         "es-419": {
@@ -4332,7 +4332,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paused"
+            "value": "Keskeytetty"
           }
         },
         "fr-CA": {
@@ -4344,25 +4344,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paused"
+            "value": "מושהה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paused"
+            "value": "रोका गया"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paused"
+            "value": "Pauzirano"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paused"
+            "value": "Szüneteltetve"
           }
         },
         "ms": {
@@ -4374,37 +4374,37 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paused"
+            "value": "På pause"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pausado"
+            "value": "Em pausa"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "In pausa"
+            "value": "În pauză"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wstrzymano"
+            "value": "Pozastavené"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paused"
+            "value": "Pausad"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Приостановлено"
+            "value": "Призупинено"
           }
         }
       }
@@ -4534,109 +4534,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jugar"
+            "value": "Reprodueix"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zagraj"
+            "value": "Přehrát"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play"
+            "value": "Afspil"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play"
+            "value": "Αναπαραγωγή"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jugar"
+            "value": "Reproducir"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play"
+            "value": "Toista"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jouer"
+            "value": "Lecture"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play"
+            "value": "נגן"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play"
+            "value": "चलाएँ"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play"
+            "value": "Reproduciraj"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play"
+            "value": "Lejátszás"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mainkan"
+            "value": "Main"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play"
+            "value": "Spill av"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jogar"
+            "value": "Reproduzir"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gioca"
+            "value": "Redă"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zagraj"
+            "value": "Prehrať"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play"
+            "value": "Spela"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Играть"
+            "value": "Відтворити"
           }
         }
       }
@@ -4766,25 +4766,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Detalles de reproducción"
+            "value": "Detalls de reproducció"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Szczegóły odtwarzania"
+            "value": "Podrobnosti přehrávání"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Details"
+            "value": "Afspilningsoplysninger"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Details"
+            "value": "Λεπτομέρειες αναπαραγωγής"
           }
         },
         "es-419": {
@@ -4796,7 +4796,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Details"
+            "value": "Toiston tiedot"
           }
         },
         "fr-CA": {
@@ -4808,37 +4808,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Details"
+            "value": "פרטי נגינה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Details"
+            "value": "प्लेबैक विवरण"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Details"
+            "value": "Pojedinosti reprodukcije"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Details"
+            "value": "Lejátszási részletek"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Detail Pemutaran"
+            "value": "Butiran Main Semula"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Details"
+            "value": "Avspillingsdetaljer"
           }
         },
         "pt-PT": {
@@ -4850,25 +4850,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dettagli sulla riproduzione"
+            "value": "Detalii redare"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Szczegóły odtwarzania"
+            "value": "Podrobnosti prehrávania"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Details"
+            "value": "Uppspelningsdetaljer"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Детали воспроизведения"
+            "value": "Подробиці відтворення"
           }
         }
       }
@@ -4998,25 +4998,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Motor de reproducción"
+            "value": "Motor de reproducció"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Silnik odtwarzania"
+            "value": "Modul přehrávání"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Engine"
+            "value": "Afspilningsmotor"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Engine"
+            "value": "Μηχανισμός αναπαραγωγής"
           }
         },
         "es-419": {
@@ -5028,7 +5028,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Engine"
+            "value": "Toistomoottori"
           }
         },
         "fr-CA": {
@@ -5040,67 +5040,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Engine"
+            "value": "מנוע נגינה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Engine"
+            "value": "प्लेबैक इंजन"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Engine"
+            "value": "Mehanizam reprodukcije"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Engine"
+            "value": "Lejátszómotor"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mesin Pemutaran"
+            "value": "Enjin Main Semula"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Engine"
+            "value": "Avspillingsmotor"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mecanismo de reprodução"
+            "value": "Motor de reprodução"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Motore di riproduzione"
+            "value": "Motor de redare"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Silnik odtwarzania"
+            "value": "Prehrávací modul"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Engine"
+            "value": "Uppspelningsmotor"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Механизм воспроизведения"
+            "value": "Механізм відтворення"
           }
         }
       }
@@ -5231,25 +5231,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Motor de reproducción y gestión del estado de reproducción."
+            "value": "Motor de reproducció i gestió de l'estat de reproducció."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Silnik odtwarzania i zarządzanie stanem odtwarzania."
+            "value": "Modul přehrávání a správa stavu přehrávání."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback engine and playback-state management."
+            "value": "Afspilningsmotor og håndtering af afspilningstilstand."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback engine and playback-state management."
+            "value": "Μηχανισμός αναπαραγωγής και διαχείριση κατάστασης αναπαραγωγής."
           }
         },
         "es-419": {
@@ -5261,79 +5261,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback engine and playback-state management."
+            "value": "Toistomoottori ja toistotilan hallinta."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Moteur de lecture et gestion de l’état de lecture."
+            "value": "Moteur de lecture et gestion de l'état de lecture."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback engine and playback-state management."
+            "value": "מנוע נגינה וניהול מצב נגינה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback engine and playback-state management."
+            "value": "प्लेबैक इंजन और प्लेबैक-स्थिति प्रबंधन।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback engine and playback-state management."
+            "value": "Mehanizam reprodukcije i upravljanje stanjem reprodukcije."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback engine and playback-state management."
+            "value": "Lejátszómotor és lejátszási állapot kezelése."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mesin pemutaran dan manajemen status pemutaran."
+            "value": "Enjin main semula dan pengurusan keadaan main semula."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback engine and playback-state management."
+            "value": "Avspillingsmotor og håndtering av avspillingstilstand."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mecanismo de reprodução e gerenciamento do estado de reprodução."
+            "value": "Motor de reprodução e gestão do estado de reprodução."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Motore di riproduzione e gestione dello stato di riproduzione."
+            "value": "Motor de redare și gestionarea stării de redare."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Silnik odtwarzania i zarządzanie stanem odtwarzania."
+            "value": "Prehrávací modul a správa stavu prehrávania."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback engine and playback-state management."
+            "value": "Uppspelningsmotor och hantering av uppspelningstillstånd."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Механизм воспроизведения и управление состоянием воспроизведения."
+            "value": "Механізм відтворення та керування станом відтворення."
           }
         }
       }
@@ -5463,109 +5463,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Motor de reproducción: impulsa la decodificación de audio y el control de reproducción."
+            "value": "Motor de reproducció: gestiona la descodificació d'àudio i el control de reproducció."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Silnik odtwarzania: steruje dekodowaniem dźwięku i kontrolą odtwarzania."
+            "value": "Modul přehrávání: řídí dekódování zvuku a ovládání přehrávání."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Engine: drives audio decoding and playback control."
+            "value": "Afspilningsmotor: driver lydafkodning og afspilningskontrol."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Engine: drives audio decoding and playback control."
+            "value": "Μηχανισμός αναπαραγωγής: οδηγεί την αποκωδικοποίηση ήχου και τον έλεγχο αναπαραγωγής."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Motor de reproducción: impulsa la decodificación de audio y el control de reproducción."
+            "value": "Motor de reproducción: gestiona la descodificación de audio y el control de reproducción."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Engine: drives audio decoding and playback control."
+            "value": "Toistomoottori: ohjaa äänen purkamista ja toiston hallintaa."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Moteur de lecture : pilote le décodage audio et le contrôle de la lecture."
+            "value": "Moteur de lecture : gère le décodage audio et le contrôle de la lecture."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Engine: drives audio decoding and playback control."
+            "value": "מנוע נגינה: מפעיל פיענוח שמע ובקרת נגינה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Engine: drives audio decoding and playback control."
+            "value": "प्लेबैक इंजन: ऑडियो डिकोडिंग और प्लेबैक नियंत्रण चलाता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Engine: drives audio decoding and playback control."
+            "value": "Mehanizam reprodukcije: pokreće dekodiranje zvuka i upravljanje reprodukcijom."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Engine: drives audio decoding and playback control."
+            "value": "Lejátszómotor: vezérli a hangdekódolást és a lejátszásvezérlést."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mesin Pemutaran: menggerakkan decoding audio dan kontrol pemutaran."
+            "value": "Enjin Main Semula: memacu penyahkodan audio dan kawalan main semula."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Engine: drives audio decoding and playback control."
+            "value": "Avspillingsmotor: driver lyddekoding og avspillingskontroll."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mecanismo de reprodução: aciona a decodificação de áudio e o controle de reprodução."
+            "value": "Motor de reprodução: gere a descodificação de áudio e o controlo de reprodução."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Motore di riproduzione: guida la decodifica audio e il controllo della riproduzione."
+            "value": "Motor de redare: gestionează decodarea audio și controlul redării."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Silnik odtwarzania: steruje dekodowaniem dźwięku i kontrolą odtwarzania."
+            "value": "Prehrávací modul: riadi dekódovanie zvuku a ovládanie prehrávania."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Engine: drives audio decoding and playback control."
+            "value": "Uppspelningsmotor: driver ljudavkodning och uppspelningskontroll."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Механизм воспроизведения: управляет декодированием звука и управлением воспроизведением."
+            "value": "Механізм відтворення: керує декодуванням звуку та відтворенням."
           }
         }
       }
@@ -5695,67 +5695,67 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jugado"
+            "value": "Reproduït"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zagrał"
+            "value": "Přehráno"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Played"
+            "value": "Afspillet"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Played"
+            "value": "Αναπαράχθηκε"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jugado"
+            "value": "Reproducido"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Played"
+            "value": "Toistettu"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Joué"
+            "value": "Lu"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Played"
+            "value": "נוגן"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Played"
+            "value": "चलाया गया"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Played"
+            "value": "Reproducirano"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Played"
+            "value": "Lejátszva"
           }
         },
         "ms": {
@@ -5767,37 +5767,37 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Played"
+            "value": "Avspilt"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jogado"
+            "value": "Reproduzido"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Giocato"
+            "value": "Redat"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zagrał"
+            "value": "Prehrané"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Played"
+            "value": "Uppspelad"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Играл"
+            "value": "Відтворено"
           }
         }
       }
@@ -5927,109 +5927,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "jugando"
+            "value": "S'està reproduint"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gra"
+            "value": "Přehrává se"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playing"
+            "value": "Afspiller"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playing"
+            "value": "Αναπαράγεται"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "jugando"
+            "value": "Reproduciendo"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playing"
+            "value": "Toistetaan"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jouer"
+            "value": "Lecture en cours"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playing"
+            "value": "מנגן"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playing"
+            "value": "चल रहा है"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playing"
+            "value": "Reproducira se"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playing"
+            "value": "Lejátszás"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bermain"
+            "value": "Sedang dimainkan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playing"
+            "value": "Spilles av"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jogando"
+            "value": "A reproduzir"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Giocare"
+            "value": "Se redă"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gra"
+            "value": "Prehráva sa"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playing"
+            "value": "Spelas upp"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Играя"
+            "value": "Відтворюється"
           }
         }
       }
@@ -6159,13 +6159,13 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Complemento"
+            "value": "Connector"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wtyczka"
+            "value": "Zásuvný modul"
           }
         },
         "da": {
@@ -6177,7 +6177,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Πρόσθετο"
           }
         },
         "es-419": {
@@ -6189,79 +6189,79 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Liitännäinen"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Extension"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "תוסף"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "प्लगइन"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Dodatak"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Bővítmény"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pengaya"
+            "value": "Pemalam"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Programtillegg"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plug-in"
+            "value": "Extensão"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plug-in"
+            "value": "Extensie"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wtyczka"
+            "value": "Zásuvný modul"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin"
+            "value": "Insticksprogram"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Плагин"
+            "value": "Плагін"
           }
         }
       }
@@ -6391,109 +6391,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Proporciona un motor de reproducción unificado que controla la reproducción de audio y restaura el último archivo reproducido después del reinicio."
+            "value": "Proporciona un motor de reproducció unificat que controla la reproducció d'àudio i restaura l'últim fitxer reproduït en tornar a obrir l'app."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zapewnia ujednolicony silnik odtwarzania, który kontroluje odtwarzanie dźwięku i przywraca ostatnio odtwarzany plik po ponownym uruchomieniu."
+            "value": "Poskytuje sjednocený modul přehrávání, který řídí přehrávání zvuku a po opětovném spuštění obnoví naposledy přehraný soubor."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provides a unified playback engine that controls audio playback and restores the last played file after relaunch."
+            "value": "Giver en samlet afspilningsmotor, der styrer lydafspilning og gendanner den senest afspillede fil efter genstart."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provides a unified playback engine that controls audio playback and restores the last played file after relaunch."
+            "value": "Παρέχει ένα ενοποιημένο μηχανισμό αναπαραγωγής που ελέγχει την αναπαραγωγή ήχου και επαναφέρει το τελευταίο αρχείο που αναπαράχθηκε μετά την επανεκκίνηση."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Proporciona un motor de reproducción unificado que controla la reproducción de audio y restaura el último archivo reproducido después del reinicio."
+            "value": "Proporciona un motor de reproducción unificado que controla la reproducción de audio y restaura el último archivo reproducido al reiniciar."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provides a unified playback engine that controls audio playback and restores the last played file after relaunch."
+            "value": "Tarjoaa yhtenäisen toistomoottorin, joka ohjaa äänen toistoa ja palauttaa viimeksi toistetun tiedoston uudelleenkäynnistyksen jälkeen."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fournit un moteur de lecture unifié qui contrôle la lecture audio et restaure le dernier fichier lu après la relance."
+            "value": "Fournit un moteur de lecture unifié qui contrôle la lecture audio et restaure le dernier fichier lu après redémarrage."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provides a unified playback engine that controls audio playback and restores the last played file after relaunch."
+            "value": "מספק מנוע נגינה אחיד ששולט בנגינת השמע ומשחזר את הקובץ שנוגן לאחרונה לאחר הפעלה מחדש."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provides a unified playback engine that controls audio playback and restores the last played file after relaunch."
+            "value": "एक एकीकृत प्लेबैक इंजन प्रदान करता है जो ऑडियो प्लेबैक नियंत्रित करता है और पुनः लॉन्च के बाद अंतिम चलाई गई फ़ाइल पुनर्स्थापित करता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provides a unified playback engine that controls audio playback and restores the last played file after relaunch."
+            "value": "Pruža objedinjeni mehanizam reprodukcije koji upravlja reprodukcijom zvuka i vraća posljednju reproduciranu datoteku nakon ponovnog pokretanja."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provides a unified playback engine that controls audio playback and restores the last played file after relaunch."
+            "value": "Egységes lejátszómotort biztosít, amely vezérli a hanglejátszást, és újraindítás után visszaállítja a legutóbb lejátszott fájlt."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Menyediakan mesin pemutaran terpadu yang mengontrol pemutaran audio dan memulihkan file yang terakhir diputar setelah peluncuran ulang."
+            "value": "Menyediakan enjin main semula bersepadu yang mengawal main semula audio dan memulihkan fail terakhir dimainkan selepas dilancarkan semula."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provides a unified playback engine that controls audio playback and restores the last played file after relaunch."
+            "value": "Gir en samlet avspillingsmotor som styrer lydavspilling og gjenoppretter den sist spilte filen etter omstart."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fornece um mecanismo de reprodução unificado que controla a reprodução de áudio e restaura o último arquivo reproduzido após a reinicialização."
+            "value": "Fornece um motor de reprodução unificado que controla a reprodução de áudio e restaura o último ficheiro reproduzido após o relançamento."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fornisce un motore di riproduzione unificato che controlla la riproduzione audio e ripristina l'ultimo file riprodotto dopo il riavvio."
+            "value": "Oferă un motor de redare unificat care controlează redarea audio și restaurează ultimul fișier redat după repornire."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zapewnia ujednolicony silnik odtwarzania, który kontroluje odtwarzanie dźwięku i przywraca ostatnio odtwarzany plik po ponownym uruchomieniu."
+            "value": "Poskytuje zjednotený prehrávací modul, ktorý riadi prehrávanie zvuku a po opätovnom spustení obnoví naposledy prehraný súbor."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provides a unified playback engine that controls audio playback and restores the last played file after relaunch."
+            "value": "Tillhandahåller en enhetlig uppspelningsmotor som styr ljuduppspelning och återställer den senast spelade filen efter omstart."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Предоставляет единый механизм воспроизведения, который управляет воспроизведением звука и восстанавливает последний воспроизведенный файл после перезапуска."
+            "value": "Надає об'єднаний механізм відтворення, який керує відтворенням звуку та відновлює останній відтворений файл після перезапуску."
           }
         }
       }
@@ -6623,109 +6623,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Listo para jugar"
+            "value": "A punt per reproduir"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gotowy do gry"
+            "value": "Připraveno k přehrání"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ready to Play"
+            "value": "Klar til afspilning"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ready to Play"
+            "value": "Έτοιμο για αναπαραγωγή"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Listo para jugar"
+            "value": "Listo para reproducir"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ready to Play"
+            "value": "Valmis toistettavaksi"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prêt à jouer"
+            "value": "Prêt à lire"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ready to Play"
+            "value": "מוכן לנגינה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ready to Play"
+            "value": "चलाने के लिए तैयार"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ready to Play"
+            "value": "Spremno za reprodukciju"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ready to Play"
+            "value": "Lejátszásra kész"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Siap untuk Bermain"
+            "value": "Sedia Dimainkan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ready to Play"
+            "value": "Klar til avspilling"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pronto para jogar"
+            "value": "Pronto para reproduzir"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pronto per giocare"
+            "value": "Pregătit de redare"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gotowy do gry"
+            "value": "Pripravené na prehratie"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ready to Play"
+            "value": "Klar att spela"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Готов играть"
+            "value": "Готово до відтворення"
           }
         }
       }
@@ -6855,25 +6855,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reproducción reciente por escena"
+            "value": "Reproducció recent per escena"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ostatnie odtwarzanie według scen"
+            "value": "Nedávné přehrávání podle scény"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recent Playback by Scene"
+            "value": "Seneste afspilning efter scene"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recent Playback by Scene"
+            "value": "Πρόσφατη αναπαραγωγή ανά σκηνή"
           }
         },
         "es-419": {
@@ -6885,7 +6885,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recent Playback by Scene"
+            "value": "Viimeisin toisto skenaarittain"
           }
         },
         "fr-CA": {
@@ -6897,37 +6897,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recent Playback by Scene"
+            "value": "נגינה אחרונה לפי סצנה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recent Playback by Scene"
+            "value": "सीन के अनुसार हालिया प्लेबैक"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recent Playback by Scene"
+            "value": "Nedavna reprodukcija po sceni"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recent Playback by Scene"
+            "value": "Legutóbbi lejátszás jelenetenként"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pemutaran Terkini berdasarkan Adegan"
+            "value": "Main Semula Terkini mengikut Babak"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recent Playback by Scene"
+            "value": "Nylig avspilling etter scene"
           }
         },
         "pt-PT": {
@@ -6939,25 +6939,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Riproduzione recente per scena"
+            "value": "Redare recentă pe scenă"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ostatnie odtwarzanie według scen"
+            "value": "Nedávne prehrávanie podľa scény"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recent Playback by Scene"
+            "value": "Senaste uppspelning per scen"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Недавнее воспроизведение по сцене"
+            "value": "Нещодавнє відтворення за сценою"
           }
         }
       }
@@ -7087,109 +7087,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Graba el archivo que se está reproduciendo actualmente en el disco."
+            "value": "Enregistra el fitxer en reproducció actual al disc."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nagrywa aktualnie odtwarzany plik na dysk."
+            "value": "Zaznamenává aktuálně přehrávaný soubor na disk."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Records the current playing file to disk."
+            "value": "Registrerer den aktuelt afspillede fil på disken."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Records the current playing file to disk."
+            "value": "Καταγράφει το τρέχον αρχείο αναπαραγωγής στον δίσκο."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Graba el archivo que se está reproduciendo actualmente en el disco."
+            "value": "Registra el archivo en reproducción actual en el disco."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Records the current playing file to disk."
+            "value": "Tallentaa parhaillaan toistettavan tiedoston levylle."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistre le fichier en cours de lecture sur le disque."
+            "value": "Enregistre sur le disque le fichier en cours de lecture."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Records the current playing file to disk."
+            "value": "מתעד את הקובץ המתנגן כעת לדיסק."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Records the current playing file to disk."
+            "value": "वर्तमान में चल रही फ़ाइल को डिस्क पर रिकॉर्ड करता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Records the current playing file to disk."
+            "value": "Bilježi trenutačno reproduciranu datoteku na disk."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Records the current playing file to disk."
+            "value": "Rögzíti az éppen lejátszott fájlt a lemezre."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Merekam file yang sedang diputar ke disk."
+            "value": "Merekod fail yang sedang dimainkan ke cakera."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Records the current playing file to disk."
+            "value": "Registrerer den gjeldende spilte filen til disk."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Grava o arquivo atualmente reproduzido no disco."
+            "value": "Regista o ficheiro em reprodução atual no disco."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registra il file attualmente in riproduzione su disco."
+            "value": "Înregistrează fișierul redat curent pe disc."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nagrywa aktualnie odtwarzany plik na dysk."
+            "value": "Zaznamenáva aktuálne prehrávaný súbor na disk."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Records the current playing file to disk."
+            "value": "Registrerar den aktuellt spelade filen på disken."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Записывает текущий воспроизводимый файл на диск."
+            "value": "Записує поточний відтворюваний файл на диск."
           }
         }
       }
@@ -7319,109 +7319,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relanzar currículum"
+            "value": "Reprèn en tornar a obrir"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uruchom ponownie CV"
+            "value": "Obnovení po restartu"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume"
+            "value": "Genoptag efter genstart"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume"
+            "value": "Συνέχιση μετά την επανεκκίνηση"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relanzar currículum"
+            "value": "Reanudar al reiniciar"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume"
+            "value": "Jatka uudelleenkäynnistyksen jälkeen"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relancer le CV"
+            "value": "Reprise au redémarrage"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume"
+            "value": "המשך לאחר הפעלה מחדש"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume"
+            "value": "पुनः लॉन्च पर फिर से शुरू"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume"
+            "value": "Nastavi nakon ponovnog pokretanja"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume"
+            "value": "Folytatás újraindítás után"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Luncurkan Ulang Lanjutkan"
+            "value": "Sambung Semula Selepas Lancar Semula"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume"
+            "value": "Gjenoppta etter omstart"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Currículo de relançamento"
+            "value": "Retomar ao relançar"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Riavvia curriculum"
+            "value": "Reluare la repornire"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uruchom ponownie CV"
+            "value": "Pokračovať po reštarte"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume"
+            "value": "Återuppta efter omstart"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Перезапуск резюме"
+            "value": "Продовжити після перезапуску"
           }
         }
       }
@@ -7551,109 +7551,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reiniciar reanudar: restaura el último archivo reproducido después del reinicio."
+            "value": "Reprèn en tornar a obrir: restaura l'últim fitxer reproduït quan es torna a obrir l'app."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume: przywraca ostatnio odtwarzany plik po ponownym uruchomieniu."
+            "value": "Obnovení po restartu: po opětovném spuštění obnoví naposledy přehraný soubor."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume: restores the last played file after relaunch."
+            "value": "Genoptag efter genstart: gendanner den senest afspillede fil efter genstart."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume: restores the last played file after relaunch."
+            "value": "Συνέχιση μετά την επανεκκίνηση: επαναφέρει το τελευταίο αρχείο που αναπαράχθηκε μετά την επανεκκίνηση."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reiniciar reanudar: restaura el último archivo reproducido después del reinicio."
+            "value": "Reanudar al reiniciar: restaura el último archivo reproducido al reiniciar."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume: restores the last played file after relaunch."
+            "value": "Jatka uudelleenkäynnistyksen jälkeen: palauttaa viimeksi toistetun tiedoston uudelleenkäynnistyksen jälkeen."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relancer la reprise : restaure le dernier fichier lu après la relance."
+            "value": "Reprise au redémarrage : restaure le dernier fichier lu après redémarrage."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume: restores the last played file after relaunch."
+            "value": "המשך לאחר הפעלה מחדש: משחזר את הקובץ שנוגן לאחרונה לאחר הפעלה מחדש."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume: restores the last played file after relaunch."
+            "value": "पुनः लॉन्च पर फिर से शुरू: पुनः लॉन्च के बाद अंतिम चलाई गई फ़ाइल पुनर्स्थापित करता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume: restores the last played file after relaunch."
+            "value": "Nastavi nakon ponovnog pokretanja: vraća posljednju reproduciranu datoteku nakon ponovnog pokretanja."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume: restores the last played file after relaunch."
+            "value": "Folytatás újraindítás után: újraindítás után visszaállítja a legutóbb lejátszott fájlt."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Luncurkan Ulang Lanjutkan: memulihkan file yang terakhir diputar setelah peluncuran ulang."
+            "value": "Sambung Semula Selepas Lancar Semula: memulihkan fail terakhir dimainkan selepas dilancarkan semula."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume: restores the last played file after relaunch."
+            "value": "Gjenoppta etter omstart: gjenoppretter den sist spilte filen etter omstart."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reiniciar currículo: restaura o último arquivo reproduzido após reiniciar."
+            "value": "Retomar ao relançar: restaura o último ficheiro reproduzido após o relançamento."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Riprendi riavvio: ripristina l'ultimo file riprodotto dopo il riavvio."
+            "value": "Reluare la repornire: restaurează ultimul fișier redat după repornire."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume: przywraca ostatnio odtwarzany plik po ponownym uruchomieniu."
+            "value": "Pokračovať po reštarte: po opätovnom spustení obnoví naposledy prehraný súbor."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume: restores the last played file after relaunch."
+            "value": "Återuppta efter omstart: återställer den senast spelade filen efter omstart."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relaunch Resume: восстанавливает последний воспроизведенный файл после перезапуска."
+            "value": "Продовжити після перезапуску: відновлює останній відтворений файл після перезапуску."
           }
         }
       }
@@ -7783,109 +7783,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restaura el último archivo reproducido después del reinicio."
+            "value": "Restaura l'últim fitxer reproduït quan es torna a obrir l'app."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przywraca ostatnio odtwarzany plik po ponownym uruchomieniu."
+            "value": "Po opětovném spuštění obnoví naposledy přehraný soubor."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restores the last played file after relaunch."
+            "value": "Gendanner den senest afspillede fil efter genstart."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restores the last played file after relaunch."
+            "value": "Επαναφέρει το τελευταίο αρχείο που αναπαράχθηκε μετά την επανεκκίνηση."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restaura el último archivo reproducido después del reinicio."
+            "value": "Restaura el último archivo reproducido al reiniciar."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restores the last played file after relaunch."
+            "value": "Palauttaa viimeksi toistetun tiedoston uudelleenkäynnistyksen jälkeen."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restaure le dernier fichier lu après la relance."
+            "value": "Restaure le dernier fichier lu après redémarrage."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restores the last played file after relaunch."
+            "value": "משחזר את הקובץ שנוגן לאחרונה לאחר הפעלה מחדש."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restores the last played file after relaunch."
+            "value": "पुनः लॉन्च के बाद अंतिम चलाई गई फ़ाइल पुनर्स्थापित करता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restores the last played file after relaunch."
+            "value": "Vraća posljednju reproduciranu datoteku nakon ponovnog pokretanja."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restores the last played file after relaunch."
+            "value": "Újraindítás után visszaállítja a legutóbb lejátszott fájlt."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mengembalikan file yang terakhir diputar setelah diluncurkan kembali."
+            "value": "Memulihkan fail terakhir dimainkan selepas dilancarkan semula."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restores the last played file after relaunch."
+            "value": "Gjenoppretter den sist spilte filen etter omstart."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restaura o último arquivo reproduzido após reiniciar."
+            "value": "Restaura o último ficheiro reproduzido após o relançamento."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ripristina l'ultimo file riprodotto dopo il riavvio."
+            "value": "Restaurează ultimul fișier redat după repornire."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przywraca ostatnio odtwarzany plik po ponownym uruchomieniu."
+            "value": "Po opätovnom spustení obnoví naposledy prehraný súbor."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restores the last played file after relaunch."
+            "value": "Återställer den senast spelade filen efter omstart."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Восстанавливает последний воспроизведенный файл после перезапуска."
+            "value": "Відновлює останній відтворений файл після перезапуску."
           }
         }
       }
@@ -8015,25 +8015,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tamaño"
+            "value": "Mida"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rozmiar"
+            "value": "Velikost"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Size"
+            "value": "Størrelse"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Size"
+            "value": "Μέγεθος"
           }
         },
         "es-419": {
@@ -8045,7 +8045,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Size"
+            "value": "Koko"
           }
         },
         "fr-CA": {
@@ -8057,37 +8057,37 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Size"
+            "value": "גודל"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Size"
+            "value": "आकार"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Size"
+            "value": "Veličina"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Size"
+            "value": "Méret"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ukuran"
+            "value": "Saiz"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Size"
+            "value": "Størrelse"
           }
         },
         "pt-PT": {
@@ -8099,25 +8099,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dimensioni"
+            "value": "Dimensiune"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rozmiar"
+            "value": "Veľkosť"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Size"
+            "value": "Storlek"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Размер"
+            "value": "Розмір"
           }
         }
       }
@@ -8247,109 +8247,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Persistencia del Estado"
+            "value": "Persistència de l'estat"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trwałość państwa"
+            "value": "Trvalost stavu"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "State Persistence"
+            "value": "Tilstandsbevaring"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "State Persistence"
+            "value": "Διατήρηση κατάστασης"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Persistencia del Estado"
+            "value": "Persistencia del estado"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "State Persistence"
+            "value": "Tilan pysyvyys"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Persistance de l'État"
+            "value": "Persistance de l'état"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "State Persistence"
+            "value": "התמדת מצב"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "State Persistence"
+            "value": "स्थिति दृढ़ता"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "State Persistence"
+            "value": "Trajnost stanja"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "State Persistence"
+            "value": "Állapotmegmaradás"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kegigihan Negara"
+            "value": "Kegigihan Keadaan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "State Persistence"
+            "value": "Tilstandsbevaring"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Persistência do Estado"
+            "value": "Persistência de estado"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Persistenza dello stato"
+            "value": "Persistența stării"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trwałość państwa"
+            "value": "Trvalosť stavu"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "State Persistence"
+            "value": "Tillståndsbeständighet"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Состояние постоянства"
+            "value": "Збереження стану"
           }
         }
       }
@@ -8479,109 +8479,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registro de estado: escribe el archivo que se está reproduciendo actualmente en el disco."
+            "value": "Registre d'estat: escriu el fitxer en reproducció actual al disc."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rekord stanu: zapisuje aktualnie odtwarzany plik na dysk."
+            "value": "Záznam stavu: zapisuje aktuálně přehrávaný soubor na disk."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "State record: writes the current playing file to disk."
+            "value": "Tilstandsregistrering: skriver den aktuelt afspillede fil på disken."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "State record: writes the current playing file to disk."
+            "value": "Εγγραφή κατάστασης: γράφει το τρέχον αρχείο αναπαραγωγής στον δίσκο."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registro de estado: escribe el archivo que se está reproduciendo actualmente en el disco."
+            "value": "Registro de estado: escribe el archivo en reproducción actual en el disco."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "State record: writes the current playing file to disk."
+            "value": "Tilatietue: kirjoittaa parhaillaan toistettavan tiedoston levylle."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistrement d'état : écrit le fichier en cours de lecture sur le disque."
+            "value": "Enregistrement d'état : écrit le fichier en cours de lecture sur le disque."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "State record: writes the current playing file to disk."
+            "value": "רישום מצב: כותב את הקובץ המתנגן כעת לדיסק."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "State record: writes the current playing file to disk."
+            "value": "स्थिति रिकॉर्ड: वर्तमान में चल रही फ़ाइल को डिस्क पर लिखता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "State record: writes the current playing file to disk."
+            "value": "Zapis stanja: zapisuje trenutačno reproduciranu datoteku na disk."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "State record: writes the current playing file to disk."
+            "value": "Állapotrekord: kiírja az éppen lejátszott fájlt a lemezre."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Catatan status: menulis file yang sedang diputar ke disk."
+            "value": "Rekod keadaan: menulis fail yang sedang dimainkan ke cakera."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "State record: writes the current playing file to disk."
+            "value": "Tilstandsregistrering: skriver den gjeldende spilte filen til disk."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registro de estado: grava o arquivo atual em reprodução no disco."
+            "value": "Registo de estado: escreve o ficheiro em reprodução atual no disco."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registrazione dello stato: scrive il file attualmente in riproduzione su disco."
+            "value": "Înregistrarea stării: scrie fișierul redat curent pe disc."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rekord stanu: zapisuje aktualnie odtwarzany plik na dysk."
+            "value": "Záznam stavu: zapisuje aktuálne prehrávaný súbor na disk."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "State record: writes the current playing file to disk."
+            "value": "Tillståndspost: skriver den aktuellt spelade filen på disken."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Запись состояния: записывает текущий воспроизводимый файл на диск."
+            "value": "Запис стану: записує поточний відтворюваний файл на диск."
           }
         }
       }
@@ -8711,13 +8711,13 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Estado"
+            "value": "Estat"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stan"
+            "value": "Stav"
           }
         },
         "da": {
@@ -8729,7 +8729,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Status"
+            "value": "Κατάσταση"
           }
         },
         "es-419": {
@@ -8741,25 +8741,25 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Status"
+            "value": "Tila"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Statut"
+            "value": "État"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Status"
+            "value": "מצב"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Status"
+            "value": "स्थिति"
           }
         },
         "hr": {
@@ -8771,7 +8771,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Status"
+            "value": "Állapot"
           }
         },
         "ms": {
@@ -8795,13 +8795,13 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stato"
+            "value": "Stare"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stan"
+            "value": "Stav"
           }
         },
         "sv": {
@@ -8813,7 +8813,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Статус"
+            "value": "Стан"
           }
         }
       }
@@ -8943,25 +8943,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Detenido"
+            "value": "Aturat"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zatrzymany"
+            "value": "Zastaveno"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stopped"
+            "value": "Stoppet"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stopped"
+            "value": "Σταματημένο"
           }
         },
         "es-419": {
@@ -8973,7 +8973,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stopped"
+            "value": "Pysäytetty"
           }
         },
         "fr-CA": {
@@ -8985,25 +8985,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stopped"
+            "value": "נעצר"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stopped"
+            "value": "रुका हुआ"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stopped"
+            "value": "Zaustavljeno"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stopped"
+            "value": "Leállítva"
           }
         },
         "ms": {
@@ -9015,7 +9015,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stopped"
+            "value": "Stoppet"
           }
         },
         "pt-PT": {
@@ -9027,25 +9027,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fermato"
+            "value": "Oprit"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zatrzymany"
+            "value": "Zastavené"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stopped"
+            "value": "Stoppad"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Остановлено"
+            "value": "Зупинено"
           }
         }
       }
@@ -9175,109 +9175,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este complemento es una capacidad a nivel del sistema que siempre está habilitada y no se puede deshabilitar."
+            "value": "Aquest complement és una capacitat de nivell de sistema sempre activa que no es pot desactivar."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta wtyczka to funkcja na poziomie systemu, która jest zawsze włączona i nie można jej wyłączyć."
+            "value": "Tento plugin je systémová funkce, která je vždy povolena a nelze ji zakázat."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "This plugin is a system-level capability that is always enabled and cannot be disabled."
+            "value": "Dette plugin er en systemfunktion, der altid er aktiveret og ikke kan deaktiveres."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "This plugin is a system-level capability that is always enabled and cannot be disabled."
+            "value": "Αυτό το πρόσθετο είναι δυνατότητα σε επίπεδο συστήματος που είναι πάντα ενεργή και δεν μπορεί να απενεργοποιηθεί."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este complemento es una capacidad a nivel del sistema que siempre está habilitada y no se puede deshabilitar."
+            "value": "Este complemento es una capacidad de nivel de sistema que siempre está activa y no se puede desactivar."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "This plugin is a system-level capability that is always enabled and cannot be disabled."
+            "value": "Tämä laajennus on järjestelmätason ominaisuus, joka on aina käytössä eikä sitä voi poistaa käytöstä."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce plugin est une fonctionnalité au niveau du système qui est toujours activée et ne peut pas être désactivée."
+            "value": "Ce plug-in est une fonctionnalité au niveau du système toujours activée qui ne peut pas être désactivée."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "This plugin is a system-level capability that is always enabled and cannot be disabled."
+            "value": "תוסף זה הוא יכולת ברמת המערכת שמופעלת תמיד ואינה ניתנת להשבתה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "This plugin is a system-level capability that is always enabled and cannot be disabled."
+            "value": "यह प्लगइन सिस्टम-स्तरीय क्षमता है जो हमेशा सक्षम रहती है और इसे अक्षम नहीं किया जा सकता।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "This plugin is a system-level capability that is always enabled and cannot be disabled."
+            "value": "Ovaj dodatak sistemska je mogućnost koja je uvijek omogućena i ne može se onemogućiti."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "This plugin is a system-level capability that is always enabled and cannot be disabled."
+            "value": "Ez a beépülő modul egy mindig engedélyezett rendszerszintű képesség, amely nem tiltható le."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plugin ini adalah kemampuan tingkat sistem yang selalu diaktifkan dan tidak dapat dinonaktifkan."
+            "value": "Pemalam ini ialah keupayaan peringkat sistem yang sentiasa didayakan dan tidak boleh dinyahdayakan."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "This plugin is a system-level capability that is always enabled and cannot be disabled."
+            "value": "Dette programtillegget er en systemfunksjon som alltid er aktivert og ikke kan deaktiveres."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este plugin é um recurso de nível de sistema que está sempre habilitado e não pode ser desabilitado."
+            "value": "Este plug-in é uma capacidade de nível de sistema sempre ativa que não pode ser desativada."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questo plugin è una funzionalità a livello di sistema che è sempre abilitata e non può essere disabilitata."
+            "value": "Acest modul este o capacitate la nivel de sistem care este întotdeauna activă și nu poate fi dezactivată."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta wtyczka to funkcja na poziomie systemu, która jest zawsze włączona i nie można jej wyłączyć."
+            "value": "Tento doplnok je systémová funkcia, ktorá je vždy povolená a nemožno ju zakázať."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "This plugin is a system-level capability that is always enabled and cannot be disabled."
+            "value": "Det här tillägget är en systemfunktion som alltid är aktiverad och inte kan inaktiveras."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Этот плагин представляет собой возможность системного уровня, которая всегда включена и не может быть отключена."
+            "value": "Цей плагін — системна можливість, яка завжди ввімкнена і не може бути вимкнена."
           }
         }
       }
@@ -9407,13 +9407,13 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tipo"
+            "value": "Tipus"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wpisz"
+            "value": "Typ"
           }
         },
         "da": {
@@ -9425,7 +9425,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Τύπος"
           }
         },
         "es-419": {
@@ -9437,43 +9437,43 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Tyyppi"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tapez"
+            "value": "Type"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "סוג"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "प्रकार"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Vrsta"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Típus"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ketik"
+            "value": "Jenis"
           }
         },
         "nb": {
@@ -9491,19 +9491,19 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digitare"
+            "value": "Tip"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wpisz"
+            "value": "Typ"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Typ"
           }
         },
         "uk": {
@@ -9639,25 +9639,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desconocido"
+            "value": "Desconegut"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nieznany"
+            "value": "Neznámé"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unknown"
+            "value": "Ukendt"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unknown"
+            "value": "Άγνωστο"
           }
         },
         "es-419": {
@@ -9669,7 +9669,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unknown"
+            "value": "Tuntematon"
           }
         },
         "fr-CA": {
@@ -9681,25 +9681,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unknown"
+            "value": "לא ידוע"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unknown"
+            "value": "अज्ञात"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unknown"
+            "value": "Nepoznato"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unknown"
+            "value": "Ismeretlen"
           }
         },
         "ms": {
@@ -9711,7 +9711,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unknown"
+            "value": "Ukjent"
           }
         },
         "pt-PT": {
@@ -9723,25 +9723,25 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sconosciuto"
+            "value": "Necunoscut"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nieznany"
+            "value": "Neznáme"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unknown"
+            "value": "Okänt"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Неизвестно"
+            "value": "Невідомо"
           }
         }
       }
@@ -9871,25 +9871,25 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manual de usuario"
+            "value": "Manual d'usuari"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Instrukcja obsługi"
+            "value": "Uživatelská příručka"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Brugervejledning"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Εγχειρίδιο χρήσης"
           }
         },
         "es-419": {
@@ -9901,7 +9901,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Käyttöopas"
           }
         },
         "fr-CA": {
@@ -9913,67 +9913,67 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "מדריך למשתמש"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "उपयोगकर्ता पुस्तिका"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Korisnički priručnik"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Felhasználói kézikönyv"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panduan Pengguna"
+            "value": "Manual Pengguna"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Brukerhåndbok"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manual do usuário"
+            "value": "Manual do utilizador"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manuale dell'utente"
+            "value": "Manual de utilizare"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Instrukcja obsługi"
+            "value": "Používateľská príručka"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Manual"
+            "value": "Användarhandbok"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Руководство пользователя"
+            "value": "Посібник користувача"
           }
         }
       }
@@ -10103,13 +10103,13 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versión"
+            "value": "Versió"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wersja"
+            "value": "Verze"
           }
         },
         "da": {
@@ -10121,7 +10121,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Έκδοση"
           }
         },
         "es-419": {
@@ -10133,7 +10133,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Versio"
           }
         },
         "fr-CA": {
@@ -10145,25 +10145,25 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "גרסה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "संस्करण"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Verzija"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Verzió"
           }
         },
         "ms": {
@@ -10175,7 +10175,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Versjon"
           }
         },
         "pt-PT": {
@@ -10187,13 +10187,13 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versione"
+            "value": "Versiune"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wersja"
+            "value": "Verzia"
           }
         },
         "sv": {
@@ -10205,7 +10205,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Версия"
+            "value": "Версія"
           }
         }
       }
@@ -10335,109 +10335,109 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuando el archivo en reproducción cambia, el motor registra el archivo más reciente para el siguiente resumen."
+            "value": "Quan canvia el fitxer en reproducció, el motor registra l'últim fitxer per reprendre'l la propera vegada."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gdy zmienia się odtwarzany plik, silnik nagrywa najnowszy plik do następnego wznowienia."
+            "value": "Když se přehrávaný soubor změní, engine zaznamená poslední soubor pro příští obnovení."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "When the playing file changes, the engine records the latest file for the next resume."
+            "value": "Når den afspillede fil ændres, registrerer motoren den seneste fil til næste genoptagelse."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "When the playing file changes, the engine records the latest file for the next resume."
+            "value": "Όταν αλλάζει το αρχείο αναπαραγωγής, η μηχανή καταγράφει το τελευταίο αρχείο για την επόμενη συνέχιση."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuando el archivo en reproducción cambia, el motor registra el archivo más reciente para el siguiente resumen."
+            "value": "Cuando cambia el archivo en reproducción, el motor registra el último archivo para reanudar la próxima vez."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "When the playing file changes, the engine records the latest file for the next resume."
+            "value": "Kun toistettava tiedosto vaihtuu, moottori tallentaa viimeisimmän tiedoston seuraavaa jatkamista varten."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lorsque le fichier en cours de lecture change, le moteur enregistre le dernier fichier pour la prochaine reprise."
+            "value": "Lorsque le fichier en lecture change, le moteur enregistre le dernier fichier pour la reprise suivante."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "When the playing file changes, the engine records the latest file for the next resume."
+            "value": "כשהקובץ המתנגן משתנה, המנוע רושם את הקובץ האחרון להמשך הבא."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "When the playing file changes, the engine records the latest file for the next resume."
+            "value": "जब चल रही फ़ाइल बदलती है, तो इंजन अगली बार फिर से शुरू करने के लिए नवीनतम फ़ाइल रिकॉर्ड करता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "When the playing file changes, the engine records the latest file for the next resume."
+            "value": "Kad se datoteka koja se reproducira promijeni, mehanizam bilježi posljednju datoteku za sljedeći nastavak."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "When the playing file changes, the engine records the latest file for the next resume."
+            "value": "Amikor a lejátszott fájl megváltozik, a motor rögzíti a legutóbbi fájlt a következő folytatáshoz."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ketika file yang diputar berubah, mesin mencatat file terbaru untuk resume berikutnya."
+            "value": "Apabila fail yang dimainkan berubah, enjin merekodkan fail terkini untuk sambungan seterusnya."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "When the playing file changes, the engine records the latest file for the next resume."
+            "value": "Når filen som spilles av endres, registrerer motoren den nyeste filen for neste gjenopptakelse."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quando o arquivo reproduzido é alterado, o mecanismo grava o arquivo mais recente para a próxima retomada."
+            "value": "Quando o ficheiro em reprodução muda, o motor regista o ficheiro mais recente para a próxima retoma."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quando il file in riproduzione cambia, il motore registra il file più recente per il curriculum successivo."
+            "value": "Când fișierul redat se schimbă, motorul înregistrează ultimul fișier pentru reluarea următoare."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gdy zmienia się odtwarzany plik, silnik nagrywa najnowszy plik do następnego wznowienia."
+            "value": "Keď sa prehrávaný súbor zmení, engine zaznamená posledný súbor pre nasledujúce obnovenie."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "When the playing file changes, the engine records the latest file for the next resume."
+            "value": "När filen som spelas upp ändras registrerar motorn den senaste filen för nästa återupptagning."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "При изменении воспроизводимого файла движок записывает последний файл для следующего возобновления."
+            "value": "Коли відтворюваний файл змінюється, механізм запам'ятовує останній файл для наступного продовження."
           }
         }
       }
