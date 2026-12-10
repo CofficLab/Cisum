@@ -2,8 +2,12 @@ import LumiUI
 import ProviderScene
 import SwiftUI
 
-/// 场景切换器：工具栏入口，列出全部可用场景（如「音乐库」「有声书」），
-/// 选择后切换 `currentScene`，从而改变内容区展示的 Tab。
+/// 场景切换器：工具栏入口，弹出应用自绘的场景面板，点击场景行即切换——
+/// 两场景的切换一步完成。
+///
+/// 刻意不用系统 `Menu`：macOS 上它渲染成原生菜单（系统边框、系统字体与
+/// 高亮），混在自定义玻璃语言的工具栏里观感突兀。按钮也保持「图标 + 展开
+/// 提示」的极简形态，与工具栏其他入口的密度一致。
 ///
 /// 由 `ScenePlugin` 通过 `addToolBarButtons()` 贡献到工具栏（迁移自
 /// `ProviderToolbar` 的 `DefaultToolbarProviding`）。
@@ -12,6 +16,8 @@ struct SceneSwitcher: View {
 
     private var scenes: [AppScene] { viewModel.scenes }
     private var current: AppScene? { viewModel.currentScene }
+
+    @State private var isPresented = false
 
     var body: some View {
         if scenes.count > 1, let current {
@@ -28,105 +34,115 @@ struct SceneSwitcher: View {
             }
             .accessibilityIdentifier("cisum.scene.switcher")
             .accessibilityLabel(Text("Switch Scene", bundle: .module))
-            .accessibilityValue(Text(String(localized: String.LocalizationValue(current.displayName), bundle: .module)))
+            .accessibilityValue(Text(Self.sceneTitle(current)))
             .popover(isPresented: $isPresented) {
-                PostersView(viewModel: viewModel, dismissAction: { isPresented = false })
-                    .frame(minWidth: 350)
+                SceneListPanel(viewModel: viewModel, dismissAction: { isPresented = false })
             }
         }
-    }
-
-    @State private var isPresented = false
-}
-
-private struct PostersView: View {
-    struct Item: Identifiable {
-        let id: String
-        let accessibilityID: String
-        let title: String
-        let description: String
-        let view: AnyView
-    }
-
-    @ObservedObject var viewModel: SceneSelectionViewModel
-    let dismissAction: @MainActor () -> Void
-    @State private var selectedID = ""
-    @State private var items: [Item] = []
-
-    var body: some View {
-        VStack {
-            HStack(spacing: 4) {
-                ForEach(items) { item in
-                    Button {
-                        withAnimation(.easeInOut(duration: 0.15)) {
-                            selectedID = item.id
-                        }
-                    } label: {
-                        Text(item.title.isEmpty ? item.id : item.title)
-                            .font(.subheadline.weight(.medium))
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 8)
-                            .background(
-                                selectedID == item.id ? Color.accentColor.opacity(0.14) : .clear,
-                                in: Capsule()
-                            )
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("cisum.scene.option.\(item.accessibilityID)")
-                }
-            }
-            .padding(4)
-            .background(.quaternary, in: Capsule())
-            .padding()
-
-            if let item = items.first(where: { $0.id == selectedID }) {
-                GroupBox {
-                    item.view
-                }
-                .padding()
-                Spacer()
-            }
-        }
-        .onAppear { loadItems() }
-    }
-
-    /// 场景海报由 PluginScene 自实现：按内置 `AppScene` 枚举逐一渲染，
-    /// 不再从其他插件的 `addPosterView()` 贡献中聚合。
-    private func loadItems() {
-        items = viewModel.scenes.map { scene in
-            let title = Self.sceneTitle(scene)
-            let description = Self.sceneDescription(scene)
-            return Item(
-                id: scene.id,
-                accessibilityID: scene.accessibilityID,
-                title: title,
-                description: description,
-                view: AnyView(
-                    ScenePosterView(
-                        sceneID: scene.accessibilityID,
-                        iconName: scene.iconName,
-                        title: title,
-                        description: description,
-                        enterTitle: String(localized: "Enter Scene", bundle: .module),
-                        enterAction: { viewModel.select(scene) },
-                        dismissAction: dismissAction
-                    )
-                )
-            )
-        }
-        selectedID = viewModel.currentScene?.id ?? items.first?.id ?? ""
     }
 
     private static func sceneTitle(_ scene: AppScene) -> String {
         String(localized: String.LocalizationValue(scene.displayName), bundle: .module)
     }
+}
 
-    private static func sceneDescription(_ scene: AppScene) -> String {
-        switch scene {
-        case .music:
-            String(localized: "Browse and play the music library", bundle: .module)
-        case .audiobooks:
-            String(localized: "Browse and play the audiobooks", bundle: .module)
+/// 场景面板：玻璃底、圆角行；当前场景染主题色并带对勾，点击行立即切换。
+private struct SceneListPanel: View {
+    @ObservedObject var viewModel: SceneSelectionViewModel
+    let dismissAction: () -> Void
+
+    @LumiTheme private var theme
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            ForEach(viewModel.scenes) { scene in
+                SceneRow(
+                    scene: scene,
+                    isCurrent: scene == viewModel.currentScene,
+                    action: {
+                        viewModel.select(scene)
+                        dismissAction()
+                    }
+                )
+            }
         }
+        .padding(6)
+        .frame(width: 216)
+        .background(panelBackground)
+    }
+
+    private var panelBackground: some View {
+        RoundedRectangle(cornerRadius: 14, style: .continuous)
+            .fill(DesignTokens.Material.glassUltra)
+            .overlay(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .strokeBorder(theme.textSecondary.opacity(0.12), lineWidth: 1)
+            )
+            .shadow(color: DesignTokens.Shadow.subtle, radius: 12, y: 4)
+    }
+}
+
+/// 面板里的一行场景：图标 + 名称，悬停亮起、当前项高亮。
+private struct SceneRow: View {
+    let scene: AppScene
+    let isCurrent: Bool
+    let action: () -> Void
+
+    @LumiTheme private var theme
+    @LumiMotionPreferenceReader private var motionPreference
+    @State private var isHovered = false
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                Image(systemName: scene.iconName)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(iconColor)
+                    .frame(width: 18)
+                Text(title)
+                    .font(.system(size: 13, weight: isCurrent ? .semibold : .regular))
+                    .foregroundStyle(textColor)
+                Spacer(minLength: 8)
+                if isCurrent {
+                    Image(systemName: "checkmark")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(theme.primary)
+                }
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 9)
+            .background(
+                RoundedRectangle(cornerRadius: 9, style: .continuous)
+                    .fill(isHovered ? theme.primary.opacity(0.10) : Color.clear)
+            )
+            .contentShape(Rectangle())
+            .animation(
+                LumiMotion.enabled(.easeOut(duration: 0.12), preference: motionPreference),
+                value: isHovered
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("cisum.scene.option.\(scene.accessibilityID)")
+        .onHover { hovering in
+            LumiMotion.animate(
+                LumiMotion.enabled(LumiMotion.hover, preference: motionPreference)
+            ) {
+                isHovered = hovering
+            }
+        }
+    }
+
+    private var iconColor: Color {
+        if isCurrent { return theme.primary }
+        return isHovered ? theme.textPrimary : theme.textSecondary
+    }
+
+    private var textColor: Color {
+        if isCurrent { return theme.textPrimary }
+        return isHovered ? theme.textPrimary : theme.textSecondary
+    }
+
+    private var title: String {
+        String(localized: String.LocalizationValue(scene.displayName), bundle: .module)
     }
 }
