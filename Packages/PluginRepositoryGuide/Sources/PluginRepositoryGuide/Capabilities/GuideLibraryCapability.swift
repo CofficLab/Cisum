@@ -82,7 +82,8 @@ final class GuideLibraryCapabilityAdapter: GuideLibraryCapability {
             // 不在这里替数据层解释计数。
             switch event {
             case .syncing, .synced, .updated, .deleted, .repositoryEmpty,
-                 .repositoryAvailabilityChanged, .sorting, .sortCompleted:
+                 .repositoryAvailabilityChanged, .sorting, .sortCompleted,
+                 .capacityLimited:
                 callback(.changed)
             }
         }

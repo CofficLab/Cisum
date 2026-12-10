@@ -72,7 +72,11 @@ public struct StorageView: View {
                         Button(String(localized: "Check Again", bundle: .module)) {
                             onRefreshAvailability()
                         }
+                        #if os(macOS)
                         .buttonStyle(.link)
+                        #else
+                        .buttonStyle(.plain)
+                        #endif
                         .font(.caption)
                         .accessibilityIdentifier("cisum.welcome.storage.recheck")
                     }
