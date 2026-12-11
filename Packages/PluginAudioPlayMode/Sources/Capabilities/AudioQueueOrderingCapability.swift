@@ -22,25 +22,27 @@ protocol AudioQueueOrderingCapability: AnyObject {
 ///
 /// 诊断字符串 `reason` 属于 Provider 的观测细节，由 Adapter 统一携带，
 /// 调用方无需感知。
+///
+/// Provider 在**调用时**解析而不是装配时快照：本插件的 `onReady` 早于
+/// 数据插件注册排序 Provider，快照会永久停在 nil（模式切换永远报错）；
+/// 每次解析也能跟上插件禁用 / 重启后重新注册的实例。
 @MainActor
 final class AudioQueueOrderingCapabilityAdapter: AudioQueueOrderingCapability {
-    /// 持有内核 Provider 用 `weak`：Provider 可能已被 unregister，
-    /// 此时能力退化并由 ViewModel 提示「队列不可用」。
-    private weak var ordering: (any AudioLibraryOrderingProviding)?
+    private let resolveOrdering: @MainActor () -> (any AudioLibraryOrderingProviding)?
 
-    init(ordering: (any AudioLibraryOrderingProviding)?) {
-        self.ordering = ordering
+    init(resolveOrdering: @escaping @MainActor () -> (any AudioLibraryOrderingProviding)?) {
+        self.resolveOrdering = resolveOrdering
     }
 
     func sort(currentURL: URL?) async throws {
-        guard let ordering else {
+        guard let ordering = resolveOrdering() else {
             throw AudioLibraryProvidingError.unavailable
         }
         await ordering.sort(url: currentURL, reason: "PlayModeChanged")
     }
 
     func shuffle(currentURL: URL?) async throws {
-        guard let ordering else {
+        guard let ordering = resolveOrdering() else {
             throw AudioLibraryProvidingError.unavailable
         }
         try await ordering.sortRandom(url: currentURL, reason: "PlayModeChanged", verbose: false)

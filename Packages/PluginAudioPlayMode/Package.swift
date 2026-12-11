@@ -53,6 +53,7 @@ let package = Package(
             name: "AudioPlayModePluginTests",
             dependencies: [
                 "PluginAudioPlayMode",
+                .product(name: "ProviderAudioLibrary", package: "ProviderAudioLibrary"),
                 .product(name: "ProviderPlayback", package: "ProviderPlayback")
             ],
             path: "Tests"

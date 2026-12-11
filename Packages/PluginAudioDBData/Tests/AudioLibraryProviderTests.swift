@@ -387,7 +387,10 @@ struct AudioLibraryProviderTests {
         try await plugin.onReadyAsync(kernel: kernel)
 
         let library = try #require(kernel.resolveProvider((any AudioLibraryProviding).self))
+        let ordering = try #require(kernel.resolveProvider((any AudioLibraryOrderingProviding).self))
         let navigation = try #require(kernel.resolveProvider((any AudioTrackNavigationProviding).self))
+        // 同一实例必须同时注册在两个协议键下：内核按协议类型精确查表。
+        #expect((ordering as AnyObject) === (library as AnyObject))
         for _ in 0 ..< 100 {
             if await library.totalCount() >= 1 { break }
             try await Task.sleep(for: .milliseconds(20))
@@ -434,6 +437,7 @@ struct AudioLibraryProviderTests {
 
         try await plugin.onDisable(kernel: kernel)
         #expect(kernel.resolveProvider((any AudioLibraryProviding).self) == nil)
+        #expect(kernel.resolveProvider((any AudioLibraryOrderingProviding).self) == nil)
         #expect(kernel.resolveProvider((any AudioTrackNavigationProviding).self) == nil)
         #expect(storage.activeObserverCount == 0)
 
@@ -461,6 +465,7 @@ struct AudioLibraryProviderTests {
 
         try await plugin.onShutdownAsync(kernel: kernel)
         #expect(kernel.resolveProvider((any AudioLibraryProviding).self) == nil)
+        #expect(kernel.resolveProvider((any AudioLibraryOrderingProviding).self) == nil)
         #expect(kernel.resolveProvider((any AudioTrackNavigationProviding).self) == nil)
         #expect(storage.activeObserverCount == 0)
     }
