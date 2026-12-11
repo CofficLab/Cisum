@@ -24,7 +24,7 @@ App 宿主单元测试（`bundle.unit-test`，注入 Cisum 进程运行，`@test
 | 5 | 插件 | 只加载白名单内的目录主题 | P0 | ✅ 已覆盖 | `kernelLoadsOnlyWhitelistedCatalogueThemes` |
 | 6 | 行为 | 暴露云下载进度 Provider（本地文件视为已完成） | P0 | ✅ 已覆盖 | `kernelExposesCloudDownloadProgressProvider` |
 | 7 | 行为 | 设置侧栏包含共享「外观」导航项 | P0 | ✅ 已覆盖 | `kernelExposesSharedThemeSettingsNavigationItem` |
-| 8 | 行为 | 设置侧栏包含「插件管理」导航项 | P0 | ✅ 已覆盖 | `kernelExposesPluginManagerSettingsNavigationItem` |
+| 8 | 行为 | 设置侧栏不包含「插件管理」导航项 | P0 | ✅ 已覆盖 | `kernelHidesPluginManagerSettingsNavigationItem` |
 
 ### 内容区显隐协调回归（来源 `ContentViewVisibilityCoordinatorTests.swift`）
 
@@ -74,7 +74,7 @@ App 宿主单元测试（`bundle.unit-test`，注入 Cisum 进程运行，`@test
 | ID | 类别 | 描述 | 优先级 | 状态 | 测试方法 |
 |----|------|------|--------|------|----------|
 | 31 | 回归 | 插件管理器在 Cisum 是 required 策略 | P0 | ✅ 已覆盖 | `pluginManagerIsRequired` |
-| 32 | 回归 | 插件目录包含用户可配置插件 | P0 | ✅ 已覆盖 | `pluginCatalogHasConfigurablePlugins` |
+| 32 | 回归 | 插件目录不含用户可配置插件 | P0 | ✅ 已覆盖 | `pluginCatalogHasNoConfigurablePlugins` |
 | 33 | 回归 | required 策略的插件管理器会被内核启动 | P0 | ✅ 已覆盖 | `requiredPluginIsStarted` |
 
 ### visionOS 平台语义（来源 `DeviceServiceVisionOSTests.swift`，仅 visionOS 编译执行）

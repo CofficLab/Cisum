@@ -14,7 +14,7 @@ player control area, but only while the app is in the audiobooks scene.
 - **Key types/protocols:**
   - `BookControlButtonsPlugin` — `AsyncSuperPlugin`, `SuperLog`; singleton
     `shared`, `id = "BookControlButtonsPlugin"`, `order = 8`,
-    `iconName = "playpause"`, `policy = .enabledByDefault`, `category = .feature`.
+    `iconName = "playpause"`, `policy = .alwaysOn`, `category = .feature`.
   - `BookControlButtonsView` — the five `AppCircularIconButton` row (ellipsis /
     previous / play-pause / next / chapter list); sizes itself to the available
     geometry. The chapter-list button opens `BookChapterListPopover`.

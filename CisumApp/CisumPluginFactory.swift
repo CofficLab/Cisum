@@ -107,10 +107,10 @@ enum CisumPluginFactory {
             ),
             // 共享远程包 LumiPluginPluginManager，注入 Cisum 品牌 id。
             //
-            // 默认 `.required` 策略：书库、欢迎页、仓库引导等模块
-            // 已改为 `enabledByDefault`，设置侧边栏会出现「插件管理」入口；
-            // 入口可见性由插件管理器的默认策略
-            // `.onlyWhenConfigurablePluginsExist` 自动判断。
+            // Cisum 的内置插件全部是 `alwaysOn` / `required`，没有用户可配置插件；
+            // 插件管理器的默认入口策略 `.onlyWhenConfigurablePluginsExist`
+            // 因此不会注册「插件管理」入口。管理器仍保留在目录中，
+            // 将来引入可选插件时入口会自动出现。
             PluginPluginManager(
                 id: "com.coffic.cisum.plugin.plugin-manager"
             ),

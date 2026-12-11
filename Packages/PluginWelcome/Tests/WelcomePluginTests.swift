@@ -7,8 +7,8 @@ import Testing
     #expect(WelcomePluginInfo.order == -100)
 }
 
-@Test @MainActor func welcomeSetupIsEnabledByDefaultAndUserConfigurable() {
-    #expect(WelcomePlugin.shared.metadata.policy == .enabledByDefault)
+@Test @MainActor func welcomeSetupIsAlwaysOnAndNotUserConfigurable() {
+    #expect(WelcomePlugin.shared.metadata.policy == .alwaysOn)
 }
 
 @Test func storageSelectionDefaultsToICloudWhenAvailable() {
