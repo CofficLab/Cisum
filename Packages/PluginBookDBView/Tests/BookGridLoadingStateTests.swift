@@ -63,6 +63,26 @@ struct BookGridLoadingStateTests {
         #expect(!viewModel.isLoading, "books() 返回数据后，isLoading 应变为 false")
         #expect(viewModel.books.count == 1, "books 应包含 1 本书")
     }
+
+    /// 回归 #143：库文件打不开时，网格必须报告不可用状态，
+    /// 而不是展示空书库引导。
+    @Test
+    func openFailureSurfacesAsUnavailableInsteadOfEmpty() async throws {
+        let probe = BookProbe()
+        probe.repositoryOpenErrorDescription = "database is corrupt"
+        let viewModel = BookGridViewModel()
+        viewModel.bind(library: probe)
+        viewModel.handleOnAppear()
+
+        await DeterministicWait.expect(
+            "viewModel.isLoading 应结束",
+            timeout: 2.5
+        ) { !viewModel.isLoading }
+
+        #expect(viewModel.isRepositoryUnavailable)
+        #expect(viewModel.repositoryOpenErrorDescription == "database is corrupt")
+        #expect(viewModel.books.isEmpty)
+    }
     
     /// 模拟场景：`BookLibraryCapability` 的 `books` 方法永远不会返回（挂起）。
     /// 预期：`isLoading` 应保持为 `true`。
@@ -193,6 +213,7 @@ private final class HangingBookProbe: BookLibraryCapability {
 private final class BookProbe: BookLibraryCapability {
     var bookDisk: URL? = URL(fileURLWithPath: "/tmp/books")
     var databaseRoot = URL(fileURLWithPath: "/tmp/book-db")
+    var repositoryOpenErrorDescription: String?
     var booksValue: [BookDTO] = []
     
     func books(reason: String) async -> [BookDTO] { booksValue }

@@ -142,7 +142,13 @@ final class AudioRepositoryImporter: ObservableObject, SuperLog {
     /// 否则用户只看到「已达上限」，却不知道去哪付费，这条链路就断在这里。
     /// 这里在容量被挡住时直接请商店呈现购买面板。
     private func presentPurchaseEntry() {
-        purchase.presentPurchase()
+        guard !purchase.presentPurchase() else { return }
+        toast.warning(
+            String(
+                localized: "The store isn't available right now. Enable the Store plugin or use Restore in Settings to unlock more files.",
+                bundle: .module
+            )
+        )
     }
 
     /// 处理文件选择器的结果。
@@ -203,7 +209,16 @@ final class AudioRepositoryImporter: ObservableObject, SuperLog {
                 toast.warning(String(localized: "Some files were skipped because they are not supported audio files", bundle: .module))
             }
         case .noImportableFiles:
-            toast.error(String(localized: "No files were added", bundle: .module))
+            // 拖文件夹、拖非音频文件都会走到这里：必须说清「支持什么」，
+            // 否则「No files were added」对用户毫无信息量。
+            let formats = supportedExtensions.joined(separator: ", ")
+            let supportedFormats = String(localized: "Supported formats: %@", bundle: .module)
+                .replacingOccurrences(of: "%@", with: formats)
+            toast.error(
+                String(localized: "No files were added", bundle: .module)
+                    + "\n"
+                    + supportedFormats
+            )
         case .storageUnavailable:
             toast.error(String(localized: "Storage location is unavailable", bundle: .module))
         case .libraryUnavailable:

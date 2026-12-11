@@ -13,19 +13,43 @@ import Testing
 
 @Test func cisumSubscriptionProductAliasesGrantProTier() {
     // 这份清单对应 App Store Connect 上 Cisum 真实在售的内购：
-    // 两个自动续期订阅（monthly / yearly）加三个非续期商品。
+    // 只有两个自动续期订阅（monthly / yearly）。非续期通行证从未上架（#146）。
     let proProductIDs = [
         "com.yueyi.cisum.monthly",
         "com.yueyi.cisum.yearly",
-        "com.yueyi.cisum.pro.month.1",
-        "com.yueyi.cisum.pro.year.1",
-        "com.yueyi.cisum.pro.day.7",
     ]
 
     for productID in proProductIDs {
         #expect(CisumStoreCatalog.shared.tier(for: productID) == .pro)
         #expect(CisumStoreCatalog.shared.allProductIds.contains(productID))
     }
+}
+
+/// 商品表里每个授予 Pro 的商品都必须出现在购买面板能渲染的位置。
+///
+/// 购买面板只渲染 `.storekit` 里的自动续期订阅组。商品表若声明了订阅组里
+/// 没有的商品（历史上是六个非续期通行证），用户想买也买不到（#146）。
+@Test func everyProProductIsReachableFromThePurchaseSurface() throws {
+    let packageRoot = URL(fileURLWithPath: #filePath)
+        .deletingLastPathComponent() // Tests/
+        .deletingLastPathComponent() // PluginStore/
+    let configURL = packageRoot.appendingPathComponent("Resources/Products.storekit")
+    let data = try Data(contentsOf: configURL)
+    let config = try #require(
+        try JSONSerialization.jsonObject(with: data) as? [String: Any]
+    )
+    let groups = config["subscriptionGroups"] as? [[String: Any]] ?? []
+    let renderedIDs = Set(groups.flatMap { group in
+        (group["subscriptions"] as? [[String: Any]] ?? []).compactMap { $0["productID"] as? String }
+    })
+    let proIDs = Set(
+        CisumStoreCatalog.shared.productTiers
+            .filter { $0.value == .pro }
+            .map(\.key)
+    )
+
+    #expect(proIDs == renderedIDs)
+    #expect(CisumStoreCatalog.shared.nonRenewingDurations.isEmpty)
 }
 
 /// 未经上架的历史别名不应再出现在商品表里。

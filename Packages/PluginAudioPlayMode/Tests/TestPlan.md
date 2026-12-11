@@ -19,10 +19,11 @@
   - Metadata: `iconName == "repeat"`, `emoji == "🔄"`, `order == 0`.
   - `AudioPlayModeStore.resolvedPlayMode`: prefers the local value, falls back to cloud, defaults to sequence when both are missing; falls back to cloud when the local value is invalid.
   - Store round-trip: store/get a mode, invalid stored raw value falls back to sequence, reset restores default, available modes are exactly `[.sequence, .repeatAll, .loop, .shuffle]`.
+  - Legacy key migration (#144): a value under `AudioPluginCurrentPlayMode` (local or iCloud) is copied to `audioPlayMode`, written to both channels, and the legacy key removed; an existing `audioPlayMode` is never overwritten.
   - `AudioPlayModeViewModel`: entering the target scene activates and restores the stored mode; leaving deactivates and returning reactivates; skips pushing when the stored mode already matches; switching to sequence sorts the queue and stores; switching to shuffle shuffles; loop only stores; inactive mode changes are ignored; sort errors are handled gracefully.
 - **Running tests**:
   ```bash
-  cd /Users/angel/Code/Coffic/Cisum/Packages/PluginAudioPlayMode
+  cd Packages/PluginAudioPlayMode
   swift test
   ```
 
@@ -53,18 +54,24 @@
 | 19 | 插件 | Plugin info exports registration metadata | P0 | ✅ 已覆盖 | `AudioPlayModePluginTests.swift` | `pluginInfoExportsRegistrationMetadata` |
 | 20 | 行为 | Audio play mode falls back to cloud when local value is invalid | P1 | ✅ 已覆盖 | `AudioPlayModePluginTests.swift` | `audioPlayModeFallsBackToCloudWhenLocalValueIsInvalid` |
 | 21 | 存储 | Audio play mode defaults when stored values are invalid | P1 | ✅ 已覆盖 | `AudioPlayModePluginTests.swift` | `audioPlayModeDefaultsWhenStoredValuesAreInvalid` |
+| 22 | 迁移 | 旧键在本地时迁移到新键并写入两个通道、删除旧键（#144 回归） | P0 | ✅ 已覆盖 | `AudioPlayModeCoverageTests.swift` | `legacyPlayModeMigratesFromLocalDefaults` |
+| 23 | 迁移 | 旧键只在 iCloud 时同样迁移（#144 回归） | P1 | ✅ 已覆盖 | `AudioPlayModeCoverageTests.swift` | `legacyPlayModeMigratesFromCloudWhenLocalIsEmpty` |
+| 24 | 迁移 | 已有新键时不被旧值覆盖 | P1 | ✅ 已覆盖 | `AudioPlayModeCoverageTests.swift` | `currentPlayModeIsNotOverwrittenByLegacyValue` |
+| 25 | 迁移 | 旧值无法解析时只清理旧键，不写新键 | P1 | ✅ 已覆盖 | `AudioPlayModeCoverageTests.swift` | `unparsableLegacyPlayModeIsClearedWithoutWritingNewKey` |
+| 26 | 竞态 | 被取代的保存不会成为最终值（串行化） | P0 | ✅ 已覆盖 | `AudioPlayModeCoverageTests.swift` | `supersededPlayModeStoreNeverBecomesTheFinalValue` |
+| 27 | 竞态 | 被取代的队列重排不会晚于更新的模式生效 | P1 | ✅ 已覆盖 | `AudioPlayModeCoverageTests.swift` | `supersededQueueReorderNeverAppliesAfterTheNewerMode` |
 
 ## 覆盖率统计
 
-- P0: 12 / 12 ✅
-- P1: 7 / 7 ✅
+- P0: 14 / 14 ✅
+- P1: 11 / 11 ✅
 - P2: 2 / 2 ✅
 
-**总计: 21 / 21**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
+**总计: 27 / 27**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
 
 ## 测试文件
 
-- `AudioPlayModeCoverageTests.swift` — 18 条用例
+- `AudioPlayModeCoverageTests.swift` — 24 条用例
 - `AudioPlayModePluginTests.swift` — 3 条用例
 
 ## 优先级说明

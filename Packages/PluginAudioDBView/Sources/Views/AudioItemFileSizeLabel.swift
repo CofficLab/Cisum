@@ -18,21 +18,34 @@ import SwiftUI
 /// 现在以 `downloadStore` 的完成计数作为 `.task` 的触发条件：每完成一次下载就
 /// 重读一次，封面与大小同步刷新。
 struct AudioItemFileSizeLabel: View {
+    private let url: URL
+    private let downloadStore: CloudDownloadProgressStore
+
+    init(url: URL, downloadStore: CloudDownloadProgressStore) {
+        self.url = url
+        self.downloadStore = downloadStore
+    }
+
+    var body: some View {
+        // 只观察该文件自己的完成计数：别的文件下载完成不会让这一行失效。
+        AudioItemFileSizeContent(
+            url: url,
+            progress: downloadStore.model(for: url)
+        )
+    }
+}
+
+private struct AudioItemFileSizeContent: View {
     let url: URL
-    @ObservedObject private var downloadStore: CloudDownloadProgressStore
+    @ObservedObject var progress: FileDownloadProgress
 
     @State private var fileSize: Int64?
     @State private var isUnavailable = false
 
-    init(url: URL, downloadStore: CloudDownloadProgressStore) {
-        self.url = url
-        self._downloadStore = ObservedObject(wrappedValue: downloadStore)
-    }
-
     var body: some View {
         content
             // 以完成计数为标识：下载完成一次即重新读取大小。
-            .task(id: reloadToken) {
+            .task(id: progress.completionToken) {
                 await loadFileSize()
             }
     }
@@ -54,11 +67,6 @@ struct AudioItemFileSizeLabel: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
-    }
-
-    /// 该文件已完成的下载次数；用于在下载完成后触发重读。
-    private var reloadToken: Int {
-        downloadStore.reloadToken(for: url)
     }
 
     private func loadFileSize() async {

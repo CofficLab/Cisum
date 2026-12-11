@@ -1,21 +1,24 @@
+import AVFoundation
 import Foundation
 import MagicKit
 import LumiUI
 import OSLog
+import ProviderBook
 import SwiftUI
 
-/// Thread-safe storage for cached covers and in-flight cover requests.
+/// Thread-safe request cache that memoizes results (including misses) and
+/// coalesces concurrent loads for the same key.
 ///
 /// `BookCoverRepo` is called from multiple unstructured tasks, so all compound
 /// cache operations (lookup/create/remove) must happen under the same lock.
-final class BookCoverCache: @unchecked Sendable {
-    private enum CachedCover {
-        case image(Image)
+final class CoalescingRequestCache<Value>: @unchecked Sendable {
+    private enum CachedValue {
+        case value(Value)
         case missing
 
-        var value: Image? {
+        var value: Value? {
             switch self {
-            case let .image(image): image
+            case let .value(value): value
             case .missing: nil
             }
         }
@@ -23,22 +26,22 @@ final class BookCoverCache: @unchecked Sendable {
 
     private struct InFlightRequest {
         let id: UUID
-        let task: Task<Image?, Never>
+        let task: Task<Value?, Never>
     }
 
     private enum Lookup {
-        case cached(Image?)
-        case inFlight(Task<Image?, Never>)
+        case cached(Value?)
+        case inFlight(Task<Value?, Never>)
     }
 
     private let lock = NSLock()
-    private var results: [String: CachedCover] = [:]
+    private var results: [String: CachedValue] = [:]
     private var inFlightRequests: [String: InFlightRequest] = [:]
 
     func value(
         for key: String,
-        loader: @escaping @Sendable () async -> Image?
-    ) async -> Image? {
+        loader: @escaping @Sendable () async -> Value?
+    ) async -> Value? {
         let lookup = lock.withLock { () -> Lookup in
             if let cached = results[key] {
                 return .cached(cached.value)
@@ -59,8 +62,8 @@ final class BookCoverCache: @unchecked Sendable {
         }
 
         switch lookup {
-        case let .cached(image):
-            return image
+        case let .cached(value):
+            return value
         case let .inFlight(task):
             return await task.value
         }
@@ -88,16 +91,19 @@ final class BookCoverCache: @unchecked Sendable {
         tasks.forEach { $0.cancel() }
     }
 
-    private func finish(_ result: Image?, for key: String, requestID: UUID) {
+    private func finish(_ result: Value?, for key: String, requestID: UUID) {
         lock.withLock {
             // A cache clear may have removed this request while its loader was
             // finishing. In that case, do not restore the stale result.
             guard inFlightRequests[key]?.id == requestID else { return }
-            results[key] = result.map(CachedCover.image) ?? .missing
+            results[key] = result.map(CachedValue.value) ?? .missing
             inFlightRequests.removeValue(forKey: key)
         }
     }
 }
+
+/// Image cache used by the thumbnail-size cover API.
+typealias BookCoverCache = CoalescingRequestCache<Image>
 
 /// 专门负责书籍封面图获取的仓库类
 public final class BookCoverRepo: ObservableObject, SuperLog, @unchecked Sendable {
@@ -127,10 +133,15 @@ public final class BookCoverRepo: ObservableObject, SuperLog, @unchecked Sendabl
     // MARK: - In-flight Deduplication & Cache
 
     private nonisolated static let coverCache = BookCoverCache()
+    private nonisolated static let coverDataCache = CoalescingRequestCache<Data>()
 
     /// Cache key: standardized URL path + thumbnail size
     private static func cacheKey(for url: URL, size: CGSize) -> String {
         "\(url.resolvingSymlinksInPath().standardizedFileURL.path)_\(Int(size.width))x\(Int(size.height))"
+    }
+
+    private static func dataCacheKey(for url: URL) -> String {
+        "\(url.resolvingSymlinksInPath().standardizedFileURL.path)#data"
     }
 
     // MARK: - Public Methods
@@ -153,25 +164,33 @@ public final class BookCoverRepo: ObservableObject, SuperLog, @unchecked Sendabl
         }
     }
 
-    /// Returns the first matching cover file as raw data so a View plugin can
-    /// perform platform-specific image decoding without depending on this
-    /// repository type.
+    /// Returns raw cover image data so a View plugin can perform
+    /// platform-specific image decoding without depending on this repository
+    /// type.
+    ///
+    /// Resolution order: a cover image file inside the book folder first,
+    /// then embedded artwork (ID3/APIC, iTunes cover art) from the first
+    /// playable audio file. Both outcomes are cached.
     public func getCoverData(for url: URL) async -> Data? {
-        await Task.detached(priority: .background) {
-            guard let coverURL = Self.findCoverURL(in: url) else { return nil }
-            return try? Data(contentsOf: coverURL)
-        }.value
+        let key = Self.dataCacheKey(for: url)
+        return await Self.coverDataCache.value(for: key) { [verbose] in
+            await Task.detached(priority: .background) {
+                await Self.loadCoverData(for: url, verbose: verbose)
+            }.value
+        }
     }
 
     /// Clears the cover cache. Call when books are refreshed or deleted.
     public static func clearCache() {
         coverCache.clear()
+        coverDataCache.clear()
     }
 
     /// Clears cache for a specific book URL.
     static func clearCache(for url: URL) {
-        let prefix = url.resolvingSymlinksInPath().standardizedFileURL.path + "_"
-        coverCache.clear(forKeyPrefix: prefix)
+        let path = url.resolvingSymlinksInPath().standardizedFileURL.path
+        coverCache.clear(forKeyPrefix: path + "_")
+        coverDataCache.clear(forKeyPrefix: dataCacheKey(for: url))
     }
 
     // MARK: - Private Methods
@@ -236,6 +255,66 @@ public final class BookCoverRepo: ObservableObject, SuperLog, @unchecked Sendabl
         for folder in candidates.folders {
             if let coverURL = findCoverURL(in: folder) { return coverURL }
         }
+        return nil
+    }
+
+    private static func loadCoverData(for url: URL, verbose: Bool) async -> Data? {
+        if let coverURL = findCoverURL(in: url),
+           let data = try? Data(contentsOf: coverURL),
+           !data.isEmpty {
+            return data
+        }
+
+        guard let audioURL = firstPlayableAudioFile(in: url) else { return nil }
+
+        if verbose {
+            os_log("\(Self.t)No cover file for \(url.title); reading embedded artwork from \(audioURL.lastPathComponent)")
+        }
+
+        return await embeddedArtworkData(in: audioURL)
+    }
+
+    /// First playable chapter in deterministic path order. Collections may
+    /// nest chapters arbitrarily deep; single-file books resolve to the file
+    /// itself.
+    static func firstPlayableAudioFile(in url: URL) -> URL? {
+        url.flatten()
+            .filter { BookPluginInfo.supportedExtensions.contains($0.pathExtension.lowercased()) }
+            .filter { !($0.checkIsICloud(verbose: false) && $0.isNotDownloaded) }
+            .sorted {
+                $0.standardizedFileURL.path.localizedStandardCompare($1.standardizedFileURL.path) == .orderedAscending
+            }
+            .first
+    }
+
+    private static let metadataArtworkKeys: [AVMetadataKey] = [
+        .commonKeyArtwork,
+        .id3MetadataKeyAttachedPicture,
+        .iTunesMetadataKeyCoverArt,
+    ]
+
+    /// Reads embedded artwork bytes from an audio file's common metadata.
+    private static func embeddedArtworkData(in audioURL: URL) async -> Data? {
+        let asset = AVURLAsset(url: audioURL)
+        guard let commonMetadata = try? await asset.load(.commonMetadata),
+              !commonMetadata.isEmpty else {
+            return nil
+        }
+
+        for key in metadataArtworkKeys {
+            let items = AVMetadataItem.metadataItems(
+                from: commonMetadata,
+                withKey: key,
+                keySpace: .common
+            )
+
+            for item in items {
+                if let data = try? await item.load(.dataValue), !data.isEmpty {
+                    return data
+                }
+            }
+        }
+
         return nil
     }
 

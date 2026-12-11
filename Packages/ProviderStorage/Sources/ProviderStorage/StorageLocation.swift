@@ -7,8 +7,9 @@ import Foundation
 ///
 /// - Note: 配置本身**不**存在 `UserDefaults` 里，而是由 `PluginStorage`
 ///   写进自己的数据目录（`<dataRoot>/<pluginID>/storage-location.json`）。
-///   历史版本曾用 `UserDefaults` key `"StorageLocation"`，该键已废弃且
-///   **不做迁移**——旧值作废，重新走一次首启选择即可。
+///   历史版本用过的 `UserDefaults` key `"StorageLocation"` 只在 JSON 配置
+///   缺失时读取一次（见 `StorageLocationStore`），用于接住 3.x 升级用户
+///   已选好的位置，随后即被清除。
 public enum StorageLocation: String, Sendable, Codable, CaseIterable {
     /// iCloud 云端文档目录。
     case icloud

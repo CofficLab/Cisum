@@ -527,8 +527,83 @@ func audioRepoSingleDeleteRejectsFilesOutsideLibrary() async throws {
     #expect(await db.allAudioURLs(reason: "test") == [existing, first, second])
 }
 
-@Test func audioDBSyncMatchesExistingTrackThroughSymlink() async throws {
+/// #132：标题搜索大小写不敏感、按播放顺序分页；空查询不等于整库。
+@Test func audioDBSearchMatchesTitlesCaseInsensitivelyAndPaginates() async throws {
     let root = FileManager.default.temporaryDirectory
+        .appendingPathComponent(UUID().uuidString, isDirectory: true)
+    defer { try? FileManager.default.removeItem(at: root) }
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+
+    let schema = Schema([AudioModel.self])
+    let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+    let container = try ModelContainer(for: schema, configurations: [configuration])
+    let db = AudioDB(container, reason: "audioDBSearchMatchesTitlesCaseInsensitivelyAndPaginates")
+
+    let blueMoon = root.appendingPathComponent("blue-moon.mp3")
+    let blueSky = root.appendingPathComponent("Blue-Sky.mp3")
+    let blues = root.appendingPathComponent("blues.mp3")
+    let green = root.appendingPathComponent("green.mp3")
+    for (index, file) in [blueMoon, blueSky, blues, green].enumerated() {
+        // 内容必须各不相同：完全相同的字节会被列表按内容哈希聚合。
+        try Data("audio-\(index)".utf8).write(to: file)
+        await db.insertAudio(url: file, order: index)
+    }
+
+    #expect(await db.countAudios(matching: "BLUE") == 3)
+    #expect(await db.searchAudioURLs(matching: "blue", offset: 0, limit: 2, reason: "test") == [blueMoon, blueSky])
+    #expect(await db.searchAudioURLs(matching: "blue", offset: 2, limit: 2, reason: "test") == [blues])
+    #expect(await db.searchAudioURLs(matching: "green", offset: 0, limit: 10, reason: "test") == [green])
+    #expect(await db.searchAudioURLs(matching: "  blue  ", offset: 0, limit: 1, reason: "test") == [blueMoon])
+    #expect(await db.countAudios(matching: "   ") == 0)
+    #expect(await db.searchAudioURLs(matching: "", offset: 0, limit: 10, reason: "test").isEmpty)
+}
+
+/// #4：内容相同（`fileHash` 相同）但标题不同的条目在列表里聚合为一项；
+/// 分页、搜索命中数与列表一致，而无哈希的条目绝不参与聚合。
+@Test func audioDBListAggregatesIdenticalContentByHash() async throws {
+    let root = FileManager.default.temporaryDirectory
+        .appendingPathComponent(UUID().uuidString, isDirectory: true)
+    defer { try? FileManager.default.removeItem(at: root) }
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+
+    let schema = Schema([AudioModel.self])
+    let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+    let container = try ModelContainer(for: schema, configurations: [configuration])
+    let db = AudioDB(container, reason: "audioDBListAggregatesIdenticalContentByHash")
+
+    let first = root.appendingPathComponent("track-a.mp3")
+    let copy = root.appendingPathComponent("track-a-copy.mp3")
+    let other = root.appendingPathComponent("track-b.mp3")
+    let unknownOne = root.appendingPathComponent("unknown-1.mp3")
+    let unknownTwo = root.appendingPathComponent("unknown-2.mp3")
+    try Data("same-audio".utf8).write(to: first)
+    try Data("same-audio".utf8).write(to: copy)
+    try Data("different-audio".utf8).write(to: other)
+
+    for (index, file) in [first, copy, other, unknownOne, unknownTwo].enumerated() {
+        await db.insertAudio(url: file, order: index)
+    }
+
+    // 哈希由插入后的异步任务计算；等列表收敛为聚合后的 4 项再断言。
+    let deadline = ContinuousClock.now + .seconds(5)
+    while ContinuousClock.now < deadline {
+        if await db.paginateAudioURLs(offset: 0, limit: 10, reason: "test").count == 4 { break }
+        try await Task.sleep(for: .milliseconds(20))
+    }
+
+    #expect(await db.paginateAudioURLs(offset: 0, limit: 10, reason: "test") == [first, other, unknownOne, unknownTwo])
+    #expect(await db.paginateAudioURLs(offset: 0, limit: 2, reason: "test") == [first, other])
+    #expect(await db.paginateAudioURLs(offset: 2, limit: 2, reason: "test") == [unknownOne, unknownTwo])
+    #expect(await db.paginateAudioURLs(offset: 4, limit: 2, reason: "test").isEmpty)
+
+    #expect(await db.countAudios(matching: "track") == 2)
+    #expect(await db.searchAudioURLs(matching: "track", offset: 0, limit: 10, reason: "test") == [first, other])
+
+    // 聚合是列表表现；总库存量仍按磁盘上的真实条目计（容量配额依赖它）。
+    #expect(await db.getTotalOfAudio() == 5)
+}
+
+@Test func audioDBSyncMatchesExistingTrackThroughSymlink() async throws {    let root = FileManager.default.temporaryDirectory
         .appendingPathComponent(UUID().uuidString, isDirectory: true)
     let realRoot = root.appendingPathComponent("real-audio", isDirectory: true)
     let linkedRoot = root.appendingPathComponent("audio-link", isDirectory: true)

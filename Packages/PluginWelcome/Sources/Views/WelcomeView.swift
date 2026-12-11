@@ -3,18 +3,25 @@ import SwiftUI
 
 public struct WelcomeView: View {
     @LumiTheme private var appTheme
-    private let isICloudAvailable: Bool
+    @Environment(\.scenePhase) private var scenePhase
+
+    private let isICloudAvailableProvider: @MainActor @Sendable () -> Bool
     private let currentStorageSelection: WelcomeStorageSelection?
-    private let updateStorageSelection: @MainActor (WelcomeStorageSelection) -> Void
+    private let updateStorageSelection: @MainActor (WelcomeStorageSelection) throws -> Void
+
+    /// 可用性是可变的观察结果，而不是构造时的一次性快照：
+    /// 用户在系统设置里登录 iCloud 后回到 App，引导页必须能自动解锁云盘选项。
+    @State private var isICloudAvailable: Bool
 
     public init(
-        isICloudAvailable: Bool,
+        isICloudAvailable: @escaping @MainActor @Sendable () -> Bool,
         currentStorageSelection: WelcomeStorageSelection?,
-        updateStorageSelection: @escaping @MainActor (WelcomeStorageSelection) -> Void
+        updateStorageSelection: @escaping @MainActor (WelcomeStorageSelection) throws -> Void
     ) {
-        self.isICloudAvailable = isICloudAvailable
+        self.isICloudAvailableProvider = isICloudAvailable
         self.currentStorageSelection = currentStorageSelection
         self.updateStorageSelection = updateStorageSelection
+        _isICloudAvailable = State(initialValue: isICloudAvailable())
     }
 
     public var body: some View {
@@ -53,7 +60,8 @@ public struct WelcomeView: View {
                     StorageView(
                         isICloudAvailable: isICloudAvailable,
                         currentStorageSelection: currentStorageSelection,
-                        updateStorageSelection: updateStorageSelection
+                        updateStorageSelection: updateStorageSelection,
+                        onRefreshAvailability: refreshICloudAvailability
                     )
                     .background(.regularMaterial)
                     .appRoundedMedium()
@@ -66,6 +74,19 @@ public struct WelcomeView: View {
             .padding(metrics.outerPadding)
             .frame(width: geometry.size.width, height: geometry.size.height)
         }
+        .task { refreshICloudAvailability() }
+        .onChange(of: scenePhase) { _, phase in
+            // 回到前台时重新探测：用户可能刚在系统设置里登录了 iCloud。
+            if phase == .active {
+                refreshICloudAvailability()
+            }
+        }
+    }
+
+    private func refreshICloudAvailability() {
+        let availability = isICloudAvailableProvider()
+        guard availability != isICloudAvailable else { return }
+        isICloudAvailable = availability
     }
 }
 

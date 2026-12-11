@@ -20,11 +20,12 @@ Audio file copy / import plugin for Cisum (macOS only). It lets users drop audio
   2. Sources are resolved from drag data (`FileURLDataProvider` first, falling back to the URL object representation).
   3. The worker copies files one by one into the library, planning unique destination names and copying the resolved symlink target as a regular file. Tasks deleted before start or after completion are skipped/discarded.
   4. Task count and DB-update notifications are posted on the main thread; `CopyStateView` summarizes pending/failed counts and exposes a details popover. A library-size limit caps the number of allowed incoming tasks.
+  5. The task store is versioned via `CopyTaskSchemaV1` / `CopyTaskMigrationPlan`, so future `@Model` changes require an explicit migration stage; pre-versioning stores adopt v1 in place.
 - **Dependencies** (from `Package.swift`): `MagicKit`, `CisumUIComponents`, `KernelCore (LumiKernel), ProviderPlugin, KitAppEvents`, `ProviderDocsView`, `ProviderAudioLibrary`, `ProviderStore`. Resources: `Localizable.xcstrings`.
 
 ## Testing Logic
 
-- **Test files**: `Tests/AudioCopyPluginTests.swift`.
+- **Test files**: `Tests/AudioCopyPluginTests.swift`, `Tests/CopyTaskSchemaCompatibilityTests.swift` (macOS only; legacy unversioned store reopens through `CopyTaskSchemaV1` with tasks intact).
 - **Key scenarios tested**:
   - Metadata: `AudioCopyPluginInfo.iconName`; task-count notification posts synchronously on the main thread.
   - Drag-and-drop: accepts only supported audio files (rejects folders/unsupported types); deduplicates symlinked sources but keeps distinct dangling symlinks; reads `FileURLDataProvider` with URL-object fallbacks (including after invalid/error `FileURLData`).

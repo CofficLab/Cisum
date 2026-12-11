@@ -383,4 +383,41 @@ struct BookDatabaseProviderTests {
         existingProvider.shutdown()
         #expect(storage.activeObserverCount == 0)
     }
+
+    /// 回归 #143：库文件损坏时 `books()` 退回空列表，但必须报告「打不开」，
+    /// 不能被视图当成「书库是空的」。
+    @Test
+    func corruptedDatabaseReportsOpenFailureInsteadOfEmptyLibrary() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("BookDatabaseCorruptDB-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let suiteName = "BookDatabaseCorruptTests-\(UUID().uuidString)"
+        let isolatedDefaults = UserDefaults(suiteName: suiteName)!
+        isolatedDefaults.removePersistentDomain(forName: suiteName)
+        defer { isolatedDefaults.removePersistentDomain(forName: suiteName) }
+
+        let storage = BookTestStorageProvider(
+            storageRoot: root,
+            databaseRoot: root.appendingPathComponent("Database", isDirectory: true)
+        )
+        let pluginDirectory = storage.pluginDataDirectory(for: "com.coffic.cisum.plugin.book-db-data")
+        try Data("not a sqlite database".utf8)
+            .write(to: pluginDirectory.appendingPathComponent("books.db"))
+
+        let provider = BookDatabaseProvider(
+            storage: storage,
+            bookSettings: BookSettingRepo(
+                preferences: PreferenceStore(
+                    defaults: isolatedDefaults,
+                    cloud: InMemoryCloudKeyValueStore()
+                )
+            )
+        )
+        defer { provider.shutdown() }
+
+        #expect(provider.isAvailable)
+        #expect(await provider.books(reason: "corrupt").isEmpty)
+        #expect(provider.repositoryOpenErrorDescription != nil)
+    }
 }

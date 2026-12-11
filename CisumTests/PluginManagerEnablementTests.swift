@@ -6,12 +6,12 @@ import Testing
 
 /// 插件管理器插件在 Cisum 中的启用状态守卫。
 ///
-/// Cisum 按模块开放启停：书库、视频库、欢迎页、仓库引导等外围模块是
-/// `enabledByDefault`，用户可在「插件管理」里关闭；音频核心、播放控制、
-/// 数据层与宿主基础设施保持 `alwaysOn` / `required`。
+/// Cisum 的内置插件全部是 `alwaysOn` / `required`：书库、音频、欢迎页、
+/// 仓库引导等模块都必须加载使用，不做用户可配置的启停。
+/// 因此「插件管理」入口不会出现在设置侧边栏。
 ///
-/// 这个守卫固化该决策：插件管理器必须启用，并且至少存在可配置插件，
-/// 否则设置侧边栏要么缺少入口，要么入口点进去是空列表。
+/// 这个守卫固化该决策：插件目录里不允许出现用户可配置插件，
+/// 插件管理器自身则保持启用（为将来的可选插件保留入口能力）。
 @MainActor
 @Suite("插件管理器启用状态")
 struct PluginManagerEnablementTests {
@@ -30,17 +30,20 @@ struct PluginManagerEnablementTests {
         )
         #expect(
             plugin?.metadata.policy == .required,
-            "插件管理器必须启用，否则用户没有管理插件的入口"
+            "插件管理器必须保持启用，为将来的可选插件保留管理入口"
         )
     }
 
-    /// 插件目录里必须有用户可配置的插件，否则「插件管理」入口不会注册。
-    @Test("插件目录包含用户可配置插件")
-    func pluginCatalogHasConfigurablePlugins() {
+    /// 插件目录里不允许有用户可配置插件，否则「插件管理」入口会重新出现。
+    @Test("插件目录不含用户可配置插件")
+    func pluginCatalogHasNoConfigurablePlugins() {
         let configurablePlugins = CisumPluginFactory.makePlugins()
             .filter { $0.metadata.policy.isConfigurable }
 
-        #expect(!configurablePlugins.isEmpty)
+        #expect(
+            configurablePlugins.isEmpty,
+            "内置插件必须全部加载使用，不应出现在「插件管理」里：\(configurablePlugins.map(\.id))"
+        )
     }
 
     /// `.required` 的插件管理器会被内核注册并启动。

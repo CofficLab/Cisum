@@ -31,18 +31,28 @@ struct AudioItemView: View, Equatable, SuperLog {
 
     let url: URL
 
+    /// 该行是否代表当前选中项。
+    ///
+    /// 纳入相等判断：选中变化时只有新旧两行重算，其余行仍被 `.equatable()` 短路。
+    /// 不读 `listViewModel.selection`，是为了让相等判断完全由构造参数决定。
+    let isSelected: Bool
+
     /// 删除确认对话框
     @State private var showDeleteConfirmation = false
 
     /// 移除下载确认对话框
     @State private var showRemoveDownloadConfirmation = false
 
+    /// 指针悬停状态（仅桌面端有实际效果）
+    @State private var isHovered = false
+
     nonisolated static func == (lhs: AudioItemView, rhs: AudioItemView) -> Bool {
-        lhs.url == rhs.url
+        lhs.url == rhs.url && lhs.isSelected == rhs.isSelected
     }
 
-    init(_ url: URL, listViewModel: AudioListViewModel) {
+    init(_ url: URL, listViewModel: AudioListViewModel, isSelected: Bool = false) {
         self.url = url
+        self.isSelected = isSelected
         self._listViewModel = ObservedObject(wrappedValue: listViewModel)
     }
 }
@@ -51,36 +61,7 @@ struct AudioItemView: View, Equatable, SuperLog {
 
 extension AudioItemView {
     var body: some View {
-        AppListRow(isSelected: listViewModel.selection == url, action: playAudio) {
-            HStack(alignment: .center, spacing: 12) {
-                // 头像部分：kit 内部下载监控已关闭（进度由插件状态源驱动），
-                // 进度环与封面重建统一交给 `AudioItemAvatarView`——
-                // 它直接观察进度容器，因此不受 `AudioList` 对整行的 `.equatable()` 短路影响。
-                AudioItemAvatarView(
-                    store: listViewModel.downloadStore,
-                    url: url,
-                    size: CGSize(width: 40, height: 40),
-                    backgroundColor: appTheme.primary.opacity(0.1),
-                    verbose: Self.verbose
-                )
-
-                // 文件信息部分
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(url.deletingPathExtension().lastPathComponent)
-                        .font(.headline)
-                        .lineLimit(1)
-
-                    HStack {
-                        AudioItemFileSizeLabel(
-                            url: url,
-                            downloadStore: listViewModel.downloadStore
-                        )
-                    }
-                }
-
-                Spacer()
-            }
-        }
+        row
         // visionOS 的 List 行不会作为 button 进入可访问性树（见
         // CisumVisionOSUITests 的记录），Voice Control / 切换控制用户无法
         // 激活行。显式合并子元素并声明按钮特征，让行始终可被辅助功能激活。
@@ -176,6 +157,71 @@ extension AudioItemView {
             } message: {
                 Text(url.lastPathComponent)
             }
+    }
+
+    /// 卡片行：圆角表面 + 方形封面 + 文件信息 + 选中指示。
+    ///
+    /// 从 `AppListRow`（贴边、直角）改为圆角卡片：封面替代小圆图标成为行的
+    /// 主视觉，选中态由选中底色 + 主题色描边 + 尾部声波指示共同表达。
+    private var row: some View {
+        Button(action: playAudio) {
+            HStack(alignment: .center, spacing: 12) {
+                // 头像部分：kit 内部下载监控已关闭（进度由插件状态源驱动），
+                // 进度环与封面重建统一交给 `AudioItemAvatarView`——
+                // 它直接观察进度容器，因此不受 `AudioList` 对整行的 `.equatable()` 短路影响。
+                AudioItemAvatarView(
+                    store: listViewModel.downloadStore,
+                    url: url,
+                    size: CGSize(width: AudioItemCoverLayout.side, height: AudioItemCoverLayout.side),
+                    backgroundColor: appTheme.primary.opacity(0.1),
+                    verbose: Self.verbose
+                )
+
+                // 文件信息部分
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(url.deletingPathExtension().lastPathComponent)
+                        .font(.headline)
+                        .lineLimit(1)
+
+                    AudioItemFileSizeLabel(
+                        url: url,
+                        downloadStore: listViewModel.downloadStore
+                    )
+                }
+
+                Spacer(minLength: 0)
+
+                if isSelected {
+                    Image(systemName: "waveform")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(appTheme.primary)
+                        .accessibilityHidden(true)
+                }
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .appSurface(
+            style: surfaceStyle,
+            cornerRadius: AudioItemCoverLayout.rowCornerRadius,
+            borderColor: surfaceBorderColor
+        )
+        .appHover { isHovered = $0 }
+        .padding(.horizontal, 10)
+    }
+
+    private var surfaceStyle: AppSurfaceStyle {
+        if isSelected { return .listRowSelected }
+        if isHovered { return .listRowHover }
+        return .listRow
+    }
+
+    private var surfaceBorderColor: Color? {
+        if isSelected { return appTheme.primary.opacity(0.3) }
+        if isHovered { return appTheme.appHoverBorder }
+        return nil
     }
 }
 

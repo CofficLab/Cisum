@@ -194,6 +194,8 @@ actor AudioDB: ModelActor, ObservableObject, SuperLog, SuperThread {
     ///   - limit: 限制数量
     ///   - reason: 获取原因，用于日志记录
     /// - Returns: 音频 URL 数组
+    /// - Note: 分页作用在**聚合后**的列表上：相同内容（`fileHash` 相同）的不同标题
+    ///   只占一项，翻页偏移才不会因聚合而错位。
     func paginateAudioURLs(offset: Int, limit: Int, reason: String) -> [URL] {
         let pagination = Self.normalizedPagination(offset: offset, limit: limit)
         if Self.verbose {
@@ -202,16 +204,77 @@ actor AudioDB: ModelActor, ObservableObject, SuperLog, SuperThread {
 
         do {
             var descriptor = FetchDescriptor<AudioModel>()
-            descriptor.fetchOffset = pagination.offset
-            descriptor.fetchLimit = pagination.limit
             descriptor.sortBy.append(.init(\.order, order: .forward))
 
             let audios: [AudioModel] = try context.fetch(descriptor)
-            return audios.map { $0.url }
+            return Self.pageURLs(Self.collapsedAudios(audios), offset: pagination.offset, limit: pagination.limit)
         } catch let error {
             os_log(.error, "\(error.localizedDescription)")
             return []
         }
+    }
+
+    /// 按标题搜索音频的 URL，按播放顺序分页返回。
+    ///
+    /// 音乐库是扁平列表，用户能看到的「名字」就是 `title`（缺省为文件名），
+    /// 因此搜索只匹配标题：大小写与变音符号不敏感，空查询直接返回空结果
+    /// （搜索语义下「空」不该等于「整库」）。分页同样作用在聚合后的列表上。
+    func searchAudioURLs(matching query: String, offset: Int, limit: Int, reason: String) -> [URL] {
+        let normalized = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !normalized.isEmpty else { return [] }
+
+        let pagination = Self.normalizedPagination(offset: offset, limit: limit)
+        if Self.verbose {
+            os_log("\(self.t)🔍 SearchAudioURLs \(normalized) offset: \(pagination.offset), limit: \(pagination.limit) 🐛 \(reason)")
+        }
+
+        do {
+            let descriptor = FetchDescriptor<AudioModel>(
+                predicate: #Predicate<AudioModel> { audio in
+                    audio.title.localizedStandardContains(normalized)
+                },
+                sortBy: [.init(\.order, order: .forward)]
+            )
+
+            let audios: [AudioModel] = try context.fetch(descriptor)
+            return Self.pageURLs(Self.collapsedAudios(audios), offset: pagination.offset, limit: pagination.limit)
+        } catch let error {
+            os_log(.error, "\(error.localizedDescription)")
+            return []
+        }
+    }
+
+    /// 匹配标题搜索条件的音频数量（聚合后）。
+    func countAudios(matching query: String) -> Int {
+        let normalized = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !normalized.isEmpty else { return 0 }
+
+        let predicate = #Predicate<AudioModel> { audio in
+            audio.title.localizedStandardContains(normalized)
+        }
+        let descriptor = FetchDescriptor<AudioModel>(predicate: predicate)
+        guard let audios = try? context.fetch(descriptor) else { return 0 }
+        return Self.collapsedAudios(audios).count
+    }
+
+    /// 相同内容的记录在列表里聚合为一项。
+    ///
+    /// 判据是内容哈希（`fileHash`），不是标题：用户明确要求「内容一样、
+    /// 标题不一样」的条目只显示一个。没有哈希（尚未计算 / 读取失败）的记录
+    /// 不参与聚合——未知不能被当作相同。保留播放顺序最早的记录，列表位置稳定。
+    static func collapsedAudios(_ audios: [AudioModel]) -> [AudioModel] {
+        var seenHashes = Set<String>()
+
+        return audios.filter { audio in
+            guard let hash = audio.fileHash, !hash.isEmpty else { return true }
+            return seenHashes.insert(hash).inserted
+        }
+    }
+
+    private static func pageURLs(_ audios: [AudioModel], offset: Int, limit: Int) -> [URL] {
+        guard offset < audios.count else { return [] }
+        let end = min(audios.count, offset + limit)
+        return audios[offset..<end].map { $0.url }
     }
 
     /// 获取随机音频模型

@@ -301,6 +301,32 @@ struct ProviderPlaybackTests {
     }
 }
 
+/// 回归 #115：时间 / 时长 tick 不应再附带全量快照广播。
+@MainActor
+struct PlaybackSnapshotBroadcastPolicyTests {
+    @Test
+    func timeTicksDoNotRebroadcastTheSnapshot() {
+        #expect(!PlaybackSnapshotBroadcastPolicy.shouldBroadcast(
+            for: .timeChanged(currentTime: 12, progress: 0.25)
+        ))
+        #expect(!PlaybackSnapshotBroadcastPolicy.shouldBroadcast(for: .durationChanged(48)))
+        #expect(!PlaybackSnapshotBroadcastPolicy.shouldBroadcast(
+            for: .previousRequested(URL(fileURLWithPath: "/library/a.mp3"))
+        ))
+        #expect(!PlaybackSnapshotBroadcastPolicy.shouldBroadcast(
+            for: .nextRequested(asset: URL(fileURLWithPath: "/library/a.mp3"), origin: .automaticCompletion)
+        ))
+    }
+
+    @Test
+    func snapshotAffectingEventsStillRebroadcastTheSnapshot() {
+        #expect(PlaybackSnapshotBroadcastPolicy.shouldBroadcast(for: .stateChanged(.playing)))
+        #expect(PlaybackSnapshotBroadcastPolicy.shouldBroadcast(for: .assetChanged(nil)))
+        #expect(PlaybackSnapshotBroadcastPolicy.shouldBroadcast(for: .playModeChanged(.shuffle)))
+        #expect(PlaybackSnapshotBroadcastPolicy.shouldBroadcast(for: .likedAssetsChanged([])))
+    }
+}
+
 /// 下载态文案的替身：模拟引擎的「文案 + 百分比」格式。
 @MainActor
 private final class StubMediaProvider: PlaybackMediaProviding {

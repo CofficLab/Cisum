@@ -238,6 +238,8 @@ struct AudioLibraryProviderTests {
             case .repositoryAvailabilityChanged: receivedEvents.append("repositoryAvailabilityChanged")
             case .sorting: receivedEvents.append("sorting")
             case .sortCompleted: receivedEvents.append("sortCompleted")
+            case .capacityLimited(let dropped, let limit):
+                receivedEvents.append("capacityLimited:\(dropped):\(limit)")
             }
         }
 
@@ -385,7 +387,10 @@ struct AudioLibraryProviderTests {
         try await plugin.onReadyAsync(kernel: kernel)
 
         let library = try #require(kernel.resolveProvider((any AudioLibraryProviding).self))
+        let ordering = try #require(kernel.resolveProvider((any AudioLibraryOrderingProviding).self))
         let navigation = try #require(kernel.resolveProvider((any AudioTrackNavigationProviding).self))
+        // 同一实例必须同时注册在两个协议键下：内核按协议类型精确查表。
+        #expect((ordering as AnyObject) === (library as AnyObject))
         for _ in 0 ..< 100 {
             if await library.totalCount() >= 1 { break }
             try await Task.sleep(for: .milliseconds(20))
@@ -432,6 +437,7 @@ struct AudioLibraryProviderTests {
 
         try await plugin.onDisable(kernel: kernel)
         #expect(kernel.resolveProvider((any AudioLibraryProviding).self) == nil)
+        #expect(kernel.resolveProvider((any AudioLibraryOrderingProviding).self) == nil)
         #expect(kernel.resolveProvider((any AudioTrackNavigationProviding).self) == nil)
         #expect(storage.activeObserverCount == 0)
 
@@ -459,6 +465,7 @@ struct AudioLibraryProviderTests {
 
         try await plugin.onShutdownAsync(kernel: kernel)
         #expect(kernel.resolveProvider((any AudioLibraryProviding).self) == nil)
+        #expect(kernel.resolveProvider((any AudioLibraryOrderingProviding).self) == nil)
         #expect(kernel.resolveProvider((any AudioTrackNavigationProviding).self) == nil)
         #expect(storage.activeObserverCount == 0)
     }
@@ -645,6 +652,52 @@ struct AudioLibraryProviderTests {
         #expect(await provider.allURLs(reason: "after-full-sync") == tracks)
     }
 
+    /// 回归 #123：受额度挡下的文件留在磁盘上但没进索引；用户升级订阅后
+    /// 必须立刻重新扫描把它们收进库，而不是等下一次目录变动。
+    @Test
+    func capacityRelaxedRescanIndexesBlockedFiles() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AudioLibraryCapacityRelax-\(UUID().uuidString)", isDirectory: true)
+        let storageRoot = root.appendingPathComponent("Documents", isDirectory: true)
+        try FileManager.default.createDirectory(at: storageRoot, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let entitlement = TestAudioDataEntitlement(isCapacityLimited: true)
+        let provider = AudioLibraryProvider(
+            storage: TestStorageProvider(storageRoot: storageRoot, databaseRoot: root.appendingPathComponent("Database")),
+            entitlement: entitlement,
+            capacityPolicy: .enforced(limit: 2)
+        )
+        defer { provider.shutdown() }
+
+        let disk = try #require(provider.audioDisk)
+        let tracks = (1 ... 4).map { disk.appendingPathComponent("0\($0).mp3") }
+        for track in tracks {
+            try Data([0x01]).write(to: track)
+        }
+
+        var events: [AudioLibraryProvidingEvent] = []
+        let observer = provider.addObserver { events.append($0) }
+
+        await provider.sync(urls: tracks, verbose: false, isFirst: true)
+        await waitForLibraryNotifications()
+        #expect(await provider.totalCount() == 2)
+        let reportedDrop = events.contains {
+            if case let .capacityLimited(dropped, limit) = $0 { return dropped == 2 && limit == 2 }
+            return false
+        }
+        #expect(reportedDrop, "超限文件被挡下时必须通知用户")
+
+        // 用户升级：额度放开后应立即重扫索引全部文件。
+        entitlement.relaxCapacityLimit()
+        for _ in 0 ..< 50 {
+            if await provider.totalCount() == 4 { break }
+            try? await Task.sleep(nanoseconds: 40_000_000)
+        }
+        #expect(await provider.totalCount() == 4)
+        observer.cancel()
+    }
+
     /// 回归 #105：目录里的文件夹与非音频文件本来就会被索引层丢弃，
     /// 不能先占掉免费档额度。
     @Test
@@ -707,5 +760,35 @@ struct AudioLibraryProviderTests {
         await waitForLibraryNotifications()
 
         #expect(await provider.totalCount() == 120)
+    }
+
+    /// 回归 #143：库文件损坏时读取退回空结果，但必须报告「打不开」，
+    /// 不能被当成「仓库是空的」。
+    @Test
+    func corruptedDatabaseReportsOpenFailureInsteadOfEmptyRepository() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AudioLibraryCorruptDB-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let databaseRoot = root.appendingPathComponent("Database", isDirectory: true)
+        let storage = TestStorageProvider(storageRoot: root, databaseRoot: databaseRoot)
+        let pluginDirectory = storage.pluginDataDirectory(for: "com.coffic.cisum.plugin.audio-db-data")
+        try Data("not a sqlite database".utf8)
+            .write(to: pluginDirectory.appendingPathComponent("audio.db"))
+
+        let provider = AudioLibraryProvider(storage: storage, entitlement: TestAudioDataEntitlement())
+        defer { provider.shutdown() }
+
+        #expect(provider.isAvailable)
+        #expect(await provider.currentRepository() == nil)
+        #expect(provider.repositoryOpenErrorDescription != nil)
+        #expect(!provider.isRepositoryEmpty)
+        #expect(provider.repositoryScanState == .unknown)
+
+        var events: [AudioLibraryProvidingEvent] = []
+        let observer = provider.addObserver { events.append($0) }
+        #expect(await provider.totalCount() == 0)
+        #expect(events.isEmpty, "打开失败不能被广播成空仓库")
+        observer.cancel()
     }
 }

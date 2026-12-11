@@ -7,8 +7,8 @@ import SwiftUI
 /// 指向按钮本身。气泡挂在真实按钮上，而不是另画一颗「示意按钮」——用户一眼
 /// 就能把气泡和眼前那颗按钮对上。
 ///
-/// 按钮同时切到高亮描边（`AppCircularIconButton` 的激活态描边），让「该点这里」
-/// 在没有细读文案时也能被察觉。
+/// 按钮同时切到高亮描边（`PlayerControlButton` 玻璃形态的激活态描边），
+/// 让「该点这里」在没有细读文案时也能被察觉。
 ///
 /// 点击行为不变：仍然是展开 / 收起音乐仓库视图。
 struct MoreButtonGuidanceView: View {
@@ -24,7 +24,7 @@ struct MoreButtonGuidanceView: View {
     let action: () -> Void
 
     var body: some View {
-        AppCircularIconButton(
+        PlayerControlButton(
             systemImage: "ellipsis",
             accessibilityLabel: "More",
             size: size,

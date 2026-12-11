@@ -101,7 +101,7 @@ struct BookLibraryPolicyTests {
     }
 
     @Test
-    func coverDataReturnsOnlyImageFiles() async throws {
+    func coverDataReturnsImageFileForFolderAndNilForUnreadableFile() async throws {
         let root = FileManager.default.temporaryDirectory
             .appendingPathComponent("BookCoverDataTests-\(UUID().uuidString)", isDirectory: true)
         let folder = root.appendingPathComponent("Novel", isDirectory: true)

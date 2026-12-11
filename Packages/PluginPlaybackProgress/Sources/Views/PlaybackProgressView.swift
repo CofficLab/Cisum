@@ -1,3 +1,4 @@
+import LumiUI
 import MagicPlayMan
 import SwiftUI
 
@@ -37,6 +38,7 @@ struct PlaybackProgressView: View {
                 )
             }
         }
+        .accessibilityLabel(Text("Playback Progress", bundle: .module))
         .accessibilityIdentifier("cisum.player.progress")
     }
 }
@@ -45,23 +47,38 @@ struct PlaybackProgressView: View {
 
 /// 下载进度条：不可拖动的进度指示器，显示下载百分比。
 ///
-/// 造型与播放进度条保持视觉一致（同样高度的滑块轨道），但用 `ProgressView`
-/// 替代 `Slider`，避免用户误操作拖动。右侧标注百分比。
+/// 轨道与播放进度条同一造型（自绘圆角条，无拇指），但没有任何手势，
+/// 避免用户误操作拖动。右侧标注百分比。
 private struct DownloadProgressBar: View {
+    @LumiTheme private var appTheme
+
     let progress: Double
 
     var body: some View {
         HStack(spacing: 8) {
-            ProgressView(value: progress)
-                .progressViewStyle(.linear)
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule()
+                        .fill(Color.primary.opacity(0.14))
 
-            Text("\(Int(progress * 100))%")
+                    Capsule()
+                        .fill(appTheme.primary)
+                        .frame(width: geo.size.width * clampedProgress)
+                }
+            }
+            .frame(height: MagicProgressBarPolicy.trackHeight)
+
+            Text("\(Int(clampedProgress * 100))%")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
                 .fixedSize()
         }
         .accessibilityIdentifier("cisum.player.progress.download")
-        .accessibilityValue(Text("\(Int(progress * 100))%"))
+        .accessibilityValue(Text("\(Int(clampedProgress * 100))%"))
+    }
+
+    private var clampedProgress: Double {
+        min(max(progress, 0), 1)
     }
 }

@@ -36,7 +36,7 @@
 | ID | 类别 | 描述 | 优先级 | 状态 | 测试文件 | 测试方法 |
 |----|------|------|--------|------|----------|----------|
 | 1 | 插件 | Plugin info exports registration metadata | P0 | ✅ 已覆盖 | `WelcomePluginTests.swift` | `pluginInfoExportsRegistrationMetadata` |
-| 2 | 行为 | Welcome setup is always enabled as required first run infrastructure | P0 | ✅ 已覆盖 | `WelcomePluginTests.swift` | `welcomeSetupIsAlwaysEnabledAsRequiredFirstRunInfrastructure` |
+| 2 | 行为 | Welcome setup is enabled by default and user configurable | P0 | ✅ 已覆盖 | `WelcomePluginTests.swift` | `welcomeSetupIsEnabledByDefaultAndUserConfigurable` |
 | 3 | 行为 | Storage selection defaults to i cloud when available | P0 | ✅ 已覆盖 | `WelcomePluginTests.swift` | `storageSelectionDefaultsToICloudWhenAvailable` |
 | 4 | 行为 | Storage selection falls back to local when i cloud unavailable | P1 | ✅ 已覆盖 | `WelcomePluginTests.swift` | `storageSelectionFallsBackToLocalWhenICloudUnavailable` |
 | 5 | 行为 | Storage selection displays local when it is the only available option | P0 | ✅ 已覆盖 | `WelcomePluginTests.swift` | `storageSelectionDisplaysLocalWhenItIsTheOnlyAvailableOption` |
@@ -49,18 +49,19 @@
 | 12 | 行为 | Guide view is shown only when no storage location exists | P2 | ✅ 已覆盖 | `WelcomePluginTests.swift` | `guideViewIsShownOnlyWhenNoStorageLocationExists` |
 | 13 | 行为 | Completing guide when storage exists skips update | P0 | ✅ 已覆盖 | `WelcomePluginTests.swift` | `completingGuideWhenStorageExistsSkipsUpdate` |
 | 14 | 行为 | Host forwards update storage selection | P0 | ✅ 已覆盖 | `WelcomePluginTests.swift` | `hostForwardsUpdateStorageSelection` |
+| 15 | 持久化 | #126 提交失败必须抛回调用方，引导页返回「未完成」 | P0 | ✅ 已覆盖 | `WelcomePluginTests.swift` | `hostPropagatesStorageCommitFailure` |
 
 ## 覆盖率统计
 
-- P0: 11 / 11 ✅
+- P0: 12 / 12 ✅
 - P1: 2 / 2 ✅
 - P2: 1 / 1 ✅
 
-**总计: 14 / 14**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
+**总计: 15 / 15**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
 
 ## 测试文件
 
-- `WelcomePluginTests.swift` — 14 条用例
+- `WelcomePluginTests.swift` — 15 条用例
 
 ## 优先级说明
 

@@ -26,7 +26,7 @@ public final class AudioPlayModePlugin: AsyncSuperPlugin, SuperLog {
         version: "1.0.0",
         category: .feature,
         stage: .stable,
-        policy: .disabled,
+        policy: .alwaysOn,
         permissions: []
     )
 
@@ -100,7 +100,9 @@ public final class AudioPlayModePlugin: AsyncSuperPlugin, SuperLog {
         let playbackCapability = AudioPlayModeCapabilityAdapter(playback: playback)
         let sceneCapability = AudioPlayModeSceneCapabilityAdapter(scene: scene)
         let orderingCapability = AudioQueueOrderingCapabilityAdapter(
-            ordering: kernel.resolveProvider(AudioLibraryOrderingProviding.self)
+            resolveOrdering: { [weak kernel] in
+                kernel?.resolveProvider((any AudioLibraryOrderingProviding).self)
+            }
         )
         let toastCapability = AudioPlayModeToastCapabilityAdapter(
             toast: kernel.resolveProvider((any ToastProviding).self)

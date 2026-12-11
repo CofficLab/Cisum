@@ -4,10 +4,10 @@ import SwiftUI
 struct WelcomePluginGuideView: View {
     var body: some View {
         WelcomeView(
-            isICloudAvailable: WelcomePluginHost.isICloudAvailable,
+            isICloudAvailable: { WelcomePluginHost.isICloudAvailable },
             currentStorageSelection: WelcomePluginHost.currentStorageSelection,
             updateStorageSelection: { selection in
-                WelcomePluginHost.updateStorageSelection(selection)
+                try WelcomePluginHost.updateStorageSelection(selection)
             }
         )
     }

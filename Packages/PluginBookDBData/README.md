@@ -16,7 +16,7 @@ and no settings contributions.
 - **Key types/protocols:**
   - `BookDBDataPlugin` — `SuperPlugin` (synchronous lifecycle), singleton `shared`,
     `id = "BookDBDataPlugin"`, `order = 11`,
-    `iconName = "externaldrive.badge.timemachine"`, `policy = .enabledByDefault`,
+    `iconName = "externaldrive.badge.timemachine"`, `policy = .alwaysOn`,
     `category = .feature`, name "Audiobook Database Data".
   - `BookDatabaseProvider` — `BookDatabaseProviding`; lazily builds/caches
     `BookRepo`, computes `bookDisk` (`storageRoot/audios_book`), `isAvailable`,
@@ -59,6 +59,9 @@ and no settings contributions.
     re-registered on enable, and removed on shutdown.
   - Failure isolation: a duplicate-registration failure leaves the pre-existing
     provider in place and does not leak observers.
+  - Corrupt database: opening a non-SQLite `books.db` yields empty reads plus a
+    non-nil `repositoryOpenErrorDescription`, so consumers distinguish "cannot
+    open" from "empty library".
   - Metadata: `order == 11`, `category == .feature`,
     `iconName == "externaldrive.badge.timemachine"`.
 - **Running tests:**

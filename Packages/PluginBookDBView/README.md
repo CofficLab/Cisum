@@ -16,7 +16,7 @@ container itself.
 - **Key types/protocols:**
   - `BookDBViewPlugin` — `AsyncSuperPlugin`, `SuperLog`; singleton `shared`,
     `id = "BookDBViewPlugin"`, `order = 12`, `iconName = "books.vertical"`,
-    `policy = .enabledByDefault`, `category = .feature`.
+    `policy = .alwaysOn`, `category = .feature`.
   - `BookDBViewPluginInfo` — `titleKey = "Audiobook Repository"`,
     `descriptionKey = "Audiobook database view"`, `iconName = "books.vertical"`.
   - `BookDBView` — public root view; hosts `BookGrid`/`BookList`, the `.fileImporter`
@@ -93,6 +93,9 @@ container itself.
     on appear, asset changes select/clear the matching book, taps play with and
     without saved resume state, sync flags toggle, disappear invalidates pending
     updates, and generation/selection guards block stale playback results.
+  - Repository open failure: a corrupt database reported by the capability
+    (`repositoryOpenErrorDescription`) surfaces as the grid's unavailable state
+    with a reload entry, instead of an empty library.
   - Policies and tile color/reload identity determinism; settings navigation item
     metadata (`id == "bookdb"`).
 - **Running tests:**

@@ -206,6 +206,27 @@ import Testing
     #expect(!AudioProgressPersistencePolicy.shouldClearRestoredCurrentTime(storedURL: nil, isPlayable: false))
 }
 
+/// #142 回归：索引尚未完成扫描时，「不在索引且不在磁盘」也不能当作删除证据。
+@Test func unconfirmedIndexDeletionKeepsRestoreState() {
+    let url = URL(fileURLWithPath: "/tmp/audio/missing.mp3")
+
+    #expect(!AudioProgressPersistencePolicy.shouldClearRestoredCurrentURL(
+        storedURL: url,
+        isPlayable: false,
+        isIndexAuthoritative: false
+    ))
+    #expect(!AudioProgressPersistencePolicy.shouldClearRestoredCurrentTime(
+        storedURL: url,
+        isPlayable: false,
+        isIndexAuthoritative: false
+    ))
+    #expect(AudioProgressPersistencePolicy.shouldClearRestoredCurrentURL(
+        storedURL: url,
+        isPlayable: false,
+        isIndexAuthoritative: true
+    ))
+}
+
 @Test func deletedStoredCurrentAudioShouldClearRestoreState() {
     let root = URL(fileURLWithPath: "/tmp/audio", isDirectory: true)
     let stored = root.appendingPathComponent("track-01.mp3")
@@ -527,12 +548,15 @@ private final class NoopProgressObserverHandle: PlaybackProgressObserverHandle {
 @MainActor
 private final class RestoreLibraryProbe: ProgressAudioLibraryCapability {
     private let urls: [URL]
+    let indexAuthoritative: Bool
 
-    init(urls: [URL]) {
+    init(urls: [URL], indexAuthoritative: Bool = false) {
         self.urls = urls
+        self.indexAuthoritative = indexAuthoritative
     }
 
     var isAvailable: Bool { true }
+    var isIndexAuthoritative: Bool { indexAuthoritative }
 
     func contains(_ url: URL) async -> Bool { urls.contains(url) }
 
@@ -594,6 +618,123 @@ struct AudioProgressRestoreFreshnessTests {
 
         try await Task.sleep(for: .milliseconds(50))
         #expect(playback.toggleCurrentLikeCount == 0, "过期的恢复请求不得改动新曲目的喜欢状态")
+    }
+}
+
+// MARK: - #142：索引未就绪不得清空续播点
+
+/// 升级首启索引可能为空但文件仍在磁盘上。恢复逻辑必须把「索引未就绪」
+/// 与「文件已删除」区分开，否则续播点会在第一次同步完成前被本地与 iCloud 双双清掉。
+@MainActor
+struct AudioProgressRestorePersistenceTests {
+    private func makeState() throws -> AudioStateRepo {
+        let suiteName = "AudioProgressRestorePersistenceTests-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suiteName))
+        defaults.removePersistentDomain(forName: suiteName)
+        return AudioStateRepo(
+            preferences: PreferenceStore(
+                defaults: defaults,
+                cloud: InMemoryCloudKeyValueStore(initialValues: [:])
+            )
+        )
+    }
+
+    private func makeViewModel(
+        playback: SuspendingPlaybackProgressCapability,
+        library: RestoreLibraryProbe,
+        state: AudioStateRepo
+    ) -> AudioProgressViewModel {
+        AudioProgressViewModel(
+            audioScene: .music,
+            playback: playback,
+            library: library,
+            audioLike: { nil },
+            saveWidgetData: { _, _, _, _ in },
+            audioState: state
+        )
+    }
+
+    /// 索引为空但文件在磁盘上 → 正常恢复（含曲目时间），续播点不被清除。
+    @Test
+    func emptyIndexRestoresPlayableStoredAudioWithoutClearing() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let url = root.appendingPathComponent("restored.mp3")
+        try Data("audio".utf8).write(to: url)
+
+        let state = try makeState()
+        state.storeCurrent(url)
+        state.storeCurrentTime(42)
+
+        let playback = SuspendingPlaybackProgressCapability()
+        let library = RestoreLibraryProbe(urls: [], indexAuthoritative: false)
+        let viewModel = makeViewModel(playback: playback, library: library, state: state)
+
+        viewModel.handleSceneChange(from: nil, to: .music)
+
+        await DeterministicWait.expect("应在磁盘命中后发起恢复播放", timeout: 2.0) {
+            playback.playCallCount > 0
+        }
+
+        #expect(state.getCurrent() == url)
+        #expect(state.getCurrentTime() == 42)
+        playback.resumePlay()
+    }
+
+    /// 文件缺失但索引从未完成扫描 → 保留续播点，等同步确认后再判定。
+    @Test
+    func missingFileBeforeFirstScanKeepsStoredRestoreState() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let url = root.appendingPathComponent("missing.mp3")
+
+        let state = try makeState()
+        state.storeCurrent(url)
+        state.storeCurrentTime(30)
+
+        let playback = SuspendingPlaybackProgressCapability()
+        let library = RestoreLibraryProbe(urls: [], indexAuthoritative: false)
+        let viewModel = makeViewModel(playback: playback, library: library, state: state)
+
+        viewModel.handleSceneChange(from: nil, to: .music)
+        try await Task.sleep(for: .milliseconds(50))
+
+        #expect(playback.playCallCount == 0)
+        #expect(state.getCurrent() == url)
+        #expect(state.getCurrentTime() == 30)
+    }
+
+    /// 索引已完成扫描（确认空库）且文件不在磁盘 → 照旧清理续播点。
+    @Test
+    func missingFileAfterCompletedScanClearsRestoreState() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let url = root.appendingPathComponent("missing.mp3")
+
+        let state = try makeState()
+        state.storeCurrent(url)
+        state.storeCurrentTime(30)
+
+        let playback = SuspendingPlaybackProgressCapability()
+        let library = RestoreLibraryProbe(urls: [], indexAuthoritative: true)
+        let viewModel = makeViewModel(playback: playback, library: library, state: state)
+
+        viewModel.handleSceneChange(from: nil, to: .music)
+
+        await DeterministicWait.expect("扫描完成后应清理续播点", timeout: 2.0) {
+            state.getCurrent() == nil
+        }
+
+        #expect(state.getCurrentTime() == 0)
     }
 }
 

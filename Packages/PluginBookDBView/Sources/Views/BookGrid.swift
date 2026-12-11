@@ -141,7 +141,13 @@ struct BookGrid: View, SuperLog, SuperThread, SuperEvent {
 
     var body: some View {
         Group {
-            if viewModel.isLoading {
+            if viewModel.isRepositoryUnavailable {
+                BookDBUnavailableView(
+                    errorDescription: viewModel.repositoryOpenErrorDescription
+                        ?? String(localized: "Unavailable", bundle: .module),
+                    onRetry: { viewModel.retryLoading() }
+                )
+            } else if viewModel.isLoading {
                 BookDBTips(dependencies: dependencies, requestImport: requestImport, variant: .loading)
             } else if total == 0 {
                 BookDBTips(
@@ -169,45 +175,53 @@ struct BookGrid: View, SuperLog, SuperThread, SuperEvent {
                     .padding(.bottom, 5)
 
                     ScrollView {
-                        LazyVGrid(columns: [
-                            GridItem(.adaptive(minimum: 150), spacing: 12),
-                        ], alignment: .center, spacing: 16, pinnedViews: [.sectionHeaders]) {
-                            ForEach(viewModel.books) { item in
-                                let isSelected = BookGridSelectionPolicy.representsSelectedBook(
-                                    item.url,
-                                    selectedURL: viewModel.selectedBookURL
+                        VStack(spacing: 0) {
+                            if let summary = viewModel.continueSummary {
+                                BookContinueCard(
+                                    summary: summary,
+                                    accent: appTheme.primary,
+                                    dependencies: dependencies,
+                                    resume: { viewModel.handleContinueTap() }
                                 )
-
-                                BookTile(
-                                    url: item.url,
-                                    title: item.bookTitle,
-                                    childCount: item.childCount,
-                                    viewModel: viewModel,
-                                    dependencies: dependencies
-                                )
-                                    .overlay(
-                                        Rectangle()
-                                            .stroke(
-                                                isSelected ? appTheme.primary : Color.clear,
-                                                lineWidth: isSelected ? 3 : 0
-                                            )
-                                            .animation(.easeInOut(duration: 0.2), value: isSelected)
-                                    )
-                                    .onTapGesture {
-                                        viewModel.handleBookTap(book: item)
-                                    }
-                                    .accessibilityElement(children: .combine)
-                                    .accessibilityLabel(BookGridSelectionPolicy.selectionLabel(bookTitle: item.bookTitle))
-                                    .accessibilityValue(accessibilityValue(for: item))
-                                    .accessibilityIdentifier(accessibilityIdentifier(for: item))
-                                    .accessibilityAddTraits(.isButton)
-                                    .accessibilityAction {
-                                        viewModel.handleBookTap(book: item)
-                                    }
-                                    .help(BookGridSelectionPolicy.selectionLabel(bookTitle: item.bookTitle))
+                                .padding(.horizontal, 16)
+                                .padding(.top, 4)
+                                .padding(.bottom, 8)
                             }
+
+                            LazyVGrid(columns: [
+                                GridItem(.adaptive(minimum: 150), spacing: 12),
+                            ], alignment: .center, spacing: 16, pinnedViews: [.sectionHeaders]) {
+                                ForEach(viewModel.books) { item in
+                                    let isSelected = BookGridSelectionPolicy.representsSelectedBook(
+                                        item.url,
+                                        selectedURL: viewModel.selectedBookURL
+                                    )
+
+                                    BookTile(
+                                        url: item.url,
+                                        title: item.bookTitle,
+                                        childCount: item.childCount,
+                                        isSelected: isSelected,
+                                        accent: appTheme.primary,
+                                        viewModel: viewModel,
+                                        dependencies: dependencies
+                                    )
+                                        .onTapGesture {
+                                            viewModel.handleBookTap(book: item)
+                                        }
+                                        .accessibilityElement(children: .combine)
+                                        .accessibilityLabel(BookGridSelectionPolicy.selectionLabel(bookTitle: item.bookTitle))
+                                        .accessibilityValue(accessibilityValue(for: item))
+                                        .accessibilityIdentifier(accessibilityIdentifier(for: item))
+                                        .accessibilityAddTraits(.isButton)
+                                        .accessibilityAction {
+                                            viewModel.handleBookTap(book: item)
+                                        }
+                                        .help(BookGridSelectionPolicy.selectionLabel(bookTitle: item.bookTitle))
+                                }
+                            }
+                            .padding()
                         }
-                        .padding()
                     }
                 }
             }

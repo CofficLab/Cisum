@@ -14,6 +14,8 @@ public enum AudioLibraryEvent {
     /// 排序开始；本插件不消费排序模式（读回由 Provider 自行处理）。
     case sorting
     case sortCompleted
+    /// 免费额度挡下了部分文件；文件仍在磁盘上但未进入索引。
+    case capacityLimited(dropped: Int, limit: Int)
 }
 
 /// 音频库监听句柄。
@@ -52,6 +54,12 @@ public protocol AudioLibraryCapability: AnyObject, Sendable {
     /// 当前存储根的世代令牌；存储位置切换后会变化。
     var storageGeneration: AudioStorageGeneration { get }
 
+    /// 数据库容器打开失败的原因；`nil` 表示可以打开或尚未尝试。
+    ///
+    /// 与 `isAvailable` 不同：存储位置已配置、文件目录也在，但数据库文件
+    /// 打不开（损坏或版本不兼容）时，只有这个属性会给出原因。
+    var repositoryOpenErrorDescription: String? { get }
+
     /// 当前音频库中的项目数量。
     func totalCount() async -> Int
 
@@ -60,6 +68,12 @@ public protocol AudioLibraryCapability: AnyObject, Sendable {
 
     /// 分页读取音频 URL。
     func urls(offset: Int, limit: Int, reason: String) async -> [URL]
+
+    /// 按标题搜索并分页读取音频 URL（大小写 / 变音符号不敏感）。
+    func searchURLs(matching query: String, offset: Int, limit: Int, reason: String) async -> [URL]
+
+    /// 搜索命中的数量。
+    func searchCount(matching query: String) async -> Int
 
     /// 删除音频文件及其索引记录。
     func delete(urls: [URL], verbose: Bool) async throws
@@ -77,6 +91,14 @@ public protocol AudioLibraryCapability: AnyObject, Sendable {
 /// 世代令牌对测试替身没有意义：默认给一个恒定值，替身不需要感知存储根切换。
 public extension AudioLibraryCapability {
     var storageGeneration: AudioStorageGeneration { AudioStorageGeneration(rawValue: 0) }
+
+    /// 默认不报告容器打开失败：不知道 ≠ 打不开。
+    var repositoryOpenErrorDescription: String? { nil }
+
+    /// 默认不支持搜索：返回空结果，不把未过滤的整库伪装成搜索结果。
+    func searchURLs(matching query: String, offset: Int, limit: Int, reason: String) async -> [URL] { [] }
+
+    func searchCount(matching query: String) async -> Int { 0 }
 }
 
 /// 将内核 `AudioLibraryProviding` 收窄为音乐库的音频库能力。
@@ -113,6 +135,10 @@ public final class AudioLibraryCapabilityAdapter: AudioLibraryCapability {
         library?.storageGeneration ?? AudioStorageGeneration(rawValue: 0)
     }
 
+    public var repositoryOpenErrorDescription: String? {
+        library?.repositoryOpenErrorDescription
+    }
+
     public func totalCount() async -> Int {
         await library?.totalCount() ?? 0
     }
@@ -123,6 +149,14 @@ public final class AudioLibraryCapabilityAdapter: AudioLibraryCapability {
 
     public func urls(offset: Int, limit: Int, reason: String) async -> [URL] {
         await library?.urls(offset: offset, limit: limit, reason: reason) ?? []
+    }
+
+    public func searchURLs(matching query: String, offset: Int, limit: Int, reason: String) async -> [URL] {
+        await library?.searchURLs(matching: query, offset: offset, limit: limit, reason: reason) ?? []
+    }
+
+    public func searchCount(matching query: String) async -> Int {
+        await library?.searchCount(matching: query) ?? 0
     }
 
     public func delete(urls: [URL], verbose: Bool) async throws {
@@ -179,6 +213,8 @@ public final class AudioLibraryCapabilityAdapter: AudioLibraryCapability {
                 self?.flushPendingObservers(using: library)
             case .sorting: callback(.sorting)
             case .sortCompleted: callback(.sortCompleted)
+            case .capacityLimited(let dropped, let limit):
+                callback(.capacityLimited(dropped: dropped, limit: limit))
             }
         }
         return AudioLibraryObserverHandleBox(cancelAction: handle.cancel)

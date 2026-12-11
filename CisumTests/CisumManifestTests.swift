@@ -98,17 +98,16 @@ struct CisumManifestTests {
         try await CisumKernelFixture.destroyKernel(kernel)
     }
 
-    /// 插件管理器入口在完整装配后出现在设置导航中。
+    /// 插件管理器入口在完整装配后不出现在设置导航中。
     ///
-    /// 入口由插件管理器在 `onReady` 按「存在可配置插件」自动注册；
-    /// 书库、视频库、欢迎页、仓库引导任一被误改回 `alwaysOn` 时，
-    /// 这里会随入口消失一起失败。
+    /// Cisum 的内置插件全部必须加载使用，没有用户可配置插件；
+    /// 插件管理器按「存在可配置插件」策略不会注册入口。
     @Test
-    func kernelExposesPluginManagerSettingsNavigationItem() async throws {
+    func kernelHidesPluginManagerSettingsNavigationItem() async throws {
         let kernel = try await CisumKernelFixture.makeKernel()
         let settings = try #require(kernel.resolveProvider((any SettingViewProviding).self))
 
-        #expect(settings.entries.contains { $0.id == "plugin-manager" })
+        #expect(!settings.entries.contains { $0.id == "plugin-manager" })
 
         try await CisumKernelFixture.destroyKernel(kernel)
     }

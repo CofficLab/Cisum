@@ -24,7 +24,10 @@ That keeps the dependency direction `Provider → Kit`. This package has no Prov
 
 - **Transaction listener** — `Transaction.updates` loop with idempotent start and explicit stop.
 - **Entitlement calibration** — reads `Transaction.currentEntitlements`, skipping unverified
-  transactions.
+  transactions. An empty read is *not* treated as a downgrade: while the cached expiration is
+  still in the future the previous holding is kept and nothing is persisted, and
+  `calibrateIfNeeded()` retries once the store is readable again (for example when the app
+  returns to the foreground).
 - **Subscription aggregation** — `StoreKitSubscriptionAggregator` derives the currently active
   subscription holding (which product IDs are active, and the latest expiration) from transaction
   summaries. It is a pure function, so it is fully unit tested.
@@ -32,6 +35,18 @@ That keeps the dependency direction `Provider → Kit`. This package has no Prov
 - **Purchase and restore** — verified purchase flow and `AppStore.sync()`-based restore.
 - **Transaction verification** — unverified results are always rejected.
 - **Entitlement persistence** — pluggable storage (`UserDefaults` by default).
+
+### Why an empty read is not a downgrade
+
+`Transaction.currentEntitlements` cannot report failure: signed out, offline, launching before the
+store is ready, or a mismatched StoreKit configuration all yield an empty sequence, which is
+indistinguishable from "owns nothing". Treating that as authoritative would turn one bad launch
+into a paying customer shown as free.
+
+While a cached expiration is still in the future, an empty read keeps the previous holding: it is
+not persisted and observers are not notified. Real downgrades still happen immediately when there
+is positive evidence — the cached expiration has passed, or the transaction stream delivers an
+expired or revoked transaction.
 
 ## Usage
 

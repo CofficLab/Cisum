@@ -7,8 +7,8 @@ import Testing
     #expect(WelcomePluginInfo.order == -100)
 }
 
-@Test @MainActor func welcomeSetupIsEnabledByDefaultAndUserConfigurable() {
-    #expect(WelcomePlugin.shared.metadata.policy == .enabledByDefault)
+@Test @MainActor func welcomeSetupIsAlwaysOnAndNotUserConfigurable() {
+    #expect(WelcomePlugin.shared.metadata.policy == .alwaysOn)
 }
 
 @Test func storageSelectionDefaultsToICloudWhenAvailable() {
@@ -182,7 +182,7 @@ func completingGuideWhenStorageExistsSkipsUpdate() {
 }
 
 @Test @MainActor
-func hostForwardsUpdateStorageSelection() {
+func hostForwardsUpdateStorageSelection() throws {
     var received: WelcomeStorageSelection?
     WelcomePluginHost.configure(
         hasStorageLocation: { false },
@@ -191,8 +191,28 @@ func hostForwardsUpdateStorageSelection() {
         updateStorageSelection: { received = $0 }
     )
 
-    WelcomePluginHost.updateStorageSelection(.local)
+    try WelcomePluginHost.updateStorageSelection(.local)
     #expect(received == .local)
     #expect(WelcomePluginHost.hasStorageLocation == false)
     #expect(WelcomePluginHost.isICloudAvailable == false)
+}
+
+/// #126：持久化失败必须抛回调用方，不能像旧实现那样只写日志。
+@Test @MainActor
+func hostPropagatesStorageCommitFailure() {
+    struct CommitFailure: Error {}
+
+    WelcomePluginHost.configure(
+        hasStorageLocation: { false },
+        isICloudAvailable: { false },
+        currentStorageSelection: { nil },
+        updateStorageSelection: { _ in throw CommitFailure() }
+    )
+
+    #expect(throws: CommitFailure.self) {
+        try WelcomePluginHost.updateStorageSelection(.local)
+    }
+
+    // 引导页的便捷入口遇到失败时应报「未完成」，而不是假装成功。
+    #expect(WelcomePlugin.shared.completeGuidePage() == false)
 }

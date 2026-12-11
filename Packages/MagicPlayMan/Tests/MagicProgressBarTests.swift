@@ -22,8 +22,29 @@ final class MagicProgressBarTests: XCTestCase {
         XCTAssertEqual(MagicProgressBarPolicy.seekTime(locationX: 50, trackWidth: 0, duration: 80), 0)
         XCTAssertEqual(MagicProgressBarPolicy.seekTime(locationX: .infinity, trackWidth: 100, duration: 80), 0)
         XCTAssertEqual(MagicProgressBarPolicy.seekTime(locationX: 50, trackWidth: 100, duration: 0), 0)
-        XCTAssertEqual(MagicProgressBarPolicy.sliderUpperBound(forDuration: 0), 1)
-        XCTAssertEqual(MagicProgressBarPolicy.sliderUpperBound(forDuration: 90), 90)
+    }
+
+    func testBubbleCenterFollowsThumbAndClampsAtEdges() {
+        let inset = MagicProgressBarPolicy.bubbleEdgeInset
+        XCTAssertEqual(MagicProgressBarPolicy.bubbleCenter(thumbX: 150, trackWidth: 300), 150)
+        XCTAssertEqual(MagicProgressBarPolicy.bubbleCenter(thumbX: 10, trackWidth: 300), inset)
+        XCTAssertEqual(MagicProgressBarPolicy.bubbleCenter(thumbX: 290, trackWidth: 300), 300 - inset)
+        XCTAssertEqual(MagicProgressBarPolicy.bubbleCenter(thumbX: 50, trackWidth: 0), 0)
+        XCTAssertEqual(MagicProgressBarPolicy.bubbleCenter(thumbX: .nan, trackWidth: 300), 0)
+    }
+
+    func testAccessibilitySeekStepsFifteenSecondsAndClamps() {
+        XCTAssertEqual(MagicProgressBarPolicy.accessibilitySeekTime(from: 100, forward: true, duration: 225), 115)
+        XCTAssertEqual(MagicProgressBarPolicy.accessibilitySeekTime(from: 100, forward: false, duration: 225), 85)
+        XCTAssertEqual(MagicProgressBarPolicy.accessibilitySeekTime(from: 10, forward: false, duration: 225), 0)
+        XCTAssertEqual(MagicProgressBarPolicy.accessibilitySeekTime(from: 220, forward: true, duration: 225), 225)
+        XCTAssertEqual(MagicProgressBarPolicy.accessibilitySeekTime(from: .nan, forward: true, duration: 225), 15)
+    }
+
+    func testRemainingTimeLabelUsesMinusPrefix() {
+        XCTAssertEqual(MagicProgressBarPolicy.remainingTimeLabel(142), "-2:22")
+        XCTAssertEqual(MagicProgressBarPolicy.remainingTimeLabel(0), "-0:00")
+        XCTAssertEqual(MagicProgressBarPolicy.remainingTimeLabel(-5), "-0:00")
     }
 
     func testFormattedTimeIsNonnegativeAndUsesMinuteSecondFormat() {

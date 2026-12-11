@@ -59,18 +59,21 @@ macOS 音乐文件操作：复制路径、复制文件等 Finder 相关动作。
 | 27 | 持久化 | Copy d b d t os expose persisted state | P0 | ✅ 已覆盖 | `AudioCopyPluginTests.swift` | `copyDBDTOsExposePersistedState` |
 | 28 | 行为 | Copy worker source access honors scope and readability | P0 | ✅ 已覆盖 | `AudioCopyPluginTests.swift` | `copyWorkerSourceAccessHonorsScopeAndReadability` |
 | 29 | 行为 | Copy worker reserves unique names across same folder tasks | P0 | ✅ 已覆盖 | `AudioCopyPluginTests.swift` | `copyWorkerReservesUniqueNamesAcrossSameFolderTasks` |
+| 30 | 回归 | 旧版无版本库以 `CopyTaskSchemaV1` + 空阶段迁移计划打开并保留复制任务 | P0 | ✅ 已覆盖 | `CopyTaskSchemaCompatibilityTests.swift` | `unversionedStoreOpensWithVersionedSchemaAndKeepsTasks` |
+| 31 | 回归 | 完成事件作废在途计数读取，旧读取不得写回（#119） | P0 | ✅ 已覆盖 | `CopyTaskCountRefreshGuardTests.swift` | `latestReadWins` / `completionInvalidatesEveryInFlightRead` / `aReadStartedAfterCompletionIsAccepted` |
 
 ## 覆盖率统计
 
-- P0: 17 / 17 ✅
+- P0: 19 / 19 ✅
 - P1: 12 / 12 ✅
 - P2: 0 / 0
 
-**总计: 29 / 29**（本包 `Tests/` 中已声明的 `@Test` 全部登记）
+**总计: 31 / 31**（本表已登记场景；本包 `Tests/` 中的其余历史用例不在本表）
 
 ## 测试文件
 
 - `AudioCopyPluginTests.swift` — 29 条用例
+- `CopyTaskSchemaCompatibilityTests.swift` — 1 条用例（仅 macOS；旧版无版本库就地升级到 `CopyTaskSchemaV1`）
 
 ## 优先级说明
 

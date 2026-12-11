@@ -85,7 +85,8 @@ final class HeroLibraryCapabilityAdapter: HeroLibraryCapability {
                 // 等待 `repositoryEmpty` 这一权威信号，避免单次不一致的计数
                 // 误判仓库状态（保持原有行为：计数 0 时不改变可见性）。
                 if totalCount > 0 { callback(.becameNonEmpty) }
-            case .syncing, .repositoryAvailabilityChanged, .sorting, .sortCompleted:
+            case .syncing, .repositoryAvailabilityChanged, .sorting, .sortCompleted,
+                 .capacityLimited:
                 break
             }
         }

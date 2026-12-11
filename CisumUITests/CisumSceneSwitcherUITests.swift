@@ -1,13 +1,13 @@
 import XCTest
 
-/// 场景切换器：工具栏入口、场景选择器弹出、场景切换后内容区跟随变化。
+/// 场景切换器：工具栏入口（显示当前场景名）、场景菜单、切换后内容区跟随变化。
 final class CisumSceneSwitcherUITests: CisumUITestBase {
     func testSceneSwitcherOpensScenePicker() throws {
         #if os(macOS)
         let switcher = element(identifier: "cisum.scene.switcher")
         XCTAssertTrue(switcher.waitForExistence(timeout: 10), "工具栏找不到场景切换器")
         switcher.click()
-        XCTAssertTrue(element(anyLabelOf: ["Music Library", "音乐仓库", "Audiobooks", "有声书"]).waitForExistence(timeout: 5), "场景选择器未弹出")
+        XCTAssertTrue(element(anyLabelOf: ["Music Library", "音乐库", "音乐仓库", "Audiobooks", "有声书"]).waitForExistence(timeout: 5), "场景菜单未弹出")
         #else
         throw XCTSkip("场景切换器仅 macOS 支持")
         #endif

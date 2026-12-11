@@ -200,25 +200,66 @@ struct CloudDownloadProgressStoreTests {
         #expect(store.reloadToken(for: url) == 1)
     }
 
-    /// 进度环依赖 store 的发布来刷新，必须真的发出 objectWillChange。
+    /// #117：进度变化只发布给**该文件自己的**模型；行内子视图观察它，
+    /// 因此一次进度更新不会让所有可见行动效。
     @Test
-    func progressChangePublishesToObservers() {
+    func progressPublishesToTheFilesOwnModel() {
         let store = CloudDownloadProgressStore()
         let url = tempURL("observe.mp3")
+        let model = store.model(for: url)
 
         var notifications = 0
-        let token = store.objectWillChange.sink { _ in notifications += 1 }
+        let token = model.objectWillChange.sink { _ in notifications += 1 }
 
         store.apply(url, progress: 0.3)
         #expect(notifications == 1)
+        #expect(model.progress == 0.3)
 
         // 无变化的写入不应产生通知。
         store.apply(url, progress: 0.1)
         #expect(notifications == 1)
 
-        store.apply(url, progress: 0.7)
-        #expect(notifications == 2)
+        // 节流窗口内的增量合并到展示层，但原始进度立即推进。
+        store.apply(url, progress: 0.35)
+        #expect(notifications == 1)
+        #expect(store.progress(for: url) { 0 } == 0.35)
+
+        // 完成事件不受节流限制，立即发布。
+        store.apply(url, progress: 1)
+        #expect(notifications > 1)
+        #expect(model.progress == 1)
 
         token.cancel()
+    }
+
+    /// 另一个文件的进度更新不得触碰本文件的模型。
+    @Test
+    func otherFilesModelIsNotInvalidated() {
+        let store = CloudDownloadProgressStore()
+        let mine = store.model(for: tempURL("mine.mp3"))
+        let theirs = tempURL("theirs.mp3")
+
+        var notifications = 0
+        let token = mine.objectWillChange.sink { _ in notifications += 1 }
+
+        store.apply(theirs, progress: 0.4)
+
+        #expect(notifications == 0)
+        #expect(mine.progress == 0)
+        token.cancel()
+    }
+
+    /// 行视图晚于事件创建也能看到已记录的进度。
+    @Test
+    func modelCreatedLaterHydratesLatestProgress() {
+        let store = CloudDownloadProgressStore()
+        let url = tempURL("late.mp3")
+
+        store.apply(url, progress: 0.6)
+        store.apply(url, progress: 1)
+
+        let model = store.model(for: url)
+        #expect(model.progress == 1)
+        #expect(model.completionToken == 1)
     }
 }

@@ -7,8 +7,43 @@ import SwiftUI
 import ProviderAudioLibrary
 
 enum AudioListFileIdentity {
+    /// 精确身份：解析符号链接后的路径，带进程内记忆化。
+    ///
+    /// 行内视图滚动时会反复查询进度 / 大小 / 重载标记，每次都 `realpath`
+    /// 在 iCloud 目录上可能慢到毫秒级。同一路径的身份在一段时间内不会变，
+    /// 记忆化后只有每个新路径的首次查询付出文件系统开销。
     static func canonicalIdentity(for url: URL) -> String {
-        AudioRepositoryFileIdentity.canonicalIdentity(for: url)
+        let key = url.standardizedFileURL.path
+
+        if let cached = memo.value(for: key) {
+            return cached
+        }
+
+        let identity = AudioRepositoryFileIdentity.canonicalIdentity(for: url)
+        memo.store(identity, for: key)
+        return identity
+    }
+
+    private static let memo = CanonicalIdentityMemo()
+
+    private final class CanonicalIdentityMemo: @unchecked Sendable {
+        private let lock = NSLock()
+        private var map: [String: String] = [:]
+
+        func value(for key: String) -> String? {
+            lock.lock()
+            defer { lock.unlock() }
+            return map[key]
+        }
+
+        func store(_ value: String, for key: String) {
+            lock.lock()
+            defer { lock.unlock() }
+            if map.count >= 10_000 {
+                map.removeAll(keepingCapacity: true)
+            }
+            map[key] = value
+        }
     }
 }
 
@@ -94,15 +129,26 @@ enum AudioListLoadPolicy {
 }
 
 enum AudioListDeletionPolicy {
+    /// 一次性构建删除集合的身份索引。
+    ///
+    /// 批量删除（iCloud 里一次移走上千个文件）如果对每个显示行重新解析整批
+    /// URL 的路径身份，就是 O(行数 × 删除数) 次文件系统调用；在删除循环开始
+    /// 前先把这批 URL 的身份解析成集合，逐行判断退化为集合查询。
+    static func deletedIdentities(_ urls: [URL]) -> Set<String> {
+        Set(urls.map(canonicalIdentity(for:)))
+    }
+
+    static func shouldRemove(_ url: URL, deletedIdentities: Set<String>) -> Bool {
+        deletedIdentities.contains(canonicalIdentity(for: url))
+    }
+
     static func shouldRemove(_ url: URL, deletedURLs: [URL]) -> Bool {
-        AudioDeletePlaybackPolicy.deletedURLsContainCurrentAudio(
-            currentURL: url,
-            deletedURLs: deletedURLs
-        )
+        shouldRemove(url, deletedIdentities: deletedIdentities(deletedURLs))
     }
 
     static func removedDisplayedCount(from displayedURLs: [URL], deletedURLs: [URL]) -> Int {
-        displayedURLs.filter { shouldRemove($0, deletedURLs: deletedURLs) }.count
+        let identities = deletedIdentities(deletedURLs)
+        return displayedURLs.filter { identities.contains(canonicalIdentity(for: $0)) }.count
     }
 
     static func totalCountAfterDeletion(currentTotal: Int, deletedURLs: [URL]) -> Int {
@@ -176,6 +222,29 @@ enum AudioListAutoSelectionPolicy {
     }
 }
 
+/// 搜索框显示策略：数据量大时才值得出现。
+///
+/// 列表只有寥寥几条时滚动一眼即尽，搜索框只是噪音；超过阈值后才显示。
+/// 搜索进行中必须始终显示——命中结果可能把列表变得很短，
+/// 藏掉输入框会让用户无法清除搜索。
+enum AudioListSearchPolicy {
+    /// 显示搜索框的最低条目数。
+    static let minimumCountForSearch = 20
+
+    /// - Parameters:
+    ///   - totalCount: 整库总数（搜索时是命中数）。
+    ///   - displayedCount: 已加载到列表中的行数（分页下可能小于总数）。
+    ///   - isSearching: 是否有生效中的搜索词。
+    static func shouldShowSearchField(
+        totalCount: Int,
+        displayedCount: Int,
+        isSearching: Bool
+    ) -> Bool {
+        if isSearching { return true }
+        return max(totalCount, displayedCount) >= minimumCountForSearch
+    }
+}
+
 enum AudioListSelectionPolicy {
     static func shouldApplySelection(
         currentGeneration: Int,
@@ -187,6 +256,11 @@ enum AudioListSelectionPolicy {
         currentGeneration == requestGeneration
             && representsSameAudio(requestedURL, selection)
             && displayedURLs.contains { representsSameAudio($0, requestedURL) }
+    }
+
+    /// 行展示的选中态：该行是否与当前选中项代表同一音频。
+    static func isDisplayedItemSelected(_ url: URL, selection: URL?) -> Bool {
+        representsSameAudio(url, selection)
     }
 
     static func representsSameAudio(_ lhs: URL?, _ rhs: URL?) -> Bool {
@@ -245,7 +319,14 @@ struct AudioList: View, SuperLog {
 
     var body: some View {
         ZStack {
-            if viewModel.isConfirmedRepositoryEmpty {
+            if viewModel.isRepositoryOpenFailed {
+                AudioDBTips(
+                    dependencies: dependencies,
+                    variant: .unavailable(detail: viewModel.repositoryOpenErrorDescription ?? ""),
+                    isDropping: isDropping,
+                    onRetry: { viewModel.retryLoading() }
+                )
+            } else if viewModel.isConfirmedRepositoryEmpty {
                 AudioDBTips(dependencies: dependencies, variant: .empty, isDropping: isDropping)
             } else {
                 audioListView
@@ -256,7 +337,16 @@ struct AudioList: View, SuperLog {
                         onRetry: { viewModel.retryLoading() }
                     )
                 } else if viewModel.urls.isEmpty && !viewModel.isLoading {
-                    AudioDBTips(dependencies: dependencies, variant: .empty, isDropping: isDropping)
+                    if viewModel.isSearching {
+                        // 搜索无命中不是「空仓库」：不能引导用户去导入文件。
+                        Text("No results", bundle: .module)
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .accessibilityIdentifier("cisum.audio-library.no-results")
+                    } else {
+                        AudioDBTips(dependencies: dependencies, variant: .empty, isDropping: isDropping)
+                    }
                 }
             }
         }
@@ -270,53 +360,22 @@ struct AudioList: View, SuperLog {
     /// Audio list view.
     private var audioListView: some View {
         List {
-            Section(header: HStack {
-                if viewModel.totalCount > 0 {
-                    Text(String(localized: String.LocalizationValue("Total \(viewModel.totalCount.description)"), bundle: .module))
-                        .accessibilityIdentifier("cisum.audio-library.count")
-                }
-                Spacer()
-                if viewModel.isSyncing {
-                    HStack(spacing: 6) {
-                        ProgressView()
-                            .controlSize(.small)
-                        Text("Reading audiobook repository", bundle: .module)
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                    }
-                }
+            if viewModel.showsSearchField {
+                AudioListSearchBar(viewModel: viewModel)
+                    .listRowInsets(EdgeInsets())
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+            }
 
-                // 仓库目录入口：与「添加」按钮并排在表头最右侧，
-                // 用户可以直接跳到访达里的音频仓库目录。
-                if AudioListHeaderPolicy.shouldShowOpenRepositoryButton(
-                    hasContent: viewModel.totalCount > 0 || !viewModel.urls.isEmpty
-                ) {
-                    BtnOpenRepository(dependencies: dependencies)
-                        .font(.title2)
-                        .labelStyle(.iconOnly)
-                        .accessibilityIdentifier("cisum.audio-library.open-repository")
-                        .accessibilityLabel(Text("Open repository folder", bundle: .module))
-                        .help(Text("Open repository folder", bundle: .module))
-                }
-
-                // 导入入口：仓库已有内容时，表头最右侧常驻「添加」按钮，
-                // 用户点开系统文件选择器即可把文件加入仓库。
-                // 桌面端过去只提供拖放，非空仓库没有任何可点击的导入入口。
-                if AudioListHeaderPolicy.shouldShowAddButton(
-                    hasContent: viewModel.totalCount > 0 || !viewModel.urls.isEmpty
-                ) {
-                    BtnAdd(dependencies: dependencies)
-                        .font(.title2)
-                        .labelStyle(.iconOnly)
-                        .accessibilityIdentifier("cisum.audio-library.add")
-                        .accessibilityLabel(Text("Add", bundle: .module))
-                        .help(Text("Add", bundle: .module))
-                }
-            }, content: {
+            Section(header: AudioListHeader(viewModel: viewModel, dependencies: dependencies), content: {
                 ForEach(Array(viewModel.urls.enumerated()), id: \.element) { index, url in
-                    AudioItemView(url, listViewModel: viewModel)
+                    AudioItemView(
+                        url,
+                        listViewModel: viewModel,
+                        isSelected: AudioListSelectionPolicy.isDisplayedItemSelected(url, selection: viewModel.selection)
+                    )
                         .equatable() // Use Equatable to reduce unnecessary redraws.
-                        .listRowInsets(EdgeInsets())
+                        .listRowInsets(EdgeInsets(top: 3, leading: 0, bottom: 3, trailing: 0))
                         .listRowSeparator(.hidden)
                         .listRowBackground(Color.clear)
                         .onAppear {
@@ -353,6 +412,134 @@ struct AudioList: View, SuperLog {
         .listStyle(.plain)
         .contentMargins(.horizontal, 0, for: .scrollContent)
         .scrollContentBackground(.hidden)
+        .background(alignment: .top) {
+            // 主题色环境光：列表顶部的淡染与封面卡片同源，让整库更有专辑氛围。
+            AudioLibraryAmbientTint(primary: appTheme.primary, secondary: appTheme.primarySecondary)
+        }
         .audioDBWindowBackground(appTheme.background)
+    }
+}
+
+/// 列表表头：场景标题 + 数量说明 + 同步状态 + 仓库/导入入口。
+///
+/// 从「共 N」一行的功能表头升级为「标题在上、数量在下」的大标题结构；
+/// 各入口与无障碍标识保持原位。
+private struct AudioListHeader: View {
+    @ObservedObject var viewModel: AudioListViewModel
+    let dependencies: AudioDBDependencies
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Music Repository", bundle: .module)
+                    .font(.title2.weight(.semibold))
+
+                if viewModel.totalCount > 0 {
+                    Text(String(localized: String.LocalizationValue("Total \(viewModel.totalCount.description)"), bundle: .module))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("cisum.audio-library.count")
+                }
+            }
+
+            Spacer()
+
+            if viewModel.isSyncing {
+                HStack(spacing: 6) {
+                    ProgressView()
+                        .controlSize(.small)
+                    Text("Reading audiobook repository", bundle: .module)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            // 仓库目录入口：与「添加」按钮并排在表头最右侧，
+            // 用户可以直接跳到访达里的音频仓库目录。
+            if AudioListHeaderPolicy.shouldShowOpenRepositoryButton(
+                hasContent: viewModel.totalCount > 0 || !viewModel.urls.isEmpty
+            ) {
+                BtnOpenRepository(dependencies: dependencies)
+                    .font(.title2)
+                    .labelStyle(.iconOnly)
+                    .accessibilityIdentifier("cisum.audio-library.open-repository")
+                    .accessibilityLabel(Text("Open repository folder", bundle: .module))
+                    .help(Text("Open repository folder", bundle: .module))
+            }
+
+            // 导入入口：仓库已有内容时，表头最右侧常驻「添加」按钮，
+            // 用户点开系统文件选择器即可把文件加入仓库。
+            // 桌面端过去只提供拖放，非空仓库没有任何可点击的导入入口。
+            if AudioListHeaderPolicy.shouldShowAddButton(
+                hasContent: viewModel.totalCount > 0 || !viewModel.urls.isEmpty
+            ) {
+                BtnAdd(dependencies: dependencies)
+                    .font(.title2)
+                    .labelStyle(.iconOnly)
+                    .accessibilityIdentifier("cisum.audio-library.add")
+                    .accessibilityLabel(Text("Add", bundle: .module))
+                    .help(Text("Add", bundle: .module))
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.top, 6)
+        .padding(.bottom, 8)
+    }
+}
+
+/// 列表顶部的主题色环境光：静态淡染，不参与滚动，不拦截点击。
+private struct AudioLibraryAmbientTint: View {
+    let primary: Color
+    let secondary: Color
+
+    var body: some View {
+        LinearGradient(
+            colors: [primary.opacity(0.10), secondary.opacity(0.05), .clear],
+            startPoint: .top,
+            endPoint: .bottom
+        )
+        .frame(height: 260)
+        .frame(maxHeight: .infinity, alignment: .top)
+        .allowsHitTesting(false)
+    }
+}
+
+/// 音乐库搜索栏。
+///
+/// 音乐库是扁平列表，超过一两屏后只能靠滚动找歌；搜索按标题匹配
+/// （大小写与变音符号不敏感），输入防抖，清空立即恢复完整列表。
+private struct AudioListSearchBar: View {
+    @ObservedObject var viewModel: AudioListViewModel
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .foregroundStyle(.secondary)
+
+            TextField(String(localized: "Search", bundle: .module), text: viewModel.searchTextBinding)
+                .textFieldStyle(.plain)
+                .autocorrectionDisabled()
+                .accessibilityIdentifier("cisum.audio-library.search")
+
+            if viewModel.isSearching {
+                Button {
+                    viewModel.clearSearch()
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Cancel", bundle: .module))
+                .accessibilityIdentifier("cisum.audio-library.search-clear")
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .fill(Color.primary.opacity(0.06))
+        )
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
     }
 }

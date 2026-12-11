@@ -4,6 +4,7 @@ import Foundation
 import MagicKit
 import OSLog
 import ProviderBook
+import SwiftData
 
 @MainActor
 final class BookDatabaseProvider: BookDatabaseProviding, SuperLog {
@@ -14,6 +15,9 @@ final class BookDatabaseProvider: BookDatabaseProviding, SuperLog {
     private var cachedRepository: BookRepo?
     private var storageObserver: (any StorageProvidingObserverHandle)?
     private var observers: [WeakBookProvidingObserver] = []
+
+    /// 最近一次容器打开失败的原因；成功打开后清空。
+    private(set) var repositoryOpenErrorDescription: String?
 
     /// 仓库构造的代际。每次 `invalidateRepository()` 递增，
     /// 构造完成后若代际已变，说明存储根目录在构造期间切换过——
@@ -88,25 +92,43 @@ final class BookDatabaseProvider: BookDatabaseProviding, SuperLog {
     }
 
     private func constructRepository() async -> BookRepo? {
-        guard let disk = bookDisk else { return nil }
         let pluginID = "com.coffic.cisum.plugin.book-db-data"
         // 迁移旧目录（books_db/books_cover → BookDBDataPlugin → 当前 id）。
         // 必须在目标目录被创建之前迁移，否则迁移永远不执行。
+        // 迁移只依赖 databaseRoot，不能放在 storageRoot 的 guard 之后：
+        // 升级后首次启动存储位置尚未确定时也会走到这里。
         migrateLegacyDirectoryIfNeeded(pluginID: pluginID)
+        guard let disk = bookDisk else { return nil }
         let pluginDir = storage.pluginDataDirectory(for: pluginID)
-        let container = await Task.detached(priority: .utility) {
-            try? BookConfig.getContainer(pluginDirectory: pluginDir)
-        }.value
-        guard let container else { return nil }
-
-        return try? BookRepo(
-            disk: disk,
-            db: BookDB(
-                container,
-                reason: "BookDBDataPlugin",
-                eventHandler: { [weak self] event in self?.notify(event) }
+        let container: ModelContainer
+        do {
+            container = try await Task.detached(priority: .utility) {
+                try BookConfig.getContainer(pluginDirectory: pluginDir)
+            }.value
+        } catch {
+            os_log(
+                .error,
+                "💾 书籍数据库打开失败 \(pluginDir.path): \(error.localizedDescription)"
             )
-        )
+            repositoryOpenErrorDescription = error.localizedDescription
+            return nil
+        }
+        repositoryOpenErrorDescription = nil
+
+        do {
+            return try BookRepo(
+                disk: disk,
+                db: BookDB(
+                    container,
+                    reason: "BookDBDataPlugin",
+                    eventHandler: { [weak self] event in self?.notify(event) }
+                )
+            )
+        } catch {
+            os_log(.error, "💾 书籍仓库初始化失败: \(error.localizedDescription)")
+            repositoryOpenErrorDescription = error.localizedDescription
+            return nil
+        }
     }
 
     /// 迁移历史目录到当前插件目录（如果需要）。
@@ -214,6 +236,7 @@ final class BookDatabaseProvider: BookDatabaseProviding, SuperLog {
         activeConstruction = nil
         cachedRepository?.shutdown()
         cachedRepository = nil
+        repositoryOpenErrorDescription = nil
     }
 
     private func notify(_ event: BookProvidingEvent) {

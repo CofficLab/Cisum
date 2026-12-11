@@ -6,7 +6,7 @@ import Foundation
 ///
 /// 播放层据此把「iCloud 没下下来」与「网络错误」区分开，向用户展示不同的
 /// 文案与恢复建议，而不是统统落到 `.networkError`。
-public enum ICloudDownloadError: Error, Equatable {
+public enum ICloudDownloadError: LocalizedError, Equatable {
     /// iCloud 不可用（未登录、离线、容器不可达）。
     case unavailable
     /// 请求下载失败（网络中断、权限被拒等）。
@@ -19,13 +19,13 @@ public enum ICloudDownloadError: Error, Equatable {
     public var errorDescription: String? {
         switch self {
         case .unavailable:
-            return "iCloud Drive is unavailable"
+            return String(localized: "iCloud Drive is unavailable", bundle: .module)
         case let .requestFailed(message):
-            return "Failed to start iCloud download: \(message)"
+            return String(localized: "Failed to start iCloud download: \(message)", bundle: .module)
         case let .timedOut(fileName):
-            return "Timed out waiting for iCloud file to download: \(fileName)"
+            return String(localized: "Timed out waiting for iCloud file to download: \(fileName)", bundle: .module)
         case .cancelled:
-            return "iCloud download was cancelled"
+            return String(localized: "iCloud download was cancelled", bundle: .module)
         }
     }
 

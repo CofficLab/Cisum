@@ -32,6 +32,7 @@ The audio database viewer plugin. It provides the browsable "Music Repository" c
   - `AudioListLoadPolicy`: next-load offset, page advancement, no-skip after displayed rows shrink, page rebasing after deletion, generation checks, symlink dedup, has-more detection, stale-result handling, and load-more triggering by visible index.
   - `AudioListDeletionPolicy`: matches symlinked/dangling-symlink rows, counts only displayed removed rows, updates totals for unloaded deleted rows, and invalidates pending loads.
   - `AudioListHeaderPolicy`: the statistics header ("Total N" / "共 N") keeps the trailing "Add" button whenever the repository has content, so desktop users get a clickable import entry instead of drag-and-drop only.
+  - Repository open failure: a corrupt database reported by the capability (`repositoryOpenErrorDescription`) sets the list's unavailable state and shows a reload entry, instead of being mistaken for a confirmed-empty library.
   - `AudioStorageDiagnosticsFactory`: reads storage root and builds the audio disk path, falling back when storage is missing.
   - `AudioTreeBuilder`: scans files and folders (directories first, hidden and unsupported files skipped), returns empty for a missing directory, case-insensitive extension checks, and `AudioTreeNode` computed properties.
   - Scene regression: the music tab is contributed only with the live scene provider resolved at `onReady`, scene switches gate contribution, and duplicate scene registration throws until unregistered.

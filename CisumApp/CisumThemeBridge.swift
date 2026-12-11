@@ -3,6 +3,7 @@ import KernelCore
 import LumiThemePack
 import LumiUI
 import MagicKit
+import OSLog
 import ProviderSettingView
 import ProviderTheme
 import SwiftUI
@@ -12,6 +13,11 @@ import SwiftUI
 /// to Cisum's legacy root-view registry and settings contribution protocol.
 @MainActor
 enum CisumThemeBridge {
+    private static let logger = Logger(
+        subsystem: "com.coffic.cisum",
+        category: "theme-bridge"
+    )
+
     private static var controllers: [ObjectIdentifier: Controller] = [:]
 
     /// Legacy 主题键。
@@ -24,6 +30,10 @@ enum CisumThemeBridge {
 
     /// 把旧版保存的主题选择迁移到新的主题 Provider。
     ///
+    /// 一次性迁移：每次启动都会调用，但无论成功与否都会清掉 legacy 键，
+    /// 否则旧 ID 会在每次启动时重新覆盖用户之后选的新主题。
+    /// 仅当 `selectTheme` 抛错时保留键，留给下次启动重试。
+    ///
     /// - Parameters:
     ///   - provider: 主题 Provider。
     ///   - preferences: 偏好存储。生产传 ``PreferenceStore/shared``。
@@ -31,9 +41,22 @@ enum CisumThemeBridge {
         in provider: DefaultThemeProviding,
         preferences: PreferenceStore = .shared
     ) {
-        guard let legacyID = preferences.defaults.string(forKey: legacyThemeIDKey),
-              provider.themes.contains(where: { $0.id == legacyID }) else { return }
-        try? provider.selectTheme(id: legacyID)
+        guard let legacyID = preferences.defaults.string(forKey: legacyThemeIDKey) else { return }
+
+        guard provider.themes.contains(where: { $0.id == legacyID }) else {
+            logger.error("Dropping legacy theme '\(legacyID, privacy: .public)': not in available themes")
+            preferences.defaults.removeObject(forKey: legacyThemeIDKey)
+            return
+        }
+
+        do {
+            try provider.selectTheme(id: legacyID)
+            preferences.defaults.removeObject(forKey: legacyThemeIDKey)
+        } catch {
+            logger.error(
+                "Legacy theme migration failed for '\(legacyID, privacy: .public)': \(error.localizedDescription, privacy: .public)"
+            )
+        }
     }
 
     static func install(_ provider: DefaultThemeProviding, in kernel: KernelCoreContainer) {

@@ -107,6 +107,12 @@ scripts/collect-coverage.sh MagicKit     # 指定单个包
 欢迎贡献代码。请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，其中包含开发环境搭建、架构边界规则、
 代码规范、国际化与日志约定、提交信息格式以及 Pull Request 流程。
 
+## 许可证
+
+Cisum 采用 [Apache License 2.0](LICENSE) 授权。
+
+Copyright 2024 CofficLab。
+
 ## 我们的其他作品
 
 - [macOS 联网控制](https://coffic.cn/zh-cn/products/travelmode)

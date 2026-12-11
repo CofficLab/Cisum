@@ -37,6 +37,12 @@ public protocol BookLibraryCapability: AnyObject {
     /// 数据库根目录。即使书库磁盘尚未配置，该目录也可用。
     var databaseRoot: URL { get }
 
+    /// 数据库容器打开失败的原因；`nil` 表示可以打开或尚未尝试。
+    ///
+    /// 容器打不开时 `books()` 会退回空数组，但那不是「书库是空的」——
+    /// 视图据此展示「书库无法打开」，而不是空库引导。
+    var repositoryOpenErrorDescription: String? { get }
+
     /// 返回当前书库中可展示的书籍 DTO。
     func books(reason: String) async -> [BookDTO]
 
@@ -64,6 +70,13 @@ public protocol BookLibraryCapability: AnyObject {
 
 /// 将内核 `BookDatabaseProviding` 收窄为本插件的书库能力。
 @MainActor
+public extension BookLibraryCapability {
+    /// 默认不报告容器打开失败：不知道 ≠ 打不开。
+    var repositoryOpenErrorDescription: String? { nil }
+}
+
+/// 将内核 `BookDatabaseProviding` 收窄为本插件的书库能力。
+@MainActor
 public final class BookLibraryCapabilityAdapter: BookLibraryCapability {
     /// 持有内核 Provider 用 `weak`：Provider 可能已被 unregister，
     /// 此时能力应退化为「无书库」而非延长其生命周期。
@@ -75,6 +88,7 @@ public final class BookLibraryCapabilityAdapter: BookLibraryCapability {
 
     public var bookDisk: URL? { books?.bookDisk }
     public var databaseRoot: URL { books?.databaseRoot ?? URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true) }
+    public var repositoryOpenErrorDescription: String? { books?.repositoryOpenErrorDescription }
 
     public func books(reason: String) async -> [BookDTO] {
         await books?.books(reason: reason) ?? []

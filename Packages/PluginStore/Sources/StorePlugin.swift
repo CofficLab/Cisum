@@ -11,6 +11,12 @@ import OSLog
 import ProviderStore
 import ProviderStoreKit
 
+#if os(macOS)
+    import AppKit
+#elseif os(iOS) || os(visionOS)
+    import UIKit
+#endif
+
 @MainActor
 public final class StorePlugin: AsyncSuperPlugin, SuperLog {
     public let id = "com.coffic.cisum.plugin.store"
@@ -48,6 +54,9 @@ public final class StorePlugin: AsyncSuperPlugin, SuperLog {
     /// 根视图 overlay 的标识，卸载时按此移除。
     private static let purchaseOverlayID = "cisum.store.purchase-overlay"
 
+    /// 回到前台时的权益重试观察者。
+    nonisolated(unsafe) private var foregroundObserver: NSObjectProtocol?
+
     @MainActor
     public func onRegister(kernel: KernelCoreContainer) throws {
         if let docs = kernel.resolveProvider((any DocsViewProviding).self) {
@@ -59,6 +68,7 @@ public final class StorePlugin: AsyncSuperPlugin, SuperLog {
     @MainActor
     public func onBootAsync(kernel: KernelCoreContainer) async throws {
         StoreService.bootstrap()
+        installForegroundCalibration()
         if let contrib = kernel.resolveProvider((any PluginContributionProviding).self) {
             if let entry = makeSettingEntry() { kernel.resolveProvider((any SettingViewProviding).self)?.addEntries([entry]) }
         }
@@ -78,6 +88,7 @@ public final class StorePlugin: AsyncSuperPlugin, SuperLog {
         entitlementProvider = nil
         purchasePresentingProvider = nil
         purchasePresentation = nil
+        removeForegroundCalibration()
         teardownState()
     }
 
@@ -93,6 +104,45 @@ public final class StorePlugin: AsyncSuperPlugin, SuperLog {
             StoreSetting(viewModel: viewModel)
         }
         )
+    }
+
+    // MARK: - Foreground calibration
+
+    /// 回到前台时补做启动时失败的权益校准。
+    ///
+    /// 启动校准可能因未登录、离线或商店未就绪读不到权益；那时缓存结论被
+    /// 原样保留（不降级），本观察者在下次激活时重试，避免用户必须手动
+    /// 打开商店设置页才能恢复。
+    @MainActor
+    private func installForegroundCalibration() {
+        guard foregroundObserver == nil else { return }
+
+        let name: Notification.Name
+        #if os(macOS)
+            name = NSApplication.didBecomeActiveNotification
+        #elseif os(iOS) || os(visionOS)
+            name = UIApplication.didBecomeActiveNotification
+        #else
+            return
+        #endif
+
+        foregroundObserver = NotificationCenter.default.addObserver(
+            forName: name,
+            object: nil,
+            queue: .main
+        ) { _ in
+            Task { @MainActor in
+                await StoreService.calibrateIfNeeded()
+            }
+        }
+    }
+
+    @MainActor
+    private func removeForegroundCalibration() {
+        if let foregroundObserver {
+            NotificationCenter.default.removeObserver(foregroundObserver)
+            self.foregroundObserver = nil
+        }
     }
 
     // MARK: - State assembly

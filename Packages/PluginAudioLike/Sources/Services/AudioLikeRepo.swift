@@ -73,7 +73,7 @@ public actor AudioLikeRepo: SuperLog {
             }
 
             let generation = containerGeneration
-            let schema = Schema([AudioLikeModel.self])
+            let schema = Schema(versionedSchema: AudioLikeSchemaV1.self)
             let modelConfiguration = ModelConfiguration(
                 schema: schema,
                 url: databaseURL,
@@ -100,7 +100,11 @@ public actor AudioLikeRepo: SuperLog {
             return try await containerBuilderOverride(schema, configuration)
         }
         return try await Task.detached(priority: .utility) {
-            try ModelContainer(for: schema, configurations: [configuration])
+            try ModelContainer(
+                for: schema,
+                migrationPlan: AudioLikeMigrationPlan.self,
+                configurations: [configuration]
+            )
         }.value
     }
 

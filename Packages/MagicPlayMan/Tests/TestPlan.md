@@ -60,14 +60,15 @@ MagicPlayMan 是 Cisum 的媒体播放内核：封装 `AVFoundation` 播放器�
 | 33 | 播放状态 | 播放状态标志与能力：isPlaying/isLoading/isDownloading/isUnsupportedFormat/canSeek | - | 构造各状态 | 标志互斥且正确 | P0 | ✅ 已覆盖 | `testIsPlaying` / `testIsLoading` / `testIsDownloading` / `testIsUnsupportedFormat` / `testCanSeek` |
 | 34 | 播放状态 | 状态文案、下载百分比夹取、本地化状态文本与错误描述 | - | 遍历状态 | 文案齐全、百分比合法 | P1 | ✅ 已覆盖 | `testToastMessage` / `testStateText` / `testDownloadPercentTextClamping` / `testLocalizedStateText` / `testLocalizedErrorDescription` |
 | 35 | 播放状态 | 状态判等语义 | - | 比较相等/不等状态 | 判等一致 | P1 | ✅ 已覆盖 | `testStateEquality` / `testErrorEquality` |
-| 36 | 播放主体 | `MagicPlayMan` 异步播放/切换/队列/事件发布的端到端行为（62 例） | 注入替身 | 覆盖播放、暂停、切歌、队列、并发 | 行为与事件序列一致 | P0 | ✅ 已覆盖 | `MagicPlayManAsyncTests`（62 个 `func test*`） |
-| 37 | 真实播放器视图 | `AudioPlayerView`/`VideoPlayerView`/`HeroView` 端到端渲染与交互 | 需宿主窗口与实机 | 启动、拖动、控制栏操作 | UI 与播放状态同步 | P1 | ❌ 缺失 | - |
+| 36 | 播放主体 | `MagicPlayMan` 异步播放/切换/队列/事件发布的端到端行为（63 例） | 注入替身 | 覆盖播放、暂停、切歌、队列、并发 | 行为与事件序列一致 | P0 | ✅ 已覆盖 | `MagicPlayManAsyncTests`（63 个 `func test*`） |
+| 37 | 回归 | 时间未变化时 `setCurrentTime` 不广播 objectWillChange（暂停期周期回调不刷失效） | - | 连续两次设置相同时间 | 观察者零次失效 | P0 | ✅ 已覆盖 | `testSetCurrentTimeDoesNotBroadcastWhenValueIsUnchanged` |
+| 38 | 真实播放器视图 | `AudioPlayerView`/`VideoPlayerView`/`HeroView` 端到端渲染与交互 | 需宿主窗口与实机 | 启动、拖动、控制栏操作 | UI 与播放状态同步 | P1 | ❌ 缺失 | - |
 
 ## 覆盖率统计
 
-- P0: 已覆盖 15 / 15
+- P0: 已覆盖 16 / 16
 - P1: 已覆盖 20 / 21
-- **合计: 35 / 36**（仅表示清单场景，非源码覆盖率）
+- **合计: 36 / 37**（仅表示清单场景，非源码覆盖率）
 
 > 统计仅表示清单场景，不是源码覆盖率。163 个测试方法已在 macOS 运行，iOS 未实跑。
 

@@ -16,7 +16,7 @@
   - `Tests/ResetPluginTests.swift`.
 - **Key scenarios tested:**
   - `ResetPluginInfo` metadata (`iconName`, `emoji`, `order`).
-  - `ResetConfirm.shouldDisableInteractiveDismiss(isResetting:)` is `false` before reset and `true` during reset.
+  - `ResetConfirm` never blocks dismissal: reset only clears the saved location, media files stay in place.
   - Accessibility/label constants: `SystemSetting.resetStorageLocationActionLabel == "Reset Storage Location"` and `ResetConfirm.closeButtonLabel == "Close"`.
 - **Running tests:**
   ```bash
@@ -32,7 +32,7 @@
 | ID | 类别 | 描述 | 优先级 | 状态 | 测试文件 | 测试方法 |
 |----|------|------|--------|------|----------|----------|
 | 1 | 插件 | Plugin info exports registration metadata | P0 | ✅ 已覆盖 | `ResetPluginTests.swift` | `pluginInfoExportsRegistrationMetadata` |
-| 2 | 行为 | Reset sheet only allows dismiss before reset starts | P1 | ✅ 已覆盖 | `ResetPluginTests.swift` | `resetSheetOnlyAllowsDismissBeforeResetStarts` |
+| 2 | 行为 | #135 重置弹层任何时刻都可退出 | P1 | ✅ 已覆盖 | `ResetPluginTests.swift` | `resetSheetNeverBlocksDismissal` |
 | 3 | 行为 | Reset icon buttons expose readable labels | P1 | ✅ 已覆盖 | `ResetPluginTests.swift` | `resetIconButtonsExposeReadableLabels` |
 | 4 | 元数据 | SystemPlugin exposes stable identity and metadata | P1 | ✅ 已覆盖 | `ResetPluginTests.swift` | `systemPluginExposesStableIdentityAndMetadata` |
 

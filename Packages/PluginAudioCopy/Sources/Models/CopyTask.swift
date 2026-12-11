@@ -8,12 +8,12 @@ import SwiftUI
 class CopyTask {
     static let emoji: String = "🍁"
 
-    var bookmark: Data
-    var destination: URL
-    var createdAt: Date
+    var bookmark: Data = Data()
+    var destination: URL = URL(fileURLWithPath: "/")
+    var createdAt: Date = Date()
     var error: String = ""
     var isRunning: Bool = false
-    var originalFilename: String // Store original filename since URL is gone
+    var originalFilename: String = "" // Store original filename since URL is gone
 
     var title: String { originalFilename }
     var time: String { Date.now }

@@ -22,8 +22,16 @@ import UIKit
 /// 系统会从 .iconset 中挑选匹配尺寸的最佳分辨率表示。
 @MainActor
 enum HostAppIcon {
+    /// 进程内结果恒定：图标只随 app 包变化，运行期不会变。
+    /// 缓存避免每次 body 求值都重新读盘 + 解码。
+    private static let cached: Image? = load()
+
     /// 当前 app 的图标；取不到时返回 `nil`。
     static func image() -> Image? {
+        cached
+    }
+
+    private static func load() -> Image? {
         #if os(macOS)
         // 只有跑在真正的 .app 里才有「宿主图标」可言；测试进程（xctest）
         // 的主 bundle 不是 .app，直接放弃，避免把测试宿主自己的图标画出来。

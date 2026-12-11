@@ -30,6 +30,7 @@ let package = Package(
                 "Sources/ProviderBook/BookPluginError.swift",
                 "Sources/ProviderBook/BookPluginInfo.swift",
                 "Sources/ProviderBook/BookProviding.swift",
+                "Sources/ProviderBook/CoverImageDecoder.swift",
                 "Sources/ProviderBook/DTO/BookDTO.swift",
             ],
             resources: [
@@ -47,6 +48,7 @@ let package = Package(
             exclude: ["README.md", "Tests", "Resources"],
             sources: [
                 "Sources/ProviderBook/BookConfig.swift",
+                "Sources/ProviderBook/BookSchema.swift",
                 "Sources/ProviderBook/DB/BookRead.swift",
                 "Sources/ProviderBook/DB/BookUpdate.swift",
                 "Sources/ProviderBook/DB/BookWorker.swift",
