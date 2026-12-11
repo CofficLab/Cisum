@@ -40,7 +40,8 @@ public struct BookSettingsView: View, SuperLog {
     }
 
     public var body: some View {
-        AppSettingsContentScaffold {
+        // 与通用设置页同款：解除 640pt 限宽，卡片占满设置内容区。
+        AppSettingsContentScaffold(maxContentWidth: nil) {
             VStack(alignment: .leading, spacing: 16) {
                 if let disk = viewModel.disk {
                     AppSettingSection(title: String(localized: "Audiobook Library", bundle: .module)) {
