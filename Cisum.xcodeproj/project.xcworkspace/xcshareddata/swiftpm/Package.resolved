@@ -1,5 +1,5 @@
 {
-  "originHash" : "fa34adbb2cc081c5db38c91df239960b00b82ce0588ffcc6c276d15040ea4f12",
+  "originHash" : "88fe518f598f03c8299c82fe5cc979dacb19f937b9cf6b230d4e11e7d4f06614",
   "pins" : [
     {
       "identity" : "id3tageditor",
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/lumi-softworks/LumiFactory.git",
       "state" : {
-        "revision" : "fa10717650fee6edc1944f7df27e820c0601825a",
-        "version" : "1.7.13"
+        "revision" : "339e55e0aad6e8b1ba1d07c8dd949f6194ad3fd2",
+        "version" : "1.11.0"
       }
     },
     {
@@ -128,12 +128,111 @@
       }
     },
     {
+      "identity" : "lumiprovideragentloop",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/lumi-softworks/LumiProviderAgentLoop.git",
+      "state" : {
+        "revision" : "9f0788db42c60bdd938672b75decc801c462c46a",
+        "version" : "1.0.1"
+      }
+    },
+    {
+      "identity" : "lumiproviderconversationinputblock",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/lumi-softworks/LumiProviderConversationInputBlock.git",
+      "state" : {
+        "revision" : "0b056646eaa92e6ef720631a5f898ce9fc4f3cb7",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "lumiproviderlifecyclehooks",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/lumi-softworks/LumiProviderLifecycleHooks.git",
+      "state" : {
+        "revision" : "f1c4fdc46a8879e0ae51f4c688cd9eb96dd7fdef",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "lumiproviderllmcontext",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/lumi-softworks/LumiProviderLLMContext.git",
+      "state" : {
+        "revision" : "852e72397530446a81f84367b70195710accef36",
+        "version" : "1.1.0"
+      }
+    },
+    {
+      "identity" : "lumiproviderllmmanager",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/lumi-softworks/LumiProviderLLMManager.git",
+      "state" : {
+        "revision" : "0ee6924f1b4cc0ceb746772790f70f1d30a5c19a",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "lumiprovidermessage",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/lumi-softworks/LumiProviderMessage.git",
+      "state" : {
+        "revision" : "437ca013209cae11ba70e9dd4e8aae1c6506b0ed",
+        "version" : "1.0.3"
+      }
+    },
+    {
+      "identity" : "lumiprovidermessagerendering",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/lumi-softworks/LumiProviderMessageRendering.git",
+      "state" : {
+        "revision" : "3feef71130c0458788948a5d2eddc2080ac8affb",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "lumiprovidermessagesender",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/lumi-softworks/LumiProviderMessageSender.git",
+      "state" : {
+        "revision" : "1224bfcdb4c856ea31a70068504c276c2e4e264b",
+        "version" : "1.0.1"
+      }
+    },
+    {
+      "identity" : "lumiprovidermessagestreaming",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/lumi-softworks/LumiProviderMessageStreaming.git",
+      "state" : {
+        "revision" : "2dde73fddab0a50dacc2e8e0d5ca80dc14643ca3",
+        "version" : "1.1.0"
+      }
+    },
+    {
       "identity" : "lumiproviders",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/lumi-softworks/LumiProviders.git",
       "state" : {
-        "revision" : "6f925154206ac54eeb2960e78ab5ff560458855a",
-        "version" : "1.28.4"
+        "revision" : "273cdc4e02f07a3f6ee595a51b10a75a442e47f1",
+        "version" : "1.30.0"
+      }
+    },
+    {
+      "identity" : "lumiproviderslayout",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/lumi-softworks/LumiProvidersLayout.git",
+      "state" : {
+        "revision" : "0df572d7082397934ac489b3ea83e339b2a2d84b",
+        "version" : "1.1.1"
+      }
+    },
+    {
+      "identity" : "lumiprovidertoolmanager",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/lumi-softworks/LumiProviderToolManager.git",
+      "state" : {
+        "revision" : "dbe3c018888904fd83252a5831e55fe98655ffc2",
+        "version" : "1.0.5"
       }
     },
     {
