@@ -1,14 +1,47 @@
 #!/bin/bash
 # 遍历 Packages/ 下所有含源码的包，逐一运行 swift test 并汇总结果。
-# 用法：scripts/test-all-packages.sh
+#
+# 用法：
+#   scripts/test-all-packages.sh               # 测全部包
+#   scripts/test-all-packages.sh A B C         # 只测指定包
+#
+# 只测指定包时，CI 用 scripts/affected-packages.sh 的结果作为参数，
+# 避免每次 push 都把 59 个包各自编译一遍。
 set -uo pipefail
 
 cd "$(dirname "$0")/.." || exit 1
+
+# 要测试的包名。为空表示不限制。
+REQUESTED=("$@")
 
 PASS=()
 FAIL=()
 SKIP=()
 FLAKY=()
+
+# 少数包需要额外的 swift test 参数。
+#
+# PluginBook 的每个用例各自建一个 SwiftData ModelContainer；Swift Testing 默认
+# 并行跑用例，于是多个容器在同一进程内并发初始化。Core Data 在生成
+# derived-attribute trigger 的 SQL 时会对内部共享字典做并发写，随机 SIGSEGV
+# （main 分支 CI 上多次命中，位于 _generateTriggerSQL，重试仍崩）。
+# 该包串行执行即可避开；串行只慢 0.2s 量级，代价可忽略。
+extra_args_for() {
+    case "$1" in
+        PluginBook) echo "--no-parallel" ;;
+        *) echo "" ;;
+    esac
+}
+
+# 判断某个包是否在 REQUESTED 里。
+is_requested() {
+    local want
+    [ ${#REQUESTED[@]} -eq 0 ] && return 0
+    for want in "${REQUESTED[@]}"; do
+        [ "${want}" = "$1" ] && return 0
+    done
+    return 1
+}
 
 # 测试进程被信号杀死时，输出里通常没有栈，把系统崩溃报告一起打出来。
 # 只收本次测试开始之后生成的报告（stamp 的 mtime 是运行起点），
@@ -61,6 +94,9 @@ for dir in Packages/*/; do
     [ -d "$dir" ] || continue
     pkg="$(basename "$dir")"
 
+    # 指定了包名时，其余包直接忽略（不计入「跳过」清单，避免噪音）。
+    is_requested "$pkg" || continue
+
     # 跳过空目录（只剩 .swiftpm 残留）
     if [ ! -d "$dir/Sources" ] || [ -z "$(find "$dir/Sources" -name '*.swift' 2>/dev/null | head -1)" ]; then
         SKIP+=("$pkg")
@@ -74,7 +110,9 @@ for dir in Packages/*/; do
 
     # stamp 的 mtime 作为「本次测试开始」的界线，用于筛出本次的崩溃报告。
     stamp="$(mktemp "${TMPDIR:-/tmp}/cisum-test.XXXXXX")"
-    output=$(cd "$dir" && swift test 2>&1)
+    extra_args=$(extra_args_for "$pkg")
+    # extra_args 有意不加引号：为空时要展开成「没有参数」，而不是一个空字符串参数。
+    output=$(cd "$dir" && swift test ${extra_args} 2>&1)
     exit_code=$?
 
     if [ "${exit_code}" -eq 0 ]; then
@@ -89,7 +127,7 @@ for dir in Packages/*/; do
     # 上偶发的测试宿主崩溃，与用例逻辑无关，重试即可区分偶发与稳定复现。
     if echo "$output" | grep -q "exited with unexpected signal code"; then
         echo "::warning::${pkg} 测试进程被信号杀死，重试一次"
-        output=$(cd "$dir" && swift test 2>&1)
+        output=$(cd "$dir" && swift test ${extra_args} 2>&1)
         exit_code=$?
         if [ "${exit_code}" -eq 0 ]; then
             rm -f "$stamp"
@@ -105,6 +143,15 @@ for dir in Packages/*/; do
 done
 
 echo "================ 测试结果 ================"
+# 指定了包名却一个都没跑起来，说明名字拼错了或包没有测试 —— 这种情况必须报错，
+# 否则 CI 会因为「没有失败的包」而静默变绿。
+if [ ${#REQUESTED[@]} -gt 0 ] && [ $((${#PASS[@]} + ${#FLAKY[@]} + ${#FAIL[@]})) -eq 0 ]; then
+    echo "::error::指定的包一个都没有被测试：${REQUESTED[*]}"
+    exit 1
+fi
+if [ ${#REQUESTED[@]} -gt 0 ]; then
+    echo "🎯 本次只测 ${#REQUESTED[@]} 个受影响的包（全量 $(ls -d Packages/*/ 2>/dev/null | wc -l | xargs) 个）"
+fi
 echo "✅ 通过 (${#PASS[@]})"
 if [ ${#PASS[@]} -gt 0 ]; then
     for item in "${PASS[@]}"; do echo "   $item"; done

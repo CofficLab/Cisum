@@ -110,6 +110,42 @@ cd Packages && for p in Plugin*/; do [ -d "$p/Tests" ] || continue
 done
 ```
 
+### Run only the packages a change actually touches
+
+Testing all 59 packages means compiling the whole dependency graph 59 times, which
+takes about an hour.
+
+**CI does not run package tests.** The release pipeline only bumps the version and
+publishes, so these tests are your responsibility before pushing. Use these two
+scripts to keep it affordable:
+
+```bash
+scripts/affected-packages.sh origin/main HEAD   # 哪些包需要测
+scripts/test-all-packages.sh PluginAudioDBView  # 只测这些
+```
+
+`affected-packages.sh` 的判定规则：
+
+| 变更位置 | 影响范围 |
+|---|---|
+| `Packages/<X>/Sources/`、`Package.swift`、`Package.resolved` | `<X>` + 所有（传递）依赖它的包 |
+| `Packages/<X>/Tests/`、`Resources/`、`*.md` | 只有 `<X>` |
+| `Packages/` 之外的非文档文件 | 全量 |
+| 只有文档（`docs/`、`marketing/`、`*.md`、图片） | 不测任何包 |
+
+输出为空表示「无法缩小范围，跑全量」，输出 `NONE` 表示「本次无需测试」。
+改成基础包（如 `MagicKit`）时受影响包会接近全量，这是正常的。
+
+### 测试需要串行的包
+
+`PluginBook` 的用例各自建一个 SwiftData `ModelContainer`。Swift Testing 默认并行
+执行，多个容器在同一进程内并发初始化时，Core Data 生成 derived-attribute trigger
+会对内部共享字典做并发写，随机 SIGSEGV（`_generateTriggerSQL`，重试仍崩）。
+`scripts/test-all-packages.sh` 会为该包加 `--no-parallel`，代价是 0.2 秒量级。
+
+新加的包如果也直接建 `ModelContainer`，需要同样处理 —— 在 `test-all-packages.sh`
+的 `extra_args_for()` 里加一条。
+
 ### Coverage
 
 ```bash
@@ -445,9 +481,9 @@ String(localized: "Only %lld files were added because the free file limit is alm
 
 Never assert that a `<locale>.lproj` directory exists in the resource bundle.
 Whether one is produced depends on the build backend: Xcode and newer SwiftPM
-compile the catalog into `.lproj/Localizable.strings`, older SwiftPM (what CI
-runs) ships only the source `.xcstrings`. The same assertion then reads green on
-a developer machine and red on CI for identical, correct resources.
+compile the catalog into `.lproj/Localizable.strings`, older SwiftPM ships only
+the source `.xcstrings`. The same assertion then reads green on one setup and red
+on another for identical, correct resources.
 
 Assert what the bundle can *answer* instead, through `BundleLocalizationProbe`
 (the `LumiPluginSettingView` and `PluginBookDBView` test targets each have one).
@@ -638,7 +674,9 @@ a timeout override being honoured is a fact about the configuration, not about
 how fast the machine is.
 
 **`.serialized` is not a fix.** If a suite needs `@Suite(.serialized)` to pass,
-it is probably reading or writing global state. Isolate instead.
+it is probably reading or writing global state. Isolate instead. The one legitimate
+exception is a framework that is itself unsafe under concurrency — see
+[测试需要串行的包](#测试需要串行的包).
 
 ### UI test isolation
 

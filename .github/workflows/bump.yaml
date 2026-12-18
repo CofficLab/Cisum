@@ -13,17 +13,15 @@ env:
   PROJECT: Cisum.xcodeproj
 
 jobs:
-  verify:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-      - name: 验证各 Swift 包测试
-        run: ./scripts/test-all-packages.sh
-
+  # 这里刻意不跑包测试。
+  #
+  # 之前 verify 的做法是逐个 `swift test` 59 个包，意味着整张依赖图被编译 59 遍，
+  # 一次要一小时；而它拦不住发布（Pro Release 与本 workflow 并发，测试红了照样
+  # 建 release），dev 上又没有 CI，于是既慢又不在正确的时机起作用。
+  #
+  # 包测试改为在本地跑：scripts/test-all-packages.sh（配合
+  # scripts/affected-packages.sh 只跑受影响的包）。发布流水线只负责 bump 和发版。
   bump:
-    needs: verify
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
