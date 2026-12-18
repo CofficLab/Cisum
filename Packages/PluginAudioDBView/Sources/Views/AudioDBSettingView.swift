@@ -53,6 +53,8 @@ struct AudioDBSettingView: View, SuperLog {
 
                     repositoryPathSection
 
+                    capacitySection
+
                     modeSwitcher
 
                     content
@@ -140,6 +142,42 @@ struct AudioDBSettingView: View, SuperLog {
                         .foregroundStyle(.secondary)
                 }
             }
+        }
+    }
+
+    // MARK: - 免费额度（LumiUI 设置卡片）
+
+    /// 免费版的索引额度：已索引 / 上限，加一条进度和一句说明。
+    ///
+    /// 只在 `isCapacityUnlimited == false` 时出现：专业版与自构建没有额度可看，
+    /// 常驻一块「不限」只是占位。用常驻卡片而不是一次性提示，是因为用户需要
+    /// **随时**能回答「为什么列表里少了文件」——启动时闪一下的提示回答不了。
+    @MainActor
+    private var capacitySection: some View {
+        let limit = max(deps.library.freeTierFileLimit, 1)
+        let indexed = viewModel.totalCount
+        let tint: Color = indexed >= limit ? .orange : theme.primary
+
+        return AppSettingSection(title: String(localized: "Free Tier", bundle: .module)) {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("\(indexed) / \(limit)")
+                    .font(.system(size: 17, weight: .semibold, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(tint)
+
+                ProgressView(value: Double(indexed), total: Double(limit))
+                    .progressViewStyle(.linear)
+                    .tint(tint)
+
+                Text(
+                    "Free covers up to \(limit) songs. Files beyond the limit stay on disk but stay out of the library. Upgrade in Store to remove the limit.",
+                    bundle: .module
+                )
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.vertical, 2)
         }
     }
 

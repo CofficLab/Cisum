@@ -187,9 +187,16 @@ nonisolated(unsafe) private var download: CloudDownloadCapabilityAdapter?
     @MainActor
     private func makeLibraryCapability() -> AudioLibraryCapabilityAdapter {
         if let library { return library }
-        let capability = AudioLibraryCapabilityAdapter { @MainActor [weak self] in
-            self?.kernel?.resolveProvider((any AudioLibraryProviding).self)
-        }
+        let capability = AudioLibraryCapabilityAdapter(
+            resolve: { @MainActor [weak self] in
+                self?.kernel?.resolveProvider((any AudioLibraryProviding).self)
+            },
+            // 额度由数据层插件的 `AudioCapacityProviding` 给出；未注册时适配器
+            // 退回「不受限」，额度卡片因此不会在能力缺失时误报。
+            resolveCapacity: { @MainActor [weak self] in
+                self?.kernel?.resolveProvider((any AudioCapacityProviding).self)
+            }
+        )
         library = capability
         return capability
     }

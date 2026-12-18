@@ -1,6 +1,74 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Free Tier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free Tier"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免费额度"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免費額度"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免費額度"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免費額度"
+          }
+        }
+      }
+    },
+    "Free covers up to %lld songs. Files beyond the limit stay on disk but stay out of the library. Upgrade in Store to remove the limit.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free covers up to %lld songs. Files beyond the limit stay on disk but stay out of the library. Upgrade in Store to remove the limit."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免费版最多索引 %lld 首。超出上限的文件仍保留在磁盘上，但不会出现在列表里。可在「商店」中升级以解除上限。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免費版最多索引 %lld 首。超出上限的檔案仍保留在磁碟上，但不會出現在列表裡。可在「商店」中升級以解除上限。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免費版最多索引 %lld 首。超出上限的檔案仍保留在磁碟上，但不會出現在列表裡。可在「商店」中升級以解除上限。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免費版最多索引 %lld 首。超出上限的檔案仍保留在磁碟上，但不會出現在列表裡。可在「商店」中升級以解除上限。"
+          }
+        }
+      }
+    },
     "...": {
       "localizations": {
         "ar": {

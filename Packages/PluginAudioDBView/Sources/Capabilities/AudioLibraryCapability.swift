@@ -58,6 +58,14 @@ public protocol AudioLibraryCapability: AnyObject, Sendable {
     /// 打不开（损坏或版本不兼容）时，只有这个属性会给出原因。
     var repositoryOpenErrorDescription: String? { get }
 
+    /// 免费档最多索引多少首；专业版与自构建不受此限制。
+    var freeTierFileLimit: Int { get }
+
+    /// 当前是否不受数量限制（专业版或自构建）。
+    ///
+    /// 额度卡片只在 `false` 时出现：专业版没有额度可看，显示它只是噪音。
+    var isCapacityUnlimited: Bool { get }
+
     /// 当前音频库中的项目数量。
     func totalCount() async -> Int
 
@@ -97,6 +105,11 @@ public extension AudioLibraryCapability {
     func searchURLs(matching query: String, offset: Int, limit: Int, reason: String) async -> [URL] { [] }
 
     func searchCount(matching query: String) async -> Int { 0 }
+
+    /// 默认把实现当作不受限：测试替身和精简实现不必关心商业额度，
+    /// 额度卡片因此默认不出现，避免每个替身都被迫回答这个问题。
+    var freeTierFileLimit: Int { AudioPluginInfo.maxAudioCount }
+    var isCapacityUnlimited: Bool { true }
 }
 
 /// 将内核 `AudioLibraryProviding` 收窄为音乐库的音频库能力。
@@ -106,6 +119,10 @@ public extension AudioLibraryCapability {
 @MainActor
 public final class AudioLibraryCapabilityAdapter: AudioLibraryCapability {
     private let resolve: @MainActor @Sendable () -> (any AudioLibraryProviding)?
+
+    /// 容量额度的惰性解析。与 `resolve` 分开传：额度由数据层的
+    /// `AudioCapacityProviding` 给出，与库 Provider 的注册时机互不相关。
+    private let resolveCapacity: @MainActor @Sendable () -> (any AudioCapacityProviding)?
 
     /// 待重试的观察者：首次 `addObserver` 时 Provider 尚未注册，订阅会被
     /// 永久错过。iOS 上 `AudioDBDataPlugin` 与 `AudioDBViewPlugin` 的
@@ -119,14 +136,26 @@ public final class AudioLibraryCapabilityAdapter: AudioLibraryCapability {
     }
     private var pendingObservers: [PendingObserver] = []
 
-    public init(resolve: @escaping @MainActor @Sendable () -> (any AudioLibraryProviding)?) {
+    public init(
+        resolve: @escaping @MainActor @Sendable () -> (any AudioLibraryProviding)?,
+        resolveCapacity: @escaping @MainActor @Sendable () -> (any AudioCapacityProviding)? = { nil }
+    ) {
         self.resolve = resolve
+        self.resolveCapacity = resolveCapacity
     }
 
     /// 当前可用的 Provider；尚未注册时为 `nil`。
     private var library: (any AudioLibraryProviding)? { resolve() }
 
     public var audioDisk: URL? { library?.audioDisk }
+
+    public var freeTierFileLimit: Int {
+        resolveCapacity()?.freeTierFileLimit ?? AudioPluginInfo.maxAudioCount
+    }
+
+    public var isCapacityUnlimited: Bool {
+        resolveCapacity()?.isCapacityUnlimited ?? true
+    }
     public var supportedExtensions: [String] { library?.supportedExtensions ?? [] }
     public var isAvailable: Bool { library?.isAvailable ?? false }
     public var storageGeneration: AudioStorageGeneration {
