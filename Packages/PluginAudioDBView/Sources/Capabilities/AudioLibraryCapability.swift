@@ -14,8 +14,6 @@ public enum AudioLibraryEvent {
     /// 排序开始；本插件不消费排序模式（读回由 Provider 自行处理）。
     case sorting
     case sortCompleted
-    /// 免费额度挡下了部分文件；文件仍在磁盘上但未进入索引。
-    case capacityLimited(dropped: Int, limit: Int)
 }
 
 /// 音频库监听句柄。
@@ -213,8 +211,9 @@ public final class AudioLibraryCapabilityAdapter: AudioLibraryCapability {
                 self?.flushPendingObservers(using: library)
             case .sorting: callback(.sorting)
             case .sortCompleted: callback(.sortCompleted)
-            case .capacityLimited(let dropped, let limit):
-                callback(.capacityLimited(dropped: dropped, limit: limit))
+            // 免费额度挡下的文件留在磁盘上，只是没进索引；视图层不再对此弹提示。
+            // 显式列出而不是 `@unknown default`：内核以后新增事件时必须有人做决定。
+            case .capacityLimited: break
             }
         }
         return AudioLibraryObserverHandleBox(cancelAction: handle.cancel)
