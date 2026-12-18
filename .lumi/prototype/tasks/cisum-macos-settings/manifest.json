@@ -1,71 +1,173 @@
 {
-  "schemaVersion": 1,
-  "id": "cisum-macos-settings",
-  "title": "Cisum macOS · 设置窗口",
-  "style": "hiFi",
-  "device": {
-    "kind": "custom",
-    "width": 900,
-    "height": 640,
-    "scale": 2
+  "createdAt" : "2026-10-21T01:00:00Z",
+  "device" : {
+    "height" : 640,
+    "kind" : "custom",
+    "scale" : 2,
+    "width" : 900
   },
-  "screens": [
+  "id" : "cisum-macos-settings",
+  "schemaVersion" : 1,
+  "screens" : [
     {
-      "id": "01-general",
-      "title": "通用",
-      "order": 0,
-      "htmlFileName": "index.html",
-      "hotspots": [],
-      "createdAt": "2026-10-21T01:00:00Z",
-      "updatedAt": "2026-10-21T01:00:00Z"
+      "createdAt" : "2026-10-21T01:00:00Z",
+      "hotspots" : [
+
+      ],
+      "htmlFileName" : "index.html",
+      "id" : "01-general",
+      "order" : 0,
+      "title" : "通用",
+      "updatedAt" : "2026-10-21T01:00:00Z"
     },
     {
-      "id": "02-appearance",
-      "title": "外观",
-      "order": 1,
-      "htmlFileName": "index.html",
-      "hotspots": [],
-      "createdAt": "2026-10-21T01:00:00Z",
-      "updatedAt": "2026-10-21T01:00:00Z"
+      "createdAt" : "2026-10-21T01:00:00Z",
+      "hotspots" : [
+
+      ],
+      "htmlFileName" : "index.html",
+      "id" : "02-appearance",
+      "order" : 1,
+      "title" : "外观",
+      "updatedAt" : "2026-10-21T01:00:00Z"
     },
     {
-      "id": "03-storage",
-      "title": "存储设置",
-      "order": 2,
-      "htmlFileName": "index.html",
-      "hotspots": [],
-      "createdAt": "2026-10-21T01:00:00Z",
-      "updatedAt": "2026-10-21T01:00:00Z"
+      "createdAt" : "2026-10-21T01:00:00Z",
+      "hotspots" : [
+
+      ],
+      "htmlFileName" : "index.html",
+      "id" : "03-storage",
+      "order" : 2,
+      "title" : "存储设置",
+      "updatedAt" : "2026-10-21T01:00:00Z"
     },
     {
-      "id": "04-audio-database",
-      "title": "音乐数据库",
-      "order": 3,
-      "htmlFileName": "index.html",
-      "hotspots": [],
-      "createdAt": "2026-10-21T01:00:00Z",
-      "updatedAt": "2026-10-21T01:00:00Z"
+      "createdAt" : "2026-10-21T01:00:00Z",
+      "hotspots" : [
+
+      ],
+      "htmlFileName" : "index.html",
+      "id" : "04-audio-database",
+      "order" : 3,
+      "title" : "音乐数据库",
+      "updatedAt" : "2026-10-21T01:00:00Z"
     },
     {
-      "id": "05-store",
-      "title": "商店",
-      "order": 4,
-      "htmlFileName": "index.html",
-      "hotspots": [],
-      "createdAt": "2026-10-21T01:00:00Z",
-      "updatedAt": "2026-10-21T01:00:00Z"
+      "createdAt" : "2026-10-21T01:00:00Z",
+      "hotspots" : [
+
+      ],
+      "htmlFileName" : "index.html",
+      "id" : "05-store",
+      "order" : 4,
+      "title" : "商店",
+      "updatedAt" : "2026-10-21T01:00:00Z"
     },
     {
-      "id": "06-purchase",
-      "title": "购买专业版",
-      "order": 5,
-      "htmlFileName": "index.html",
-      "hotspots": [],
-      "createdAt": "2026-10-21T01:00:00Z",
-      "updatedAt": "2026-10-21T01:00:00Z"
+      "createdAt" : "2026-10-21T01:00:00Z",
+      "hotspots" : [
+
+      ],
+      "htmlFileName" : "index.html",
+      "id" : "06-purchase",
+      "order" : 5,
+      "title" : "购买专业版",
+      "updatedAt" : "2026-10-21T01:00:00Z"
+    },
+    {
+      "createdAt" : "2026-12-18T09:24:06Z",
+      "hotspots" : [
+        {
+          "label" : "通用",
+          "targetScreenID" : "01-general"
+        },
+        {
+          "label" : "外观",
+          "targetScreenID" : "02-appearance"
+        },
+        {
+          "label" : "音乐数据库",
+          "targetScreenID" : "04-audio-database"
+        },
+        {
+          "label" : "存储设置",
+          "targetScreenID" : "03-storage"
+        },
+        {
+          "label" : "商店",
+          "targetScreenID" : "05-store"
+        }
+      ],
+      "htmlFileName" : "index.html",
+      "id" : "08-capacity-card",
+      "order" : 6,
+      "title" : "方案 A · 额度卡片",
+      "updatedAt" : "2026-12-18T09:24:54Z"
+    },
+    {
+      "createdAt" : "2026-12-18T09:24:06Z",
+      "hotspots" : [
+        {
+          "label" : "通用",
+          "targetScreenID" : "01-general"
+        },
+        {
+          "label" : "外观",
+          "targetScreenID" : "02-appearance"
+        },
+        {
+          "label" : "音乐数据库",
+          "targetScreenID" : "04-audio-database"
+        },
+        {
+          "label" : "存储设置",
+          "targetScreenID" : "03-storage"
+        },
+        {
+          "label" : "商店",
+          "targetScreenID" : "05-store"
+        }
+      ],
+      "htmlFileName" : "index.html",
+      "id" : "09-capacity-inline",
+      "order" : 7,
+      "title" : "方案 B · 内联到文件数量",
+      "updatedAt" : "2026-12-18T09:24:54Z"
+    },
+    {
+      "createdAt" : "2026-12-18T09:24:06Z",
+      "hotspots" : [
+        {
+          "label" : "通用",
+          "targetScreenID" : "01-general"
+        },
+        {
+          "label" : "外观",
+          "targetScreenID" : "02-appearance"
+        },
+        {
+          "label" : "音乐数据库",
+          "targetScreenID" : "04-audio-database"
+        },
+        {
+          "label" : "存储设置",
+          "targetScreenID" : "03-storage"
+        },
+        {
+          "label" : "商店",
+          "targetScreenID" : "05-store"
+        }
+      ],
+      "htmlFileName" : "index.html",
+      "id" : "10-capacity-banner",
+      "order" : 8,
+      "title" : "方案 C · 顶部横幅",
+      "updatedAt" : "2026-12-18T09:24:54Z"
     }
   ],
-  "startScreenID": "01-general",
-  "createdAt": "2026-10-21T01:00:00Z",
-  "updatedAt": "2026-10-21T01:00:00Z"
+  "startScreenID" : "01-general",
+  "style" : "hiFi",
+  "title" : "Cisum macOS · 设置窗口",
+  "updatedAt" : "2026-12-18T09:24:54Z"
 }
