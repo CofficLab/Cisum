@@ -567,8 +567,7 @@ public extension URL {
 
     /// 检查 URL 是否位于 iCloud Documents 容器中。
     func checkIsICloud(verbose: Bool = false) -> Bool {
-        guard let iCloudURL = FileManager.default.url(forUbiquityContainerIdentifier: nil)?
-            .appendingPathComponent("Documents") else {
+        guard let iCloudURL = URL.cloudDocuments else {
             return false
         }
 

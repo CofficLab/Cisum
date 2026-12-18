@@ -1021,10 +1021,12 @@ actor AudioDB: ModelActor, ObservableObject, SuperLog, SuperThread {
         }
     }
 
+    static func stableInsertionPrecedes(_ lhs: URL, _ rhs: URL) -> Bool {
+        lhs.standardizedFileURL.path.localizedStandardCompare(rhs.standardizedFileURL.path) == .orderedAscending
+    }
+
     static func sortedForStableInsertion(_ urls: [URL]) -> [URL] {
-        urls.sorted {
-            $0.standardizedFileURL.path.localizedStandardCompare($1.standardizedFileURL.path) == .orderedAscending
-        }
+        urls.sorted { stableInsertionPrecedes($0, $1) }
     }
 
     private func repairAudioOrderIfNeeded() {
@@ -1066,21 +1068,34 @@ actor AudioDB: ModelActor, ObservableObject, SuperLog, SuperThread {
     }
 
     static func isSupportedAudioFile(_ url: URL) -> Bool {
-        !url.isFolder && AudioPluginInfo.supportedExtensions.contains(url.pathExtension.lowercased())
+        // 先看扩展名再读目录属性：非音频文件（文件夹、说明文档等）占多数时，
+        // 这一步能省掉每个 URL 一次文件系统属性读取。
+        guard AudioPluginInfo.supportedExtensions.contains(url.pathExtension.lowercased()) else {
+            return false
+        }
+        return !url.isFolder
     }
 
-    static func uniqueSupportedAudioFiles(_ urls: [URL]) -> [URL] {
+    /// 过滤不支持的格式并按规范化身份去重，同时返回已算好的身份供调用方复用。
+    ///
+    /// 文件身份涉及符号链接检查与 `realpath`，属于同步文件系统调用；把结果
+    /// 一并带回去，调用方就不必为了同一批 URL 再算一遍。
+    static func uniqueSupportedAudioCandidates(_ urls: [URL]) -> [(url: URL, identity: String)] {
         var seenIdentities = Set<String>()
-        var uniqueURLs: [URL] = []
-        uniqueURLs.reserveCapacity(urls.count)
+        var uniqueFiles: [(url: URL, identity: String)] = []
+        uniqueFiles.reserveCapacity(urls.count)
 
         for url in urls where isSupportedAudioFile(url) {
             let identity = canonicalAudioIdentity(for: url)
             guard seenIdentities.insert(identity).inserted else { continue }
-            uniqueURLs.append(url)
+            uniqueFiles.append((url: url, identity: identity))
         }
 
-        return uniqueURLs
+        return uniqueFiles
+    }
+
+    static func uniqueSupportedAudioFiles(_ urls: [URL]) -> [URL] {
+        uniqueSupportedAudioCandidates(urls).map { $0.url }
     }
 
     /// 更新音频模型

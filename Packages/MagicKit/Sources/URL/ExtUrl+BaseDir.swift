@@ -61,14 +61,22 @@ public extension URL {
     }
     
     /// 应用的 iCloud 容器目录
+    ///
+    /// `FileManager.url(forUbiquityContainerIdentifier:)` 会查询 iCloud 守护
+    /// 进程，首次调用可能明显阻塞；存储根解析、iCloud 归属判断都会高频读取
+    /// 它，因此这里缓存结果，并在 iCloud 身份变化时失效。
     static var cloudContainer: URL? {
-        guard MagicApp.isICloudAvailable() else { return nil }
-        return FileManager.default.url(forUbiquityContainerIdentifier: nil)
+        CloudContainerCache.shared.container()
     }
-    
+
     /// 应用在 iCloud 中的 Documents 目录
     static var cloudDocuments: URL? {
         cloudContainer?.appendingPathComponent("Documents")
+    }
+
+    /// 清除 iCloud 容器路径缓存（iCloud 账号 / 身份变化后调用）。
+    static func invalidateCloudContainerCache() {
+        CloudContainerCache.shared.invalidate()
     }
     
     /// 应用的数据库目录
@@ -89,5 +97,44 @@ public extension URL {
     /// - Returns: 数据库文件的完整 URL
     static func databasePath(filename: String) throws -> URL {
         try database.appendingPathComponent(filename)
+    }
+}
+
+/// iCloud 容器路径解析结果的缓存，线程安全。
+private final class CloudContainerCache: @unchecked Sendable {
+    static let shared = CloudContainerCache()
+
+    private let lock = NSLock()
+    private var resolved = false
+    private var cached: URL?
+
+    init() {
+        NotificationCenter.default.addObserver(
+            forName: .NSUbiquityIdentityDidChange,
+            object: nil,
+            queue: nil
+        ) { [weak self] _ in
+            self?.invalidate()
+        }
+    }
+
+    func container() -> URL? {
+        lock.lock()
+        defer { lock.unlock() }
+        if resolved { return cached }
+
+        let url: URL? = MagicApp.isICloudAvailable()
+            ? FileManager.default.url(forUbiquityContainerIdentifier: nil)
+            : nil
+        cached = url
+        resolved = true
+        return url
+    }
+
+    func invalidate() {
+        lock.lock()
+        resolved = false
+        cached = nil
+        lock.unlock()
     }
 }
