@@ -67,6 +67,72 @@ struct AudioCopyServiceStateTests {
         let tasks = await fixture.db.allCopyTaskDTOs()
         #expect(tasks.isEmpty)
     }
+
+    /// 容器在后台打开并缓存：并发/连续调用复用同一数据库与 worker。
+    @Test func containerOpeningIsCachedAcrossCalls() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("cisum-copy-container-\(UUID().uuidString)", isDirectory: true)
+        let pluginDirectory = root.appendingPathComponent("com.coffic.cisum.plugin.copy", isDirectory: true)
+        try FileManager.default.createDirectory(at: pluginDirectory, withIntermediateDirectories: true)
+        // 目标目录已有内容时目录迁移直接跳过，测试不会触碰真实应用数据目录。
+        try Data("marker".utf8).write(to: pluginDirectory.appendingPathComponent("marker"))
+
+        AudioCopyService.container = nil
+        AudioCopyService.db = nil
+        AudioCopyService.worker = nil
+        AudioCopyService.storage = StubCopyStorage(pluginDirectory: pluginDirectory)
+        defer {
+            AudioCopyService.container = nil
+            AudioCopyService.db = nil
+            AudioCopyService.worker = nil
+            AudioCopyService.storage = nil
+            try? FileManager.default.removeItem(at: root)
+        }
+
+        let first = await AudioCopyService.getDB()
+        let second = await AudioCopyService.getDB()
+
+        #expect(first != nil)
+        #expect(first === second)
+        #expect(FileManager.default.fileExists(
+            atPath: pluginDirectory.appendingPathComponent("copy_db.db").path
+        ))
+
+        let firstWorker = await AudioCopyService.getWorker()
+        let secondWorker = await AudioCopyService.getWorker()
+        #expect(firstWorker != nil)
+        #expect(firstWorker === secondWorker)
+    }
+
+    /// 打开失败不缓存：下次调用仍会重试，而不是永久卡在失败状态。
+    @Test func containerOpeningFailureIsRetried() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("cisum-copy-retry-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        let pluginPath = root.appendingPathComponent("blocked")
+        // 同名普通文件占位：目标目录无法创建，容器打开必然失败。
+        try Data("blocked".utf8).write(to: pluginPath)
+
+        AudioCopyService.container = nil
+        AudioCopyService.db = nil
+        AudioCopyService.worker = nil
+        AudioCopyService.storage = StubCopyStorage(pluginDirectory: pluginPath)
+        defer {
+            AudioCopyService.container = nil
+            AudioCopyService.db = nil
+            AudioCopyService.worker = nil
+            AudioCopyService.storage = nil
+            try? FileManager.default.removeItem(at: root)
+        }
+
+        #expect(await AudioCopyService.getDB() == nil)
+
+        try FileManager.default.removeItem(at: pluginPath)
+        try FileManager.default.createDirectory(at: pluginPath, withIntermediateDirectories: true)
+        try Data("marker".utf8).write(to: pluginPath.appendingPathComponent("marker"))
+
+        #expect(await AudioCopyService.getDB() != nil)
+    }
 }
 
 // MARK: - 夹具
@@ -154,5 +220,18 @@ private final class StubCopyPurchase: AudioCopyPurchaseCapability {
     func presentPurchase() {
         presentCount += 1
     }
+}
+
+@MainActor
+private final class StubCopyStorage: AudioCopyStorageCapability {
+    let pluginDirectory: URL?
+
+    init(pluginDirectory: URL?) {
+        self.pluginDirectory = pluginDirectory
+    }
+
+    func pluginDataDirectory() -> URL? { pluginDirectory }
+
+    func pluginDataDirectoryPath() -> URL? { pluginDirectory }
 }
 #endif

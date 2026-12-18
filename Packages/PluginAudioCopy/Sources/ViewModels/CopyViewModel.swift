@@ -46,8 +46,11 @@ final class CopyViewModel: ObservableObject, SuperLog {
         Task { @MainActor in
             guard let tasks = await refreshTaskCounts() else { return }
 
-            guard tasks.contains(where: { $0.error.isEmpty }),
-                  let worker = AudioCopyService.getWorker() else {
+            guard tasks.contains(where: { $0.error.isEmpty }) else {
+                return
+            }
+
+            guard let worker = await AudioCopyService.getWorker() else {
                 return
             }
 
@@ -81,7 +84,7 @@ final class CopyViewModel: ObservableObject, SuperLog {
     private func refreshTaskCounts() async -> [CopyTaskDTO]? {
         let token = taskCountRefresh.begin()
 
-        guard let db = AudioCopyService.getDB() else {
+        guard let db = await AudioCopyService.getDB() else {
             guard taskCountRefresh.accepts(token) else { return nil }
             taskCount = 0
             pendingCount = 0

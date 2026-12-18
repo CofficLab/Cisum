@@ -60,56 +60,117 @@ public enum AudioCopyService {
         AnyView(CopyRootView { content() })
     }
 
-    static func getWorker() -> CopyWorker? {
+    private enum ContainerOpenOutcome: Sendable {
+        case opened(ModelContainer)
+        case failed(String)
+    }
+
+    private static var containerOpenTask: (id: UUID, task: Task<ContainerOpenOutcome, Never>)?
+
+    static func getWorker() async -> CopyWorker? {
         if let worker {
             return worker
         }
 
-        if let db = getDB() {
-            worker = CopyWorker(db: db, reason: "AudioCopyService")
+        guard let db = await getDB() else {
+            return nil
         }
 
-        return worker
+        if let worker {
+            return worker
+        }
+        let created = CopyWorker(db: db, reason: "AudioCopyService")
+        worker = created
+        return created
     }
 
-    static func getDB() -> CopyDB? {
+    static func getDB() async -> CopyDB? {
         if let db {
             return db
         }
 
-        do {
-            let container = try getContainer()
-            let db = CopyDB(container, reason: "AudioCopyService", verbose: false)
-            Self.db = db
-            return db
-        } catch {
-            os_log(.error, "🍁 AudioCopyService: 复制数据库打开失败: \(error.localizedDescription)")
+        guard let container = await getContainer() else {
             return nil
         }
+
+        if let db {
+            return db
+        }
+        let created = CopyDB(container, reason: "AudioCopyService", verbose: false)
+        Self.db = created
+        return created
     }
 
-    static func getContainer() throws -> ModelContainer {
+    /// 打开复制任务数据库容器。
+    ///
+    /// 目录迁移与 SwiftData 容器构造是同步文件 I/O 与解码，留在主线程会在
+    /// 首次打开复制场景或拖放时卡住 UI；因此放到后台执行，并发调用共享
+    /// 同一个在途任务，失败不缓存以便下次重试。
+    static func getContainer() async -> ModelContainer? {
         if let container {
             return container
         }
 
-        let url = try createDatabaseFile(name: "copy_db")
-        let schema = Schema(versionedSchema: CopyTaskSchemaV1.self)
+        let taskID: UUID
+        let task: Task<ContainerOpenOutcome, Never>
+        if let pending = containerOpenTask {
+            taskID = pending.id
+            task = pending.task
+        } else {
+            let pluginDirectory = storage?.pluginDataDirectoryPath()
+            let dataRoot = MagicApp.getAppSpecificSupportDirectory()
+                .appendingPathComponent(DataRootDirectoryNaming.directoryName(), isDirectory: true)
+            taskID = UUID()
+            task = Task.detached(priority: .userInitiated) {
+                Self.openContainer(pluginDirectory: pluginDirectory, dataRoot: dataRoot)
+            }
+            containerOpenTask = (id: taskID, task: task)
+        }
 
-        let modelConfiguration = ModelConfiguration(
-            schema: schema,
-            url: url,
-            allowsSave: true,
-            cloudKitDatabase: .none
-        )
+        let outcome = await task.value
+        if containerOpenTask?.id == taskID {
+            containerOpenTask = nil
+        }
 
-        let container = try ModelContainer(
-            for: schema,
-            migrationPlan: CopyTaskMigrationPlan.self,
-            configurations: [modelConfiguration]
-        )
-        Self.container = container
-        return container
+        switch outcome {
+        case let .opened(openedContainer):
+            if let container {
+                return container
+            }
+            Self.container = openedContainer
+            return openedContainer
+        case let .failed(description):
+            os_log(.error, "🍁 AudioCopyService: 复制数据库打开失败: \(description)")
+            return nil
+        }
+    }
+
+    private nonisolated static func openContainer(
+        pluginDirectory: URL?,
+        dataRoot: URL
+    ) -> ContainerOpenOutcome {
+        do {
+            let url = try createDatabaseFile(
+                name: "copy_db",
+                pluginDirectory: pluginDirectory,
+                dataRoot: dataRoot
+            )
+            let schema = Schema(versionedSchema: CopyTaskSchemaV1.self)
+            let modelConfiguration = ModelConfiguration(
+                schema: schema,
+                url: url,
+                allowsSave: true,
+                cloudKitDatabase: .none
+            )
+            let container = try ModelContainer(
+                for: schema,
+                migrationPlan: CopyTaskMigrationPlan.self,
+                configurations: [modelConfiguration]
+            )
+            return .opened(container)
+        } catch {
+            return .failed(error.localizedDescription)
+        }
     }
 
     /// 仓库是否已被当前用户的容量上限挡住。
@@ -156,7 +217,7 @@ public enum AudioCopyService {
     }
 
     private static func pendingCopyTaskCount() async -> Int {
-        guard let db = getDB() else {
+        guard let db = await getDB() else {
             return 0
         }
 
@@ -164,15 +225,19 @@ public enum AudioCopyService {
         return tasks.filter(\.error.isEmpty).count
     }
 
-    private static func createDatabaseFile(name: String) throws -> URL {
+    private nonisolated static func createDatabaseFile(
+        name: String,
+        pluginDirectory: URL?,
+        dataRoot: URL
+    ) throws -> URL {
         // 优先使用插件专属数据目录（对齐 Lumi 规范）
-        if let pluginDir = storage?.pluginDataDirectoryPath() {
+        if let pluginDirectory {
             // 迁移旧目录（copy_db → CopyPlugin → 当前 id）。
             // 必须在目录被创建之前迁移，否则迁移目标已经存在、永远不执行。
-            migrateLegacyDirectoryIfNeeded(pluginDirectory: pluginDir)
-            let url = pluginDir.appendingPathComponent("\(name).db", isDirectory: false)
+            migrateLegacyDirectoryIfNeeded(pluginDirectory: pluginDirectory, dataRoot: dataRoot)
+            let url = pluginDirectory.appendingPathComponent("\(name).db", isDirectory: false)
             try FileManager.default.createDirectory(
-                at: pluginDir,
+                at: pluginDirectory,
                 withIntermediateDirectories: true
             )
             return url
@@ -183,10 +248,7 @@ public enum AudioCopyService {
         // 数据根目录名复用共享命名规则 `DataRootDirectoryNaming`，
         // 不在本插件内另抄一份 `db_debug_v<N>`——改版本号策略时必然漏改，
         // 漏改的后果是复制任务数据被写进另一个目录，用户看不到历史任务。
-        let dataRootName = DataRootDirectoryNaming.directoryName()
-        let appSupport = MagicApp.getAppSpecificSupportDirectory()
-        let url = appSupport
-            .appendingPathComponent(dataRootName, isDirectory: true)
+        let url = dataRoot
             .appendingPathComponent(name, isDirectory: true)
             .appendingPathComponent("\(name).db")
 
@@ -203,11 +265,10 @@ public enum AudioCopyService {
     /// 旧版本使用 `<databaseRoot>/copy_db/` 目录，
     /// 新版本改用 `pluginDataDirectory(for: "CopyPlugin")` 目录。
     /// 此方法在首次启动时迁移旧数据，确保用户的复制任务数据不丢失。
-    private static func migrateLegacyDirectoryIfNeeded(pluginDirectory: URL) {
-        // 数据根目录名复用共享命名规则 `DataRootDirectoryNaming`。
-        let dataRoot = MagicApp.getAppSpecificSupportDirectory()
-            .appendingPathComponent(DataRootDirectoryNaming.directoryName(), isDirectory: true)
-
+    private nonisolated static func migrateLegacyDirectoryIfNeeded(
+        pluginDirectory: URL,
+        dataRoot: URL
+    ) {
         for legacyName in PluginDataDirectoryHistory.legacyDirectoryNames(for: AudioCopyStorageCapabilityAdapter.pluginID) {
             let legacyDirectory = dataRoot.appendingPathComponent(legacyName, isDirectory: true)
             if PluginDataDirectoryMigration.migrate(from: legacyDirectory, to: pluginDirectory) {
