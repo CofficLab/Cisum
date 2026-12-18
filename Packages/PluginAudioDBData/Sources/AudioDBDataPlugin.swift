@@ -353,6 +353,9 @@ public final class AudioDBDataPlugin: AsyncSuperPlugin, SuperLog {
         let provider = AudioLibraryProvider(storage: storage, entitlement: entitlement)
         self.libraryProvider = provider
         try kernel.registerProvider((any AudioLibraryProviding).self, provider)
+        // 内核按协议类型精确查表，多协议实现必须逐协议注册：
+        // 漏注册排序协议时，播放模式插件解析到的永远是 nil。
+        try kernel.registerProvider((any AudioLibraryOrderingProviding).self, provider)
     }
 
     /// 组装订阅权益能力（幂等）：内部惰性解析商店 Provider。
@@ -373,6 +376,7 @@ public final class AudioDBDataPlugin: AsyncSuperPlugin, SuperLog {
         guard libraryProvider != nil else { return }
         libraryProvider?.shutdown()
         kernel.unregisterProvider(AudioLibraryProviding.self)
+        kernel.unregisterProvider(AudioLibraryOrderingProviding.self)
         libraryProvider = nil
     }
 
