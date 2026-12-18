@@ -113,7 +113,11 @@ done
 ### Run only the packages a change actually touches
 
 Testing all 59 packages means compiling the whole dependency graph 59 times, which
-takes about an hour. CI narrows that down instead:
+takes about an hour.
+
+**CI does not run package tests.** The release pipeline only bumps the version and
+publishes, so these tests are your responsibility before pushing. Use these two
+scripts to keep it affordable:
 
 ```bash
 scripts/affected-packages.sh origin/main HEAD   # 哪些包需要测
@@ -477,9 +481,9 @@ String(localized: "Only %lld files were added because the free file limit is alm
 
 Never assert that a `<locale>.lproj` directory exists in the resource bundle.
 Whether one is produced depends on the build backend: Xcode and newer SwiftPM
-compile the catalog into `.lproj/Localizable.strings`, older SwiftPM (what CI
-runs) ships only the source `.xcstrings`. The same assertion then reads green on
-a developer machine and red on CI for identical, correct resources.
+compile the catalog into `.lproj/Localizable.strings`, older SwiftPM ships only
+the source `.xcstrings`. The same assertion then reads green on one setup and red
+on another for identical, correct resources.
 
 Assert what the bundle can *answer* instead, through `BundleLocalizationProbe`
 (the `LumiPluginSettingView` and `PluginBookDBView` test targets each have one).

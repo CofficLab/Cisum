@@ -13,41 +13,15 @@ env:
   PROJECT: Cisum.xcodeproj
 
 jobs:
-  verify:
-    runs-on: macos-latest
-    # 护栏：正常全量约 1 小时，受影响包通常 5~10 分钟。超过 2 小时说明卡死了。
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          # 要跟 push 之前的提交比对才能算出受影响的包，1 个 commit 的浅克隆不够。
-          fetch-depth: 0
-      - name: 计算受影响的包
-        id: affected
-        run: |
-          chmod +x ./scripts/affected-packages.sh
-          BASE="${{ github.event.before }}"
-          # 首次推送或 force push 后基线可能已不存在，这时退回全量。
-          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
-            echo "packages=" >> "$GITHUB_OUTPUT"
-            echo "没有可比对的基线，本次跑全量"
-            exit 0
-          fi
-          PACKAGES=$(./scripts/affected-packages.sh "$BASE" HEAD)
-          echo "packages=$PACKAGES" >> "$GITHUB_OUTPUT"
-          echo "受影响范围: ${PACKAGES:-全量}"
-      - name: 验证各 Swift 包测试
-        env:
-          PACKAGES: ${{ steps.affected.outputs.packages }}
-        run: |
-          if [ "${PACKAGES}" = "NONE" ]; then
-            echo "本次变更不涉及任何可测包，跳过"
-            exit 0
-          fi
-          ./scripts/test-all-packages.sh ${PACKAGES}
-
+  # 这里刻意不跑包测试。
+  #
+  # 之前 verify 的做法是逐个 `swift test` 59 个包，意味着整张依赖图被编译 59 遍，
+  # 一次要一小时；而它拦不住发布（Pro Release 与本 workflow 并发，测试红了照样
+  # 建 release），dev 上又没有 CI，于是既慢又不在正确的时机起作用。
+  #
+  # 包测试改为在本地跑：scripts/test-all-packages.sh（配合
+  # scripts/affected-packages.sh 只跑受影响的包）。发布流水线只负责 bump 和发版。
   bump:
-    needs: verify
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
