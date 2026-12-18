@@ -1,7 +1,7 @@
 import Foundation
 import ProviderPlayback
 
-/// 载入横幅关心的播放事件：只保留状态与当前资源。
+/// 本插件关心的播放事件：只保留状态与当前资源。
 @MainActor
 enum BookLoadingPlaybackEvent {
     case stateChanged(PlaybackStatus)
@@ -15,10 +15,10 @@ protocol BookLoadingPlaybackObserverHandle: AnyObject {
     func cancel()
 }
 
-/// 载入横幅所需的最小播放能力。
+/// 载入横幅与继续收听卡所需的最小播放能力。
 ///
-/// 内核 `PlaybackProviding` 还包含大量播放控制能力，横幅只消费
-/// 「状态 + 当前资源 + 取消/重试」。
+/// 内核 `PlaybackProviding` 还包含大量播放控制能力，本插件只消费
+/// 「状态 + 当前资源 + 取消/重试/按位置播放」。
 @MainActor
 protocol BookLoadingPlaybackCapability: AnyObject {
     var state: PlaybackStatus { get }
@@ -26,6 +26,7 @@ protocol BookLoadingPlaybackCapability: AnyObject {
 
     func cancelPendingLoad()
     func retryLastFailedLoad() async
+    func play(_ url: URL, startTime: TimeInterval?) async
 
     @discardableResult
     func addObserver(
@@ -33,7 +34,7 @@ protocol BookLoadingPlaybackCapability: AnyObject {
     ) -> any BookLoadingPlaybackObserverHandle
 }
 
-/// 将内核 `PlaybackProviding` 收窄为横幅需要的最小能力。
+/// 将内核 `PlaybackProviding` 收窄为本插件需要的最小能力。
 @MainActor
 final class BookLoadingPlaybackCapabilityAdapter: BookLoadingPlaybackCapability {
     /// 持有内核 Provider 用 `weak`：Provider 可能已被 unregister，
@@ -53,6 +54,10 @@ final class BookLoadingPlaybackCapabilityAdapter: BookLoadingPlaybackCapability 
 
     func retryLastFailedLoad() async {
         await playback?.retryLastFailedLoad()
+    }
+
+    func play(_ url: URL, startTime: TimeInterval?) async {
+        await playback?.play(url, startTime: startTime)
     }
 
     @discardableResult

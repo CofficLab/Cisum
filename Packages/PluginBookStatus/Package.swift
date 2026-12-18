@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "PluginBookLoading",
+    name: "PluginBookStatus",
     defaultLocalization: "en",
     platforms: [
         .macOS(.v14),
@@ -11,8 +11,8 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "PluginBookLoading",
-            targets: ["PluginBookLoading"]
+            name: "PluginBookStatus",
+            targets: ["PluginBookStatus"]
         )
     ],
     dependencies: [
@@ -28,7 +28,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "PluginBookLoading",
+            name: "PluginBookStatus",
             dependencies: [
                 .product(name: "MagicKit", package: "KitMagic"),
                 .product(name: "LumiUI", package: "LumiUI"),
@@ -47,14 +47,15 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "BookLoadingPluginTests",
+            name: "BookStatusPluginTests",
             dependencies: [
-                "PluginBookLoading",
+                "PluginBookStatus",
                 .product(name: "KernelCore", package: "LumiKernel"),
                 .product(name: "ProviderPlugin", package: "ProviderPlugin"),
                 .product(name: "ProviderScene", package: "ProviderScene"),
                 .product(name: "ProviderPlayback", package: "ProviderPlayback"),
                 .product(name: "ProviderControlView", package: "ProviderControlView"),
+                .product(name: "ProviderBook", package: "ProviderBook"),
                 .product(name: "ProviderDocsView", package: "LumiProviders"),
             ],
             path: "Tests"

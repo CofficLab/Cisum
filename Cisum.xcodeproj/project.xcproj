@@ -180,7 +180,7 @@
       "path": "Packages/PluginBookLike",
     }, {
       "kind": "local",
-      "path": "Packages/PluginBookLoading",
+      "path": "Packages/PluginBookStatus",
     }, {
       "kind": "local",
       "path": "Packages/PluginBookProgress",
@@ -469,8 +469,8 @@
           "product-name": "PluginBookLike",
           "build-phase": { "build-phase": "frameworks" },
         }, {
-          "package": "PluginBookLoading",
-          "product-name": "PluginBookLoading",
+          "package": "PluginBookStatus",
+          "product-name": "PluginBookStatus",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "PluginBookProgress",

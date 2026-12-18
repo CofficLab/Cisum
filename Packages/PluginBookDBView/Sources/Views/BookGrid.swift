@@ -176,18 +176,6 @@ struct BookGrid: View, SuperLog, SuperThread, SuperEvent {
 
                     ScrollView {
                         VStack(spacing: 0) {
-                            if let summary = viewModel.continueSummary {
-                                BookContinueCard(
-                                    summary: summary,
-                                    accent: appTheme.primary,
-                                    dependencies: dependencies,
-                                    resume: { viewModel.handleContinueTap() }
-                                )
-                                .padding(.horizontal, 16)
-                                .padding(.top, 4)
-                                .padding(.bottom, 8)
-                            }
-
                             LazyVGrid(columns: [
                                 GridItem(.adaptive(minimum: 150), spacing: 12),
                             ], alignment: .center, spacing: 16, pinnedViews: [.sectionHeaders]) {

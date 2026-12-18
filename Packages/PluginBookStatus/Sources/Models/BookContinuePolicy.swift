@@ -1,5 +1,7 @@
 import Foundation
 import ProviderBook
+import ProviderPlayback
+import ProviderScene
 
 /// 「继续收听」置顶卡的数据摘要。
 public struct BookContinueSummary: Equatable, Sendable {
@@ -67,6 +69,27 @@ enum BookContinuePolicy {
         }
         return books.first {
             BookPlaybackOrdering.containsPlayableChild(url, in: $0.url)
+        }
+    }
+}
+
+/// 「继续收听」卡的显示时机策略。
+///
+/// 卡片占用控制区的载入插槽（会替换状态行与进度行），因此只在
+/// 「有声书场景 + 有摘要 + 当前没有在播放/载入」时出现；正在播放时
+/// 让位给进度条，载入横幅优先于卡片。
+enum BookContinueVisibilityPolicy {
+    static func shouldShow(
+        summary: BookContinueSummary?,
+        scene: AppScene?,
+        state: PlaybackStatus
+    ) -> Bool {
+        guard summary != nil, scene == .audiobooks else { return false }
+        switch state {
+        case .playing, .loading, .willPlay:
+            return false
+        case .idle, .paused, .stopped, .failed:
+            return true
         }
     }
 }

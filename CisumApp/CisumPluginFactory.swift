@@ -18,7 +18,7 @@ import PluginBookControlButtons
 import PluginBookDBData
 import PluginBookDBView
 import PluginBookLike
-import PluginBookLoading
+import PluginBookStatus
 import PluginBookProgress
 import PluginBookScene
 import PluginBookSettings
@@ -69,7 +69,7 @@ enum CisumPluginFactory {
             BookDBDataPlugin.shared,
             BookDBViewPlugin.shared,
             BookLikePlugin.shared,
-            BookLoadingPlugin.shared,
+            BookStatusPlugin.shared,
             BookPlugin.shared,
             BookProgressPlugin.shared,
             BookScenePlugin.shared,
