@@ -181,6 +181,27 @@ import Testing
     #expect(admitted.map(\.lastPathComponent) == ["b.mp3", "a.mp3"])
 }
 
+/// 文件身份涉及符号链接检查与 `realpath` 等同步文件系统调用：筛选、排序、
+/// 回填必须复用同一份身份，每个 URL 只算一次。
+@MainActor
+@Test func syncCapacityGuardComputesEachFileIdentityOnce() {
+    let urls = (1 ... 10).map { URL(fileURLWithPath: "/tmp/\($0).mp3") }
+    var identityCalls: [URL: Int] = [:]
+
+    let admitted = AudioSyncCapacityGuard.admittedURLs(
+        urls: urls,
+        existingCount: 0,
+        fileLimit: 2,
+        identity: { url in
+            identityCalls[url, default: 0] += 1
+            return url.path
+        }
+    )
+
+    #expect(admitted.map(\.lastPathComponent) == ["1.mp3", "2.mp3"])
+    #expect(urls.allSatisfy { identityCalls[$0] == 1 })
+}
+
 // MARK: - 构建容量策略
 
 /// 自构建默认解除上限：开源用户没有付费墙，100 首的截断只会被读成「扫描坏了」。

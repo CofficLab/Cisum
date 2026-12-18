@@ -24,6 +24,17 @@ enum AudioListFileIdentity {
         return identity
     }
 
+    /// 在后台预计算一批 URL 的身份并写入共享记忆化。
+    ///
+    /// 列表页在把结果交给主线程之前于后台任务里调用；行视图渲染时对进度模型、
+    /// 选中态与文件大小的身份查询便都命中缓存，不会在主线程对每个新路径做
+    /// 符号链接解析与 `realpath`。
+    static func precomputeIdentities(for urls: [URL]) {
+        for url in urls {
+            _ = canonicalIdentity(for: url)
+        }
+    }
+
     private static let memo = CanonicalIdentityMemo()
 
     private final class CanonicalIdentityMemo: @unchecked Sendable {

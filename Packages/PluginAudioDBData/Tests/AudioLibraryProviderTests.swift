@@ -387,6 +387,8 @@ struct AudioLibraryProviderTests {
         try await plugin.onReadyAsync(kernel: kernel)
 
         let library = try #require(kernel.resolveProvider((any AudioLibraryProviding).self))
+        // 排序协议必须同样可解析：内核按协议类型精确查表，漏注册会让播放模式永远拿不到队列能力。
+        #expect(kernel.resolveProvider((any AudioLibraryOrderingProviding).self) != nil)
         let navigation = try #require(kernel.resolveProvider((any AudioTrackNavigationProviding).self))
         for _ in 0 ..< 100 {
             if await library.totalCount() >= 1 { break }
@@ -434,6 +436,7 @@ struct AudioLibraryProviderTests {
 
         try await plugin.onDisable(kernel: kernel)
         #expect(kernel.resolveProvider((any AudioLibraryProviding).self) == nil)
+        #expect(kernel.resolveProvider((any AudioLibraryOrderingProviding).self) == nil)
         #expect(kernel.resolveProvider((any AudioTrackNavigationProviding).self) == nil)
         #expect(storage.activeObserverCount == 0)
 
@@ -461,6 +464,7 @@ struct AudioLibraryProviderTests {
 
         try await plugin.onShutdownAsync(kernel: kernel)
         #expect(kernel.resolveProvider((any AudioLibraryProviding).self) == nil)
+        #expect(kernel.resolveProvider((any AudioLibraryOrderingProviding).self) == nil)
         #expect(kernel.resolveProvider((any AudioTrackNavigationProviding).self) == nil)
         #expect(storage.activeObserverCount == 0)
     }

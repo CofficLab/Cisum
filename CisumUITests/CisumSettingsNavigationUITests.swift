@@ -8,22 +8,20 @@ import XCTest
 ///
 /// ## 关于「插件管理」入口
 ///
-/// `PluginPluginManager` 采用默认的 `.required` 策略；书库、视频库、欢迎页、
-/// 仓库引导等模块是用户可配置插件，因此「插件管理」入口会出现在设置侧边栏。
-/// 本文件据此断言**当前确实存在**的五个入口：
-/// 通用 / 外观 / 插件管理 / 存储设置 / 商店。
+/// Cisum 的内置插件全部必须加载使用（`alwaysOn` / `required`），
+/// 没有用户可配置插件，因此「插件管理」入口**不会**出现在设置侧边栏。
+/// 本文件据此断言**当前确实存在**的四个入口：
+/// 通用 / 外观 / 存储设置 / 商店。
 final class CisumSettingsNavigationUITests: CisumUITestBase {
     /// 设置侧边栏当前应当存在的入口（按 `order` 升序）。
     ///
     /// - 通用：order 1（`SettingGeneralPlugin`）
     /// - 外观：order 2（`CisumThemeBridge`）
-    /// - 插件管理：order 3（`PluginPluginManager`）
     /// - 存储设置：`StoragePlugin`
     /// - 商店：order 80（`StorePlugin`）
     private static let expectedEntries: [(labels: [String], id: String)] = [
         (["General", "通用"], "general"),
         (["Appearance", "外观"], "appearance"),
-        (["Plugin Manager", "插件管理"], "plugin-manager"),
         (["Storage Settings", "存储设置", "音乐仓库"], "storage"),
         (["Store", "商店"], "store"),
     ]
@@ -50,7 +48,7 @@ final class CisumSettingsNavigationUITests: CisumUITestBase {
 
     // MARK: - 入口完整性
 
-    /// 设置侧边栏必须包含全部五个入口。
+    /// 设置侧边栏必须包含全部四个入口。
     ///
     /// 少一个入口就意味着对应的功能在设置里彻底找不到。
     func testSidebarContainsAllExpectedEntries() throws {
@@ -65,17 +63,17 @@ final class CisumSettingsNavigationUITests: CisumUITestBase {
         }
     }
 
-    /// 侧边栏必须暴露「插件管理」入口。
+    /// 侧边栏不得暴露「插件管理」入口。
     ///
-    /// `PluginPluginManager` 已启用，且插件目录里存在用户可配置插件；
-    /// 入口一旦消失，用户就失去了启停功能模块的唯一路径。
-    func testSidebarExposesPluginManagerEntry() throws {
+    /// 内置插件全部必须加载使用，没有用户可配置插件；
+    /// 入口一旦出现，说明有插件被误改为可配置策略。
+    func testSidebarHidesPluginManagerEntry() throws {
         try openSettingsSidebar()
 
         let pluginManager = sidebarButton(labels: ["Plugin Manager", "插件管理"])
-        XCTAssertTrue(
-            pluginManager.waitForExistence(timeout: 10),
-            "「插件管理」入口未出现在设置侧边栏"
+        XCTAssertFalse(
+            pluginManager.exists,
+            "「插件管理」入口不应出现在设置侧边栏"
         )
     }
 

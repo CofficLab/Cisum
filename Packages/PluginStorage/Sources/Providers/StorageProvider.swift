@@ -9,6 +9,12 @@ import ProviderStorage
 
 private typealias CisumStorageProvidingEvent = CisumProviderStorage.StorageProvidingEvent
 
+/// 存储位置配置的解析结果：当前配置及其对应的根目录。
+private struct ResolvedStorage: Equatable {
+    let location: StorageLocation?
+    let root: URL?
+}
+
 /// `StorageProviding` 的具体实现。
 ///
 /// 目录结构（对齐 Lumi/GitOK `DefaultStorageProvider`）：
@@ -40,6 +46,14 @@ public final class StorageProvider: ObservableObject, CisumProviderStorage.Stora
 
     /// 运行时 iCloud 身份 / 账号变化观察者。
     private var identityObserver: UbiquityIdentityObserver?
+
+    /// 存储位置与根目录的解析缓存。
+    ///
+    /// `storageRoot` 会被世代复核、目录监控每次回调高频读取；每次重读
+    /// `storage-location.json` 并解析 iCloud 容器路径是多余的主线程 I/O。
+    /// 配置只经本 Provider 的 persist / reset 改写，iCloud 身份变化由观察者
+    /// 广播，因此这两处即可准确失效缓存。
+    private var cachedStorage: ResolvedStorage?
 
     /// - Parameters:
     ///   - databaseRoot: 数据根目录。缺省按标准规则解析。
@@ -92,14 +106,20 @@ public final class StorageProvider: ObservableObject, CisumProviderStorage.Stora
     }
 
     public var currentStorageLocation: StorageLocation? {
-        guard let location = locationStore.load() else { return nil }
-        guard storageRoot(for: location) != nil else { return nil }
-        return location
+        resolvedStorage().location
     }
 
     public var storageRoot: URL? {
-        guard let location = currentStorageLocation else { return nil }
-        return storageRoot(for: location)
+        resolvedStorage().root
+    }
+
+    private func resolvedStorage() -> ResolvedStorage {
+        if let cachedStorage { return cachedStorage }
+        let location = locationStore.load()
+        let root = location.flatMap { storageRoot(for: $0) }
+        let resolved = ResolvedStorage(location: root == nil ? nil : location, root: root)
+        cachedStorage = resolved
+        return resolved
     }
 
     public func storageRoot(for location: StorageLocation) -> URL? {
@@ -110,7 +130,7 @@ public final class StorageProvider: ObservableObject, CisumProviderStorage.Stora
         }
     }
 
-    public var hasUsableStorageLocation: Bool { currentStorageLocation != nil }
+    public var hasUsableStorageLocation: Bool { resolvedStorage().location != nil }
 
     public var isICloudStorageAvailable: Bool { storageRoot(for: .icloud) != nil }
 
@@ -156,12 +176,15 @@ public final class StorageProvider: ObservableObject, CisumProviderStorage.Stora
     /// 否则迁移会把「没保存成功」报成完成，重置会把旧配置当成已清除。
     public func persistStorageLocation(_ location: StorageLocation?) throws {
         try locationStore.save(location)
+        cachedStorage = nil
         eventObservers.send(.locationChanged(location))
         eventObservers.send(.storageAvailabilityChanged)
     }
 
     /// iCloud 身份 / 账号变化后广播可用性事件，让所有消费方重新解析存储。
     private func handleUbiquityIdentityChange() {
+        cachedStorage = nil
+        URL.invalidateCloudContainerCache()
         eventObservers.send(.storageAvailabilityChanged)
     }
 

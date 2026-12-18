@@ -71,10 +71,15 @@ final class AudioRepositoryImporter: ObservableObject, SuperLog {
         isImporting = true
         defer { isImporting = false }
 
-        let selection = AudioRepositoryImportService.resolveImportSelection(
-            from: urls,
-            supportedExtensions: supportedExtensions
-        )
+        // 解析会逐项做路径身份归一与文件夹递归枚举，都是同步文件 I/O：
+        // 留在主线程会在拖入大量文件/文件夹时卡住界面。
+        let supportedExtensions = self.supportedExtensions
+        let selection = await Task.detached(priority: .userInitiated) {
+            AudioRepositoryImportService.resolveImportSelection(
+                from: urls,
+                supportedExtensions: supportedExtensions
+            )
+        }.value
         guard !selection.importableURLs.isEmpty else {
             report(.noImportableFiles)
             return

@@ -492,6 +492,7 @@ final class AudioListViewModel: ObservableObject, SuperLog {
             }
 
             let pageSize = self.pageSize
+            let preloadURLs = [self.selection, self.currentAsset].compactMap { $0 }
             Task.detached(priority: Self.initialLoadPriority) {
                 // 仅 UI 测试注入：把首屏结果延后返回，让骨架屏有稳定观测窗口。
                 if let delay = AudioLibraryLoadDelayControl.firstPageDelay() {
@@ -503,6 +504,11 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                     offset: 0,
                     limit: pageSize
                 )
+                // 在把这一页交给主线程之前算好身份：渲染阶段每行的进度模型、
+                // 选中态与文件大小都会查这些身份，留在主线程首次查询就会对
+                // 每个新路径各做一次符号链接解析与 realpath。
+                AudioListFileIdentity.precomputeIdentities(for: urls)
+                AudioListFileIdentity.precomputeIdentities(for: preloadURLs)
 
                 await MainActor.run {
                     guard !AudioListLoadPolicy.shouldKeepLoadingStateWhenDiscardingStaleResult(
@@ -715,6 +721,7 @@ final class AudioListViewModel: ObservableObject, SuperLog {
                                 offset: 0,
                                 limit: currentCount
                             )
+                            AudioListFileIdentity.precomputeIdentities(for: refreshedUrls)
 
                             await MainActor.run {
                                 guard AudioListLoadPolicy.shouldApplyResult(

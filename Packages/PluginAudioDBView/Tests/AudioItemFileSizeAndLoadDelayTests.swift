@@ -229,6 +229,26 @@ struct AudioListFileIdentityTests {
         #expect(first == AudioListFileIdentity.canonicalIdentity(for: target))
         #expect(first == target.resolvingSymlinksInPath().path)
     }
+
+    /// 后台预计算的成果必须留在记忆化里：主线程渲染时的身份查询只做缓存命中。
+    /// 删掉符号链接后仍返回目标路径，证明结果来自记忆化而不是重新解析。
+    @Test("后台预计算后身份查询命中记忆化")
+    func precomputedIdentityIsMemoized() throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let target = root.appendingPathComponent("real.mp3")
+        try Data(repeating: 0, count: 8).write(to: target)
+        let link = root.appendingPathComponent("alias.mp3")
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: target)
+
+        AudioListFileIdentity.precomputeIdentities(for: [link])
+        try FileManager.default.removeItem(at: link)
+
+        #expect(AudioListFileIdentity.canonicalIdentity(for: link) == target.resolvingSymlinksInPath().path)
+    }
 }
 
 // MARK: - 加载延迟开关（UI 测试启动参数）

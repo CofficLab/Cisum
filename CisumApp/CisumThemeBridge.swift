@@ -66,6 +66,9 @@ enum CisumThemeBridge {
 
     static func remove(_ provider: DefaultThemeProviding) {
         controllers.removeValue(forKey: ObjectIdentifier(provider))
+        if controllers.isEmpty {
+            LumiUIThemeRegistry.shared.onSystemAppearanceDidChange = nil
+        }
     }
 
     @MainActor
@@ -73,6 +76,8 @@ enum CisumThemeBridge {
         private let provider: DefaultThemeProviding
         private weak var kernel: KernelCoreContainer?
         private var observer: (any ThemeProvidingObserverHandle)?
+        /// 上一次烘焙进色板的系统明暗。
+        private var bakedSystemColorScheme: ColorScheme?
 
         init(provider: DefaultThemeProviding, kernel: KernelCoreContainer) {
             self.provider = provider
@@ -81,14 +86,28 @@ enum CisumThemeBridge {
             observer = provider.addObserver { [weak self] _ in
                 self?.sync()
             }
+            // 色板把系统明暗烘焙成快照（LumiPaletteChromeTheme 的 `let colorScheme`），
+            // 注册中心在系统外观变化时只会用同一批贡献重新发布，
+            // 不重建的话调色板永远停在启动时的明暗。
+            LumiUIThemeRegistry.shared.onSystemAppearanceDidChange = { [weak self] in
+                self?.syncIfSystemAppearanceChanged()
+            }
             registerSettingsContribution()
         }
 
+        private func syncIfSystemAppearanceChanged() {
+            guard SystemAppearanceResolver.effectiveColorScheme != bakedSystemColorScheme else { return }
+            sync()
+        }
+
         private func sync() {
+            let systemScheme = SystemAppearanceResolver.effectiveColorScheme
+            bakedSystemColorScheme = systemScheme
+
             let contributions = provider.themes.map { theme in
                 let chrome = LumiPaletteChromeTheme(
                     theme: theme,
-                    colorScheme: resolvedColorScheme(for: theme)
+                    colorScheme: resolvedColorScheme(for: theme, systemScheme: systemScheme)
                 )
                 return LumiUIThemeContribution(
                     sortKey: ThemeSortKey(pluginOrder: theme.sortOrder, themeId: theme.id),
@@ -119,11 +138,14 @@ enum CisumThemeBridge {
             ])
         }
 
-        private func resolvedColorScheme(for theme: ProviderTheme.LumiTheme) -> ColorScheme {
+        private func resolvedColorScheme(
+            for theme: ProviderTheme.LumiTheme,
+            systemScheme: ColorScheme
+        ) -> ColorScheme {
             switch theme.appearanceKind {
             case .dark: .dark
             case .light: .light
-            case .system: SystemAppearanceResolver.effectiveColorScheme
+            case .system: systemScheme
             }
         }
     }

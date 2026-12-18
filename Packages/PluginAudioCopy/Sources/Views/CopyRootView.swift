@@ -149,7 +149,7 @@ import LumiUI
             }
 
             // 从 AudioCopyService 获取 worker
-            guard let worker = AudioCopyService.getWorker() else {
+            guard let worker = await AudioCopyService.getWorker() else {
                 os_log(.error, "\(self.t)Failed to get worker")
                 await MainActor.run {
                     toastProvider?.error(String(localized: "Copy service is unavailable", bundle: .module))

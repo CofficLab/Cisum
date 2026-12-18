@@ -51,22 +51,49 @@ enum AudioSyncCapacityGuard {
         // 不限容量：全部放行。
         guard let fileLimit else { return urls }
 
+        // 每个 URL 的身份只算一次：筛选、排序、回填都复用这里的结果。
+        let candidates = urls.map { (url: $0, identity: identity($0)) }
+        return admittedURLs(
+            candidates: candidates,
+            indexedIdentities: indexedIdentities,
+            existingCount: existingCount,
+            fileLimit: fileLimit
+        )
+    }
+
+    /// 使用已算好的文件身份筛选，避免重复读取文件系统。
+    ///
+    /// - Parameters:
+    ///   - candidates: 待同步的候选文件及其身份（已去重、已过滤不支持的格式）。
+    ///   - indexedIdentities: 已经在索引里的文件身份。
+    ///   - existingCount: 索引里当前的记录数。
+    ///   - fileLimit: 生效的文件上限；`nil` 表示不限。
+    /// - Returns: 允许进入索引的文件（保持 `candidates` 的输入顺序）。
+    static func admittedURLs(
+        candidates: [(url: URL, identity: String)],
+        indexedIdentities: Set<String>,
+        existingCount: Int,
+        fileLimit: Int?
+    ) -> [URL] {
+        guard let fileLimit else { return candidates.map { $0.url } }
+
         // 已有文件已用掉的额度。
         let remaining = max(0, fileLimit - max(0, existingCount))
 
-        let newcomers = urls.filter { !indexedIdentities.contains(identity($0)) }
-        guard newcomers.count > remaining else { return urls }
+        let newcomers = candidates.filter { !indexedIdentities.contains($0.identity) }
+        guard newcomers.count > remaining else { return candidates.map { $0.url } }
 
         let admittedNewcomers = Set(
-            AudioDB.sortedForStableInsertion(newcomers)
+            newcomers
+                .sorted { AudioDB.stableInsertionPrecedes($0.url, $1.url) }
                 .prefix(remaining)
-                .map(identity)
+                .map { $0.identity }
         )
 
         // 超出的新增文件不进索引（文件仍留在磁盘上，额度放宽后自然回来）；
         // 存量文件无条件保留。
-        return urls.filter {
-            indexedIdentities.contains(identity($0)) || admittedNewcomers.contains(identity($0))
-        }
+        return candidates
+            .filter { indexedIdentities.contains($0.identity) || admittedNewcomers.contains($0.identity) }
+            .map { $0.url }
     }
 }

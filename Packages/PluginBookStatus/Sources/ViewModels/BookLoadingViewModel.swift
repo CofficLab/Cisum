@@ -84,7 +84,14 @@ final class BookLoadingViewModel: ObservableObject {
 
         subjectTask = Task { [weak self] in
             guard let self else { return }
-            let books = await self.library?.books() ?? []
+            let books = (await self.library?.books() ?? []).map {
+                BookLoadingBookRef(
+                    url: $0.url,
+                    title: $0.bookTitle,
+                    childCount: $0.childCount,
+                    isCollection: $0.isCollection
+                )
+            }
             let libraryDisk = self.library?.libraryDisk
             let extensions = self.library?.playableExtensions ?? []
 

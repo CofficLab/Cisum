@@ -1,5 +1,6 @@
 import ProviderScene
 import ProviderPlayback
+import ProviderAudioLibrary
 import Foundation
 import MagicKit
 import MagicPlayMan
@@ -625,5 +626,49 @@ struct AudioPlayModeIntentOrderTests {
             ordering.completed.contains("sort")
         }
         #expect(ordering.completed.last == "sort")
+    }
+}
+
+// MARK: - AudioQueueOrderingCapabilityAdapter
+
+@MainActor
+struct AudioQueueOrderingCapabilityAdapterTests {
+    @MainActor
+    private final class OrderingProviderProbe: AudioLibraryOrderingProviding {
+        var sortURLs: [URL?] = []
+        var shuffleURLs: [URL?] = []
+
+        func sort(url: URL?, reason: String) async { sortURLs.append(url) }
+
+        func sortRandom(url: URL?, reason: String, verbose: Bool) async throws {
+            shuffleURLs.append(url)
+        }
+    }
+
+    @Test
+    func providerResolvedLazilyOnEachCall() async throws {
+        let provider = OrderingProviderProbe()
+
+        // Provider 在装配时尚未注册：适配器必须等调用时再解析。
+        let adapter = AudioQueueOrderingCapabilityAdapter(resolveOrdering: { provider })
+
+        let url = URL(fileURLWithPath: "/tmp/lazy-ordering.mp3")
+        try await adapter.sort(currentURL: url)
+        try await adapter.shuffle(currentURL: url)
+
+        #expect(provider.sortURLs == [url])
+        #expect(provider.shuffleURLs == [url])
+    }
+
+    @Test
+    func missingProviderThrowsUnavailable() async {
+        let adapter = AudioQueueOrderingCapabilityAdapter(resolveOrdering: { nil })
+
+        await #expect(throws: AudioLibraryProvidingError.self) {
+            try await adapter.sort(currentURL: nil)
+        }
+        await #expect(throws: AudioLibraryProvidingError.self) {
+            try await adapter.shuffle(currentURL: nil)
+        }
     }
 }
